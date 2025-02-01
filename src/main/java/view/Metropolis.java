@@ -2,83 +2,59 @@ package main.java.view;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
-
 import javax.swing.JFrame;
+import main.java.GameEngine;
 
-public class Metropolis extends JFrame implements Runnable {
-	
-	private Screen screen;
-	
-	private Thread gameThread;
-	
-	private final double FPS_SET = 120.0;
-	private final double UPS_SET = 60.0;
-	
-	private Render render;
-	
-	Metropolis() {
-		
-		initClasses();
-		
-		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		setLocation((screenSize.width - screen.getWidth()) / 2, (screenSize.height - screen.getHeight()) / 2);
-		setResizable(false);
-		add(screen);
-		pack();
-		setVisible(true);
-	}
-	
-	private void initClasses() {
-		render = new Render(this);
-		screen = new Screen(this);
-	}
-	
-	private void start() {
-		gameThread = new Thread(this) {};
-		
-		gameThread.start();
-	}
-	
-	private void updateGame() {
-		
-	}
-	
-	public static void main(String[] args) {
-		Metropolis metropolis = new Metropolis();
-		metropolis.screen.initInputs();
-		metropolis.start();
-	}
-	
-	public void run() {
-		
-		double timePerFrame = 1000000000.0 / FPS_SET;
-		double timePerUpdate = 1000000000.0 / UPS_SET;
-		
-		long lastFrame = System.nanoTime();
-		long lastUpdate = System.nanoTime();
-		
-		long now;
-		
-		while (true) {
-			
-			now = System.nanoTime();
-			
-			// Render
-			if (now - lastFrame >= timePerFrame) {
-				repaint();
-				lastFrame = now;
-			}
-			
-			// Update
-			if (now - lastUpdate >= timePerUpdate) {
-				updateGame();
-				lastUpdate = now;
-			}
-		}
-	}
-	
-	public Render getRender() {
-		return render;
-	}
+public class Metropolis extends JFrame {
+    
+    private Screen screen;
+    private GameEngine gameEngine;
+    private Render render;
+
+    public Metropolis() {
+        initWindow();
+        initGame();
+    }
+
+    private void initWindow() {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setResizable(false);
+        
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(800, 700);
+        setLocation(screenSize.width / 2 - getWidth() / 2, screenSize.height / 2 - getHeight() / 2);
+
+        // inti tialisation du rendu et du tableau pour tout afficher
+        render = new Render(this);
+        screen = new Screen(this);
+
+        add(screen);
+        pack();
+        setVisible(true);
+    }
+
+    private void initGame() {
+        gameEngine = new GameEngine();
+    }
+
+    public void startGame() {
+        gameEngine.start();
+    }
+
+    public void stopGame() {
+        gameEngine.stop();
+    }
+
+    public Render getRender() {
+        return render;
+    }
+
+    public GameEngine getGameEngine() {
+        return gameEngine;
+    }
+
+    public static void main(String[] args) {
+        Metropolis metropolis = new Metropolis();
+        metropolis.startGame();
+    }
 }
