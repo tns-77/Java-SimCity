@@ -1,3 +1,5 @@
+package main.java.model;
+
 import javax.swing.ImageIcon;
 import java.awt.Image; 
 

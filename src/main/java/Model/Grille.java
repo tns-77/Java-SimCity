@@ -1,3 +1,5 @@
+package main.java.model;
+
 public class Grille 
 {
     private Case[][] grid ;

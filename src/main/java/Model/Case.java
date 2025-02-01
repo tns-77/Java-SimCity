@@ -1,3 +1,5 @@
+package main.java.model;
+
 import java.awt.Image;
 
 public class Case
