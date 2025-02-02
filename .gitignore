@@ -19,3 +19,6 @@
 *.zip
 *.tar.gz
 *.rar
+
+# macOS  files
+**/.DS_Store
