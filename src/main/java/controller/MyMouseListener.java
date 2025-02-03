@@ -3,50 +3,57 @@ package main.java.controller;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-
 import main.java.view.Metropolis;
 
 public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     private Metropolis metropolis;
+    private int lastX, lastY;
+    private boolean press = false;
 
     public MyMouseListener(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
 
     @Override
-    public void mouseDragged(MouseEvent e) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void mouseMoved(MouseEvent e) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void mouseClicked(MouseEvent e) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
     public void mousePressed(MouseEvent e) {
-        // TODO Auto-generated method stub
+        // On commence le drag, on mémorise la position initiale
+        lastX = e.getX();
+        lastY = e.getY();
+        press = true;
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        // TODO Auto-generated method stub
+        press = false;
     }
 
     @Override
-    public void mouseEntered(MouseEvent e) {
-        // TODO Auto-generated method stub
+    public void mouseDragged(MouseEvent e) {
+        if (press) {
+            int currentX = e.getX();
+            int currentY = e.getY();
+            int dx = currentX - lastX;
+            int dy = currentY - lastY;
+            // on déplace la camera dans le sens opposé
+            metropolis.getCamera().move(-dx, -dy);
+            lastX = currentX;
+            lastY = currentY;
+            metropolis.repaint();
+        }
     }
 
-    @Override
-    public void mouseExited(MouseEvent e) {
-        // TODO Auto-generated method stub
+    @Override public void mouseClicked(MouseEvent e) {
+
+
     }
-    
+    @Override public void mouseMoved(MouseEvent e) {
+
+    }
+    @Override public void mouseEntered(MouseEvent e) {
+
+    }
+    @Override public void mouseExited(MouseEvent e) {
+
+    }
 }
