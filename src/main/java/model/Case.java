@@ -1,0 +1,30 @@
+package main.java.model;
+
+import java.awt.Image;
+
+public class Case
+{
+    private CaseType caseType ;
+    private Image image ;
+
+    public Case (CaseType caseType)
+    {
+        this.caseType = caseType ;
+        this.image = caseType.getImage() ;
+    }
+
+    public CaseType getCaseType ()
+    {
+        return this.caseType ;
+    }
+
+    public Image getImage ()
+    {
+        return this.image ;
+    }
+    public void SetType(CaseType type)
+    {
+        this.caseType = type ;
+    }
+
+}
