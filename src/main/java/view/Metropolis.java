@@ -43,7 +43,7 @@ public class Metropolis extends JFrame {
     }
 
     private void initGame() {
-        gameEngine = new GameEngine();
+        gameEngine = new GameEngine(this);
     }
 
     public void startGame() {

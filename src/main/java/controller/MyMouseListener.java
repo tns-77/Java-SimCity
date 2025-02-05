@@ -39,7 +39,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             metropolis.getCamera().move(-dx, -dy);
             lastX = currentX;
             lastY = currentY;
-            metropolis.repaint();
         }
     }
 
