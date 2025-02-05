@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 public class Render {
     
@@ -12,17 +13,25 @@ public class Render {
     }
 
     public void render(Graphics g) {
-        //  dessin d'une petite grille, à modifier dès que la carte sera faite.
-        g.setColor(Color.BLACK);
-        g.fillRect(0, 0, metropolis.getWidth(), metropolis.getHeight());
-
+        Graphics2D g2 = (Graphics2D) g;
         
-        g.setColor(Color.GRAY);
+        
+        g2.setColor(Color.BLACK);
+        g2.fillRect(0, 0, metropolis.getWorldWidth(), metropolis.getWorldHeight());
+
+       
+        g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
+
+        //  dessin d'une petite grille, à modifier dès que la carte sera prete.
+
+        g2.setColor(Color.GRAY);
         int tileSize = 50; 
-        for (int i = 0; i < metropolis.getWidth(); i += tileSize) {
-            for (int j = 0; j < metropolis.getHeight(); j += tileSize) {
-                g.drawRect(i, j, tileSize, tileSize);
+        for (int i = 0; i < metropolis.getWorldWidth(); i += tileSize) {
+            for (int j = 0; j < metropolis.getWorldHeight(); j += tileSize) {
+                g2.drawRect(i, j, tileSize, tileSize);
             }
         }
+        
+      
     }
 }

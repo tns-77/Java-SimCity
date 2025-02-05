@@ -1,12 +1,18 @@
 package main.java;
 
+import main.java.view.Metropolis;
+
 public class GameEngine implements Runnable {
+
+    private Metropolis metropolis;
     
     private boolean running = true;
     private final double FPS_SET = 120.0;
     private final double UPS_SET = 60.0;
 
-    public GameEngine() {}
+    public GameEngine(Metropolis metropolis) {
+        this.metropolis = metropolis;
+    }
 
     public void start() {
         Thread gameThread = new Thread(this);
@@ -31,6 +37,7 @@ public class GameEngine implements Runnable {
 
            
             if (now - lastFrame >= timePerFrame) {
+                metropolis.repaint();
                 lastFrame = now;
             }
 

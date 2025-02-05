@@ -39,7 +39,7 @@ public class Screen extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        metropolis.getRender().render(g); // 🔥 Appel du moteur de rendu
+        metropolis.getRender().render(g); 
     }
 
     public int getWidth() {
