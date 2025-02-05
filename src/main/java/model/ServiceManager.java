@@ -22,7 +22,7 @@ public class ServiceManager
     private int policeMaintenanceCost ;    
     private int fireMaintenanceCost ;
     private int healthMaintenanceCost ;
-    private int  educationMaintenance ;
+    private int  educationMaintenanceCost ;
 
     private int totalMaintenanceCost ;    //Coût total de tous les services combinés 
 
@@ -32,6 +32,30 @@ public class ServiceManager
     private int healthPresent ;     //Nombre d'hôpitaux
     private int educationPresent ;    //Nombre d'écoles 
 
+    public ServiceManager() {
+        this.policeCoverage = 0;
+        this.fireCoverage = 0;
+        this.healthCoverage = 0;
+        this.educationCoverage = 0;
+    
+        this.policeMaintenanceCostPerUnit = 100 ;
+        this.fireMaintenanceCostPerUnit = 100 ;
+        this.healthMaintenanceCostPerUnit = 100 ;
+        this.educationMaintenanceCostPerUnit = 100 ;
+    
+        this.policeMaintenanceCost = 0;
+        this.fireMaintenanceCost = 0;
+        this.healthMaintenanceCost = 0;
+        this.educationMaintenanceCost = 0;
+    
+        this.totalMaintenanceCost = 0;
+    
+        this.policePresent = 0;
+        this.firePresent = 0;
+        this.healthPresent = 0;
+        this.educationPresent = 0;
+    }
+    
 
     public int getPoliceCoverage()
     {
@@ -77,9 +101,9 @@ public class ServiceManager
     {
         return this.healthMaintenanceCost;
     }
-    public int getEducationMaintenance() 
+    public int getEducationMaintenanceCost() 
     {
-        return this.educationMaintenance;
+        return this.educationMaintenanceCost;
     }
     public int getTotalMaintenanceCost() 
     {
@@ -148,9 +172,9 @@ public class ServiceManager
     {
         this.healthMaintenanceCost = healthMaintenanceCost;
     }
-    public void setEducationMaintenance(int educationMaintenance) 
+    public void setEducationMaintenanceCost(int educationMaintenanceCost) 
     {
-        this.educationMaintenance = educationMaintenance;
+        this.educationMaintenanceCost = educationMaintenanceCost;
     }
     public void setTotalMaintenanceCost(int totalMaintenanceCost) 
     {
