@@ -15,6 +15,14 @@ public abstract class Resource {
         this(type, 0);
     }
 
+    public void add(int quantity) {
+        this.quantity += quantity;
+    }
+
+    public void remove(int quantity) {
+        this.quantity -= quantity;
+    }
+
     public String getType() {
         return type;
     }
