@@ -10,9 +10,9 @@ public class PopulationManager
     private int residentialDemand ;     //Personnes en besoin de logement
     private int commercialDemand ;    //Besoin en commerces 
     private int industrialDemand ;    //Demande d'industries 
-    private int residentialZoneCapacity ;    //Capacité maximale des logements 
-    private int commercialZoneCapacity ;     //Capacité maximale des commerces 
-    private int industrialZoneCapacity ;     //Capacité maximale des industries 
+    private int residentialZoneCapacity ;    //Nombre maximal de personnes qu'une zone résidentielle peut prendre en charge 
+    private int commercialZoneCapacity ;     
+    private int industrialZoneCapacity ;   
     private int residentialZoneConstructed ;     //Nombre de zones résidentielles construites 
     private int commercialZoneConstructed ;     //Nombre de zones commerciales construites 
     private int industrialZoneConstructed ;      //Nombre de zones industrielles construites 
@@ -32,6 +32,51 @@ public class PopulationManager
         this.industrialZoneConstructed = 0 ;
     }
 
+    public int calculateResidentialDemand (Grille grille , int population)
+    {
+        int demand = (int)(population / residentialZoneCapacity) ;
+        residentialZoneConstructed = grille.countSpecificTileType(CaseType.RESIDENTIAL) ;
+        if(residentialZoneConstructed >= demand )
+        {
+            residentialDemand = 0 ;
+        }
+        else 
+        {
+            residentialDemand = demand - residentialZoneConstructed ;
+        }
+        return residentialDemand ;
+    }
+
+    public int calculateCommercialDemand (Grille grille , int population)
+    {
+        int demand = (int)(population / commercialZoneCapacity ) ;
+        commercialZoneConstructed = grille.countSpecificTileType(CaseType.COMMERCIAL) ;
+        if(commercialZoneConstructed >= demand )
+        {
+            commercialDemand = 0 ;
+        }
+        else 
+        {
+            commercialDemand = demand - commercialZoneConstructed ;
+        }
+        return commercialDemand ;
+    }
+
+    
+    public int calculateIndustrialDemand (Grille grille , int population)
+    {
+        int demand = (int)(population / industrialZoneCapacity ) ;
+        industrialZoneConstructed = grille.countSpecificTileType(CaseType.INDUSTRIAL) ;
+        if(industrialZoneConstructed >= demand )
+        {
+            industrialDemand = 0 ;
+        }
+        else 
+        {
+            industrialDemand = demand - industrialZoneConstructed ;
+        }
+        return industrialDemand ;
+    }
 
     public int getPopulation ()
     {
