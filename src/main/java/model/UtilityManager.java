@@ -47,6 +47,58 @@ public class UtilityManager
         this.electricStationPresent = 0 ;
     }
 
+
+    public int calculateElectricityCoverage(Grille grille , int population)
+    {
+        int capacity = 100 ;     
+        electricStationPresent = grille.countSpecificTileType(CaseType.POWER_PLANT) ;
+        if (population < capacity )
+        {
+            electricityCoverage = 100 ;
+        }
+        else 
+        {
+            int PowerPlantNeeded = (int)(population/capacity) ;
+            int coverage = (int)((electricStationPresent * 100)/PowerPlantNeeded) ;
+            electricityCoverage = Math.min(coverage, 100) ;
+        }
+        electricityMaintenanceCost = electricStationPresent * electricityMaintenanceCostPerUnit ;
+        return electricityCoverage ;
+    }
+    
+    public int calculateWaterCoverage(Grille grille , int population)
+    {
+        int capacity = 100 ;     
+        this.waterTowerPresent = grille.countSpecificTileType(CaseType.WATER_TOWER) ;
+        if (population < capacity )
+        {
+            waterCoverage = 100 ;
+        }
+        else 
+        {
+            int WaterTowerNeeded = (int)(population/capacity) ;
+            int coverage = (int)((this.waterTowerPresent * 100)/WaterTowerNeeded) ;
+            waterCoverage = Math.min(coverage, 100) ;
+        }
+        waterMaintenanceCost = waterTowerPresent * waterMaintenanceCostPerUnit ;
+        return waterCoverage ;
+    } 
+
+    public int calculateMaintenanceCost ()
+    {
+        utilityMaintenanceCost = waterMaintenanceCost + electricityMaintenanceCost ;
+        return utilityMaintenanceCost ;
+    }
+
+    public int calculateUtilityCoverage (Grille grille , PopulationManager populationManager)
+    {
+        int population = populationManager.getPopulation() ;
+        calculateElectricityCoverage(grille , population) ;
+        calculateWaterCoverage(grille , population) ;
+        utilityCoverage = (int)((waterCoverage + electricityCoverage)/2) ;
+        return utilityCoverage ;
+    }
+
     public boolean hasWater() 
     {
         return this.hasWater;

@@ -14,7 +14,10 @@ public enum CaseType
     FIRE_STATION("") ,
     SCHOOL("") ,
     HOSPITAL("") ,
-    FOREST("") ;
+    FOREST("") ,
+    POWER_PLANT("") ,
+    WATER_TOWER ("") ;
+
 
     private String imagePath ;
     private Image image ;
