@@ -22,7 +22,7 @@ public class ServiceManager
     private int policeMaintenanceCost ;    
     private int fireMaintenanceCost ;
     private int healthMaintenanceCost ;
-    private int  educationMaintenanceCost ;
+    private int educationMaintenanceCost ;
 
     private int totalMaintenanceCost ;    //Coût total de tous les services combinés 
 
@@ -56,6 +56,80 @@ public class ServiceManager
         this.educationPresent = 0;
     }
     
+    public void calculatePoliceCoverage(Grille grille , int population)
+    {
+        int policeCapability = 100 ;    //Nombre de personnes qu'une unité de police peut servire 
+        policePresent = grille.countSpecificTileType(CaseType.POLICE_STATION) ;
+        if (population < policeCapability)
+        {
+            policeCoverage = 100 ;
+        }
+        else 
+        {
+            int policeNeeded = (int)(population/policeCapability) ;
+            int coverage = (int)((policePresent * 100)/policeNeeded) ;
+            policeCoverage = Math.min(coverage, 100) ;
+        }
+        policeMaintenanceCost = policePresent * policeMaintenanceCostPerUnit ;
+    } 
+
+    public void calculateFireCoverage(Grille grille , int population)
+    {
+        int fireCapabilty = 100 ;    //Nombre de personnes qu'une caserne de pompiers peut servire 
+        firePresent = grille.countSpecificTileType(CaseType.FIRE_STATION) ;
+        if (population < fireCapabilty)
+        {
+            fireCoverage = 100 ;
+        }
+        else 
+        {
+            int fireNeeded = (int)(population/fireCapabilty) ;
+            int coverage = (int)((firePresent * 100)/fireNeeded) ;
+            fireCoverage = Math.min(coverage, 100) ;
+        }
+        fireMaintenanceCost = firePresent * fireMaintenanceCostPerUnit ;
+    } 
+
+    public void calculateHealthCoverage(Grille grille , int population)
+    {
+        int healthCapabilty = 100 ;       //Nombre de personnes qu'un hôpital peut servir 
+        healthPresent = grille.countSpecificTileType(CaseType.HOSPITAL) ;
+        if (population < healthCapabilty)
+        {
+            healthCoverage = 100 ;
+        }
+        else 
+        {
+            int healthNeeded = (int)(population/healthCapabilty) ;
+            int coverage = (int)((healthPresent * 100)/healthNeeded) ;
+            healthCoverage = Math.min(coverage, 100) ;
+        }
+        healthMaintenanceCost = healthPresent * healthMaintenanceCostPerUnit ;
+    } 
+
+    public void calculateEducationCoverage(Grille grille , int population)
+    {
+        int educationCapabilty = 100 ;       //Nombre de personnes qu'une école peut servir 
+        educationPresent = grille.countSpecificTileType(CaseType.SCHOOL) ;
+        if (population < educationCapabilty)
+        {
+            educationCoverage = 100 ;
+        }
+        else 
+        {
+            int educationNeeded = (int)(population/educationCapabilty) ;
+            int coverage = (int)((healthPresent * 100)/educationNeeded) ;
+            educationCoverage = Math.min(coverage, 100) ;
+        }
+        educationMaintenanceCost = educationPresent * educationMaintenanceCostPerUnit ;
+    } 
+
+    public int calculataMaintenanceCost ()
+    {
+        totalMaintenanceCost = policeMaintenanceCost + healthMaintenanceCost +
+                                fireMaintenanceCost + educationMaintenanceCost ;
+        return totalMaintenanceCost ;
+    }
 
     public int getPoliceCoverage()
     {
