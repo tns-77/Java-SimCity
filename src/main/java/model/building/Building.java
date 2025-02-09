@@ -2,30 +2,48 @@ package main.java.model.building;
 
 public abstract class Building {
 
-
-    private int with,height;
-    private int xpos; //position en x
-    private int ypos; //position en y
+    private int width, height;
+    private int xpos; 
+    private int ypos; 
     private boolean accesWater; 
     private boolean accesElectricity;
     private int costBuilding;
-    private int costEntreteningBulding;
+    private int costMaintainingBuilding; 
     private int health;
-    private int capacity;
+    private int Humancapacity;
     private int level;
-    private boolean isdestroy;
-    private  double productivity;
-    
-    
+    private boolean isDestroyed;
 
-    public Building(int xpos,int ypos){
-        this.xpos=xpos;
-        this.ypos=ypos;
-        this.level=1;
-        this.isdestroy=false;
 
+    public Building(int xpos, int ypos) {
+        this.xpos = xpos;
+        this.ypos = ypos;
+        this.level = 1;
+        this.isDestroyed = false;
     }
 
+    // Méthodes abstraites
+    public abstract void levelUp();  // Chaque sous-classe doit définir son évolution
+
+
+
+     // Méthodes pour gérer l'état du bâtiment
+     public void takeDamage(int damage) {
+        this.health = Math.max(0, this.health - damage);
+        if (this.health == 0) {
+            this.isDestroyed = true;
+        }
+    }
+
+    public void repair(int amount) {
+        if (!isDestroyed) {
+            this.health = Math.min(100, this.health + amount);
+        }
+    }
+
+
+
+    // Getters et Setters
     public int getXpos() {
         return xpos;
     }
@@ -66,12 +84,12 @@ public abstract class Building {
         this.costBuilding = costBuilding;
     }
 
-    public int getCostEntreteningBulding() {
-        return costEntreteningBulding;
+    public int getCostMaintainingBuilding() {
+        return costMaintainingBuilding;
     }
 
-    public void setCostEntreteningBulding(int costEntreteningBulding) {
-        this.costEntreteningBulding = costEntreteningBulding;
+    public void setCostMaintainingBuilding(int costMaintainingBuilding) {
+        this.costMaintainingBuilding = costMaintainingBuilding;
     }
 
     public int getHealth() {
@@ -83,11 +101,11 @@ public abstract class Building {
     }
 
     public int getCapacity() {
-        return capacity;
+        return Humancapacity;
     }
 
     public void setCapacity(int capacity) {
-        this.capacity = capacity;
+        this.Humancapacity = capacity;
     }
 
     public int getLevel() {
@@ -98,30 +116,25 @@ public abstract class Building {
         this.level = level;
     }
 
-    public boolean isIsdestroy() {
-        return isdestroy;
+    public boolean isDestroyed() {
+        return isDestroyed;
     }
 
-    public void setIsdestroy(boolean isdestroy) {
-        this.isdestroy = isdestroy;
+    public void setDestroyed(boolean isDestroyed) {
+        this.isDestroyed = isDestroyed;
     }
 
-    public double getProductivity() {
-        return productivity;
-    }
+   
 
-    public void setProductivity(double productivity) {
-        this.productivity = productivity;
-    }
-
-    public int getWith() {
-        return with;
+    public int getWidth() {
+        return width;
     }
 
     public int getHeight() {
         return height;
     }
-    
-    
-    
+
+   
+
+   
 }
