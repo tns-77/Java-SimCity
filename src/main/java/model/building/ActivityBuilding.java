@@ -1,82 +1,37 @@
 package main.java.model.building;
 
-/**
- * Classe abstraite représentant un bâtiment d'activité (ex : cinéma, parc d'attractions.....s)
- * qui influence principalement sur le bonheur des citoyens et donc de leur mecontentement ou non du maire .
- */
-public abstract class ActivityBuilding extends Building {
+public abstract class ActivityBuilding extends CompanyBuilding {
 
-    // Attributs privés pour les batiments servant de lieu d'activité pour la population
-    private double funLevel;           // indice de divertissement pour la population
-    private int operatingCost;         // Coût d'exploitation et de maintenance de l'activité
-    private double popularity;         // popularité de l'activité, qui peut influencer la fréquentation et les revenus engendrés
-    private String activityType;       // Type d'activité (par exemple : "cinéma", "parc", "salle de concert", etc.)
+    private double funLevel;
+    private int activityCost;
+    private double popularity;
 
-    /**
-     * Constructeur de base.
-     * 
-     * @param xpos 
-     * @param ypos 
-     */
     public ActivityBuilding(int xpos, int ypos) {
         super(xpos, ypos);
-        // Initialisation par défaut (à surcharger dans les sous-classes si nécessaire)
-        this.funLevel = 0.5;      // Valeur moyenne par défaut
-        this.operatingCost = 0;
+        this.funLevel = 0.5;
+        this.activityCost = 0;
         this.popularity = 0.0;
-        this.activityType = "";
     }
-    
-    /**
-     * méthode abstraite pour fournir l'activité spécifique
-     * 
-     */
+
     public abstract void provideActivity();
-    
-    /**
-     * Méthode abstraite pour améliorer l'activité, augmentation de la popularité, du coefficient de bonheur ou bien de la capicité d'acceuil.
-     * 
-     */
     public abstract void upgradeActivity();
+    public abstract void generateRevenue();
     
     /**
-     * Méthode abstraite pour simuler l'effet de l'activité sur la population. inlfuence sur le bonheur etc...
-     * 
+     * Redéfinit `calculateProfit()` pour inclure la popularité.
+     * Plus le bâtiment est populaire, plus les revenus augmentent.
      */
-    public abstract void affectPopulation();
-
-    // ========= GETTERS et SETTERS =========
-
-
-    public double getFunLevel() {
-        return funLevel;
+    @Override
+    public double calculateProfit() {
+        double bonus = getRevenue() * (popularity * 0.05); // Exemple : la popularité augmente les revenus de 5%
+        return getRevenue() + bonus - getOperationalCost() - activityCost;
     }
 
-    public void setFunLevel(double funLevel) {
-        this.funLevel = funLevel;
-    }
-
-    public int getOperatingCost() {
-        return operatingCost;
-    }
-
-    public void setOperatingCost(int operatingCost) {
-        this.operatingCost = operatingCost;
-    }
-
-    public double getPopularity() {
-        return popularity;
-    }
-
-    public void setPopularity(double popularity) {
-        this.popularity = popularity;
-    }
-
-    public String getActivityType() {
-        return activityType;
-    }
-
-    public void setActivityType(String activityType) {
-        this.activityType = activityType;
-    }
+    // Getters et setters
+    public double getFunLevel() { return funLevel; }
+    public void setFunLevel(double funLevel) { this.funLevel = funLevel; }
+    public int getActivityCost() { return activityCost; }
+    public void setActivityCost(int activityCost) { this.activityCost = activityCost; }
+    public double getPopularity() { return popularity; }
+    public void setPopularity(double popularity) { this.popularity = popularity; }
 }

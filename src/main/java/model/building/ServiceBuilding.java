@@ -1,63 +1,61 @@
 package main.java.model.building;
 
+/**
+ * Classe abstraite représentant un bâtiment de service public.
+ * Ces bâtiments ne génèrent pas directement de revenus mais influencent la ville.
+ */
 public abstract class ServiceBuilding extends Building {
+    
+    private double serviceQuality;   // Indice de qualité du service (0.0 à 1.0)
+    private double coverageArea;     // Zone de couverture du service (ex: 5km, 10 blocs, etc.)
+    private String serviceType;      // Type de service (ex: "Hôpital", "École", "Pompiers")
 
-    // Attribus pour les batiments qui s'occupent des services de la ville
-    private int serviceCapacity;       // Capacité maximale (nombre de personnes  servies)
-    private double serviceQuality;       // Qualité du service pourquoi pas un coefficient entre 0 et 1
-    private int operatingCost;           // Le cout pour chaque service où alors un cout journalier ce qui serait plus logique
-    private double coverageArea;         // Zone de couverture qu'on obtient à partir du nombre de carré adjacent 
-
-    // Constructeur de base 
+    /**
+     * Constructeur de base.
+     * @param xpos Position en X sur la carte
+     * @param ypos Position en Y sur la carte
+     */
     public ServiceBuilding(int xpos, int ypos) {
         super(xpos, ypos);
-        // Initialisation par défaut qu'on modifiera dans les sous classes
-        this.serviceCapacity = 0;
-        this.serviceQuality = 1.0;   // qualité optimale par défaut
-        this.operatingCost = 0;
+        this.serviceQuality = 1.0;
         this.coverageArea = 0.0;
+        this.serviceType = "";
     }
-    
-    // Méthode abstraite pour fournir  le  service 
-    public abstract void provideService();   // traiter les differents citoyen, arreter un feu ...
-    
-    // Méthode abstraite pour améliorer  le service 
-    public abstract void upgradeService();     // augmenter la capacité, la qualité..
-    
-    // Méthode abstraite pour affecter la population 
-    public abstract void affectPopulation();   // par exemple, augmenter la santé, réduire la criminalité
-    
-    // ============  GETTERS & SETTERS  ============
 
-    public int getServiceCapacity() {
-        return serviceCapacity;
+    /**
+     * Fournit le service aux citoyens.
+     */
+    public abstract void provideService();
+
+    /**
+     * Améliore le service en augmentant la couverture ou la qualité.
+     */
+    public abstract void upgradeService();
+
+    /**
+     * Affecte la population (ex: augmente la santé, réduit la criminalité).
+     */
+    public abstract void affectPopulation();
+
+    /**
+     * Améliore le niveau du bâtiment.
+     * Augmente la qualité du service et la zone couverte.
+     */
+    @Override
+    public void levelUp() {
+        setLevel(getLevel() + 1);
+        this.serviceQuality = Math.min(1.0, this.serviceQuality + 0.1); // Amélioration max à 100%
+        this.coverageArea *= 1.2; // Augmentation de la couverture de 20%
+        System.out.println("Le service " + serviceType + " a été amélioré au niveau " + getLevel() + " !");
     }
+
+    // Getters et setters
+    public double getServiceQuality() { return serviceQuality; }
+    public void setServiceQuality(double serviceQuality) { this.serviceQuality = serviceQuality; }
     
-    public void setServiceCapacity(int serviceCapacity) {
-        this.serviceCapacity = serviceCapacity;
-    }
+    public double getCoverageArea() { return coverageArea; }
+    public void setCoverageArea(double coverageArea) { this.coverageArea = coverageArea; }
     
-    public double getServiceQuality() {
-        return serviceQuality;
-    }
-    
-    public void setServiceQuality(double serviceQuality) {
-        this.serviceQuality = serviceQuality;
-    }
-    
-    public int getOperatingCost() {
-        return operatingCost;
-    }
-    
-    public void setOperatingCost(int operatingCost) {
-        this.operatingCost = operatingCost;
-    }
-    
-    public double getCoverageArea() {
-        return coverageArea;
-    }
-    
-    public void setCoverageArea(double coverageArea) {
-        this.coverageArea = coverageArea;
-    }
+    public String getServiceType() { return serviceType; }
+    public void setServiceType(String serviceType) { this.serviceType = serviceType; }
 }
