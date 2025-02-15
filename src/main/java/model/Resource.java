@@ -1,37 +1,40 @@
 package main.java.model;
 
-public abstract class Resource {
-    
-    private String type;
-    private boolean collected;
-    private int quantity;
+/**
+ * Classe représentant une ressource dans le jeu.
+ */
+public class Resource {
+    private ResourceType type;
 
-    public Resource(String type, int quantity) {
+    /**
+     * Constructeur de la classe Resource.
+     * 
+     * @param type Type de ressource.
+     */
+    public Resource(ResourceType type) {
         this.type = type;
-        this.quantity = quantity;
     }
 
-    public Resource(String type) {
-        this(type, 0);
-    }
-
-    public void add(int quantity) {
-        this.quantity += quantity;
-    }
-
-    public void remove(int quantity) {
-        this.quantity -= quantity;
-    }
-
-    public String getType() {
+    /**
+     * Retourne le type de ressource.
+     * @return Type de la ressource.
+     */
+    public ResourceType getType() {
         return type;
     }
 
-    public boolean isCollected() {
-        return collected;
+    /**
+     * Modifie le type de ressource.
+     * @param type Nouveau type de ressource.
+     */
+    public void setType(ResourceType type) {
+        this.type = type;
     }
 
-    public int getQuantity() {
-        return quantity;
+    @Override
+    public String toString() {
+        return "Resource{" +
+                "type=" + type +
+                '}';
     }
 }
