@@ -3,10 +3,10 @@ package main.java.model;
 import java.util.UUID;
 
 /**
- * Classe abstraite représentant un citoyen dans la ville martienne.
+ * Classe représentant un citoyen dans la ville martienne.
  * Un citoyen possède un âge, un niveau de bonheur, un état de santé et un métier.
  */
-public abstract class Citizen {
+public  class Citizen {
     private String id;
     private int age;
     private int happiness;
