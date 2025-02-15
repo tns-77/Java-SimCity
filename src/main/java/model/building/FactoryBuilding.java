@@ -2,41 +2,43 @@ package main.java.model.building;
 
 public abstract class FactoryBuilding extends CompanyBuilding {
     
-    private int productionCapacity;
+    private int productionCapacity; // quand il y aura l'inventaire di joueur on changera cette attribue et son mechanisme
     private int productionRate;
     private int inputConsumption;
     private String outputProduct;
-    private double pollutionLevel;
     private double efficiency;
 
     public FactoryBuilding(int xpos, int ypos) {
         super(xpos, ypos);
-        this.productionCapacity = 0;
-        this.productionRate = 0;
-        this.inputConsumption = 0;
-        this.outputProduct = "";
-        this.pollutionLevel = 0.0;
-        this.efficiency = 1.0;
+        this.productionRate = 0; //Le nombre de produit par cycle.
+        this.inputConsumption = 0; /// La quantité requise de comburant, on developpera cette partie dès qu'il y aura les ressources
+        this.outputProduct = ""; //Le produit creer, on modfiera ça aussi
+        this.efficiency = 1.0; //L'éfficacité  de la production qui affecte le nombre de produit par cycle la polution...
     }
 
-    public abstract void produce();
-    public abstract void upgradeProduction();
-    public abstract double calculateEnvironmentalImpact();
+    public abstract void produce(); //La ressource qui est produite
+    public abstract void upgradeProduction(); //L'amélioration d'un batiment affectera ces attributs 
+    public abstract double calculateEnvironmentalImpact(); //On determinera la pollution engendré ici
     
     public boolean supplyRawMaterials(int availableQuantity) {
         return availableQuantity >= this.inputConsumption;
     }
 
     public void simulateProductionCycle(int availableRawMaterials) {
-        if (supplyRawMaterials(availableRawMaterials)) {
-            produce();
-            int output = (int)(productionRate * efficiency);
-            System.out.println("Production de " + output + " unités.");
-        } else {
-            double ratio = availableRawMaterials / (double) inputConsumption;
-            setEfficiency(getEfficiency() * ratio);
-            System.out.println("Ressources insuffisantes, efficacité réduite.");
+        if(super.isAccesWater()&&super.isAccesElectricity()){
+            if (supplyRawMaterials(availableRawMaterials)) {
+                produce();
+    
+            } else {
+                double ratio = availableRawMaterials / (double) inputConsumption;
+                setEfficiency(getEfficiency() * ratio);
+                System.out.println("Ressources insuffisantes, efficacité réduite.");
+            }
         }
+        else{
+            System.out.println("imposible de produire car manque d'eau ou d'electricité");
+        }
+        
     }
 
     /**
@@ -44,7 +46,7 @@ public abstract class FactoryBuilding extends CompanyBuilding {
      */
     @Override
     public double calculateProfit() {
-        double pollutionPenalty = pollutionLevel * 0.1; // Exemple : plus il y a de pollution, plus les coûts augmentent
+        double pollutionPenalty = super.getPollutionLevel() * 0.1; // Exemple : plus il y a de pollution, plus les coûts augmentent
         return getRevenue() - getOperationalCost() - pollutionPenalty;
     }
 
@@ -57,8 +59,7 @@ public abstract class FactoryBuilding extends CompanyBuilding {
     public void setInputConsumption(int inputConsumption) { this.inputConsumption = inputConsumption; }
     public String getOutputProduct() { return outputProduct; }
     public void setOutputProduct(String outputProduct) { this.outputProduct = outputProduct; }
-    public double getPollutionLevel() { return pollutionLevel; }
-    public void setPollutionLevel(double pollutionLevel) { this.pollutionLevel = pollutionLevel; }
+    
     public double getEfficiency() { return efficiency; }
     public void setEfficiency(double efficiency) { this.efficiency = efficiency; }
 }

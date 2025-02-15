@@ -20,6 +20,9 @@ public abstract class Building {
         this.ypos = ypos;
         this.level = 1;
         this.isDestroyed = false;
+        this.accesWater=false;
+        this.accesElectricity=false;
+        this.health=100;
     }
 
     // Méthodes abstraites
