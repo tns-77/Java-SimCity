@@ -4,47 +4,56 @@ import java.util.UUID;
 
 /**
  * Classe représentant un citoyen dans la ville martienne.
- * Un citoyen possède un âge, un niveau de bonheur, un état de santé et un métier.
+ * Un citoyen possède un âge, un niveau de bonheur, un état de santé, un métier et un logement.
  */
-public  class Citizen {
+public class Citizen {
     private String id;
     private int age;
     private int happiness;
     private int health;
     private JobType job;
+    
+    // Ajout des variables pour gérer le logement
+    private boolean isHomeless;   // Si le citoyen est sans abri
+    private int address;          // L'ID du bâtiment où le citoyen réside (0 si sans abri)
 
     /**
      * Constructeur de la classe Citizen.
-     * Initialise un citoyen avec un âge, un métier, un bonheur et une santé.
+     * Initialise un citoyen avec un âge, un métier, un bonheur, une santé, et un statut de logement.
      * 
      * @param age      Âge du citoyen.
      * @param job      Métier du citoyen.
      * @param happiness Niveau de bonheur (0-100).
      * @param health    État de santé (0-100).
+     * @param isHomeless Statut de logement du citoyen (true si sans abri).
+     * @param address   L'ID du bâtiment où le citoyen réside (0 si sans abri).
      */
-    public Citizen(int age, JobType job, int happiness, int health) {
+    public Citizen(int age, JobType job, int happiness, int health, boolean isHomeless, int address) {
         this.id = generateUniqueId();
         this.age = age;
         this.job = job;
         this.happiness = happiness;
         this.health = health;
+        this.isHomeless = isHomeless;
+        this.address = address;
     }
 
     /**
-    * Constructeur qui initialise un citoyen avec seulement un métier.
-    * L'âge, la santé et le bonheur sont définis par défaut.
-    * 
-    * @param job Métier du citoyen.
-    */
+     * Constructeur qui initialise un citoyen avec seulement un métier.
+     * L'âge, la santé, le bonheur et le logement sont définis par défaut.
+     * 
+     * @param job Métier du citoyen.
+     */
     public Citizen(JobType job) {
         this.id = generateUniqueId();
         this.age = 18 + (int) (Math.random() * 50); // Âge aléatoire entre 18 et 68 ans
         this.job = job;
         this.happiness = 50; // Valeur par défaut
         this.health = 100;   // Valeur par défaut
+        this.isHomeless = true; // Par défaut, le citoyen est sans abri
+        this.address = 0;  // Aucun bâtiment assigné
     }
     
-
     /**
      * Génère un identifiant unique pour le citoyen.
      * @return Identifiant unique sous forme de chaîne de caractères.
@@ -94,6 +103,38 @@ public  class Citizen {
     }
 
     /**
+     * Retourne le statut de logement du citoyen.
+     * @return true si le citoyen est sans abri, sinon false.
+     */
+    public boolean isHomeless() {
+        return isHomeless;
+    }
+
+    /**
+     * Retourne l'ID du bâtiment où le citoyen réside.
+     * @return L'ID du bâtiment ou 0 si sans abri.
+     */
+    public int getAddress() {
+        return address;
+    }
+
+    /**
+     * Modifie le statut de logement du citoyen.
+     * @param isHomeless true si le citoyen devient sans abri, sinon false.
+     */
+    public void setHomeless(boolean isHomeless) {
+        this.isHomeless = isHomeless;
+    }
+
+    /**
+     * Modifie l'ID du bâtiment où le citoyen réside.
+     * @param address L'ID du bâtiment.
+     */
+    public void setAddress(int address) {
+        this.address = address;
+    }
+
+    /**
      * Modifie le niveau de bonheur du citoyen.
      * @param happiness Nouveau niveau de bonheur (0-100).
      */
@@ -129,8 +170,11 @@ public  class Citizen {
                 ", job=" + job +
                 ", happiness=" + happiness +
                 ", health=" + health +
+                ", isHomeless=" + isHomeless +
+                ", address=" + address +
                 '}';
     }
 }
+
 
 
