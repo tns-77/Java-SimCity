@@ -7,13 +7,11 @@ package main.java.model.Building;
 public abstract class ResidentialBuilding extends Building {
     
     private double happinessLevel;    // Niveau de satisfaction des habitants de 0 à 1
-    private int currentPopulation;    // Nombre  d'habitants actuel qui réside dans le bat
 
     
     public ResidentialBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         this.happinessLevel = 0.5; // satisfaction par défaut
-        this.currentPopulation = 0; 
     }
 
     /**

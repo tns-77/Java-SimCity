@@ -3,6 +3,11 @@ package main.java.model.Building;
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
  * Elle centralise la gestion financière et du personnel.
+ * <p>
+ * Cette classe hérite de {@link Building} et gère les aspects financiers d'un bâtiment
+ * d'entreprise, incluant les revenus, les coûts d'exploitation, ainsi que les améliorations
+ * du bâtiment (augmentation de la capacité, des revenus, et réduction des coûts).
+ * </p>
  */
 public class CompanyBuilding extends Building {
 
@@ -11,6 +16,10 @@ public class CompanyBuilding extends Building {
   
     /**
      * Constructeur de la classe CompanyBuilding.
+     * <p>
+     * Initialise un bâtiment d'entreprise à une position donnée (x, y) avec un chiffre
+     * d'affaires et un coût d'exploitation initialisés à zéro.
+     * </p>
      * 
      * @param xpos Position en X du bâtiment
      * @param ypos Position en Y du bâtiment
@@ -23,7 +32,10 @@ public class CompanyBuilding extends Building {
     
     /**
      * Simule le fonctionnement de l'entreprise.
-     * Peut être redéfini pour des comportements spécifiques.
+     * <p>
+     * Cette méthode peut être redéfinie pour des comportements spécifiques dans des sous-classes
+     * qui étendent {@link CompanyBuilding}.
+     * </p>
      */
     public void operate() {
         System.out.println("L'entreprise fonctionne.");
@@ -31,60 +43,62 @@ public class CompanyBuilding extends Building {
     
     /**
      * Calcule le profit de l'entreprise.
+     * <p>
+     * Le profit est calculé en soustrayant les coûts d'exploitation des revenus générés.
+     * </p>
      * 
-     * @return Le profit net, calculé comme revenue - operationalCost
+     * @return Le profit net de l'entreprise, calculé comme revenue - operationalCost
      */
     public double calculateProfit() {
         return revenue - operationalCost;
     }
     
-    /**
-     * Embauche des employés sans dépasser la capacité du bâtiment.
-     * Met également à jour le niveau de pollution.
-     * 
-     * @param number Nombre d'employés à embaucher
-     */
-    public void hireStaff(int number) {
-        int maxCapacity = getHumanCapacity();
-        int freeCapacity = maxCapacity - staff;
-        int hired = Math.min(number, freeCapacity);
-        staff += hired;
-        if (staff > 0) {
-            this.pollutionLevel *= (double) number / staff;
-        }
-        System.out.println(hired + " employés embauchés. Total: " + staff);
-    }
-    
-    /**
-     * Licencie un certain nombre d'employés.
-     * Met également à jour le niveau de pollution.
-     * 
-     * @param number Nombre d'employés à licencier
-     */
-    public void fireStaff(int number) {
-        staff = Math.max(0, staff - number);
-        if (staff > 0) {
-            this.pollutionLevel *= (double) number / staff;
-        }
-        System.out.println(number + " employés licenciés. Total: " + staff);
-    }
-    
     // Getters et setters
-    public double getRevenue() { return revenue; }
-    public void setRevenue(double revenue) { this.revenue = revenue; }
-    public double getOperationalCost() { return operationalCost; }
-    public void setOperationalCost(double operationalCost) { this.operationalCost = operationalCost; }
-    public int getStaff() { return staff; }
-    public void setStaff(int staff) { this.staff = staff; }
-    public double getPollutionLevel() { return pollutionLevel; }
-    public void setPollutionLevel(double pollutionLevel) { this.pollutionLevel = pollutionLevel; }
+    
+    /**
+     * Retourne le revenu de l'entreprise.
+     * 
+     * @return Le revenu généré par l'entreprise
+     */
+    public double getRevenue() { 
+        return revenue; 
+    }
+
+    /**
+     * Définit le revenu de l'entreprise.
+     * 
+     * @param revenue Le revenu à définir pour l'entreprise
+     */
+    public void setRevenue(double revenue) { 
+        this.revenue = revenue; 
+    }
+
+    /**
+     * Retourne le coût d'exploitation de l'entreprise.
+     * 
+     * @return Le coût d'exploitation de l'entreprise
+     */
+    public double getOperationalCost() { 
+        return operationalCost; 
+    }
+
+    /**
+     * Définit le coût d'exploitation de l'entreprise.
+     * 
+     * @param operationalCost Le coût d'exploitation à définir pour l'entreprise
+     */
+    public void setOperationalCost(double operationalCost) { 
+        this.operationalCost = operationalCost; 
+    }
 
     /**
      * Améliore le bâtiment en augmentant ses capacités et en optimisant ses coûts.
-     *
-     * - Augmente la capacité de 10%
-     * - Augmente les revenus de 15%
-     * - Réduit les coûts d'exploitation de 5%
+     * <p>
+     * Lorsqu'une amélioration est effectuée :
+     * - La capacité humaine du bâtiment augmente de 10%.
+     * - Les revenus de l'entreprise augmentent de 15%.
+     * - Les coûts d'exploitation sont réduits de 5%.
+     * </p>
      */
     @Override
     public void levelUp() {
