@@ -2,20 +2,15 @@ package main.java.model.Building;
 
 /**
  * Classe représentant une maison individuelle.
- * Gère les résidents, la consommation d'eau et d'électricité, et les améliorations.
+ * Gère les résidents et les améliorations.
  */
 public class House extends ResidentialBuilding {
 
-    private double waterConsumption;       // Consommation d'eau en litres par cycle
 
 
-    private double electricityConsumption; // Consommation d'électricité en MW par cycle
 
     public House(int xpos, int ypos) {
         super(xpos, ypos);
-        this.waterConsumption = 100.0;     // Consommation d'eau par défaut
-        this.electricityConsumption = 5.0; // Consommation d'électricité par défaut
-
         // Configuration initiale
         setCapacity(5);                    // Capacité de 5 résidents
          setCostBuilding(10000);            // Coût de construction
@@ -63,20 +58,4 @@ public class House extends ResidentialBuilding {
         
     }
 
-    // Getters et setters
-    public double getWaterConsumption() {
-        return waterConsumption;
-    }
-
-    public void setWaterConsumption(double waterConsumption) {
-        this.waterConsumption = waterConsumption;
-    }
-
-    public double getElectricityConsumption() {
-        return electricityConsumption;
-    }
-
-    public void setElectricityConsumption(double electricityConsumption) {
-        this.electricityConsumption = electricityConsumption;
-    }
 }

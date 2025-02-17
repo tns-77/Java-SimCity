@@ -1,89 +1,137 @@
 package main.java.model.Building;
 
+import main.java.model.Citizen;
+import java.util.List;
+import java.util.ArrayList;
+
 /**
- * Classe pour les bâtiments résidentiels.
- * 
+ * Classe abstraite représentant un bâtiment résidentiel.
+ * Les bâtiments résidentiels peuvent avoir des résidents, et leur niveau de bonheur est affecté par différents facteurs.
  */
 public abstract class ResidentialBuilding extends Building {
-    
+
     private double happinessLevel;    // Niveau de satisfaction des habitants de 0 à 1
+    private int adress;              // Identifiant de l'adresse du bâtiment
+    private List<Citizen> residents; // Liste des citoyens résidant dans le bâtiment
 
-    
-    public ResidentialBuilding(int xpos, int ypos) {
+    /**
+     * Constructeur de la classe ResidentialBuilding.
+     * Initialise un bâtiment résidentiel avec des coordonnées, un niveau de bonheur par défaut et une adresse.
+     *
+     * @param xpos La position en X du bâtiment sur la carte.
+     * @param ypos La position en Y du bâtiment sur la carte.
+     * @param adress L'adresse du bâtiment (identifiant du bâtiment).
+     */
+    public ResidentialBuilding(int xpos, int ypos, int adress) {
         super(xpos, ypos);
-        this.happinessLevel = 0.5; // satisfaction par défaut
+        this.adress = adress;
+        this.happinessLevel = 0.5; // Satisfaction par défaut
+        this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
     }
 
     /**
-     * ajout d'habitant dans le bat
-     * @param number Nombre d'habitants à ajouter
+     * Ajoute un résident à ce bâtiment et met à jour le bonheur.
+     *
+     * @param building Le bâtiment résidentiel où les résidents sont ajoutés.
+     * @param citizens La liste des citoyens de la ville.
+     * @param citizen Le citoyen à ajouter.
      */
-    public void addResidents(int number) {
-        int maxCapacity = getCapacity();  // Capacité maximale du bâtiment
-        this.currentPopulation = Math.min(currentPopulation + number, maxCapacity);
-        updateHappiness(); // Met à jour le bonheur après ajout de résidents
-        System.out.println(number + " nouveaux résidents. Population totale : " + currentPopulation);
+    public void addResidents(ResidentialBuilding building, Citizen citizen) {
+        int maxCapacity = building.getHumanCapacity();  // Capacité maximale du bâtiment
+        if (building.residents.size() < maxCapacity) {
+            building.residents.add(citizen); // Ajout du citoyen à la liste des résidents
+            building.setCurrentPopulation(building.getCurrentPopulation() + 1); // Mise à jour de la population
+            updateHappiness(building); // Mise à jour du bonheur du bâtiment
+            System.out.println(citizen.getId() + " a été ajouté en tant que résident. Population actuelle : " + building.getCurrentPopulation());
+        } else {
+            System.out.println("Capacité maximale atteinte. Impossible d'ajouter " + citizen.getId());
+        }
     }
 
     /**
-     * enleve les personnes du bat7
-     * @param number Nombre d'habitants à enlever
+     * Enlève un résident de ce bâtiment et met à jour le bonheur.
+     *
+     * @param building Le bâtiment résidentiel où les résidents sont retirés.
+     * @param citizens La liste des citoyens de la ville.
+     * @param citizen Le citoyen à retirer.
      */
-    public void removeResidents(int number) {
-        this.currentPopulation = Math.max(0, currentPopulation - number);
-        updateHappiness(); // Met à jour le bonheur après suppression de résidents
-        System.out.println(number + " résidents ont quitté. Population totale : " + currentPopulation);
+    public void removeResidents(ResidentialBuilding building, List<Citizen> citizens, Citizen citizen) {
+        if (building.residents.contains(citizen)) {
+            building.residents.remove(citizen); // Retrait du citoyen de la liste des résidents
+            building.setCurrentPopulation(building.getCurrentPopulation() - 1); // Mise à jour de la population
+            updateHappiness(building); // Mise à jour du bonheur du bâtiment
+            System.out.println(citizen.getId() + " a quitté le bâtiment. Population actuelle : " + building.getCurrentPopulation());
+        } else {
+            System.out.println("Le citoyen " + citizen.getId() + " n'est pas un résident de ce bâtiment.");
+        }
     }
 
     /**
-     * 
-     * Augmente la capacité d'habitants et le bonheur des résidents.
+     * Améliore le bâtiment résidentiel.
+     * Augmente sa capacité d'habitants et met à jour le bonheur des résidents.
      */
     @Override
     public void levelUp() {
         setLevel(getLevel() + 1);
-        setCapacity(getCapacity() + 10); // Augmente la capacité de 10 personnes
-        updateHappiness(); // Mise à jour du bonheur après amélioration
+        setHumanCapacity(getHumanCapacity()+ 10); // Augmente la capacité de 10 personnes
         System.out.println("Le bâtiment résidentiel a été amélioré au niveau " + getLevel() + " !");
     }
 
-    /*
-     * 
-     * 
-     * 
-     * Le bonheur présent dans le batiment est mis à jour
-     */
-    private void updateHappiness() {
-        double baseHappiness = 0.5; // Valeur de référence
-        
-        if (isAccesWater()) {
-            baseHappiness += 0.2; // Bonus si l'eau est disponible
-        } else {
-            baseHappiness -= 0.3; // Pénalité si pas d'eau
-        }
-        
-        if (isAccesElectricity()) {
-            baseHappiness += 0.2; // Bonus si l'électricité est disponible
-        } else {
-            baseHappiness -= 0.3; // Pénalité si pas d'électricité
-        }
-        
-        if (currentPopulation > getCapacity() * 0.95) {
-            baseHappiness -= 0.1; // Pénalité si la population est proche de la capacité max
-        }
-        
-        this.happinessLevel = Math.max(0.0, Math.min(1.0, baseHappiness)); // Assurer que le bonheur reste entre 0 et 1
-    }
+    
 
     // Getters et setters
-    public double getHappinessLevel() { return happinessLevel; }
-    public void setHappinessLevel(double happinessLevel) { this.happinessLevel = happinessLevel; }
 
-    public int getCurrentPopulation() { return currentPopulation; }
-    public void setCurrentPopulation(int currentPopulation) { 
-        this.currentPopulation = Math.min(currentPopulation, getCapacity());
+    /**
+     * Retourne le niveau de bonheur des résidents du bâtiment.
+     *
+     * @return Le niveau de bonheur des résidents, entre 0 et 1.
+     */
+    public double getHappinessLevel() {
+        return happinessLevel;
+    }
+
+    /**
+     * Modifie le niveau de bonheur des résidents.
+     *
+     * @param happinessLevel Le nouveau niveau de bonheur, entre 0 et 1.
+     */
+    public void setHappinessLevel(double happinessLevel) {
+        this.happinessLevel = happinessLevel;
+    }
+
+    /**
+     * Retourne l'adresse du bâtiment.
+     *
+     * @return L'adresse du bâtiment.
+     */
+    public int getAdress() {
+        return adress;
+    }
+
+    /**
+     * Modifie l'adresse du bâtiment.
+     *
+     * @param adress La nouvelle adresse du bâtiment.
+     */
+    public void setAdress(int adress) {
+        this.adress = adress;
+    }
+
+    /**
+     * Retourne la liste des résidents du bâtiment.
+     *
+     * @return La liste des citoyens résidant dans le bâtiment.
+     */
+    public List<Citizen> getResidents() {
+        return residents;
+    }
+
+    /**
+     * Modifie la liste des résidents du bâtiment.
+     *
+     * @param residents La nouvelle liste des citoyens résidant dans le bâtiment.
+     */
+    public void setResidents(List<Citizen> residents) {
+        this.residents = residents;
     }
 }
-
-
-
