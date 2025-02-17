@@ -31,6 +31,21 @@ public  class Citizen {
     }
 
     /**
+    * Constructeur qui initialise un citoyen avec seulement un métier.
+    * L'âge, la santé et le bonheur sont définis par défaut.
+    * 
+    * @param job Métier du citoyen.
+    */
+    public Citizen(JobType job) {
+        this.id = generateUniqueId();
+        this.age = 18 + (int) (Math.random() * 50); // Âge aléatoire entre 18 et 68 ans
+        this.job = job;
+        this.happiness = 50; // Valeur par défaut
+        this.health = 100;   // Valeur par défaut
+    }
+    
+
+    /**
      * Génère un identifiant unique pour le citoyen.
      * @return Identifiant unique sous forme de chaîne de caractères.
      */

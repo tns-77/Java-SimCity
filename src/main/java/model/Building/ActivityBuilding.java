@@ -1,4 +1,4 @@
-package main.java.model.building;
+package main.java.model.Building;
 
 public abstract class ActivityBuilding extends CompanyBuilding {
 

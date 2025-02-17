@@ -1,4 +1,4 @@
-package main.java.model.building;
+package main.java.model.Building;
 
 /**
  * Classe abstraite représentant un bâtiment de service public.
