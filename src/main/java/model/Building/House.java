@@ -17,7 +17,7 @@ public class House extends ResidentialBuilding {
         this.electricityConsumption = 5.0; // Consommation d'électricité par défaut
 
         // Configuration initiale
-        setCapacity(5);                    // Capacité de 5 résidents
+        setHumanCapacity(5);                    // Capacité de 5 résidents
          setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);   // Coût de maintenance
     }
@@ -56,7 +56,7 @@ public class House extends ResidentialBuilding {
         super.levelUp(); // Applique les améliorations de base
 
         // Améliorations spécifiques
-        setCapacity(getCapacity() + 2);       // Augmente la capacité de 2 résidents
+        setHumanCapacity(getHumanCapacity() + 2);       // Augmente la capacité de 2 résidents
         waterConsumption *= 0.9;             // Réduit la consommation d'eau de 10 pour cent 
         electricityConsumption *= 0.9;        // Réduit la consommation d'électricité de 10 pour cent
 

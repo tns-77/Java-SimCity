@@ -11,13 +11,13 @@ public class FlourFactory extends FactoryBuilding {
         setCostBuilding(15000);        // Coût de construction
         setCostMaintainingBuilding(500); // Coût d'entretien
         setHealth(1000);                // Santé initiale
-        setCapacity(30);               // Capacité d'accueil (Humancapacity)
+        setHumanCapacity(30);               // Capacité d'accueil (Humancapacity)
         
         
         // Initialisation des attributs de CompanyBuilding
         setRevenue(0.0);
         setOperationalCost(1500.0);    // Coûts opérationnels de base
-        setStaff(0);
+        
         
         // Initialisation des attributs de FactoryBuilding
         setProductionCapacity(200);    // Capacité max de production

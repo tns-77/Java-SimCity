@@ -8,6 +8,9 @@ public class CompanyBuilding extends Building {
 
     private double revenue;         // Chiffre d'affaires généré
     private double operationalCost; // Coût d'exploitation
+    private double pollutionLevel; //Niveau de pollution de l'usine
+
+
   
     /**
      * Constructeur de la classe CompanyBuilding.
@@ -38,44 +41,14 @@ public class CompanyBuilding extends Building {
         return revenue - operationalCost;
     }
     
-    /**
-     * Embauche des employés sans dépasser la capacité du bâtiment.
-     * Met également à jour le niveau de pollution.
-     * 
-     * @param number Nombre d'employés à embaucher
-     */
-    public void hireStaff(int number) {
-        int maxCapacity = getHumanCapacity();
-        int freeCapacity = maxCapacity - staff;
-        int hired = Math.min(number, freeCapacity);
-        staff += hired;
-        if (staff > 0) {
-            this.pollutionLevel *= (double) number / staff;
-        }
-        System.out.println(hired + " employés embauchés. Total: " + staff);
-    }
     
-    /**
-     * Licencie un certain nombre d'employés.
-     * Met également à jour le niveau de pollution.
-     * 
-     * @param number Nombre d'employés à licencier
-     */
-    public void fireStaff(int number) {
-        staff = Math.max(0, staff - number);
-        if (staff > 0) {
-            this.pollutionLevel *= (double) number / staff;
-        }
-        System.out.println(number + " employés licenciés. Total: " + staff);
-    }
     
     // Getters et setters
     public double getRevenue() { return revenue; }
     public void setRevenue(double revenue) { this.revenue = revenue; }
     public double getOperationalCost() { return operationalCost; }
     public void setOperationalCost(double operationalCost) { this.operationalCost = operationalCost; }
-    public int getStaff() { return staff; }
-    public void setStaff(int staff) { this.staff = staff; }
+    
     public double getPollutionLevel() { return pollutionLevel; }
     public void setPollutionLevel(double pollutionLevel) { this.pollutionLevel = pollutionLevel; }
 

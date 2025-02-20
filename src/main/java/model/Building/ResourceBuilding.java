@@ -20,7 +20,7 @@ public abstract class ResourceBuilding extends Building {
         setCostBuilding(5000);         // Coût de construction par défaut
         setCostMaintainingBuilding((int) maintenanceCost);
         setHealth(100);                // Santé initiale
-        setCapacity(10);               // Capacité d'accueil (Humancapacity)
+        setHumanCapacity(10);               // Capacité d'accueil (Humancapacity)
     }
 
     /**
@@ -46,7 +46,7 @@ public abstract class ResourceBuilding extends Building {
         setLevel(getLevel() + 1);
 
         // Augmenter la capacité du bâtiment (par exemple, de 10%)
-        setCapacity((int) (getCapacity() * 1.1));
+        setHumanCapacity((int) (getHumanCapacity() * 1.1));
 
         // Réduction des coûts d'exploitation de 5% (efficacité améliorée)
         setMaintenanceCost(getMaintenanceCost() * 0.95);

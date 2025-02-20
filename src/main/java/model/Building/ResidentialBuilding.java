@@ -21,7 +21,7 @@ public abstract class ResidentialBuilding extends Building {
      * @param number Nombre d'habitants à ajouter
      */
     public void addResidents(int number) {
-        int maxCapacity = getCapacity();  // Capacité maximale du bâtiment
+        int maxCapacity = getHumanCapacity();  // Capacité maximale du bâtiment
         this.currentPopulation = Math.min(currentPopulation + number, maxCapacity);
         updateHappiness(); // Met à jour le bonheur après ajout de résidents
         System.out.println(number + " nouveaux résidents. Population totale : " + currentPopulation);
@@ -44,7 +44,7 @@ public abstract class ResidentialBuilding extends Building {
     @Override
     public void levelUp() {
         setLevel(getLevel() + 1);
-        setCapacity(getCapacity() + 10); // Augmente la capacité de 10 personnes
+        setHumanCapacity((getHumanCapacity() + 10)); // Augmente la capacité de 10 personnes
         updateHappiness(); // Mise à jour du bonheur après amélioration
         System.out.println("Le bâtiment résidentiel a été amélioré au niveau " + getLevel() + " !");
     }
@@ -70,7 +70,7 @@ public abstract class ResidentialBuilding extends Building {
             baseHappiness -= 0.3; // Pénalité si pas d'électricité
         }
         
-        if (currentPopulation > getCapacity() * 0.95) {
+        if (currentPopulation > getHumanCapacity() * 0.95) {
             baseHappiness -= 0.1; // Pénalité si la population est proche de la capacité max
         }
         
@@ -83,7 +83,7 @@ public abstract class ResidentialBuilding extends Building {
 
     public int getCurrentPopulation() { return currentPopulation; }
     public void setCurrentPopulation(int currentPopulation) { 
-        this.currentPopulation = Math.min(currentPopulation, getCapacity());
+        this.currentPopulation = Math.min(currentPopulation, getHumanCapacity());
     }
 }
 
