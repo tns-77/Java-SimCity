@@ -14,10 +14,14 @@ public class KeyboardListener implements KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {
+        if (e.getKeyChar() == ' ') {
+            metropolis.getGrilleManager().changeType();
+        }
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
+        
     }
 
     @Override
