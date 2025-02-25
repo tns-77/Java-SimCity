@@ -6,13 +6,11 @@ import java.util.Map;
     public class GameConfig 
     {
 
-    private final Map<CaseType, Integer> structureSizes;
-    private final Map<CaseType, Integer> tileCost;
+    public static final Map<CaseType, Integer> structureSizes = new HashMap<>();
+    public static final Map<CaseType, Integer> tileCost = new HashMap<>(); 
 
-    public GameConfig() 
+    static
     {
-        structureSizes = new HashMap<>();
-        tileCost = new HashMap<>();
 
         structureSizes.put(CaseType.ROAD, 1); // Routes = 1x1
         structureSizes.put(CaseType.RESIDENTIAL, 3); // appartements = 3x3
@@ -38,4 +36,5 @@ import java.util.Map;
         tileCost.put(CaseType.WATER_TOWER, 350);
 
     }
+    
 }
