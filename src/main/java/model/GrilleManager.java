@@ -14,6 +14,7 @@ public class GrilleManager {
     private Metropolis metropolis;
 
     private Grille grille;
+    private boolean cableView;
 
     public GrilleManager (Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -26,7 +27,12 @@ public class GrilleManager {
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            grille.setCase(xGrid, yGrid, currentType);
+            if (!cableView) {
+                grille.setCase(xGrid, yGrid, currentType);
+            }
+            else {
+                grille.setElectricityCable(xGrid, yGrid);
+            }
         }
     }
 
@@ -36,8 +42,32 @@ public class GrilleManager {
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            System.out.println(grille.getCase(xGrid, yGrid).getCaseType());
+            if (!cableView) {
+                System.out.println(grille.getCase(xGrid, yGrid).getCaseType());
+            }
+            else {
+                System.out.println(isElectricityCableConnected(xGrid, yGrid, 0));
+            }
         }
+    }
+
+    private boolean isElectricityCableConnected(int x, int y, int step) {
+        if (isNotElectricityCable(x, y, step)) {
+            return false;
+        }
+        else if (grille.getCase(x, y).getCaseType() == CaseType.POWER_PLANT) {
+            return true;
+        }
+        return isElectricityCableConnected(x + 1, y, step + 1) ||
+                isElectricityCableConnected(x, y + 1, step + 1) ||
+                isElectricityCableConnected(x - 1, y, step + 1) ||
+                isElectricityCableConnected(x, y - 1, step + 1);
+    }
+
+    private boolean isNotElectricityCable(int x, int y, int step) {
+        return step > 8 ||
+                x < 0 || y < 0 || x >= grille.getWidth() || y >= grille.getHeight() ||
+                !grille.getCase(x, y).isElectricityCable();
     }
 
     public void changeType() {
@@ -66,5 +96,13 @@ public class GrilleManager {
 
     public Grille getGrille() {
         return grille;
+    }
+
+    public boolean isCableView() {
+        return cableView;
+    }
+
+    public void setCableView() {
+        this.cableView = !cableView;
     }
 }

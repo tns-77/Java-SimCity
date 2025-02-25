@@ -54,5 +54,8 @@ public class Grille
     {
         grid[x][y].SetType(type);
     }
-
+    public void setElectricityCable (int x , int y)
+    {
+        grid[x][y].setElectricityCable(!getCase(x,y).isElectricityCable());;
+    }
 }

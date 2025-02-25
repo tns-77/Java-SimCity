@@ -17,6 +17,9 @@ public class KeyboardListener implements KeyListener {
         if (e.getKeyChar() == ' ') {
             metropolis.getGrilleManager().changeType();
         }
+        else if (e.getKeyChar() == 's'){
+            metropolis.getGrilleManager().setCableView();
+        }
     }
 
     @Override
