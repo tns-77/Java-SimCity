@@ -1,5 +1,5 @@
 package main.java.model;
-
+// Gère la construction de structures dans une grille de jeu.
 public class ConstructionManager {
     private int posX;
     private int posY;
@@ -14,7 +14,7 @@ public class ConstructionManager {
         this.posY=0;
         this.cost=0;
     }
-
+    //nitialise le processus de construction et si il est faisable ou non.
     public boolean initializeConstruction(int x, int y, int TILE_SIZE, Grille grille, CaseType newTileType,Economy economy) {
         posX = x / TILE_SIZE;
         posY = y / TILE_SIZE;
@@ -58,22 +58,18 @@ public class ConstructionManager {
             return false;
         }
     }
-
+    //Execution de processus de construction
     public void executeConstruction(Grille grille, Economy economy, ServiceManager serviceManager,
                                     PopulationManager populationManager) {
         if (!isInitialized) {
-            System.out.println("Construction non initialisée. impossible d'exécuter la construction."); //ce qu'on devra afficher au joueur
+            System.out.println("Construction non initialisée. impossible d'exécuter la construction."); //ce qu'on devra afficher 
             return;
         }
 
         economy.spend(cost);
-        
-       
-            Integer structureSize = GameConfig.structureSizes.get(targetTileType);
-            int originX = posX;
-            int originY = posY;
-
-            
+        Integer structureSize = GameConfig.structureSizes.get(targetTileType);
+        int originX = posX;
+        int originY = posY;
 
             for (int dy = originY; dy < originY + structureSize; dy++) {
                 for (int dx = originX; dx < originX + structureSize; dx++) {
@@ -81,11 +77,11 @@ public class ConstructionManager {
                 }
             }
 
-            processConstructionEffects(serviceManager, targetTileType, populationManager, grille);
+        processConstructionEffects(serviceManager, targetTileType, populationManager, grille);
             
     }
-
-    public void processConstructionEffects(ServiceManager serviceManager, CaseType newTileType,
+    //Traite les effets de la construction sur les services
+    private void processConstructionEffects(ServiceManager serviceManager, CaseType newTileType,
                                        PopulationManager populationManager, Grille grille) {
     switch (newTileType) {
         case POLICE_STATION:
@@ -105,7 +101,7 @@ public class ConstructionManager {
             serviceManager.calculateEducationCoverage(grille, populationManager.getPopulation());
             break;
         default:
-            System.out.println("Type de structure non géré dans les effets de construction.");
+            System.out.println("Type de structure non géré dans les effets de construction."); 
             break;
     }
 }
