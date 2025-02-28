@@ -1,65 +1,54 @@
 package main.java.model.Building;
 
-public abstract class FactoryBuilding extends CompanyBuilding {
+/**
+ * Classe abstraite représentant un bâtiment d'usine dans le jeu.
+ * Un bâtiment d'usine produit des ressources ou des produits spécifiques, et ses caractéristiques peuvent être modifiées par des améliorations.
+ * Cette classe hérite de la classe `CompanyBuilding` et inclut des méthodes pour simuler un cycle de production, calculer l'impact environnemental et la rentabilité, et gérer l'efficacité de la production.
+ */
+public abstract class FactoryBuilding extends Building {
     
-    private int productionCapacity; // quand il y aura l'inventaire di joueur on changera cette attribue et son mechanisme
-    private int productionRate;
-    private int inputConsumption;
-    private String outputProduct;
-    private double efficiency;
+    private FactoryType factoryType;  // Le type d'usine (par exemple, usine de fabrication, centrale électrique, etc.)
+    private double efficiency;  // L'efficacité de la production
 
+    /**
+     * Constructeur de la classe FactoryBuilding.
+     * Initialise les valeurs de production, de consommation d'entrée, et d'efficacité.
+     * 
+     * @param xpos La position en X du bâtiment sur la carte.
+     * @param ypos La position en Y du bâtiment sur la carte.
+     */
     public FactoryBuilding(int xpos, int ypos) {
         super(xpos, ypos);
-        this.productionRate = 0; //Le nombre de produit par cycle.
-        this.inputConsumption = 0; /// La quantité requise de comburant, on developpera cette partie dès qu'il y aura les ressources
-        this.outputProduct = ""; //Le produit creer, on modfiera ça aussi
-        this.efficiency = 1.0; //L'éfficacité  de la production qui affecte le nombre de produit par cycle la polution...
-    }
-
-    public abstract void produce(); //La ressource qui est produite
-    public abstract void upgradeProduction(); //L'amélioration d'un batiment affectera ces attributs 
-    public abstract double calculateEnvironmentalImpact(); //On determinera la pollution engendré ici
-    
-    public boolean supplyRawMaterials(int availableQuantity) {
-        return availableQuantity >= this.inputConsumption;
-    }
-
-    public void simulateProductionCycle(int availableRawMaterials) {
-        if(super.isAccesWater()&&super.isAccesElectricity()){
-            if (supplyRawMaterials(availableRawMaterials)) {
-                produce();
-    
-            } else {
-                double ratio = availableRawMaterials / (double) inputConsumption;
-                setEfficiency(getEfficiency() * ratio);
-                System.out.println("Ressources insuffisantes, efficacité réduite.");
-            }
-        }
-        else{
-            System.out.println("imposible de produire car manque d'eau ou d'electricité");
-        }
-        
+        this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
     }
 
     /**
-     * Redéfinit `calculateProfit()` pour inclure une possible pénalité due à la pollution.
+     * Méthode abstraite qui définit la production spécifique de l'usine.
+     * Chaque type d'usine implémente cette méthode pour produire un produit spécifique.
      */
-    @Override
-    public double calculateProfit() {
-        double pollutionPenalty = super.getPollutionLevel() * 0.1; // Exemple : plus il y a de pollution, plus les coûts augmentent
-        return getRevenue() - getOperationalCost() - pollutionPenalty;
-    }
+    public abstract void produce(); 
+
+
+    
 
     // Getters et setters
-    public int getProductionCapacity() { return productionCapacity; }
-    public void setProductionCapacity(int productionCapacity) { this.productionCapacity = productionCapacity; }
-    public int getProductionRate() { return productionRate; }
-    public void setProductionRate(int productionRate) { this.productionRate = productionRate; }
-    public int getInputConsumption() { return inputConsumption; }
-    public void setInputConsumption(int inputConsumption) { this.inputConsumption = inputConsumption; }
-    public String getOutputProduct() { return outputProduct; }
-    public void setOutputProduct(String outputProduct) { this.outputProduct = outputProduct; }
-    
-    public double getEfficiency() { return efficiency; }
-    public void setEfficiency(double efficiency) { this.efficiency = efficiency; }
+
+    /**
+     * Retourne l'efficacité de la production de l'usine.
+     * 
+     * @return L'efficacité de la production de l'usine.
+     */
+    public double getEfficiency() { 
+        return efficiency; 
+    }
+
+    /**
+     * Définit l'efficacité de la production de l'usine.
+     * 
+     * @param efficiency La nouvelle efficacité de la production.
+     */
+    public void setEfficiency(double efficiency) { 
+        this.efficiency = efficiency; 
+    }
 }
+

@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import java.util.Map;
 
 import main.java.model.Citizen;
@@ -126,8 +127,6 @@ public class BuildingManager {
         // Assurer que le bonheur reste entre 0 et 1
         building.setHappinessLevel(Math.max(0.0, Math.min(1.0, building.getHappinessLevel())));
 
-        // Affichage du bonheur mis à jour
-        System.out.println("Niveau de bonheur du bâtiment " + building.getAdress() + ": " + building.getHappinessLevel());
     }
 
     /**
@@ -184,8 +183,43 @@ public class BuildingManager {
         // Assurer que le bonheur du bâtiment reste entre 0 et 1
         building.setHappinessLevel(Math.max(0.0, Math.min(1.0, building.getHappinessLevel())));
 
-        // Affichage du bonheur mis à jour pour le bâtiment
-        System.out.println("Niveau de bonheur du bâtiment " + building.getAdress() + " après mise à jour : " + building.getHappinessLevel());
+    }
+
+     /**
+     * Ajoute un résident à une habitation et met à jour le bonheur.
+     *
+     * @param building Le bâtiment résidentiel où les résidents sont ajoutés.
+     * @param citizen Le citoyen à ajouter.
+     */
+    public void addResidents(ResidentialBuilding building, Citizen citizen) {
+        int maxCapacity = building.getMaxResidents();  // Capacité maximale de résidents dans le batiment 
+        if (building.getResidents().size() < maxCapacity) {
+            building.getResidents().add(citizen); // Ajout du citoyen à la liste des résidents
+            citizen.setAddress(building.getAddress());
+            updateHappiness(building); // Mise à jour du bonheur du bâtiment
+            System.out.println(citizen.getId() + " a été ajouté en tant que résident. Population actuelle : " + building.getResidents().size());
+        } else {
+            System.out.println("Capacité maximale atteinte. Impossible d'ajouter " + citizen.getId());
+        }
+    }
+
+    /**
+     * Enlève un résident de ce bâtiment et met à jour le bonheur.
+     *
+     * @param building Le bâtiment résidentiel où les résidents sont retirés.
+     * @param citizens La liste des citoyens de la ville.
+     * @param citizen Le citoyen à retirer.
+     */
+    public void removeResidents(ResidentialBuilding building, List<Citizen> citizens, Citizen citizen) {
+        if (building.getResidents().contains(citizen)) {
+            building.getResidents().remove(citizen); // Retrait du citoyen de la liste des résidents
+            updateHappiness(building); // Mise à jour du bonheur du bâtiment
+            citizen.setAddress(0);
+            citizen.setHomeless(true);
+            System.out.println(citizen.getId() + " a quitté le bâtiment. Population actuelle : " + building.getResidents().size());
+        } else {
+            System.out.println("Le citoyen " + citizen.getId() + " n'est pas un résident de ce bâtiment.");
+        }
     }
 
 

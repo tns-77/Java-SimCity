@@ -6,78 +6,42 @@ import java.util.ArrayList;
 
 /**
  * Classe abstraite représentant un bâtiment résidentiel.
- * Les bâtiments résidentiels peuvent avoir des résidents, et leur niveau de bonheur est affecté par différents facteurs.
+ * Un bâtiment résidentiel peut accueillir des citoyens, dont le bonheur est influencé par divers facteurs.
  */
 public abstract class ResidentialBuilding extends Building {
 
     private double happinessLevel;    // Niveau de satisfaction des habitants de 0 à 1
-    private int adress;              // Identifiant de l'adresse du bâtiment
-    private List<Citizen> residents; // Liste des citoyens résidant dans le bâtiment
+    private int address;              // Identifiant de l'adresse du bâtiment
+    private List<Citizen> residents;  // Liste des citoyens résidant dans le bâtiment
+    private int maxResidents;         // Nombre maximum de résidents pouvant vivre dans le bâtiment
 
     /**
      * Constructeur de la classe ResidentialBuilding.
-     * Initialise un bâtiment résidentiel avec des coordonnées, un niveau de bonheur par défaut et une adresse.
+     * Initialise un bâtiment résidentiel avec des coordonnées, une adresse et un niveau de bonheur par défaut.
      *
-     * @param xpos La position en X du bâtiment sur la carte.
-     * @param ypos La position en Y du bâtiment sur la carte.
-     * @param adress L'adresse du bâtiment (identifiant du bâtiment).
+     * @param xpos   La position en X du bâtiment sur la carte.
+     * @param ypos   La position en Y du bâtiment sur la carte.
+     * @param address L'adresse du bâtiment (identifiant unique).
+     * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
      */
-    public ResidentialBuilding(int xpos, int ypos, int adress) {
+    public ResidentialBuilding(int xpos, int ypos, int address, int maxResidents) {
         super(xpos, ypos);
-        this.adress = adress;
+        this.address = address;
         this.happinessLevel = 0.5; // Satisfaction par défaut
         this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
-    }
-
-    /**
-     * Ajoute un résident à ce bâtiment et met à jour le bonheur.
-     *
-     * @param building Le bâtiment résidentiel où les résidents sont ajoutés.
-     * @param citizens La liste des citoyens de la ville.
-     * @param citizen Le citoyen à ajouter.
-     */
-    public void addResidents(ResidentialBuilding building, Citizen citizen) {
-        int maxCapacity = building.getHumanCapacity();  // Capacité maximale du bâtiment
-        if (building.residents.size() < maxCapacity) {
-            building.residents.add(citizen); // Ajout du citoyen à la liste des résidents
-            building.setCurrentPopulation(building.getCurrentPopulation() + 1); // Mise à jour de la population
-            updateHappiness(building); // Mise à jour du bonheur du bâtiment
-            System.out.println(citizen.getId() + " a été ajouté en tant que résident. Population actuelle : " + building.getCurrentPopulation());
-        } else {
-            System.out.println("Capacité maximale atteinte. Impossible d'ajouter " + citizen.getId());
-        }
-    }
-
-    /**
-     * Enlève un résident de ce bâtiment et met à jour le bonheur.
-     *
-     * @param building Le bâtiment résidentiel où les résidents sont retirés.
-     * @param citizens La liste des citoyens de la ville.
-     * @param citizen Le citoyen à retirer.
-     */
-    public void removeResidents(ResidentialBuilding building, List<Citizen> citizens, Citizen citizen) {
-        if (building.residents.contains(citizen)) {
-            building.residents.remove(citizen); // Retrait du citoyen de la liste des résidents
-            building.setCurrentPopulation(building.getCurrentPopulation() - 1); // Mise à jour de la population
-            updateHappiness(building); // Mise à jour du bonheur du bâtiment
-            System.out.println(citizen.getId() + " a quitté le bâtiment. Population actuelle : " + building.getCurrentPopulation());
-        } else {
-            System.out.println("Le citoyen " + citizen.getId() + " n'est pas un résident de ce bâtiment.");
-        }
+        this.maxResidents = maxResidents; // Capacité maximale de résidents
     }
 
     /**
      * Améliore le bâtiment résidentiel.
-     * Augmente sa capacité d'habitants et met à jour le bonheur des résidents.
+     * Augmente sa capacité en permettant d'accueillir plus de résidents et met à jour leur bonheur.
      */
     @Override
     public void levelUp() {
         setLevel(getLevel() + 1);
-        setHumanCapacity(getHumanCapacity()+ 10); // Augmente la capacité de 10 personnes
+        maxResidents += 2; // Augmente la capacité maximale de résidents  dans le batiments de  2 personnes
         System.out.println("Le bâtiment résidentiel a été amélioré au niveau " + getLevel() + " !");
     }
-
-    
 
     // Getters et setters
 
@@ -104,17 +68,17 @@ public abstract class ResidentialBuilding extends Building {
      *
      * @return L'adresse du bâtiment.
      */
-    public int getAdress() {
-        return adress;
+    public int getAddress() {
+        return address;
     }
 
     /**
      * Modifie l'adresse du bâtiment.
      *
-     * @param adress La nouvelle adresse du bâtiment.
+     * @param address La nouvelle adresse du bâtiment.
      */
-    public void setAdress(int adress) {
-        this.adress = adress;
+    public void setAddress(int address) {
+        this.address = address;
     }
 
     /**
@@ -133,5 +97,23 @@ public abstract class ResidentialBuilding extends Building {
      */
     public void setResidents(List<Citizen> residents) {
         this.residents = residents;
+    }
+
+    /**
+     * Retourne la capacité maximale de résidents du bâtiment.
+     *
+     * @return Le nombre maximum de résidents pouvant vivre dans le bâtiment.
+     */
+    public int getMaxResidents() {
+        return maxResidents;
+    }
+
+    /**
+     * Modifie la capacité maximale de résidents du bâtiment.
+     *
+     * @param maxResidents La nouvelle capacité maximale de résidents.
+     */
+    public void setMaxResidents(int maxResidents) {
+        this.maxResidents = maxResidents;
     }
 }

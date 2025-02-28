@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
- * Elle centralise la gestion financière et du personnel.
  * <p>
  * Cette classe hérite de {@link Building} et gère les aspects financiers d'un bâtiment
  * d'entreprise, incluant les revenus, les coûts d'exploitation, ainsi que les améliorations
