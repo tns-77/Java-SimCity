@@ -21,6 +21,22 @@ public class Grille
             }
         }
     }
+
+    public int countSpecificTileType (CaseType type)
+    {
+        int count = 0 ;
+        for (int i = 0 ; i < this.height ; i++)
+        {
+            for (int j = 0 ; j < this.width ; j++)
+            {
+                if (grid[i][j].getCaseType() == type)
+                {
+                    count ++ ;
+                }
+            }
+        }
+        return count ;
+    }
     
     public int getWidth ()
     {
@@ -37,10 +53,6 @@ public class Grille
     public void setCase (int x , int y , CaseType type)
     {
         grid[x][y].SetType(type);
-    }
-    public boolean isInsideGrid (int x , int y )
-    {
-        return x >= 0 && x < width && y >= 0 && y < height ; 
     }
 
 }

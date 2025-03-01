@@ -5,25 +5,23 @@ import java.awt.Toolkit;
 import javax.swing.JFrame;
 import main.java.GameEngine;
 import main.java.model.Camera;
+import main.java.model.GrilleManager;
 
 public class Metropolis extends JFrame {
     
     private Screen screen;
     private GameEngine gameEngine;
     private Render render;
-    
-    // taille qu'on définit dès le début qu'on pourra modifier par la suite
-    private int worldWidth = 2000;
-    private int worldHeight = 2000;
-    
+
+    private GrilleManager grilleManager;
 
     private Camera camera;
 
     public Metropolis() {
         camera = new Camera(0, 0);
         
-        initWindow();
         initGame();
+        initWindow();
     }
 
     private void initWindow() {
@@ -35,7 +33,6 @@ public class Metropolis extends JFrame {
         setLocation(screenSize.width / 2 - getWidth() / 2, screenSize.height / 2 - getHeight() / 2);
         render = new Render(this);
         screen = new Screen(this);
-        screen.initInputs(); 
 
         add(screen);
         pack();
@@ -43,6 +40,8 @@ public class Metropolis extends JFrame {
     }
 
     private void initGame() {
+        grilleManager = new GrilleManager(this);
+
         gameEngine = new GameEngine(this);
     }
 
@@ -63,12 +62,9 @@ public class Metropolis extends JFrame {
     }
     
     // Accesseurs pour le monde et la caméra
-    public int getWorldWidth() {
-        return worldWidth;
-    }
-    
-    public int getWorldHeight() {
-        return worldHeight;
+
+    public GrilleManager getGrilleManager() {
+        return grilleManager;
     }
     
     public Camera getCamera() {
@@ -77,6 +73,7 @@ public class Metropolis extends JFrame {
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();
+        metropolis.screen.initInputs(); 
         metropolis.startGame();
     }
 }

@@ -43,8 +43,13 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     }
 
     @Override public void mouseClicked(MouseEvent e) {
+        if (e.getButton() == MouseEvent.BUTTON1) {
+            metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+        }
 
-
+        if (e.getButton() == MouseEvent.BUTTON3) {
+            metropolis.getGrilleManager().getCaseType(e.getX(), e.getY());
+        }
     }
     @Override public void mouseMoved(MouseEvent e) {
 

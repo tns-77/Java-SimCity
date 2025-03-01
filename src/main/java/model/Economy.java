@@ -32,6 +32,15 @@ public class Economy
         }
     }
 
+    public int calculateRefund(CaseType tile) {
+        final double PERCENTAGE = 0.5;
+        Integer cost = GameConfig.tileCost.get(tile); //coût de construction
+        if (cost == null) {
+            return 0; 
+        }
+        return (int) (cost * PERCENTAGE); // Remboursement de la moitié
+    }
+    
 
 }
 
