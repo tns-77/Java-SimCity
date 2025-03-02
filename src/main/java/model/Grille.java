@@ -37,7 +37,7 @@ public class Grille {
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Case(CaseType.WILD);
+                grid[i][j] = new Case(CaseType.CLEARED);
             }
         }
     }
@@ -53,6 +53,24 @@ public class Grille {
         for (int i = 0; i < this.height; i++) {
             for (int j = 0; j < this.width; j++) {
                 if (grid[i][j].getCaseType() == type) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+     /**
+     * Compte le nombre de cases dans la grille ayant un type de batiment spécifique.
+     *
+     * @param type Le type de case à rechercher.
+     * @return Le nombre de cases du type spécifié.
+     */
+    public int countSpecificTileBuildingType(BuildingType type) {
+        int count = 0;
+        for (int i = 0; i < this.height; i++) {
+            for (int j = 0; j < this.width; j++) {
+                if (grid[i][j].getBuildingType() == type) {
                     count++;
                 }
             }
@@ -90,13 +108,24 @@ public class Grille {
     }
 
     /**
-     * Définit le type d'une case située à la position spécifiée (x, y).
+     * Définit le type de batiment  d'une case située à la position spécifiée (x, y).
      *
      * @param x La position en x (colonne) de la case à modifier.
      * @param y La position en y (ligne) de la case à modifier.
      * @param type Le nouveau type de la case.
      */
-    public void setCase(int x, int y, CaseType type) {
+    public void setBuildingTypeCase(int x, int y, BuildingType type) {
+        grid[x][y].setBuildingType(type);
+    }
+
+     /**
+     * Définit le type de batiment  d'une case située à la position spécifiée (x, y).
+     *
+     * @param x La position en x (colonne) de la case à modifier.
+     * @param y La position en y (ligne) de la case à modifier.
+     * @param type Le nouveau type de la case.
+     */
+    public void setTypeCase(int x, int y, CaseType type) {
         grid[x][y].setCaseType(type);
     }
 }
