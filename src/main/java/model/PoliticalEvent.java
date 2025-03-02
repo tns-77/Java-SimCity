@@ -2,13 +2,26 @@ package main.java.model;
 
 public class PoliticalEvent extends Event {
 
-    private int duration;
-    private float taxReduction;
+    private int taxReduction;
+    private int taxIncrease;
+    private int priceReduction;
+    private int priceIncrease;
+    private int expenditureReduction;
+    private int expenditureIncrease;
+    private Boolean areLocalConsequences;
+    private Boolean areGlobalConsequences;
 
-    public PoliticalEvent(float taxReduction) {
-        this.name = "Réforme fiscale";
-        this.description = "Baisse des taxes de " + taxReduction * 100 + "%";
+
+    public PoliticalEvent(String name, int duration, int taxReduction, int taxIncrease, int priceReduction, int priceIncrease, int expenditureReduction, int expenditureIncrease, Boolean areLocalConsequences, Boolean areGlobalConsequences) {
+        super(name,duration,false);
         this.taxReduction = taxReduction;
+        this.taxIncrease = taxIncrease;
+        this.priceReduction = priceReduction;
+        this.priceIncrease = priceIncrease;
+        this.expenditureReduction = expenditureReduction;
+        this.expenditureIncrease = expenditureIncrease;
+        this.areLocalConsequences = areLocalConsequences;
+        this.areGlobalConsequences = areGlobalConsequences;
     }
 
     @Override
@@ -23,6 +36,5 @@ public class PoliticalEvent extends Event {
     public void resolve() {
         isActive = false;
         Game.getResourceManager().resetTaxRate();
-        Game.getEventManager().notifyPlayer("La réforme fiscale a expiré.");
     }
 }
