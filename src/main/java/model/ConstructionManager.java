@@ -1,6 +1,7 @@
 package main.java.model;
 // Gère la construction de structures dans une grille de jeu.
 public class ConstructionManager {
+    
     private int posX;
     private int posY;
     private CaseType targetTileType;
