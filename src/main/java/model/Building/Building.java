@@ -275,9 +275,9 @@ public abstract class Building {
     }
 
     /**
-     * Modifie la capacité humaine maximale du bâtiment.
+     * Modifie la capacité d'employés maximale du bâtiment.
      *
-     * @param humanCapacity La nouvelle capacité humaine du bâtiment.
+     * @param humanCapacity La nouvelle capacité humaine du bâtiment ( d'employés ).
      */
     public void setHumanCapacity(int humanCapacity) {
         this.humanCapacity = humanCapacity;
