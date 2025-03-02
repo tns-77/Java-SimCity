@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 
+import main.java.model.BuildingType;
+import main.java.model.CaseType;
 import main.java.model.GrilleManager;
 
 public class Render {
@@ -28,47 +30,61 @@ public class Render {
 
         g2.setColor(Color.GRAY);
         int tileSize = GrilleManager.TILE_SIZE;
-        for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i ++) {
-            for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j ++) {
-                switch (metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType()) {
-                    case EMPTY:
-                        g2.setColor(Color.gray);
-                        break;
-                    case ROAD:
-                        g2.setColor(Color.LIGHT_GRAY);
-                        break;
-                    case COMMERCIAL:
-                        g2.setColor(Color.pink);
-                        break;
-                    case FIRE_STATION:
-                       g2.setColor(Color.red);
-                        break;
-                    case FOREST:
-                        g2.setColor(Color.GREEN);
-                        break;
-                    case HOSPITAL:
-                       g2.setColor(Color.white);
-                        break;
-                    case INDUSTRIAL:
-                       g2.setColor(Color.darkGray);
-                        break;
-                    case POLICE_STATION:
-                       g2.setColor(Color.cyan);
-                        break;
-                    case POWER_PLANT:
-                        g2.setColor(Color.yellow);
-                        break;
-                    case RESIDENTIAL:
-                        g2.setColor(Color.orange);
-                        break;
-                    case SCHOOL:
-                        g2.setColor(Color.ORANGE);
-                        break;
-                    case WATER_TOWER:
-                        g2.setColor(Color.blue);
-                        break;
-                }
-                g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
+        // Parcourir la grille pour dessiner chaque case selon son type
+            for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
+                for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
+                
+                    CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
+                    BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
+                
+                    if (caseType == CaseType.WILD) {
+                        g2.setColor(Color.GRAY); // Sauvage
+                    } else if (caseType == CaseType.CLEARED) {
+                        g2.setColor(Color.LIGHT_GRAY); // Nettoyée
+                    } else if (caseType == CaseType.OCCUPIED && buildingType != null) {
+                        // Si la case est occupée, on utilise l'énumération BuildingType
+                        switch (buildingType) {
+                            case FACTORY_MANUFACTURING:
+                                g2.setColor(Color.YELLOW);
+                                break;
+                            case FACTORY_PROCESSING:
+                                g2.setColor(Color.ORANGE);
+                                break;
+                            case FACTORY_CHEMICAL:
+                                g2.setColor(Color.RED);
+                                break;
+                            case FACTORY_ELECTRONICS:
+                                g2.setColor(Color.BLUE);
+                                break;
+                            case SOCIALHOUSING:
+                                g2.setColor(Color.GREEN);
+                                break;
+                            case HOUSE:
+                                g2.setColor(Color.CYAN);
+                                break;
+                            case MAYOR:
+                                g2.setColor(Color.PINK);
+                                break;
+                            case POLICE:
+                                g2.setColor(Color.CYAN);
+                                break;
+                            case PRISON:
+                                g2.setColor(Color.DARK_GRAY);
+                                break;
+                            case POST:
+                                g2.setColor(Color.LIGHT_GRAY);
+                                break;
+                            case LIBRARY:
+                                g2.setColor(Color.MAGENTA);
+                                break;
+                            default:
+                                g2.setColor(Color.GRAY); // Par défaut
+                        }
+                    } else {
+                        g2.setColor(Color.GRAY); // Par défaut pour les autres cas
+                    }
+
+                    g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
             }
         }
         
