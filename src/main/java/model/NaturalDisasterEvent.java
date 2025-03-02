@@ -1,9 +1,12 @@
 package main.java.model;
 
+import main.java.model.Building.*;
+
 public class NaturalDisasterEvent extends Event {
     private int duration;
     private int damageIntensity;
     private Map map;
+    private SatisfactionManager satisfactionManager;
 
     public NaturalDisasterEvent(String name, int damageIntensity) {
         this.name = name;
@@ -22,7 +25,7 @@ public class NaturalDisasterEvent extends Event {
             }
         }
         // Réduire le moral global
-        Game.getResourceManager().reduceGlobalSatisfaction(30);
+        satisfactionManager.setSatisfaction(satisfactionManager.getSatisfaction()-30);
     }
 
     @Override
