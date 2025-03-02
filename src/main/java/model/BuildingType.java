@@ -57,5 +57,22 @@ public enum BuildingType {
     /**
      * Bibliothèque.
      */  
-    LIBRARY;     
+    LIBRARY, 
+    
+    /**
+     * Pompier.
+     */  
+    FIRE_STATION, 
+
+    /**
+     * hopital.
+     */  
+    HOSPITAL,
+
+    /**
+     * Ecole.
+     */  
+    SCHOOL;
+
+
 }
