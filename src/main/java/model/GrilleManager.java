@@ -2,47 +2,69 @@ package main.java.model;
 
 import main.java.view.Metropolis;
 
+/**
+ * Gère la grille du jeu, y compris l'affichage des cases, les interactions de la souris
+ * et la gestion des différentes fonctionnalités liées à l'économie, la population et les services.
+ */
 public class GrilleManager {
 
-    // taille qu'on définit dès le début qu'on pourra modifier par la suite
+    /** Largeur totale du monde en pixels. */
     public static final int WORLD_WIDTH = 2000;
+    /** Hauteur totale du monde en pixels. */
     public static final int WORLD_HEIGHT = 2000;
+    /** Taille d'une case en pixels. */
     public static final int TILE_SIZE = 50;
-    private CaseType currentType = CaseType.ROAD;
+    
+    private CaseType currentType = CaseType.CLEARED;
     private Metropolis metropolis;
 
-    private Economy economy ;
-    private PopulationManager populationManager ;
-    private SatisfactionManager satisfactionManager ;
-    private ServiceManager serviceManager ;
-    private TaxManager taxManager ;
-    private UtilityManager utilityManager ;
-    private DemolishManager demolishManager ;
+    private Economy economy;
+    private PopulationManager populationManager;
+    private SatisfactionManager satisfactionManager;
+    private ServiceManager serviceManager;
+    private TaxManager taxManager;
+    private UtilityManager utilityManager;
+    private DemolishManager demolishManager;
 
     private Grille grille;
 
-    public GrilleManager (Metropolis metropolis) {
+    /**
+     * Constructeur de GrilleManager.
+     * Initialise la grille ainsi que les différents gestionnaires du jeu.
+     * @param metropolis L'instance principale du jeu.
+     */
+    public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
-        economy = new Economy(100001) ;
-        populationManager = new PopulationManager() ;
-        satisfactionManager = new SatisfactionManager() ;
-        serviceManager = new ServiceManager() ;
-        taxManager = new TaxManager(10 ) ;
-        utilityManager = new UtilityManager() ;
-        demolishManager = new DemolishManager() ;
+        economy = new Economy(100001);
+        populationManager = new PopulationManager();
+        satisfactionManager = new SatisfactionManager();
+        serviceManager = new ServiceManager();
+        taxManager = new TaxManager(10);
+        utilityManager = new UtilityManager();
+        demolishManager = new DemolishManager();
     }
 
+    /**
+     * Gère le clic de la souris sur la grille et change le type de la case cliquée.
+     * @param x Coordonnée X de la souris en pixels.
+     * @param y Coordonnée Y de la souris en pixels.
+     */
     public void mouseClicked(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            grille.setCase(xGrid, yGrid, currentType);
+            grille.setTypeCase(xGrid, yGrid, currentType);
         }
     }
 
+    /**
+     * Affiche le type de la case située aux coordonnées spécifiées.
+     * @param x Coordonnée X de la souris en pixels.
+     * @param y Coordonnée Y de la souris en pixels.
+     */
     public void getCaseType(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
@@ -53,53 +75,87 @@ public class GrilleManager {
         }
     }
 
+    /**
+     * Change le type de la case en passant au type suivant dans l'énumération CaseType.
+     */
     public void changeType() {
         CaseType[] t = CaseType.values();
         for (int i = 0; i < t.length; i++) {
             if (currentType == t[i]) {
                 if (i < t.length - 1) {
                     currentType = t[i + 1];
-                    System.out.println("Current type is : " + currentType);
-                    return;
-                }
-                else {
+                } else {
                     currentType = t[0];
-                    System.out.println("Current type is : " + currentType);
-                    return;
                 }
+                System.out.println("Current type is : " + currentType);
+                return;
             }
         }
-        
     }
 
-    private boolean isInsideGrid (int x , int y )
-    {
-        return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT ; 
+    /**
+     * Vérifie si les coordonnées données sont à l'intérieur de la grille.
+     * @param x Coordonnée X en pixels.
+     * @param y Coordonnée Y en pixels.
+     * @return true si les coordonnées sont valides, false sinon.
+     */
+    private boolean isInsideGrid(int x, int y) {
+        return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
     }
 
+    /**
+     * @return L'instance de la grille du jeu.
+     */
     public Grille getGrille() {
         return grille;
     }
+    
+    /**
+     * @return L'instance du gestionnaire de l'économie.
+     */
     public Economy getEconomy() {
         return economy;
     }
+    
+    /**
+     * @return L'instance du gestionnaire de la population.
+     */
     public PopulationManager getPopulationManager() {
         return populationManager;
     }
+    
+    /**
+     * @return L'instance du gestionnaire de satisfaction.
+     */
     public SatisfactionManager getSatisfactionManager() {
         return satisfactionManager;
     }
+    
+    /**
+     * @return L'instance du gestionnaire des services.
+     */
     public ServiceManager getServiceManager() {
         return serviceManager;
     }
+    
+    /**
+     * @return L'instance du gestionnaire des impôts.
+     */
     public TaxManager getTaxManager() {
         return taxManager;
     }
+    
+    /**
+     * @return L'instance du gestionnaire des services publics.
+     */
     public UtilityManager getUtilityManager() {
         return utilityManager;
     }
+    
+    /**
+     * @return L'instance du gestionnaire de démolition.
+     */
     public DemolishManager getDemolishManager() {
         return demolishManager;
     }
-    
 }
