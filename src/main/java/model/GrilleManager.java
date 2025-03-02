@@ -8,16 +8,29 @@ public class GrilleManager {
     public static final int WORLD_WIDTH = 2000;
     public static final int WORLD_HEIGHT = 2000;
     public static final int TILE_SIZE = 50;
-
     private CaseType currentType = CaseType.ROAD;
-
     private Metropolis metropolis;
+
+    private Economy economy ;
+    private PopulationManager populationManager ;
+    private SatisfactionManager satisfactionManager ;
+    private ServiceManager serviceManager ;
+    private TaxManager taxManager ;
+    private UtilityManager utilityManager ;
+    private DemolishManager demolishManager ;
 
     private Grille grille;
 
     public GrilleManager (Metropolis metropolis) {
         this.metropolis = metropolis;
         grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+        economy = new Economy(100001) ;
+        populationManager = new PopulationManager() ;
+        satisfactionManager = new SatisfactionManager() ;
+        serviceManager = new ServiceManager() ;
+        taxManager = new TaxManager(10 ) ;
+        utilityManager = new UtilityManager() ;
+        demolishManager = new DemolishManager() ;
     }
 
     public void mouseClicked(int x, int y) {
@@ -67,4 +80,26 @@ public class GrilleManager {
     public Grille getGrille() {
         return grille;
     }
+    public Economy getEconomy() {
+        return economy;
+    }
+    public PopulationManager getPopulationManager() {
+        return populationManager;
+    }
+    public SatisfactionManager getSatisfactionManager() {
+        return satisfactionManager;
+    }
+    public ServiceManager getServiceManager() {
+        return serviceManager;
+    }
+    public TaxManager getTaxManager() {
+        return taxManager;
+    }
+    public UtilityManager getUtilityManager() {
+        return utilityManager;
+    }
+    public DemolishManager getDemolishManager() {
+        return demolishManager;
+    }
+    
 }
