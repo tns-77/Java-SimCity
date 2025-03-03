@@ -21,22 +21,22 @@ public class NaturalDisasterEvent extends Event {
     @Override
     public void trigger() {
         isActive = true;
-        // Appliquer les effets immédiats
+        if(isPonctualDamage) {
+            satisfactionManager.setSatisfaction(satisfactionManager.getSatisfaction()-50);
+        } else if (isGlobalDamage) {
+            satisfactionManager.setSatisfaction(satisfactionManager.getSatisfaction()-30);
+        }
         Map map = Game.getMap();
         for (Building building : map.getBuildings()) {
             if (building.isInDisasterZone()) {
                 building.reduceHealth(damageIntensity);
             }
         }
-        // Réduire le moral global
-        satisfactionManager.setSatisfaction(satisfactionManager.getSatisfaction()-30);
     }
 
     @Override
     public void resolve() {
         isActive = false;
-        // Nettoyer les effets après la durée
-        Game.getEventManager().notifyPlayer("La tornade est terminée !");
     }
 
     public Map getMap() {

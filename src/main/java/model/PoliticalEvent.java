@@ -27,6 +27,11 @@ public class PoliticalEvent extends Event {
     @Override
     public void trigger() {
         isActive = true;
+        if (areLocalConsequences) {
+            
+        } else if (areGlobalConsequences) {
+
+        }
         ResourceManager resourceManager = Game.getResourceManager();
         resourceManager.setTaxRate(resourceManager.getTaxRate() - taxReduction);
         resourceManager.increaseGlobalSatisfaction(15);
@@ -35,6 +40,5 @@ public class PoliticalEvent extends Event {
     @Override
     public void resolve() {
         isActive = false;
-        Game.getResourceManager().resetTaxRate();
     }
 }
