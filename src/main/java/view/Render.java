@@ -82,6 +82,21 @@ public class Render {
             }
         }
         
-      
+        if (metropolis.getGrilleManager().isBuildingOption()) {
+            drawBuildingOption(g2);
+        }
+    }
+
+    private void drawBuildingOption(Graphics2D g) {
+        int x = metropolis.getGrilleManager().x2;
+        int y = metropolis.getGrilleManager().y2;
+        g.setColor(Color.lightGray);
+        g.fillRect(x - 12 - 45 - 5, y - 35, 125, 35);
+        g.setColor(Color.BLUE);
+        g.fillRect(x - 12 - 45, y - 30, 25, 25);
+        g.fillRect(x - 12 - 45 + 30, y - 30, 25, 25);
+        g.fillRect(x - 12 - 45 + 60, y - 30, 25, 25);
+        g.fillRect(x - 12 - 45 + 90, y - 30, 25, 25);
+        // System.out.println("asd");
     }
 }

@@ -1,5 +1,6 @@
 package main.java.model;
 
+import main.java.model.Building.Building;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -22,6 +23,11 @@ public class GrilleManager {
     private Grille grille;
     private boolean cableView;
 
+    private Building selectedBuilding;
+    private boolean buildingOption;
+    public int x2;
+    public int y2;
+
     public GrilleManager (Metropolis metropolis) {
         this.metropolis = metropolis;
         grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
@@ -34,19 +40,53 @@ public class GrilleManager {
         demolishManager = new DemolishManager() ;
     }
 
-    public void mouseClicked(int x, int y) {
+    public void showOption(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            if (!cableView) {
-                grille.setCase(xGrid, yGrid, currentType);
+            // selectedBuilding = grille.getCase(xGrid, yGrid);
+            grille.getCase(xGrid, yGrid).getCaseType();
+            x2 = xWOffset;
+            y2 = yWOffset;
+            buildingOption = true;
+        }
+    }
+
+    public void mouseClicked(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            if (!buildingOption) {
+                int xGrid = xWOffset / TILE_SIZE;
+                int yGrid = yWOffset / TILE_SIZE;
+                if (!cableView) {
+                    grille.setCase(xGrid, yGrid, currentType);
+                }
+                else {
+                    grille.setElectricityCable(xGrid, yGrid);
+                }
             }
             else {
-                grille.setElectricityCable(xGrid, yGrid);
+                if (isInsideRect(x2 - 12 - 45, y2 - 30, 25, 25, xWOffset, yWOffset)) {
+                    System.out.println("1");
+                }
+                else if (isInsideRect(x2 - 12 - 45 + 30, y2 - 30, 25, 25, xWOffset, yWOffset)) {
+                    System.out.println("2");
+                }
+                else if (isInsideRect(x2 - 12 - 45 + 60, y2 - 30, 25, 25, xWOffset, yWOffset)) {
+                    System.out.println("3");
+                }
+                else if (isInsideRect(x2 - 12 - 45 + 90, y2 - 30, 25, 25, xWOffset, yWOffset)) {
+                    System.out.println("4");
+                }
             }
         }
+    }
+
+    private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
+        return x < x2 && y < y2 && x + width > x2 && y + height > y2;
     }
 
     public void getCaseType(int x, int y) {
@@ -139,6 +179,10 @@ public class GrilleManager {
     }
     public DemolishManager getDemolishManager() {
         return demolishManager;
+    }
+
+    public boolean isBuildingOption() {
+        return buildingOption;
     }
     
 }
