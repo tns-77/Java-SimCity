@@ -64,5 +64,13 @@ public enum BuildingType {
     /**
      * Centre commercial
      */
-    MALL;
+    MALL,
+    /**
+     * Central éléctrique
+     */
+    POWER_PLANT,
+    /**
+     * Chateau d'eau
+     */
+    WATER_TOWER;
 }
