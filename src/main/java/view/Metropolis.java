@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
+import java.util.Timer;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -28,6 +29,8 @@ public class Metropolis extends JFrame {
     private JPanel statMenu;
     private GrilleManager grilleManager;
     private Camera camera;
+    private Timer statsTimer;
+
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -35,6 +38,9 @@ public class Metropolis extends JFrame {
         initWindow();
         initGame();
         initStatMenu();
+
+       
+    
     }
 
     private void initWindow() {
@@ -57,6 +63,12 @@ public class Metropolis extends JFrame {
         setVisible(true);
     }
 
+    /**
+     * Crée le panneau de statistiques semi-transparent :
+     * - Sections économie/population/satisfaction/infrastructure
+     * - Données liées aux managers via {@link GrilleManager}
+     * - Positionné dans PALETTE_LAYER au-dessus du jeu
+     */
     private void initStatMenu() {
     statMenu = new JPanel();
     statMenu.setLayout(new BoxLayout(statMenu, BoxLayout.Y_AXIS));
@@ -140,6 +152,7 @@ private JPanel createStatLine(String label, Object value) {
     return line;
 }
 
+    //sera utilisé à l'avenir
 private JTextArea createNonFocusableTextArea(String text) {
     JTextArea textArea = new JTextArea(text);
     textArea.setEditable(false); // Empêche l'édition
@@ -149,13 +162,16 @@ private JTextArea createNonFocusableTextArea(String text) {
     textArea.setFont(new Font("Arial", Font.BOLD, 16));
     return textArea;
 }
-
+    //sera utilisé à l'avenir
     private JButton createNonFocusableButton(String text) {
         JButton button = new JButton(text);
         button.setFocusable(false); 
         return button;
     }
-
+    /**
+     * Bascule la visibilité du panneau de stats.
+     * Replace le focus sur le jeu après l'action.
+     */
     public void toggleStatMenu() {
         statMenu.setVisible(!statMenu.isVisible());
         screen.requestFocusInWindow(); // Force le focus sur le Screen
