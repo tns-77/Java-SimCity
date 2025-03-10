@@ -1,78 +1,68 @@
 package main.java.model;
+
 /**
  * Enumération représentant tous les batiments dans le jeu.
  */
 public enum BuildingType {
 
-     /**
+    /**
      * Usine de production manufacturière.
      */
     FACTORY_MANUFACTURING,
-
     /**
      * Usine de traitement des matières premières.
      */
     FACTORY_PROCESSING,
-
     /**
      * Usine chimique.
      */
     FACTORY_CHEMICAL,
-
     /**
      * Usine électronique.
      */
     FACTORY_ELECTRONICS,
-
     /**
      * HLM.
      */
     SOCIALHOUSING,
-
     /**
      * Pavillon.
-     */    
+     */
     HOUSE,
-
     /**
      * MAirie.
-     */  
+     */
     MAYOR,
-    
     /**
      * Police.
-     */  
-    POLICE, 
-    
+     */
+    POLICE,
     /**
      * La prison.
-     */  
-    PRISON, 
-
+     */
+    PRISON,
     /**
      * La poste.
-     */  
-    POST,        
-
+     */
+    POST,
     /**
      * Bibliothèque.
-     */  
-    LIBRARY, 
-    
+     */
+    LIBRARY,
     /**
      * Pompier.
-     */  
-    FIRE_STATION, 
-
+     */
+    FIRE_STATION,
     /**
      * hopital.
-     */  
+     */
     HOSPITAL,
-
     /**
      * Ecole.
-     */  
-    SCHOOL;
-
-
+     */
+    SCHOOL,
+    /**
+     * Centre commercial
+     */
+    MALL;
 }

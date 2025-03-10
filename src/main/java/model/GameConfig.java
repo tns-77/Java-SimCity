@@ -10,12 +10,14 @@ import java.util.Map;
 public class GameConfig {
 
     /**
-     * Un dictionnaire associant chaque type de bâtiment à sa taille en nombre de cases.
+     * Un dictionnaire associant chaque type de bâtiment à sa taille en nombre
+     * de cases.
      */
     public static final Map<BuildingType, Integer> structureSizes = new HashMap<>();
 
     /**
-     * Un dictionnaire associant chaque type de bâtiment à son coût de construction.
+     * Un dictionnaire associant chaque type de bâtiment à son coût de
+     * construction.
      */
     public static final Map<BuildingType, Integer> tileCost = new HashMap<>();
 
@@ -33,6 +35,7 @@ public class GameConfig {
 
         // Définition des coûts de construction des bâtiments
         tileCost.put(BuildingType.FACTORY_MANUFACTURING, 150);
+        tileCost.put(BuildingType.FACTORY_PROCESSING, 150);
         tileCost.put(BuildingType.POLICE, 400);
         tileCost.put(BuildingType.FIRE_STATION, 400);
         tileCost.put(BuildingType.HOSPITAL, 1000);
