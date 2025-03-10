@@ -22,7 +22,7 @@ public class KeyboardListener implements KeyListener {
                 metropolis.getGrilleManager().setCableView();
                 break;
             case 'u':  
-            metropolis.toggleStatMenu();
+            metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
                 break;
         }
