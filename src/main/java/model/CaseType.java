@@ -1,41 +1,60 @@
 package main.java.model;
 
 import javax.swing.ImageIcon;
-import java.awt.Image; 
+import java.awt.Image;
 
-public enum CaseType 
-{
-    EMPTY("") ,
-    ROAD("") ,
-    RESIDENTIAL("") ,     
-    COMMERCIAL("") ,
-    INDUSTRIAL("") ,
-    POLICE_STATION("") ,
-    FIRE_STATION("") ,
-    SCHOOL("") ,
-    HOSPITAL("") ,
-    FOREST("") ,
-    POWER_PLANT("") ,
-    WATER_TOWER ("") ;
+/**
+ * Enum représentant les différents types de cases dans le jeu.
+ */
+public enum CaseType {
 
+    /**
+     * La case est sauvage, c'est-à-dire qu'elle n'a pas été nettoyée et est prête à être transformée.
+     */
+    WILD("path/to/wild_image.png"),
 
-    private String imagePath ;
-    private Image image ;
+    /**
+     * La case est nettoyée et prête pour être construite.
+     */
+    CLEARED("path/to/cleared_image.png"),
 
-    CaseType(String imagePath)
-    {
-        this.imagePath = imagePath ;
-        ImageIcon imageIcon = new ImageIcon(imagePath) ;
-        this.image = imageIcon.getImage() ;
+    /**
+     * La case est occupée par une construction (bâtiment).
+     */
+    OCCUPIED("path/to/occupied_image.png");
+
+    // Chemin de l'image associée à chaque type de case
+    private String imagePath;
+
+    // Image représentant le type de la case
+    private Image image;
+
+    /**
+     * Constructeur de l'énumération, qui charge l'image associée à chaque type de case.
+     * 
+     * @param imagePath Le chemin de l'image à charger.
+     */
+    CaseType(String imagePath) {
+        this.imagePath = imagePath;
+        ImageIcon imageIcon = new ImageIcon(imagePath);
+        this.image = imageIcon.getImage();
     }
 
-    public String getImagePath()
-    {
-        return this.imagePath ;
-    }
-    public Image getImage ()
-    {
-        return this.image ;
+    /**
+     * Retourne le chemin de l'image associée à ce type de case.
+     * 
+     * @return Le chemin de l'image.
+     */
+    public String getImagePath() {
+        return this.imagePath;
     }
 
+    /**
+     * Retourne l'image associée à ce type de case.
+     * 
+     * @return L'image du type de case.
+     */
+    public Image getImage() {
+        return this.image;
+    }
 }
