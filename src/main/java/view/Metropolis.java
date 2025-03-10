@@ -2,16 +2,23 @@ package main.java.view;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Toolkit;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.border.TitledBorder;
 import main.java.GameEngine;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.SatisfactionManager;
 
 public class Metropolis extends JFrame {
     private JLayeredPane layeredPane;
@@ -51,17 +58,97 @@ public class Metropolis extends JFrame {
     }
 
     private void initStatMenu() {
-        statMenu = new JPanel();
-        statMenu.setLayout(new GridLayout(3, 1, 10, 10));
-        statMenu.setBackground(new Color(0, 0, 0, 180));
-        statMenu.add(new JLabel("Statistiques"));
-        statMenu.add(createNonFocusableButton("Bouton 1")); // Bouton non focusable
-        statMenu.add(createNonFocusableButton("Bouton 2"));
-        statMenu.setFocusable(false); // Désactive le focus 
-        statMenu.setSize(400, 400);
-        statMenu.setVisible(false);
-        layeredPane.add(statMenu, JLayeredPane.PALETTE_LAYER);
-    }
+    statMenu = new JPanel();
+    statMenu.setLayout(new BoxLayout(statMenu, BoxLayout.Y_AXIS));
+    statMenu.setBackground(new Color(0, 0, 0, 220));
+    statMenu.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+    // Section Économie
+    JPanel economyPanel = createSectionPanel("ÉCONOMIE");
+    economyPanel.add(createStatLine("Budget", grilleManager.getEconomy().getBudget() + " $"));
+    economyPanel.add(createStatLine("Coût maintenance", grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois"));
+
+    // Section Population
+    JPanel populationPanel = createSectionPanel("POPULATION");
+    populationPanel.add(createStatLine("Habitants", grilleManager.getPopulationManager().getPopulation()));
+    populationPanel.add(createStatLine("Demande résidentielle", grilleManager.getPopulationManager().getResidentialDemand()));
+    populationPanel.add(createStatLine("Zones construites", 
+        "R: " + grilleManager.getPopulationManager().getResidentialZoneConstructed() + " | " +
+        "C: " + grilleManager.getPopulationManager().getCommercialZoneConstructed()  + " | " +
+        "I: "+grilleManager.getPopulationManager().getIndustrialZoneConstructed()   ));
+
+    // Section Satisfaction
+    JPanel satisfactionPanel = createSectionPanel("SATISFACTION");
+    satisfactionPanel.add(createStatLine("Générale", SatisfactionManager.getSatisfaction() + "%"));
+    satisfactionPanel.add(createStatLine("Services", 
+        "Police: " + grilleManager.getServiceManager().getPoliceCoverage() + "% | " +
+        "Pompiers: " + grilleManager.getServiceManager().getFireCoverage() + "%"));
+
+    // Section Infrastructure
+    JPanel infrastructurePanel = createSectionPanel("INFRASTRUCTURE");
+    infrastructurePanel.add(createStatLine("Électricité", grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘"));
+    infrastructurePanel.add(createStatLine("Eau", grilleManager.getUtilityManager().hasWater() ? "✔" : "✘"));
+    infrastructurePanel.add(createStatLine("Bâtiments publics", 
+        "Écoles: "+  grilleManager.getServiceManager().getEducationPresent()+ " | " +
+        "Hôpitaux: " + grilleManager.getServiceManager().getHealthPresent()));
+
+    // Assemblage des sections
+    statMenu.add(economyPanel);
+    statMenu.add(Box.createVerticalStrut(10));
+    statMenu.add(populationPanel);
+    statMenu.add(Box.createVerticalStrut(10));
+    statMenu.add(satisfactionPanel);
+    statMenu.add(Box.createVerticalStrut(10));
+    statMenu.add(infrastructurePanel);
+
+    statMenu.setSize(400, 500);
+    statMenu.setVisible(false);
+    layeredPane.add(statMenu, JLayeredPane.PALETTE_LAYER);
+}
+
+// Méthodes utilitaires
+private JPanel createSectionPanel(String title) {
+    JPanel panel = new JPanel();
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+    panel.setBorder(BorderFactory.createTitledBorder(
+        BorderFactory.createLineBorder(new Color(150, 150, 150, 100)), 
+        title,
+        TitledBorder.LEFT,
+        TitledBorder.TOP,
+        new Font("Arial", Font.BOLD, 12),
+        new Color(200, 200, 200)));
+    panel.setOpaque(false);
+    return panel;
+}
+
+private JPanel createStatLine(String label, Object value) {
+    JPanel line = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 2));
+    line.setOpaque(false);
+    
+    JLabel nameLabel = new JLabel(label + ": ");
+    nameLabel.setForeground(new Color(200, 200, 200));
+    
+    JTextArea valueArea = new JTextArea(value.toString());
+    valueArea.setEditable(false);
+    valueArea.setFocusable(false);
+    valueArea.setForeground(Color.WHITE);
+    valueArea.setFont(new Font("Arial", Font.PLAIN, 12));
+    valueArea.setOpaque(false);
+
+    line.add(nameLabel);
+    line.add(valueArea);
+    return line;
+}
+
+private JTextArea createNonFocusableTextArea(String text) {
+    JTextArea textArea = new JTextArea(text);
+    textArea.setEditable(false); // Empêche l'édition
+    textArea.setFocusable(false); // Empêche le focus
+    textArea.setOpaque(false);
+    textArea.setForeground(Color.WHITE);
+    textArea.setFont(new Font("Arial", Font.BOLD, 16));
+    return textArea;
+}
 
     private JButton createNonFocusableButton(String text) {
         JButton button = new JButton(text);
