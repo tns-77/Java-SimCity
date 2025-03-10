@@ -14,21 +14,27 @@ public class KeyboardListener implements KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {
-        if (e.getKeyChar() == ' ') {
-            metropolis.getGrilleManager().changeType();
-        }
-        else if (e.getKeyChar() == 's'){
-            metropolis.getGrilleManager().setCableView();
+        switch(e.getKeyChar()) {
+            case ' ':
+                metropolis.getGrilleManager().changeType();
+                break;
+            case 's':
+                metropolis.getGrilleManager().setCableView();
+                break;
+            case 'u':  
+            metropolis.toggleStatMenu();
+            e.consume(); // Empêche la propagation de l'événementu 
+                break;
         }
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
         
-    }
+        }
 
     @Override
     public void keyReleased(KeyEvent e) {
+
     }
-    
 }

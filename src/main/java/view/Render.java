@@ -3,13 +3,12 @@ package main.java.view;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-
 import main.java.model.GrilleManager;
 
 public class Render {
     
     private Metropolis metropolis;
-
+    
     public Render(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
