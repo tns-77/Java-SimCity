@@ -1,4 +1,5 @@
 package main.java.model;
+
 import main.java.model.Building.*;
 
 /**
@@ -13,28 +14,43 @@ public class Case {
     private CaseType caseType;
 
     /**
-     * Type de bâtiment occupé par la case, défini par l'énumération {@link BuildingType}.
-     * Il est nul si la case n'est pas occupée par un bâtiment.
+     * Type de bâtiment occupé par la case, défini par l'énumération
+     * {@link BuildingType}. Il est nul si la case n'est pas occupée par un
+     * bâtiment.
      */
     private BuildingType buildingType;
 
     /**
-     * Représente le bâtiment concret sur la case, si la case est occupée par un bâtiment.
-     * Il est nul si la case est sauvage ou nettoyée.
+     * Représente le bâtiment concret sur la case, si la case est occupée par un
+     * bâtiment. Il est nul si la case est sauvage ou nettoyée.
      */
     private Building building;
 
     /**
-     * Constructeur de la classe {@link Case}.
-     * Initialise une case avec un type de case spécifique.
-     * Par défaut, le type de bâtiment et le bâtiment sont définis à null.
+     * Constructeur de la classe {@link Case}. Initialise une case avec un type
+     * de case spécifique. Par défaut, le type de bâtiment et le bâtiment sont
+     * définis à null.
      *
-     * @param caseType Le type de la case (par exemple, sauvage, nettoyée, occupée).
+     * @param caseType Le type de la case (par exemple, sauvage, nettoyée,
+     * occupée).
      */
     public Case(CaseType caseType) {
         this.caseType = caseType;
         this.buildingType = null;  // Par défaut, aucune construction sur la case
         this.building = null;      // Aucun bâtiment associé
+    }
+
+    /**
+     * Constructeur de la classe {@link Case}. Initialise une case avec un type
+     * de Batiment spécifique spécifique. Ell est seulement utilisée dans
+     * DemolishManager
+     *
+     * @param buildingType Le type de batilment .
+     */
+    public Case(BuildingType buildingType) {
+        this.caseType = CaseType.CLEARED;
+        this.buildingType = buildingType;  // Par défaut, aucune construction sur la case
+        this.building = null;
     }
 
     /**
@@ -56,18 +72,19 @@ public class Case {
     }
 
     /**
-     * Récupère le type de bâtiment occupé par la case.
-     * Si la case est vide ou sauvage, ce sera null.
+     * Récupère le type de bâtiment occupé par la case. Si la case est vide ou
+     * sauvage, ce sera null.
      *
-     * @return Le type de bâtiment occupé par la case, ou null si la case est libre.
+     * @return Le type de bâtiment occupé par la case, ou null si la case est
+     * libre.
      */
     public BuildingType getBuildingType() {
         return buildingType;
     }
 
     /**
-     * Définit le type de bâtiment occupé par la case.
-     * Ce setter est utile lorsque la case devient occupée par un bâtiment.
+     * Définit le type de bâtiment occupé par la case. Ce setter est utile
+     * lorsque la case devient occupée par un bâtiment.
      *
      * @param buildingType Le type de bâtiment à affecter à la case.
      */
@@ -76,8 +93,8 @@ public class Case {
     }
 
     /**
-     * Récupère le bâtiment associé à la case.
-     * Si la case est libre ou sauvage, ce sera null.
+     * Récupère le bâtiment associé à la case. Si la case est libre ou sauvage,
+     * ce sera null.
      *
      * @return Le bâtiment occupé par la case, ou null si la case est libre.
      */
@@ -86,8 +103,8 @@ public class Case {
     }
 
     /**
-     * Définit un bâtiment sur la case.
-     * Ce setter est utile lorsque la case devient occupée par un bâtiment.
+     * Définit un bâtiment sur la case. Ce setter est utile lorsque la case
+     * devient occupée par un bâtiment.
      *
      * @param building Le bâtiment à affecter à la case.
      */
