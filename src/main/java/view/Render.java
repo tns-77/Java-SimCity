@@ -1,86 +1,110 @@
+/**
+ * Classe responsable du rendu graphique de la simulation Metropolis.
+ */
 package main.java.view;
 
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import main.java.model.BuildingType;
+import main.java.model.CaseType;
 import main.java.model.GrilleManager;
 
+/**
+ * Gère l'affichage des éléments de la simulation sur la carte.
+ */
 public class Render {
-    
+
     private Metropolis metropolis;
-    
+
+
+    /**
+     * Constructeur de la classe Render.
+     *
+     * @param metropolis Instance de Metropolis utilisée pour récupérer les
+     * données à afficher.
+     */
     public Render(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
 
+    /**
+     * Effectue le rendu graphique de la simulation.
+     *
+     * @param g Objet Graphics utilisé pour dessiner les éléments de la carte.
+     */
     public void render(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
-        
-        
+
+        // Remplissage du fond
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
 
-       
+        // Translation pour suivre la caméra
         g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
 
-        //  dessin d'une petite grille, à modifier dès que la carte sera prete.
-
+        // Dessin de la grille
         g2.setColor(Color.GRAY);
         int tileSize = GrilleManager.TILE_SIZE;
-        for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i ++) {
-            for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j ++) {
-                if (!metropolis.getGrilleManager().isCableView()) {
-                    switch (metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType()) {
-                        case EMPTY:
-                            g2.setColor(Color.gray);
+
+        // Parcours de la grille pour dessiner chaque case selon son type
+        for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
+            for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
+
+                CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
+                BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
+
+                // Définition de la couleur en fonction du type de case
+                if (caseType == CaseType.WILD) {
+                    g2.setColor(Color.GRAY); // Terrain sauvage
+                } else if (caseType == CaseType.CLEARED) {
+                    g2.setColor(Color.LIGHT_GRAY); // Terrain nettoyé
+                } else if (caseType == CaseType.OCCUPIED && buildingType != null) {
+                    // Définition de la couleur en fonction du type de bâtiment
+                    switch (buildingType) {
+                        case FACTORY_MANUFACTURING:
+                            g2.setColor(Color.YELLOW);
                             break;
-                        case ROAD:
-                            g2.setColor(Color.LIGHT_GRAY);
-                            break;
-                        case COMMERCIAL:
-                            g2.setColor(Color.pink);
-                            break;
-                        case FIRE_STATION:
-                        g2.setColor(Color.red);
-                            break;
-                        case FOREST:
-                            g2.setColor(Color.GREEN);
-                            break;
-                        case HOSPITAL:
-                        g2.setColor(Color.white);
-                            break;
-                        case INDUSTRIAL:
-                        g2.setColor(Color.darkGray);
-                            break;
-                        case POLICE_STATION:
-                        g2.setColor(Color.cyan);
-                            break;
-                        case POWER_PLANT:
-                            g2.setColor(Color.yellow);
-                            break;
-                        case RESIDENTIAL:
-                            g2.setColor(Color.orange);
-                            break;
-                        case SCHOOL:
+                        case FACTORY_PROCESSING:
                             g2.setColor(Color.ORANGE);
                             break;
-                        case WATER_TOWER:
-                            g2.setColor(Color.blue);
+                        case FACTORY_CHEMICAL:
+                            g2.setColor(Color.RED);
                             break;
+                        case FACTORY_ELECTRONICS:
+                            g2.setColor(Color.BLUE);
+                            break;
+                        case SOCIALHOUSING:
+                            g2.setColor(Color.GREEN);
+                            break;
+                        case HOUSE:
+                            g2.setColor(Color.CYAN);
+                            break;
+                        case MAYOR:
+                            g2.setColor(Color.PINK);
+                            break;
+                        case POLICE:
+                            g2.setColor(Color.CYAN);
+                            break;
+                        case PRISON:
+                            g2.setColor(Color.DARK_GRAY);
+                            break;
+                        case POST:
+                            g2.setColor(Color.LIGHT_GRAY);
+                            break;
+                        case LIBRARY:
+                            g2.setColor(Color.MAGENTA);
+                            break;
+                        default:
+                            g2.setColor(Color.GRAY); // Couleur par défaut
                     }
+                } else {
+                    g2.setColor(Color.GRAY); // Par défaut pour les autres cas
                 }
-                else {
-                    if (metropolis.getGrilleManager().getGrille().getCase(i, j).isElectricityCable()) {
-                        g2.setColor(Color.green);
-                    }
-                    else {
-                        g2.setColor(Color.GRAY);
-                    }
-                }
+
+                // Dessin du rectangle représentant la case
                 g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
             }
         }
-        
-      
     }
 }

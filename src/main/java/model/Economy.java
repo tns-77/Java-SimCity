@@ -1,46 +1,75 @@
+/**
+ * Classe gérant l'économie de la ville, incluant le budget,
+ * les gains, les dépenses et les remboursements en cas de suppression de bâtiments.
+ */
 package main.java.model;
 
-public class Economy 
-{
-    private int budget ;
+public class Economy {
 
-    public Economy(int initialBudget)
-    {
-        this.budget = initialBudget ;
+    /**
+     * Budget actuel de la ville.
+     */
+    private int budget;
+
+    /**
+     * Constructeur initialisant le budget de la ville.
+     *
+     * @param initialBudget Le budget initial.
+     */
+    public Economy(int initialBudget) {
+        this.budget = initialBudget;
     }
 
-    public int getBudget()
-    {
-        return this.budget ;
+    /**
+     * Retourne le budget actuel.
+     *
+     * @return Le budget disponible.
+     */
+    public int getBudget() {
+        return this.budget;
     }
-    public boolean canAfford (int cost)
-    {
-        return budget >= cost ;
+
+    /**
+     * Vérifie si une dépense peut être effectuée.
+     *
+     * @param cost Coût de l'action.
+     * @return true si le budget est suffisant, false sinon.
+     */
+    public boolean canAfford(int cost) {
+        return budget >= cost;
     }
-    public void earn (int amount)
-    {
-        if(amount > 0)
-        {
-            budget += amount ;
+
+    /**
+     * Ajoute une somme au budget (gain d'argent).
+     *
+     * @param amount Le montant à ajouter.
+     */
+    public void earn(int amount) {
+        if (amount > 0) {
+            budget += amount;
         }
     }
-    public void spend (int amount)
-    {
-        if(canAfford(amount))
-        {
-            budget -= amount ;
+
+    /**
+     * Dépense une somme du budget si les fonds sont suffisants.
+     *
+     * @param amount Le montant à dépenser.
+     */
+    public void spend(int amount) {
+        if (canAfford(amount)) {
+            budget -= amount;
         }
     }
 
-    public int calculateRefund(CaseType tile) {
+    /**
+     * Calcule le remboursement lorsqu'un bâtiment est supprimé.
+     *
+     * @param tile La case concernée
+     * @return Le montant remboursé (50% du coût de construction).
+     */
+    public int calculateRefund(Case cell) {
         final double PERCENTAGE = 0.5;
-        Integer cost = GameConfig.tileCost.get(tile); //coût de construction
-        if (cost == null) {
-            return 0; 
-        }
-        return (int) (cost * PERCENTAGE); // Remboursement de la moitié
+        BuildingType tmp = cell.getBuildingType();   // Coût de construction
+        return (int) (GameConfig.tileCost.get(tmp) * PERCENTAGE); // Remboursement de la moitié
     }
-    
-
 }
-
