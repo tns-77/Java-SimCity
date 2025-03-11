@@ -3,15 +3,21 @@ package main.java.model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import main.java.model.Building.*;
 
 public class EventManager {
     private List<Event> activeEvents = new ArrayList<>();
+    private Grille grille;
     private Map map;
     private SatisfactionManager satisfactionManager;
+    private BuildingManager buildingManager;
+    private ResourceManager resourceManager;
 
-    public EventManager(Map map, SatisfactionManager satisfactionManager) {
+    public EventManager(Grille grille, Map map, SatisfactionManager satisfactionManager, BuildingManager buildingManager) {
+        this.grille = grille;
         this.map = map;
         this.satisfactionManager = satisfactionManager;
+        this.buildingManager = buildingManager;
     }
 
     // Déclencher un événement aléatoire
@@ -19,10 +25,10 @@ public class EventManager {
         Event event;
         int roll = new Random().nextInt(3);
         switch (roll) {
-            case 0 -> event = new Tornado(map, satisfactionManager);
-            case 1 -> event = new EconomyCrisis();
-            case 2 -> event = new Storm(map, satisfactionManager);
-            case 3 -> event = new EnergeticCrisis();
+            case 0 -> event = new Tornado(grille, map, satisfactionManager, buildingManager);
+            case 1 -> event = new EconomyCrisis(grille, map, resourceManager);
+            case 2 -> event = new Storm(grille, map, satisfactionManager, buildingManager);
+            case 3 -> event = new EnergeticCrisis(grille, map, resourceManager);
             default -> throw new IllegalStateException("Valeur non gérée");
         }
         event.trigger();

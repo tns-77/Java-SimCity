@@ -1,11 +1,24 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.List;
+
 import main.java.model.Building.*;
 
 public class Map {
+    private List<Citizen> population;
+    private List<Building> buildings;
     
-    public ArrayList<Building> getBuildings () {
-        return null;
+    public List<Citizen> getPopulation() {
+        return population;
+    }
+    public void setPopulation(List<Citizen> population) {
+        this.population = population;
+    }
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
     }
 }
