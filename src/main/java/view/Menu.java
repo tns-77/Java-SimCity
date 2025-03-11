@@ -1,0 +1,45 @@
+package main.java.view;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Rectangle;
+
+public class Menu {
+
+    private Metropolis metropolis;
+    
+    private Rectangle bPlay;
+    private Rectangle bQuit;
+
+    public Menu(Metropolis metropolis) {
+        bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 3 - 50 / 2, 150, 50);
+        bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 3 - 50 / 2, 150, 50);
+    }
+
+    public void mouseClicked(int x, int y) {
+        if (bPlay.contains(x, y)) {
+            GameStates.gameState = GameStates.GAME;
+        }
+        else if (bQuit.contains(x, y)) {
+            System.exit(0);
+        }
+    }
+
+    public void render(Graphics g) {
+        drawButton(g, bPlay, "Play");
+        drawButton(g, bQuit, "Quit");
+    }
+
+    private void drawButton(Graphics g, Rectangle button, String text) {
+
+        g.setColor(Color.gray);
+        g.fillRect(button.x, button.y, button.width, button.height);
+
+        g.setColor(Color.black);
+        g.drawRect(button.x, button.y, button.width, button.height);
+        g.drawRect(button.x + 1, button.y + 1, button.width - 2, button.height - 2);
+
+		g.drawString(text, button.x - g.getFontMetrics().stringWidth(text) / 2 + button.width / 2, button.y + g.getFontMetrics().getHeight() / 3 + button.height / 2);
+    }
+}

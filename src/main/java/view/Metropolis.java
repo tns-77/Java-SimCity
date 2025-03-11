@@ -22,6 +22,7 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+    private Menu menu;
 
 
     public Metropolis() {
@@ -41,14 +42,15 @@ public class Metropolis extends JFrame {
 
         
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(1200, 1200); // Taille alignée avec Screen
-        setLocation(screenSize.width/2 - 600, screenSize.height/2 - 600);
+        setSize(1000, 1000); // Taille alignée avec Screen
+        setLocation(screenSize.width/2 - 500, screenSize.height/2 - 500);
 
         
         screen = new Screen(this);
         screen.setBounds(0, 0, 1200, 1200);
         layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
 
+        menu = new Menu(this);
         
         render = new Render(this);
         setVisible(true);
@@ -127,6 +129,10 @@ private JTextArea createNonFocusableTextArea(String text) {
 
     public Screen getScreen(){
         return screen;
+    }
+
+    public Menu getMenu() {
+        return menu;
     }
 
     public static void main(String[] args) {

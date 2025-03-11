@@ -3,6 +3,8 @@ package main.java.controller;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+
+import main.java.view.GameStates;
 import main.java.view.Metropolis;
 
 public class MyMouseListener implements MouseListener, MouseMotionListener {
@@ -17,10 +19,12 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        // On commence le drag, on mémorise la position initiale
-        lastX = e.getX();
-        lastY = e.getY();
-        press = true;
+        if (GameStates.gameState == GameStates.GAME) {
+            // On commence le drag, on mémorise la position initiale
+            lastX = e.getX();
+            lastY = e.getY();
+            press = true;
+        }
     }
 
     @Override
@@ -30,25 +34,34 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (press) {
-            int currentX = e.getX();
-            int currentY = e.getY();
-            int dx = currentX - lastX;
-            int dy = currentY - lastY;
-            // on déplace la camera dans le sens opposé
-            metropolis.getCamera().move(-dx, -dy);
-            lastX = currentX;
-            lastY = currentY;
+        if (GameStates.gameState == GameStates.GAME) {
+            if (press) {
+                int currentX = e.getX();
+                int currentY = e.getY();
+                int dx = currentX - lastX;
+                int dy = currentY - lastY;
+                // on déplace la camera dans le sens opposé
+                metropolis.getCamera().move(-dx, -dy);
+                lastX = currentX;
+                lastY = currentY;
+            }
         }
     }
 
     @Override public void mouseClicked(MouseEvent e) {
-        if (e.getButton() == MouseEvent.BUTTON1) {
-            metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-        }
+        if (GameStates.gameState == GameStates.GAME) {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+            }
 
-        if (e.getButton() == MouseEvent.BUTTON3) {
-            metropolis.getGrilleManager().getCaseType(e.getX(), e.getY());
+            if (e.getButton() == MouseEvent.BUTTON3) {
+                metropolis.getGrilleManager().getCaseType(e.getX(), e.getY());
+            }
+        }
+        else {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
         }
     }
     @Override public void mouseMoved(MouseEvent e) {
