@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Toolkit;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
@@ -35,7 +36,8 @@ public class Screen extends JPanel {
     
 
     private void setPanelSize() {
-        size = new Dimension(1200, 1200);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        size = new Dimension(screenSize.width, screenSize.height);
         setMinimumSize(size);
         setPreferredSize(size);
         setMaximumSize(size);
