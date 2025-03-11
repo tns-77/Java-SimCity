@@ -27,10 +27,10 @@ public class Metropolis extends JFrame {
     public Metropolis() {
         camera = new Camera(0, 0);
         layeredPane = new JLayeredPane();
-        initWindow();
         initGame();
-        statView = new StatGeneralView(this.grilleManager);
+        initWindow();
         initStatView();
+        
         
     }
 
@@ -63,6 +63,7 @@ public class Metropolis extends JFrame {
     private void initStatView() {
         statView = new StatGeneralView(grilleManager);
         statView.setBounds(100, 100, 400, 500); // Positionnement personnalisable
+        statView.setVisible(false);
         layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
     }
 

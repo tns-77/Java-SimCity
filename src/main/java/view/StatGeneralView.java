@@ -18,7 +18,7 @@ public class StatGeneralView extends JPanel {
         this.grilleManager = grilleManager;
         configurePanel();
         initUIComponents();
-        this.refreshTimer = new javax.swing.Timer(300, e -> refreshStats()); // Initialisation directe
+        this.refreshTimer = new javax.swing.Timer(300, e -> refreshStats()); 
         refreshTimer.start();
     }
 
@@ -28,7 +28,11 @@ public class StatGeneralView extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         setPreferredSize(new Dimension(400, 500));
     }
+    
 
+    /**
+     * Initialise et organise les composants de l'interface
+     */
     private void initUIComponents() {
         // Section Économie
         add(createSectionPanel("ÉCONOMIE",
@@ -74,7 +78,7 @@ public class StatGeneralView extends JPanel {
         }
         return panel;
     }
-
+    
     private TitledBorder createTitledBorder(String title) {
         return BorderFactory.createTitledBorder(
             BorderFactory.createLineBorder(new Color(150, 150, 150, 100)),
@@ -85,7 +89,13 @@ public class StatGeneralView extends JPanel {
             new Color(200, 200, 200)
         );
     }
-
+     /**
+     * Construit une ligne de statistique label+valeur
+     * 
+     * @param label Libellé descriptif
+     * @param value Valeur à afficher
+     * @return Un panel contenant les deux éléments formatés
+     */
     private JPanel createStatLine(String label, Object value) {
         JPanel line = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
         line.setOpaque(false);
@@ -114,7 +124,9 @@ public class StatGeneralView extends JPanel {
         if(visible) refreshTimer.start();
         else refreshTimer.stop();
     }
-
+     /**
+     * Déclenche une actualisation complète de toutes les statistiques affichées
+     */
     public void refreshStats() {
         refreshSection(0, 0, grilleManager.getEconomy().getBudget() + " $");
         refreshSection(0, 1, grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois");
@@ -130,7 +142,13 @@ public class StatGeneralView extends JPanel {
         refreshSection(3, 1, grilleManager.getUtilityManager().hasWater() ? "✔" : "✘");
         refreshSection(3, 2, getPublicBuildingsInfo());
     }
-
+    /**
+     * Met à jour une ligne spécifique dans une section donnée
+     * 
+     * @param sectionIndex Index de la section (0-Économie, 1-Population...)
+     * @param lineIndex Index de la ligne dans la section
+     * @param value Nouvelle valeur à afficher
+     */
     private void refreshSection(int sectionIndex, int lineIndex, Object value) {
         Component section = getComponent(sectionIndex * 2); // Compte les espaces
         if(section instanceof JPanel) {
