@@ -10,14 +10,18 @@ public class Screen extends JPanel {
 	
     private Metropolis metropolis;
     private Dimension size;
-
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
 
+
     public Screen(Metropolis metropolis) {
+    
         this.metropolis = metropolis;
         setPanelSize();
+        setFocusable(true);
+        requestFocus();
     }
+
 
     public void initInputs() {
         myMouseListener = new MyMouseListener(metropolis);
@@ -28,9 +32,10 @@ public class Screen extends JPanel {
         addKeyListener(keyboardListener);
         requestFocus();
     }
+    
 
     private void setPanelSize() {
-        size = new Dimension(700, 700);
+        size = new Dimension(1200, 1200);
         setMinimumSize(size);
         setPreferredSize(size);
         setMaximumSize(size);
