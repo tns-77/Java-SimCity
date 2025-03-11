@@ -6,6 +6,7 @@ import java.awt.Toolkit;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
+import main.java.model.Building.Building;
 
 public class Screen extends JPanel {
 	
@@ -13,13 +14,19 @@ public class Screen extends JPanel {
     private Dimension size;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
+    private final BuildingInfoPanel buildingInfoPanel;
+
 
 
     public Screen(Metropolis metropolis) {
     
         this.metropolis = metropolis;
-        setPanelSize();
+        this.buildingInfoPanel = new BuildingInfoPanel();
+        buildingInfoPanel.setVisible(false);
+        setLayout(null); 
+        add(buildingInfoPanel);
         setFocusable(true);
+        setPanelSize();
         requestFocus();
     }
 
@@ -43,10 +50,32 @@ public class Screen extends JPanel {
         setMaximumSize(size);
     }
 
+    public void showBuildingInfo(Building building, int mouseX, int mouseY) {
+        // Conversion coordonnées monde -> écran
+        int screenX = mouseX - metropolis.getCamera().getX();
+        int screenY = mouseY - metropolis.getCamera().getY();
+        
+        buildingInfoPanel.setBounds(
+            screenX + 15, // Décalage pour ne pas couvrir la souris
+            screenY + 15,
+            buildingInfoPanel.getPreferredSize().width,
+            buildingInfoPanel.getPreferredSize().height
+        );
+        buildingInfoPanel.updateInfo(building);
+        buildingInfoPanel.setVisible(true);
+    }
+
+    public void hideBuildingInfo() {
+        buildingInfoPanel.setVisible(false);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         metropolis.getRender().render(g); 
+        if(buildingInfoPanel.isVisible()) {
+            buildingInfoPanel.paint(g); 
+        }
     }
 
     public int getWidth() {

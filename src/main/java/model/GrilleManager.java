@@ -1,5 +1,7 @@
 package main.java.model;
 
+import java.util.List;
+import main.java.model.Building.Building;
 import main.java.view.Metropolis;
 
 /**
@@ -35,6 +37,10 @@ public class GrilleManager {
 
     private Grille grille;
     private boolean cableView;
+     private List<Citizen> population;
+    private List<Building> buildings;
+    
+
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -207,4 +213,18 @@ public class GrilleManager {
     public DemolishManager getDemolishManager() {
         return demolishManager;
     }
+
+    public List<Citizen> getPopulation() {
+        return population;
+    }
+    public void setPopulation(List<Citizen> population) {
+        this.population = population;
+    }
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+    }
+
 }
