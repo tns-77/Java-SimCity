@@ -3,6 +3,7 @@ package main.java.model;
 /**
  * Enumération représentant tous les batiments dans le jeu.
  */
+
 public enum BuildingType {
 
     /**

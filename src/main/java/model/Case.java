@@ -122,4 +122,8 @@ public class Case {
     public void setBuilding(Building building) {
         this.building = building;
     }
+    public boolean isOccupied ()
+    {
+        return this.caseType == CaseType.OCCUPIED ;
+    }
 }

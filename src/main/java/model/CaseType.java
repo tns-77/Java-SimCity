@@ -57,4 +57,5 @@ public enum CaseType {
     public Image getImage() {
         return this.image;
     }
+    
 }

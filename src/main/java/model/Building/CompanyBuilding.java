@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
  * <p>
@@ -27,7 +29,7 @@ public class CompanyBuilding extends Building {
      * @param ypos Position en Y du bâtiment
      */
     public CompanyBuilding(int xpos, int ypos) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.FACTORY_PROCESSING);
         this.revenue = 0.0;
         this.operationalCost = 0.0;
     }
