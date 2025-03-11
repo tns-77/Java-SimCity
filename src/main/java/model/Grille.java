@@ -51,37 +51,41 @@ public class Grille {
         return count;
     }
 
-    public boolean placerBatiment (Building b , int x , int y )
-    {
-        if (x < 0 || x >= width || y < 0 || y >= height ){
-            return false ; 
-        }else {
-            Case selectedCase = grid[x][y] ;
-            if(selectedCase.isOccupied())
-            {
-                return false ;
-            }
-            selectedCase.setBuilding(b);
-            selectedCase.setCaseType(CaseType.OCCUPIED);
-            selectedCase.setBuildingType(b.getBuildingType());
-            return true ;
+
+    public boolean isPlacementValid(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return false; 
+        }
+
+        Case selectedCase = grid[x][y] ;
+        return !(selectedCase.isOccupied()) ;
+    }
+
+ 
+    public void placerBatiment(Building b, int x, int y) {
+        if (isPlacementValid(x, y)) {
+        Case selectedCase = grid[x][y] ;
+        selectedCase.setBuilding(b);
+        selectedCase.setCaseType(CaseType.OCCUPIED);
+        selectedCase.setBuildingType(b.getBuildingType());
         }
     }
 
-    public boolean supprimerBatiment (int x , int y)
-    {
-        if (x < 0 || x >= width || y < 0 || y >= height ){
-            return false ; 
-        }else {
-            Case selectedCase = grid[x][y] ;
-            if(!selectedCase.isOccupied())
-            {
-                return false ;
-            }
-            selectedCase.setBuilding(null);
-            selectedCase.setCaseType(CaseType.CLEARED);
-            selectedCase.setBuildingType(null);
-            return true ;
+    public boolean isSuppressionValid(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return false; 
+        }
+        Case selectedCase = grid[x][y] ;
+        return selectedCase.isOccupied(); 
+    }
+
+
+    public void supprimerBatiment(int x, int y) {
+        if (isSuppressionValid(x, y)) {
+        Case selectedCase = grid[x][y] ;
+        selectedCase.setBuilding(null);
+        selectedCase.setCaseType(CaseType.CLEARED);
+        selectedCase.setBuildingType(null);
         }
     }
 
@@ -97,6 +101,10 @@ public class Grille {
 
 
     public Case getCase(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height)
+        {   
+            return null ;
+        }
         return grid[x][y];
     }
 
