@@ -2,19 +2,19 @@ package main.java.view;
 
 
 import javax.swing.*;
+
+
 import java.awt.*;
-
-import java.awt.Image;
-
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+
 import main.java.model.BuildingType;
 
 
 public class BuildingSelectorDialog extends JDialog {
     private Metropolis metropolis;
+    private JLabel movingBuildingLabel ;
 
     public BuildingSelectorDialog(Metropolis metropolis) {
         super(metropolis, "Choisissez un bâtiment", true);
@@ -32,7 +32,8 @@ public class BuildingSelectorDialog extends JDialog {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     metropolis.getGrilleManager().setCurrentBuildingType(type);
-                    dispose();
+                    metropolis.showBuildingPlacement(type);
+                    //dispose();
                 }
             });
             button.setFocusable(false);
@@ -44,7 +45,6 @@ public class BuildingSelectorDialog extends JDialog {
 
         add(scrollPane, BorderLayout.CENTER);
 
-        // Ajustement dynamique de la taille
         int rows = (int) Math.ceil(BuildingType.values().length / 3.0);
         int height = Math.min(600, 120 + (rows * 100));
         setSize(400, height);
@@ -52,4 +52,6 @@ public class BuildingSelectorDialog extends JDialog {
         setLocationRelativeTo(metropolis);
         setVisible(true);
     }
+
+
 }

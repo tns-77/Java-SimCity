@@ -4,12 +4,20 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+
+
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
 import main.java.GameEngine;
+import main.java.model.BuildingType;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
@@ -23,6 +31,7 @@ public class Metropolis extends JFrame {
     private Camera camera;
     private StatGeneralView statView;
     private JButton placeBuildingButton ;
+    private JLabel movingBuildingLabel;
 
 
     public Metropolis() {
@@ -59,7 +68,7 @@ public class Metropolis extends JFrame {
         placeBuildingButton.setBounds(50, 50, 200, 50); // Position fixe
         placeBuildingButton.setFocusable(false);
 
-        placeBuildingButton.addActionListener(e -> openBuildingSelector());
+        placeBuildingButton.addActionListener(e -> showBuildingPlacement(BuildingType.FACTORY_CHEMICAL));   //openBuildingSelector()
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
 
@@ -106,6 +115,74 @@ public class Metropolis extends JFrame {
         layeredPane.revalidate();
         layeredPane.repaint();
     }
+
+
+
+
+
+
+
+    public void showBuildingPlacement(BuildingType buildingType) {
+        if (buildingType.getImage() == null) {
+            System.err.println("L'image du bâtiment est null !");
+            return;
+        }
+    
+        if (movingBuildingLabel != null) {
+            layeredPane.remove(movingBuildingLabel);
+        }
+    
+        movingBuildingLabel = new JLabel(new ImageIcon(buildingType.getImage()));
+        movingBuildingLabel.setSize(80, 80);
+        movingBuildingLabel.setLocation(300, 300);
+    
+        layeredPane.add(movingBuildingLabel, JLayeredPane.DRAG_LAYER);
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    
+        System.out.println("Bâtiment ajouté à l'écran !");
+    
+
+        movingBuildingLabel.setFocusable(true);
+        movingBuildingLabel.requestFocusInWindow();
+    
+        movingBuildingLabel.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                int x = movingBuildingLabel.getX();
+                int y = movingBuildingLabel.getY();
+                int step = 10; //Nombre de pixel a deplacer
+    
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_UP:
+                        y -= step;
+                        break;
+                    case KeyEvent.VK_DOWN:
+                        y += step;
+                        break;
+                    case KeyEvent.VK_LEFT:
+                        x -= step;
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        x += step;
+                        break;
+                }
+    
+                movingBuildingLabel.setLocation(x, y);
+                layeredPane.repaint();
+            }
+        });
+    }
+    
+    
+    
+
+        // placer définitivement 
+        private void placeBuilding() {
+
+        }
+
+
 
     private void initGame() {
         grilleManager = new GrilleManager(this);
