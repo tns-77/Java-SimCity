@@ -22,6 +22,7 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+    private JButton placeBuildingButton ;
 
 
     public Metropolis() {
@@ -52,6 +53,17 @@ public class Metropolis extends JFrame {
 
         
         render = new Render(this);
+
+        placeBuildingButton = new JButton("Placer un bâtiment");
+        placeBuildingButton.setFocusable(false);
+        placeBuildingButton.setBounds(50, 50, 200, 50); // Position fixe
+        placeBuildingButton.setFocusable(false);
+
+        placeBuildingButton.addActionListener(e -> openBuildingSelector());
+        
+        layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
+
+
         setVisible(true);
     }
 
@@ -68,16 +80,16 @@ public class Metropolis extends JFrame {
         layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
     }
 
-    //sera utilisé à l'avenir
-private JTextArea createNonFocusableTextArea(String text) {
-    JTextArea textArea = new JTextArea(text);
-    textArea.setEditable(false); // Empêche l'édition
-    textArea.setFocusable(false); // Empêche le focus
-    textArea.setOpaque(false);
-    textArea.setForeground(Color.WHITE);
-    textArea.setFont(new Font("Arial", Font.BOLD, 16));
-    return textArea;
-}
+        //sera utilisé à l'avenir
+    private JTextArea createNonFocusableTextArea(String text) {
+        JTextArea textArea = new JTextArea(text);
+        textArea.setEditable(false); // Empêche l'édition
+        textArea.setFocusable(false); // Empêche le focus
+        textArea.setOpaque(false);
+        textArea.setForeground(Color.WHITE);
+        textArea.setFont(new Font("Arial", Font.BOLD, 16));
+        return textArea;
+    }
     //sera utilisé à l'avenir
     private JButton createNonFocusableButton(String text) {
         JButton button = new JButton(text);
@@ -100,7 +112,10 @@ private JTextArea createNonFocusableTextArea(String text) {
         gameEngine = new GameEngine(this);
     }
 
-
+    private void openBuildingSelector() {
+        BuildingSelectorDialog dialog = new BuildingSelectorDialog(this);
+        dialog.setVisible(true);
+    }
 
     public void startGame() {
         gameEngine.start();

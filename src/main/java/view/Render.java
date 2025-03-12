@@ -6,6 +6,8 @@ package main.java.view;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Image;
+
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
@@ -53,57 +55,12 @@ public class Render {
 
                 CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
                 BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
-
-                // Définition de la couleur en fonction du type de case
-                if (caseType == CaseType.WILD) {
-                    g2.setColor(Color.GRAY); // Terrain sauvage
-                } else if (caseType == CaseType.CLEARED) {
-                    g2.setColor(Color.LIGHT_GRAY); // Terrain nettoyé
-                } else if (caseType == CaseType.OCCUPIED && buildingType != null) {
-                    // Définition de la couleur en fonction du type de bâtiment
-                    switch (buildingType) {
-                        case FACTORY_MANUFACTURING:
-                            g2.setColor(Color.YELLOW);
-                            break;
-                        case FACTORY_PROCESSING:
-                            g2.setColor(Color.ORANGE);
-                            break;
-                        case FACTORY_CHEMICAL:
-                            g2.setColor(Color.RED);
-                            break;
-                        case FACTORY_ELECTRONICS:
-                            g2.setColor(Color.BLUE);
-                            break;
-                        case SOCIALHOUSING:
-                            g2.setColor(Color.GREEN);
-                            break;
-                        case HOUSE:
-                            g2.setColor(Color.CYAN);
-                            break;
-                        case MAYOR:
-                            g2.setColor(Color.PINK);
-                            break;
-                        case POLICE:
-                            g2.setColor(Color.CYAN);
-                            break;
-                        case PRISON:
-                            g2.setColor(Color.DARK_GRAY);
-                            break;
-                        case POST:
-                            g2.setColor(Color.LIGHT_GRAY);
-                            break;
-                        case LIBRARY:
-                            g2.setColor(Color.MAGENTA);
-                            break;
-                        default:
-                            g2.setColor(Color.GRAY); // Couleur par défaut
-                    }
-                } else {
-                    g2.setColor(Color.GRAY); // Par défaut pour les autres cas
+                Image caseImage = caseType.getImage();
+                if (caseImage != null)
+                {
+                    g2.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
                 }
 
-                // Dessin du rectangle représentant la case
-                g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
             }
         }
     }

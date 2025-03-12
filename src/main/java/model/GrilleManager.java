@@ -23,6 +23,7 @@ public class GrilleManager {
     public static final int TILE_SIZE = 30;
 
     private CaseType currentType = CaseType.CLEARED;
+    private BuildingType currentBuildingType = BuildingType.HOUSE ;
     private Metropolis metropolis;
 
     private Economy economy;
@@ -131,6 +132,16 @@ public class GrilleManager {
                 return;
             }
         }
+    }
+
+    public BuildingType getCurrentBuildingType()
+    {
+        return this.currentBuildingType ;
+    }
+
+    public void setCurrentBuildingType(BuildingType buildingType)
+    {
+        this.currentBuildingType = buildingType ;
     }
 
     /**
