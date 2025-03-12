@@ -38,23 +38,27 @@ public class Metropolis extends JFrame {
     private void initWindow() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setContentPane(layeredPane); // Définit le JLayeredPane comme contenu principal
-
-        
+        setContentPane(layeredPane); // Définit JLayeredPane comme contenu principal
+    
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         setUndecorated(true); // Supprime la barre de titre et les bordures
-        setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight()); // Définit la taille à celle de l'écran
-
-
-        
+        setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight()); // Taille de l'écran
+    
+        // Assurer que Screen a bien la bonne taille et qu’il ne dépasse pas
         screen = new Screen(this);
-        screen.setBounds(0, 0, 1200, 1200);
+        screen.setOpaque(true); // Important pour éviter les artefacts visuels
+        screen.setBounds(0, 0, getWidth(), getHeight()); // Adapter à la fenêtre
         layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
-
-        
+    
         render = new Render(this);
+    
+        // Repeint la fenêtre pour éviter un affichage incorrect
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    
         setVisible(true);
     }
+    
 
     /**
      * Crée le panneau de statistiques semi-transparent :
