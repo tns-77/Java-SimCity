@@ -1,9 +1,9 @@
 package main.java.view;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Toolkit;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -40,9 +40,10 @@ public class Metropolis extends JFrame {
         setContentPane(layeredPane); // Définit le JLayeredPane comme contenu principal
 
         
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(1200, 1200); // Taille alignée avec Screen
-        setLocation(screenSize.width/2 - 600, screenSize.height/2 - 600);
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        setUndecorated(true); // Supprime la barre de titre et les bordures
+        setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight()); // Définit la taille à celle de l'écran
+
 
         
         screen = new Screen(this);
