@@ -10,16 +10,21 @@ public class Menu {
     private Metropolis metropolis;
     
     private Rectangle bPlay;
+    private Rectangle bOption;
     private Rectangle bQuit;
-
+    
     public Menu(Metropolis metropolis) {
-        bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 3 - 50 / 2, 150, 50);
-        bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 3 - 50 / 2, 150, 50);
+        bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 4 - 50 / 2, 150, 50);
+        bOption = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
+        bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 3 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
     }
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
             GameStates.gameState = GameStates.GAME;
+        }
+        else if (bOption.contains(x, y)) {
+            GameStates.gameState = GameStates.OPTION;
         }
         else if (bQuit.contains(x, y)) {
             System.exit(0);
@@ -28,6 +33,7 @@ public class Menu {
 
     public void render(Graphics g) {
         drawButton(g, bPlay, "Play");
+        drawButton(g, bOption, "Option");
         drawButton(g, bQuit, "Quit");
     }
 

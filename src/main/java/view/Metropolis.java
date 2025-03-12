@@ -42,8 +42,8 @@ public class Metropolis extends JFrame {
 
         
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(1000, 1000); // Taille alignée avec Screen
-        setLocation(screenSize.width/2 - 500, screenSize.height/2 - 500);
+        setSize(1200, 1200); // Taille alignée avec Screen
+        setLocation(screenSize.width/2 - 600, screenSize.height/2 - 600);
 
         
         screen = new Screen(this);

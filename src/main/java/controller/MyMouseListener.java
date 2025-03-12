@@ -29,7 +29,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        press = false;
+        if (GameStates.gameState == GameStates.GAME) {
+            press = false;
+        }
     }
 
     @Override

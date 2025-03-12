@@ -108,8 +108,11 @@ public class Render {
                 }
             }
         }
-        else {
+        else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
+        }
+        else if (GameStates.gameState == GameStates.OPTION) {
+            
         }
     }
 }

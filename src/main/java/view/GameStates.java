@@ -1,7 +1,7 @@
 package main.java.view;
 
 public enum GameStates {
-    MENU, GAME;
+    MENU, OPTION, GAME;
 
     public static GameStates gameState = MENU;
 }
