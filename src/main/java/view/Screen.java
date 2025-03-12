@@ -56,6 +56,9 @@ public class Screen extends JPanel {
 
         buildingInfoPanel.setBounds(panelX, panelY, buildingInfoPanel.getPreferredSize().width, buildingInfoPanel.getPreferredSize().height);
     }
+    public Building getTrackedBuilding() {
+        return trackedBuilding;
+    }
 
     @Override
     protected void paintComponent(Graphics g) {

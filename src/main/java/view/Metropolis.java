@@ -150,6 +150,8 @@ private JTextArea createNonFocusableTextArea(String text) {
     public Screen getScreen(){
         return screen;
     }
+    
+
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();

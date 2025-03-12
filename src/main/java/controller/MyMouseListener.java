@@ -55,26 +55,30 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
         }
     }
     @Override
-    public void mouseMoved(MouseEvent e) {
-        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-        
-        if (buildings == null || buildings.isEmpty()) {
-            metropolis.getScreen().hideBuildingInfo();
+public void mouseMoved(MouseEvent e) {
+    List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+    
+    if (buildings == null || buildings.isEmpty()) {
+        metropolis.getScreen().hideBuildingInfo();
+        return;
+    }
+
+    int worldX = e.getX() + metropolis.getCamera().getX();
+    int worldY = e.getY() + metropolis.getCamera().getY();
+
+    for (Building b : buildings) {
+        if (isInBuilding(worldX, worldY, b)) {
+            // Vérifie si on suit déjà ce bâtiment pour éviter les recréations inutiles
+            if (metropolis.getScreen().getTrackedBuilding() != b) {
+                metropolis.getScreen().showBuildingInfo(b);
+            }
             return;
         }
-    
-        int worldX = e.getX() + metropolis.getCamera().getX();
-        int worldY = e.getY() + metropolis.getCamera().getY();
-    
-        for (Building b : buildings) {
-            if (isInBuilding(worldX, worldY, b)) {
-                metropolis.getScreen().showBuildingInfo(b);
-                return;
-            }
-        }
-        
-        metropolis.getScreen().hideBuildingInfo();
     }
+
+    metropolis.getScreen().hideBuildingInfo();
+}
+
     
 
 private boolean isInBuilding(int x, int y, Building building) {
