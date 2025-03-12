@@ -10,6 +10,7 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import main.java.GameEngine;
+import main.java.model.Building.CompanyBuilding;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
@@ -30,7 +31,7 @@ public class Metropolis extends JFrame {
         initGame();
         initWindow();
         initStatView();
-        
+        initTestBuilding();
         
     }
 
@@ -67,6 +68,22 @@ public class Metropolis extends JFrame {
         statView.setVisible(false);
         layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
     }
+
+    private void initTestBuilding() {
+    // Création d'un CompanyBuilding de test
+    CompanyBuilding testBuilding = new CompanyBuilding(5, 5); // Position grille (5,5)
+    
+    // Configuration des propriétés
+    testBuilding.setCostBuilding(5000);
+    testBuilding.setHumanCapacity(50);
+    testBuilding.setRevenue(2000);
+    testBuilding.setOperationalCost(800);
+    testBuilding.setAccesElectricity(true);
+    testBuilding.setAccesWater(true);
+
+    // Ajout direct à la liste
+    grilleManager.getBuildings().add(testBuilding);
+}
 
     //sera utilisé à l'avenir
 private JTextArea createNonFocusableTextArea(String text) {

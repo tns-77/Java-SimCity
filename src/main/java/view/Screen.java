@@ -9,17 +9,15 @@ import main.java.controller.MyMouseListener;
 import main.java.model.Building.Building;
 
 public class Screen extends JPanel {
-	
+    
     private Metropolis metropolis;
     private Dimension size;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private final BuildingInfoPanel buildingInfoPanel;
-
-
+    private Building trackedBuilding;
 
     public Screen(Metropolis metropolis) {
-    
         this.metropolis = metropolis;
         this.buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
@@ -29,7 +27,6 @@ public class Screen extends JPanel {
         setPanelSize();
         requestFocus();
     }
-
 
     public void initInputs() {
         myMouseListener = new MyMouseListener(metropolis);
@@ -41,7 +38,6 @@ public class Screen extends JPanel {
         requestFocus();
     }
     
-
     private void setPanelSize() {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         size = new Dimension(screenSize.width, screenSize.height);
@@ -50,39 +46,48 @@ public class Screen extends JPanel {
         setMaximumSize(size);
     }
 
-    public void showBuildingInfo(Building building, int mouseX, int mouseY) {
-        // Conversion coordonnées monde -> écran
-        int screenX = mouseX - metropolis.getCamera().getX();
-        int screenY = mouseY - metropolis.getCamera().getY();
-        
-        buildingInfoPanel.setBounds(
-            screenX + 15, // Décalage pour ne pas couvrir la souris
-            screenY + 15,
-            buildingInfoPanel.getPreferredSize().width,
-            buildingInfoPanel.getPreferredSize().height
-        );
+    public void showBuildingInfo(Building building) {
+        trackedBuilding = building;
         buildingInfoPanel.updateInfo(building);
         buildingInfoPanel.setVisible(true);
+        updateBuildingInfoPosition();
     }
 
     public void hideBuildingInfo() {
+        trackedBuilding = null;
         buildingInfoPanel.setVisible(false);
+    }
+
+    private void updateBuildingInfoPosition() {
+        if (trackedBuilding == null) return;
+        
+        int worldX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE;
+        int worldY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE;
+        
+        // Conversion monde -> écran (ajustement du panneau pour qu'il suive la caméra)
+        int screenX = worldX - metropolis.getCamera().getX();
+        int screenY = worldY - metropolis.getCamera().getY();
+        
+        // Ajustement : Ajouter la translation appliquée dans Render
+        screenX += getX(); // Décalage lié à JPanel
+        screenY += getY();
+        
+        // Vérifier et ajuster la position du panneau pour éviter le dépassement des bords
+        int panelX = Math.max(0, Math.min(screenX + 15, getWidth() - buildingInfoPanel.getPreferredSize().width));
+        int panelY = Math.max(0, Math.min(screenY - buildingInfoPanel.getPreferredSize().height - 10, getHeight() - buildingInfoPanel.getPreferredSize().height));
+        
+        buildingInfoPanel.setBounds(
+            panelX,
+            panelY,
+            buildingInfoPanel.getPreferredSize().width,
+            buildingInfoPanel.getPreferredSize().height
+        );
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         metropolis.getRender().render(g); 
-        if(buildingInfoPanel.isVisible()) {
-            buildingInfoPanel.paint(g); 
-        }
-    }
-
-    public int getWidth() {
-        return size.width;
-    }
-
-    public int getHeight() {
-        return size.height;
+        updateBuildingInfoPosition(); // Met à jour dynamiquement la position en fonction de la caméra
     }
 }

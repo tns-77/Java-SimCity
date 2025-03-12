@@ -55,33 +55,37 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
         }
     }
     @Override
-public void mouseMoved(MouseEvent e) {
-    List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-    
-    // Gestion liste vide/null
-    if (buildings == null || buildings.isEmpty()) {
-        metropolis.getScreen().hideBuildingInfo();
-        return;
-    }
-
-    int worldX = e.getX() + metropolis.getCamera().getX();
-    int worldY = e.getY() + metropolis.getCamera().getY();
-
-    for (Building b : buildings) {
-        if (isInBuilding(worldX, worldY, b)) {
-            metropolis.getScreen().showBuildingInfo(b, e.getX(), e.getY());
-            return; // Sortie dès le 1er bâtiment trouvé
+    public void mouseMoved(MouseEvent e) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+        
+        if (buildings == null || buildings.isEmpty()) {
+            metropolis.getScreen().hideBuildingInfo();
+            return;
         }
+    
+        int worldX = e.getX() + metropolis.getCamera().getX();
+        int worldY = e.getY() + metropolis.getCamera().getY();
+    
+        for (Building b : buildings) {
+            if (isInBuilding(worldX, worldY, b)) {
+                metropolis.getScreen().showBuildingInfo(b);
+                return;
+            }
+        }
+        
+        metropolis.getScreen().hideBuildingInfo();
     }
     
-    metropolis.getScreen().hideBuildingInfo();
-}
 
 private boolean isInBuilding(int x, int y, Building building) {
-    return x >= building.getXpos() * GrilleManager.TILE_SIZE &&
-           x <= (building.getXpos() + building.getWidth()) * GrilleManager.TILE_SIZE&&
-           y >= building.getYpos() *GrilleManager.TILE_SIZE &&
-           y <= (building.getYpos() + building.getHeight()) * GrilleManager.TILE_SIZE;
+    int buildingX = building.getXpos() * GrilleManager.TILE_SIZE;
+    int buildingY = building.getYpos() * GrilleManager.TILE_SIZE;
+    
+    // Vérifie si (x,y) est dans un carré de 100x100 pixels centré sur le bâtiment
+    return x >= buildingX - 50 && 
+           x <= buildingX + 50 && 
+           y >= buildingY - 50 && 
+           y <= buildingY + 50;
 }
 
 

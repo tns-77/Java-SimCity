@@ -1,5 +1,6 @@
 package main.java.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.view.Metropolis;
@@ -58,6 +59,7 @@ public class GrilleManager {
         taxManager = new TaxManager(10);
         utilityManager = new UtilityManager();
         demolishManager = new DemolishManager();
+        buildings=new ArrayList<>();
     }
 
     /**
