@@ -37,7 +37,21 @@ public class Screen extends JPanel {
         trackedBuilding = building;
         buildingInfoPanel.updateInfo(building);
         buildingInfoPanel.setVisible(true);
-        updateBuildingInfoPosition();
+    
+        // Supprimer puis réajouter le panneau pour s'assurer que Swing rafraîchit tout
+        remove(buildingInfoPanel);
+    
+        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE;
+        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE;
+    
+        int panelX = Math.max(0, Math.min(screenX + 15, getWidth() - buildingInfoPanel.getPreferredSize().width));
+        int panelY = Math.max(0, Math.min(screenY - buildingInfoPanel.getPreferredSize().height - 10, getHeight() - buildingInfoPanel.getPreferredSize().height));
+    
+        buildingInfoPanel.setBounds(panelX, panelY, buildingInfoPanel.getPreferredSize().width, buildingInfoPanel.getPreferredSize().height);
+    
+        add(buildingInfoPanel); // 🔥 Réajoute le panneau pour forcer la mise à jour
+        revalidate();
+        repaint();
     }
 
     public void hideBuildingInfo() {
@@ -48,14 +62,15 @@ public class Screen extends JPanel {
     private void updateBuildingInfoPosition() {
         if (trackedBuilding == null) return;
 
-        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - metropolis.getCamera().getX();
-        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - metropolis.getCamera().getY();
+        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE;
+        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE;
 
         int panelX = Math.max(0, Math.min(screenX + 15, getWidth() - buildingInfoPanel.getPreferredSize().width));
         int panelY = Math.max(0, Math.min(screenY - buildingInfoPanel.getPreferredSize().height - 10, getHeight() - buildingInfoPanel.getPreferredSize().height));
 
         buildingInfoPanel.setBounds(panelX, panelY, buildingInfoPanel.getPreferredSize().width, buildingInfoPanel.getPreferredSize().height);
     }
+
     public Building getTrackedBuilding() {
         return trackedBuilding;
     }
