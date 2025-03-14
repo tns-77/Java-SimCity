@@ -13,75 +13,74 @@ public enum BuildingType {
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING("../asset/images/commercial.png"),
+    FACTORY_MANUFACTURING("../asset/V1/EMPTY.png"),
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING("../asset/images/commercial.png"),
+    FACTORY_PROCESSING("../asset/V1/EMPTY.png"),
     /**
      * Usine chimique.
      */
-    FACTORY_CHEMICAL("../asset/images/commercial.png"),
+    FACTORY_CHEMICAL("../asset/V1/FACTORY_CHEMICAL_1.png"),
     /**
      * Usine électronique.
      */
-    FACTORY_ELECTRONICS("../asset/images/commercial.png"),
+    FACTORY_ELECTRONICS("../asset/V1/FACTORY_ELECTRONICS_1.png"),
     /**
      * HLM.
      */
-    SOCIALHOUSING("../asset/images/residential.png"),
+    SOCIALHOUSING("../asset/V1/residential.png"),
     /**
      * Pavillon.
      */
-    HOUSE("../asset/images/residential.png"),
+    HOUSE("../asset/V1/HOUSE_1.png"),
     /**
      * MAirie.
      * 
     */
-    MAYOR(""),
+    MAYOR("../asset/V1/MAYOR_1.png"),
     /**
      * Police.
      */
-    POLICE("../asset/images/police_station.png"),
+    POLICE("../asset/V1/POLICE_1.png"),
     /**
      * La prison.
      */
-    PRISON(""),
+    PRISON("../asset/V1/residential.png"),
     /**
      * La poste.
      */
-    POST(""),
+    POST("../asset/V1/EMPTY.png"),
     /**
      * Bibliothèque.
      */
-    LIBRARY(""),
+    LIBRARY("../asset/V1/LIBRARY_1.png"),
     /**
      * Pompier.
      */
-    FIRE_STATION("../asset/images/fire_station.png"),
+    FIRE_STATION("../asset/V1/FIRE_STATION_1.png"),
     /**
      * hopital.
      */
-    HOSPITAL(""),
+    HOSPITAL("../asset/V1/HOSPITAL_1.png"),
     /**
      * Ecole.
      * 
     */
-    SCHOOL(""),
+    SCHOOL("../asset/V1/SCHOOL_1.png"),
 
     /**
      * Centre commercial
-     * MALL(""),
      */
-    MALL(""),
+    MALL("../asset/V1/MALL_1.png"),
     /**
      * Central éléctrique
      */
-    POWER_PLANT("../asset/images/power_plant.png"),
+    POWER_PLANT("../asset/V1/POWER_PLANT_1.png"),
     /**
      * Chateau d'eau
      */
-    WATER_TOWER("../asset/images/water_tower.png");
+    WATER_TOWER("../asset/V1/WATER_TOWER_1.png");
 
 
     private String imagePath;

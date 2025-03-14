@@ -3,6 +3,7 @@ package main.java.model;
 import javax.swing.ImageIcon;
 import java.awt.Image;
 
+
 /**
  * Enum représentant les différents types de cases dans le jeu.
  */

@@ -6,20 +6,21 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 
 
-import javax.swing.ImageIcon;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 import main.java.GameEngine;
+import main.java.controller.GridController;
 import main.java.model.BuildingType;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.Building.House;
+
+
 
 public class Metropolis extends JFrame {
     private JLayeredPane layeredPane;
@@ -31,7 +32,11 @@ public class Metropolis extends JFrame {
     private Camera camera;
     private StatGeneralView statView;
     private JButton placeBuildingButton ;
-    private JLabel movingBuildingLabel;
+    private int mouseX = -1;
+    private int mouseY = -1;
+    private BuildingType selectedBuilding = null;
+    private GridController gridController ;
+
 
 
     public Metropolis() {
@@ -40,7 +45,7 @@ public class Metropolis extends JFrame {
         initGame();
         initWindow();
         initStatView();
-        
+        this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         
     }
 
@@ -65,16 +70,50 @@ public class Metropolis extends JFrame {
 
         placeBuildingButton = new JButton("Placer un bâtiment");
         placeBuildingButton.setFocusable(false);
-        placeBuildingButton.setBounds(50, 50, 200, 50); // Position fixe
+        placeBuildingButton.setBounds(50, 50, 200, 50); 
         placeBuildingButton.setFocusable(false);
 
-        placeBuildingButton.addActionListener(e -> showBuildingPlacement(BuildingType.FACTORY_CHEMICAL));   //openBuildingSelector()
+        placeBuildingButton.addActionListener(e -> openBuildingSelector());   
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
 
-
+        addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(java.awt.event.MouseEvent e) {
+                if (selectedBuilding != null) {
+                    mouseX = e.getX();
+                    mouseY = e.getY();
+                    repaint(); 
+                }
+            }
+        });
+        
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (selectedBuilding != null) {
+                    int tileSize = GrilleManager.TILE_SIZE;
+                    int gridX = (e.getX() + camera.getX()) / tileSize;
+                    int gridY = (e.getY() + camera.getY()) / tileSize;
+                    //System.out.println(gridX);
+                    //System.out.println(gridY);
+                    //System.out.println(grilleManager.getGrille().getHeight());
+                    //System.out.println(grilleManager.getGrille().getWidth());
+                    House b = new House(gridX, gridY) ;   //A modifier 
+                    if (gridController.isPlacementValid(b, gridX, gridY))
+                    {
+                        gridController.placerBatiment(b, gridX, gridY);
+                    }
+                    repaint();
+                    selectedBuilding = null;
+                    repaint();
+                }
+            }
+        });
+        
         setVisible(true);
     }
+
 
     /**
      * Crée le panneau de statistiques semi-transparent :
@@ -120,70 +159,6 @@ public class Metropolis extends JFrame {
 
 
 
-
-
-    public void showBuildingPlacement(BuildingType buildingType) {
-        if (buildingType.getImage() == null) {
-            System.err.println("L'image du bâtiment est null !");
-            return;
-        }
-    
-        if (movingBuildingLabel != null) {
-            layeredPane.remove(movingBuildingLabel);
-        }
-    
-        movingBuildingLabel = new JLabel(new ImageIcon(buildingType.getImage()));
-        movingBuildingLabel.setSize(80, 80);
-        movingBuildingLabel.setLocation(300, 300);
-    
-        layeredPane.add(movingBuildingLabel, JLayeredPane.DRAG_LAYER);
-        layeredPane.revalidate();
-        layeredPane.repaint();
-    
-        System.out.println("Bâtiment ajouté à l'écran !");
-    
-
-        movingBuildingLabel.setFocusable(true);
-        movingBuildingLabel.requestFocusInWindow();
-    
-        movingBuildingLabel.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                int x = movingBuildingLabel.getX();
-                int y = movingBuildingLabel.getY();
-                int step = 10; //Nombre de pixel a deplacer
-    
-                switch (e.getKeyCode()) {
-                    case KeyEvent.VK_UP:
-                        y -= step;
-                        break;
-                    case KeyEvent.VK_DOWN:
-                        y += step;
-                        break;
-                    case KeyEvent.VK_LEFT:
-                        x -= step;
-                        break;
-                    case KeyEvent.VK_RIGHT:
-                        x += step;
-                        break;
-                }
-    
-                movingBuildingLabel.setLocation(x, y);
-                layeredPane.repaint();
-            }
-        });
-    }
-    
-    
-    
-
-        // placer définitivement 
-        private void placeBuilding() {
-
-        }
-
-
-
     private void initGame() {
         grilleManager = new GrilleManager(this);
         gameEngine = new GameEngine(this);
@@ -222,9 +197,33 @@ public class Metropolis extends JFrame {
         return screen;
     }
 
+    public BuildingType getSelectedBuilding() {
+        return selectedBuilding;
+    }
+    
+    public int getMouseX() {
+        return mouseX;
+    }
+    
+    public int getMouseY() {
+        return mouseY;
+    }
+    
+    public void setSelectedBuilding(BuildingType building) {
+        this.selectedBuilding = building;
+        mouseX = -1; 
+        mouseY = -1;
+        repaint();
+    }
+    
+
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();
         metropolis.screen.initInputs(); 
         metropolis.startGame();
     }
+
+
+
+    
 }

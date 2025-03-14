@@ -63,5 +63,17 @@ public class Render {
 
             }
         }
+
+
+
+        
+        if (metropolis.getSelectedBuilding() != null && metropolis.getMouseX() != -1) {
+            Image buildingImage = metropolis.getSelectedBuilding().getImage();
+                int gridX = (metropolis.getMouseX() + metropolis.getCamera().getX()) / tileSize;
+                int gridY = (metropolis.getMouseY() + metropolis.getCamera().getY()) / tileSize;   
+                g2.drawImage(buildingImage, gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);     
+
+        }
     }
+
 }
