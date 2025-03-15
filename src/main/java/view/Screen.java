@@ -11,15 +11,11 @@ public class Screen extends JPanel {
     private Metropolis metropolis;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
-    private final BuildingInfoPanel buildingInfoPanel;
     private Building trackedBuilding;
 
     public Screen(Metropolis metropolis) {
         this.metropolis = metropolis;
-        this.buildingInfoPanel = new BuildingInfoPanel();
-        buildingInfoPanel.setVisible(false);
-        setLayout(null); 
-        add(buildingInfoPanel);
+        setLayout(null);
         setFocusable(true);
         requestFocus();
     }
@@ -35,41 +31,42 @@ public class Screen extends JPanel {
 
     public void showBuildingInfo(Building building) {
         trackedBuilding = building;
-        buildingInfoPanel.updateInfo(building);
-        buildingInfoPanel.setVisible(true);
+        metropolis.getBuildingInfoPanel().updateInfo(building);
+        metropolis.getBuildingInfoPanel().setVisible(true);
     
-        // Supprimer puis réajouter le panneau pour s'assurer que Swing rafraîchit tout
-        remove(buildingInfoPanel);
-    
-        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE;
-        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE;
-    
-        int panelX = Math.max(0, Math.min(screenX + 15, getWidth() - buildingInfoPanel.getPreferredSize().width));
-        int panelY = Math.max(0, Math.min(screenY - buildingInfoPanel.getPreferredSize().height - 10, getHeight() - buildingInfoPanel.getPreferredSize().height));
-    
-        buildingInfoPanel.setBounds(panelX, panelY, buildingInfoPanel.getPreferredSize().width, buildingInfoPanel.getPreferredSize().height);
-    
-        add(buildingInfoPanel); // 🔥 Réajoute le panneau pour forcer la mise à jour
-        revalidate();
-        repaint();
+        updateBuildingInfoPosition(); // 🔥 Positionner immédiatement le panneau
     }
+    
 
     public void hideBuildingInfo() {
         trackedBuilding = null;
-        buildingInfoPanel.setVisible(false);
+        metropolis.getBuildingInfoPanel().setVisible(false);
     }
 
     private void updateBuildingInfoPosition() {
         if (trackedBuilding == null) return;
-
-        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE;
-        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE;
-
-        int panelX = Math.max(0, Math.min(screenX + 15, getWidth() - buildingInfoPanel.getPreferredSize().width));
-        int panelY = Math.max(0, Math.min(screenY - buildingInfoPanel.getPreferredSize().height - 10, getHeight() - buildingInfoPanel.getPreferredSize().height));
-
-        buildingInfoPanel.setBounds(panelX, panelY, buildingInfoPanel.getPreferredSize().width, buildingInfoPanel.getPreferredSize().height);
+    
+        int cameraX = metropolis.getCamera().getX();
+        int cameraY = metropolis.getCamera().getY();
+    
+        // Calculer la position réelle du bâtiment en tenant compte de la caméra
+        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - cameraX;
+        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - cameraY;
+    
+        // 🔥 NE PAS limiter le panneau à la fenêtre pour qu’il puisse dépasser
+        int panelX = screenX + 15; // 15px de décalage pour ne pas superposer au bâtiment
+        int panelY = screenY - metropolis.getBuildingInfoPanel().getPreferredSize().height - 10;
+    
+        // Appliquer la nouvelle position
+        metropolis.getBuildingInfoPanel().setBounds(panelX, panelY, 
+            metropolis.getBuildingInfoPanel().getPreferredSize().width, 
+            metropolis.getBuildingInfoPanel().getPreferredSize().height);
+    
+        // Mise à jour de l'affichage
+        metropolis.getBuildingInfoPanel().revalidate();
+        metropolis.getBuildingInfoPanel().repaint();
     }
+    
 
     public Building getTrackedBuilding() {
         return trackedBuilding;
