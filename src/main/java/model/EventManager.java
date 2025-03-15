@@ -23,7 +23,7 @@ public class EventManager {
     // Déclencher un événement aléatoire
     public void triggerRandomEvent() {
         Event event;
-        int roll = new Random().nextInt(3);
+        int roll = new Random().nextInt(4);
         switch (roll) {
             case 0 -> event = new Tornado(grille, map, satisfactionManager, buildingManager);
             case 1 -> event = new EconomyCrisis(grille, map, resourceManager);
