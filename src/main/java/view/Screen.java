@@ -8,19 +8,22 @@ import java.awt.event.KeyEvent;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
+import main.java.model.Building.Building;
 
 public class Screen extends JPanel {
 
     private Metropolis metropolis;
-    private Dimension size;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
+    private Building trackedBuilding;
+    private Dimension size;
 
     public Screen(Metropolis metropolis) {
         this.metropolis = metropolis;
-        setPanelSize();
+        setLayout(null);
         setFocusable(true);
         requestFocus();
+        setPanelSize();
     }
 
     /**
@@ -29,17 +32,53 @@ public class Screen extends JPanel {
     public void initInputs() {
         myMouseListener = new MyMouseListener(metropolis);
         keyboardListener = new KeyboardListener(metropolis);
-
         addMouseListener(myMouseListener);
         addMouseMotionListener(myMouseListener);
         addKeyListener(keyboardListener);
+    }
+
+    public void showBuildingInfo(Building building) {
+        trackedBuilding = building;
+        metropolis.getBuildingInfoPanel().updateInfo(building);
+        metropolis.getBuildingInfoPanel().setVisible(true);
+        updateBuildingInfoPosition();
+
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                handleZoomWithKeys(e);  // Gérer le zoom via les touches
+                handleZoomWithKeys(e);
             }
         });
         requestFocus();
+    }
+
+    public void hideBuildingInfo() {
+        trackedBuilding = null;
+        metropolis.getBuildingInfoPanel().setVisible(false);
+    }
+
+    private void updateBuildingInfoPosition() {
+        if (trackedBuilding == null) return;
+    
+        int cameraX = metropolis.getCamera().getX();
+        int cameraY = metropolis.getCamera().getY();
+    
+        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - cameraX;
+        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - cameraY;
+    
+        int panelX = screenX + 15;
+        int panelY = screenY - metropolis.getBuildingInfoPanel().getPreferredSize().height - 10;
+    
+        metropolis.getBuildingInfoPanel().setBounds(panelX, panelY, 
+            metropolis.getBuildingInfoPanel().getPreferredSize().width, 
+            metropolis.getBuildingInfoPanel().getPreferredSize().height);
+    
+        metropolis.getBuildingInfoPanel().revalidate();
+        metropolis.getBuildingInfoPanel().repaint();
+    }
+
+    public Building getTrackedBuilding() {
+        return trackedBuilding;
     }
 
     /**
@@ -50,14 +89,12 @@ public class Screen extends JPanel {
         int keyCode = e.getKeyCode();
 
         if (keyCode == KeyEvent.VK_I) {
-            // Zoom avant (touche I)
             metropolis.getCamera().zoomIn();
         } else if (keyCode == KeyEvent.VK_O) {
-            // Zoom arrière (touche O)
             metropolis.getCamera().zoomOut();
         }
 
-        repaint();  // Redessiner après le zoom
+        repaint();
     }
 
     /**
@@ -74,7 +111,8 @@ public class Screen extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        metropolis.getRender().render(g);  // Dessine la scène
+        metropolis.getRender().render(g);
+        updateBuildingInfoPosition();
     }
 
     public int getWidth() {
