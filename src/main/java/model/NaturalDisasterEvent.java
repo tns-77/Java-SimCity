@@ -1,8 +1,15 @@
 package main.java.model;
 
 import main.java.model.Building.*;
+import main.java.model.Building.Building;
 
+import java.util.List;
 import java.util.Random;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import javax.imageio.ImageIO;
 
 public class NaturalDisasterEvent extends Event {
     private int damageIntensity;
@@ -11,6 +18,10 @@ public class NaturalDisasterEvent extends Event {
     private BuildingManager buildingManager;
     private boolean isPonctualDamage;
     private boolean isGlobalDamage;
+    private List<BufferedImage> images; // Liste des images pour l'animation
+    private int currentFrame = 0; // Frame actuelle de l'animation
+    private int animationSpeed = 5; // Vitesse de l'animation (en frames)
+    private int animationCounter = 0;
 
     public NaturalDisasterEvent(String name, int duration, Grille grille, int damageIntensity, Map map, SatisfactionManager satisfactionManager, BuildingManager buildingManager, Boolean isPonctualDamage, Boolean isGlobalDamage) {
         super(name,duration,false,grille);
@@ -20,12 +31,13 @@ public class NaturalDisasterEvent extends Event {
         this.buildingManager = buildingManager;
         this.isPonctualDamage = isPonctualDamage;
         this.isGlobalDamage = isGlobalDamage;
+        loadImages(); // Charger les images
     }
 
     @Override
     public void trigger() {
         isActive = true;
-        if(isPonctualDamage) {
+        if (isPonctualDamage) {
             Random random = new Random();
             long startTime = System.currentTimeMillis(); // Temps de départ
             long durationMillis = duration * 1000; // Convertir la durée en millisecondes
@@ -41,8 +53,10 @@ public class NaturalDisasterEvent extends Event {
                             citizen.setHappiness(citizen.getHappiness() - 20);
                         }
                     }
+                    // Associer l'événement à la case
+                    grille.getCase(x, y).setNaturalDisaster(this);
                 }
-                
+
                 // Pause pour éviter une boucle infinie trop rapide
                 try {
                     Thread.sleep(1000); // Pause d'une seconde entre chaque itération
@@ -53,11 +67,11 @@ public class NaturalDisasterEvent extends Event {
         } else if (isGlobalDamage) {
             long startTime = System.currentTimeMillis(); // Temps de départ
             long durationMillis = duration * 1000; // Convertir la durée en millisecondes
-    
+
             // Calculer les dommages et réductions de bonheur par intervalle
             int damagePerInterval = damageIntensity / duration; // Dommages par seconde
             int happinessReductionPerInterval;
-    
+
             // Déterminer la réduction de bonheur par intervalle en fonction de damageIntensity
             if (damageIntensity > 75) {
                 happinessReductionPerInterval = 85 / duration;
@@ -68,19 +82,21 @@ public class NaturalDisasterEvent extends Event {
             } else {
                 happinessReductionPerInterval = 15 / duration;
             }
-    
+
             // Boucle pour appliquer les effets progressivement
             while (System.currentTimeMillis() - startTime < durationMillis) {
                 // Appliquer les dommages aux bâtiments
                 for (Building building : map.getBuildings()) {
                     buildingManager.takeDamage(building, damagePerInterval);
+                    // Associer l'événement à la case du bâtiment
+                    grille.getCase(building.getXpos(), building.getYpos()).setNaturalDisaster(this);
                 }
-    
+
                 // Appliquer la réduction de bonheur aux citoyens
                 for (Citizen citizen : map.getPopulation()) {
                     citizen.setHappiness(citizen.getHappiness() - happinessReductionPerInterval);
                 }
-    
+
                 // Pause pour éviter une boucle infinie trop rapide
                 try {
                     Thread.sleep(1000); // Pause d'une seconde entre chaque itération
@@ -94,6 +110,38 @@ public class NaturalDisasterEvent extends Event {
     @Override
     public void resolve() {
         isActive = false;
+        for (int i = 0; i < grille.getWidth(); i++) {
+            for (int j = 0; j < grille.getHeight(); j++) {
+                if (grille.getCase(i, j).getNaturalDisaster() == this) {
+                    grille.getCase(i, j).clearNaturalDisaster();
+                }
+            }
+        }
+    }
+
+    private void loadImages() {
+        images = new ArrayList<>();
+        try {
+            // Charger les images pour l'animation
+            for (int i = 1; i <= 4; i++) { // Supposons 4 images pour l'animation
+                BufferedImage img = ImageIO.read(new File("Image/" + name.toLowerCase() + "_" + i + ".png"));
+                images.add(img);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public BufferedImage getCurrentFrame() {
+        return images.get(currentFrame);
+    }
+
+    public void updateAnimation() {
+        animationCounter++;
+        if (animationCounter >= animationSpeed) {
+            currentFrame = (currentFrame + 1) % images.size(); // Passer à la frame suivante
+            animationCounter = 0;
+        }
     }
 
     public Map getMap() {

@@ -9,6 +9,8 @@ import java.awt.Graphics2D;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
+import main.java.model.NaturalDisasterEvent;
+import java.awt.image.BufferedImage;
 
 /**
  * Gère l'affichage des éléments de la simulation sur la carte.
@@ -104,7 +106,15 @@ public class Render {
 
                 // Dessin du rectangle représentant la case
                 g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
-            }
+                
+                // Dessin des événements naturels
+                if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
+                NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
+                BufferedImage img = event.getCurrentFrame();
+                g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
+                event.updateAnimation(); // Mettre à jour l'animation
+                }
+            }            
         }
     }
 }

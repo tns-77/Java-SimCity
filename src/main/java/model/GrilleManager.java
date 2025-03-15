@@ -1,6 +1,7 @@
 package main.java.model;
 
 import main.java.view.Metropolis;
+import main.java.model.Building.*;
 
 /**
  * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
@@ -32,8 +33,11 @@ public class GrilleManager {
     private TaxManager taxManager;
     private UtilityManager utilityManager;
     private DemolishManager demolishManager;
+    private EventManager eventManager;
+    private BuildingManager buildingManager;
 
     private Grille grille;
+    private Map map;
     private boolean cableView;
 
     /**
@@ -52,6 +56,15 @@ public class GrilleManager {
         taxManager = new TaxManager(10);
         utilityManager = new UtilityManager();
         demolishManager = new DemolishManager();
+        buildingManager = new BuildingManager();
+        eventManager = new EventManager(grille, map, satisfactionManager, buildingManager);
+
+        Time gameTime = new Time(120);
+
+        gameTime.addCycleAction(eventManager::triggerRandomEvent); // Déclencher un événement aléatoire
+
+        // Démarrer les cycles
+        gameTime.startTimeCycles();
     }
 
     /**
