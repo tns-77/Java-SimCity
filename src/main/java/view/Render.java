@@ -35,25 +35,26 @@ public class Render {
      */
     public void render(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
-
+    
         // Remplissage du fond
         g2.setColor(Color.BLACK);
         g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
-
-        // Translation pour suivre la caméra
+    
+        // Translation pour suivre la caméra et appliquer le zoom
         g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
-
+        g2.scale(metropolis.getCamera().getZoomFactor(), metropolis.getCamera().getZoomFactor()); // Applique le zoom
+    
         // Dessin de la grille
         g2.setColor(Color.GRAY);
         int tileSize = GrilleManager.TILE_SIZE;
-
-        // Parcours de la grille pour dessiner chaque case selon son type
+    
+        // Parcours de la grille pour dessiner chaque case
         for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
             for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
-
+    
                 CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
                 BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
-
+    
                 // Définition de la couleur en fonction du type de case
                 if (caseType == CaseType.WILD) {
                     g2.setColor(Color.GRAY); // Terrain sauvage
@@ -101,10 +102,11 @@ public class Render {
                 } else {
                     g2.setColor(Color.GRAY); // Par défaut pour les autres cas
                 }
-
+    
                 // Dessin du rectangle représentant la case
                 g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
             }
         }
     }
+    
 }
