@@ -24,26 +24,37 @@ public class Time {
     public void startTimeCycles() {
         scheduler.scheduleAtFixedRate(
             this::executeCycleActions, // Méthode à exécuter à chaque cycle
-            0, // délai initial
+            cycleDuration, // délai initial
             cycleDuration,
             TimeUnit.SECONDS
         );
+        System.out.println("Cycles démarrés avec une durée de " + cycleDuration + " secondes.");
     }
 
     // Arrêter les cycles
     public void stopTimeCycles() {
         scheduler.shutdown();
+        System.out.println("Cycles arrêtés.");
     }
 
     // Exécuter toutes les actions du cycle
     private void executeCycleActions() {
+        long startTime = System.currentTimeMillis();
+        System.out.println("Déclenchement du cycle à : " + startTime);
         for (Runnable action : cycleActions) {
             try {
-                action.run();
+                // Exécuter l'action dans un thread séparé
+                new Thread(() -> {
+                    long actionStartTime = System.currentTimeMillis();
+                    action.run();
+                    long actionEndTime = System.currentTimeMillis();
+                    System.out.println("Action terminée en : " + (actionEndTime - actionStartTime) + " ms");
+                }).start();
             } catch (Exception e) {
                 System.err.println("Erreur lors de l'exécution d'une action : " + e.getMessage());
-                // Vous pouvez logger l'erreur ou prendre d'autres mesures
             }
         }
+        long endTime = System.currentTimeMillis();
+        System.out.println("Cycle terminé en : " + (endTime - startTime) + " ms");
     }
 }

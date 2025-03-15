@@ -6,8 +6,8 @@ import java.util.List;
 import main.java.model.Building.*;
 
 public class Map {
-    private List<Citizen> population;
-    private List<Building> buildings;
+    private List<Citizen> population = new ArrayList<Citizen>();
+    private List<Building> buildings = new ArrayList<Building>();
     
     public List<Citizen> getPopulation() {
         return population;

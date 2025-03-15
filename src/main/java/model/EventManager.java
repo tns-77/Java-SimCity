@@ -3,6 +3,8 @@ package main.java.model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import main.java.controller.EventController;
 import main.java.model.Building.*;
 
 public class EventManager {
@@ -12,12 +14,15 @@ public class EventManager {
     private SatisfactionManager satisfactionManager;
     private BuildingManager buildingManager;
     private ResourceManager resourceManager;
+    private EventController eventController;
 
-    public EventManager(Grille grille, Map map, SatisfactionManager satisfactionManager, BuildingManager buildingManager) {
+    public EventManager(Grille grille, Map map, SatisfactionManager satisfactionManager, BuildingManager buildingManager, ResourceManager resourceManager, EventController eventController) {
         this.grille = grille;
         this.map = map;
         this.satisfactionManager = satisfactionManager;
         this.buildingManager = buildingManager;
+        this.resourceManager = resourceManager;
+        this.eventController = eventController;
     }
 
     // Déclencher un événement aléatoire
@@ -33,5 +38,8 @@ public class EventManager {
         }
         event.trigger();
         activeEvents.add(event);
+
+        // Afficher la description de l'événement via le contrôleur
+        eventController.showEventDescription(event.getName(), event.getDescription());
     }
 }

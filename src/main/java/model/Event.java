@@ -13,8 +13,16 @@ public abstract class Event {
         this.isActive = isActive;
         this.grille = grille;
     }
-    
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
 
     public abstract void trigger();
     public abstract void resolve();
+    public abstract String getDescription();
 }

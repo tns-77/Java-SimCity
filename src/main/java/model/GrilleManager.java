@@ -1,6 +1,7 @@
 package main.java.model;
 
 import main.java.view.Metropolis;
+import main.java.controller.EventController;
 import main.java.model.Building.*;
 
 /**
@@ -35,11 +36,13 @@ public class GrilleManager {
     private DemolishManager demolishManager;
     private EventManager eventManager;
     private BuildingManager buildingManager;
+    private ResourceManager resourceManager;
+    private EventController eventController;
 
     private Grille grille;
     private Map map;
     private boolean cableView;
-
+    private Time gameTime;
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
      * différents gestionnaires du jeu.
@@ -49,6 +52,7 @@ public class GrilleManager {
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+        map = new Map();
         economy = new Economy(100001);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
@@ -57,16 +61,24 @@ public class GrilleManager {
         utilityManager = new UtilityManager();
         demolishManager = new DemolishManager();
         buildingManager = new BuildingManager();
-        eventManager = new EventManager(grille, map, satisfactionManager, buildingManager);
+        resourceManager = new ResourceManager(1000000);
+        eventController = new EventController(metropolis);
+        eventManager = new EventManager(grille, map, satisfactionManager, buildingManager, resourceManager, eventController);
 
-        Time gameTime = new Time(120);
+        gameTime = new Time(10);
 
         gameTime.addCycleAction(eventManager::triggerRandomEvent); // Déclencher un événement aléatoire
 
-        // Démarrer les cycles
-        gameTime.startTimeCycles();
+        
+    }
+    
+    public void startTimeCycles() {
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
     }
 
+    public void stopTimeCycles() {
+        gameTime.stopTimeCycles(); // Démarrer le cycle de temps
+    }
     /**
      * Gère le clic de la souris sur la grille et change le type de la case
      * cliquée.

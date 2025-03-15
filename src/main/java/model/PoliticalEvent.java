@@ -1,5 +1,9 @@
 package main.java.model;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 public class PoliticalEvent extends Event {
 
     private int taxReduction;
@@ -30,17 +34,17 @@ public class PoliticalEvent extends Event {
 
     @Override
     public void trigger() {
+        System.out.println("Déclenchement de l'événement politique : " + name);
         isActive = true;
+        ScheduledExecutorService eventScheduler = Executors.newScheduledThreadPool(1);
+
         if (areLocalConsequences) {
-            long startTime = System.currentTimeMillis(); // Temps de départ
-            long durationMillis = duration * 1000; // Convertir la durée en millisecondes
-    
+            System.out.println("Conséquences locales activées pour " + duration + " secondes.");
+
             // Calculer les impacts par intervalle
             int happinessImpactPerInterval = 0;
-
-            // Calculer le changement total de taxRate
             double totalTaxRateChange = 0;
-    
+
             // Calculer les impacts sur le bonheur en fonction des augmentations
             if (expenditureIncrease != 0 || taxIncrease != 0) {
                 totalTaxRateChange += resourceManager.getTaxRate() * (taxIncrease / 100.0);
@@ -54,7 +58,7 @@ public class PoliticalEvent extends Event {
                     happinessImpactPerInterval = -15 / duration;
                 }
             }
-    
+
             // Calculer les impacts sur le bonheur en fonction des réductions
             if (expenditureReduction != 0 || taxReduction != 0) {
                 totalTaxRateChange -= resourceManager.getTaxRate() * (taxReduction / 100.0);
@@ -70,72 +74,61 @@ public class PoliticalEvent extends Event {
             }
 
             // Calculer le changement par intervalle
-            int taxRateChangePerInterval = (int)totalTaxRateChange / duration;
-    
-            // Boucle pour appliquer les effets progressivement
-            while (System.currentTimeMillis() - startTime < durationMillis) {
+            int taxRateChangePerInterval = (int) totalTaxRateChange / duration;
+
+            final int finalHappinessImpactPerInterval = happinessImpactPerInterval;
+
+            // Planifier des impacts toutes les secondes
+            eventScheduler.scheduleAtFixedRate(() -> {
+                System.out.println("Application des impacts locaux");
                 // Appliquer les impacts sur le bonheur
                 for (Citizen citizen : map.getPopulation()) {
-                    citizen.setHappiness(citizen.getHappiness() + happinessImpactPerInterval);
+                    citizen.setHappiness(citizen.getHappiness() + finalHappinessImpactPerInterval);
                 }
 
+                // Appliquer les changements de taux de taxe
                 resourceManager.setTaxRate(resourceManager.getTaxRate() + taxRateChangePerInterval);
-    
-                // Pause pour éviter une boucle infinie trop rapide
-                try {
-                    Thread.sleep(1000); // Pause d'une seconde entre chaque itération
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-    
-            // Appliquer les impacts finaux pour s'assurer que les valeurs sont exactes
-            if (expenditureIncrease != 0 || taxIncrease != 0) {
-                if (expenditureIncrease > 8 || taxIncrease > 7) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() - 80);
-                    }
-                } else if (expenditureIncrease > 4 || taxIncrease > 5) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() - 50);
-                    }
-                } else if (expenditureIncrease > 2 || taxIncrease > 3) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() - 35);
-                    }
-                } else {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() - 15);
-                    }
-                }
-            }
-    
-            if (expenditureReduction != 0 || taxReduction != 0) {
-                if (expenditureReduction > 8 || taxReduction > 7) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() + 80);
-                    }
-                } else if (expenditureReduction > 4 || taxReduction > 5) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() + 50);
-                    }
-                } else if (expenditureReduction > 2 || taxReduction > 3) {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() + 35);
-                    }
-                } else {
-                    for (Citizen citizen : map.getPopulation()) {
-                        citizen.setHappiness(citizen.getHappiness() + 15);
-                    }
-                }
-            }
-        } else if (areGlobalConsequences) {
+            }, 0, 1, TimeUnit.SECONDS); // Toutes les secondes
 
+            // Arrêter le scheduler après la durée de l'événement
+            eventScheduler.schedule(() -> {
+                eventScheduler.shutdown();
+                isActive = false;
+                System.out.println("Fin de l'événement politique : " + name);
+            }, duration, TimeUnit.SECONDS);
+
+        } else if (areGlobalConsequences) {
+            // Logique pour les conséquences globales (à implémenter si nécessaire)
+            System.out.println("Conséquences globales activées pour " + duration + " secondes.");
         }
     }
 
     @Override
     public void resolve() {
         isActive = false;
+    }
+
+    @Override
+    public String getDescription() {
+        StringBuilder description = new StringBuilder();    
+        if (taxIncrease > 0) {
+            description.append("Augmentation des taxes de ").append(taxIncrease).append(" %\n");
+        }
+        if (taxReduction > 0) {
+            description.append("Réduction des taxes de ").append(taxReduction).append(" %\n");
+        }
+        if (priceIncrease > 0) {
+            description.append("Augmentation des prix de ").append(priceIncrease).append(" %\n");
+        }
+        if (priceReduction > 0) {
+            description.append("Réduction des prix de ").append(priceReduction).append(" %\n");
+        }
+        if (expenditureIncrease > 0) {
+            description.append("Augmentation des dépenses de ").append(expenditureIncrease).append(" %\n");
+        }
+        if (expenditureReduction > 0) {
+            description.append("Réduction des dépenses de ").append(expenditureReduction).append(" %\n");
+        }
+        return description.toString();
     }
 }

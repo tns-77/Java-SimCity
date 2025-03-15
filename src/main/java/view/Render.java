@@ -109,10 +109,17 @@ public class Render {
                 
                 // Dessin des événements naturels
                 if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
-                NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
-                BufferedImage img = event.getCurrentFrame();
-                g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
-                event.updateAnimation(); // Mettre à jour l'animation
+                    NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
+                    if (event.isActive()) { // Vérifier si l'événement est actif
+                        BufferedImage img = event.getCurrentFrame();
+                        if (img != null) {
+                            g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
+                            event.updateAnimation(); // Mettre à jour l'animation
+                            System.out.println("Image dessinée à (" + i + ", " + j + ")"); // Log pour vérifier
+                        } else {
+                            System.err.println("Image non chargée pour l'événement naturel."); // Log en cas d'image manquante
+                        }
+                    }
                 }
             }            
         }

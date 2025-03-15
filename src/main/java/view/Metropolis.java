@@ -106,8 +106,13 @@ private JTextArea createNonFocusableTextArea(String text) {
         gameEngine.start();
     }
 
+    public void startGame2() {
+        grilleManager.startTimeCycles(); // Démarrer le cycle de temps
+    }
+
     public void stopGame() {
         gameEngine.stop();
+        grilleManager.stopTimeCycles();
     }
 
     public Render getRender() {
