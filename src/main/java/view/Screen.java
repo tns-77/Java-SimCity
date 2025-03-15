@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Toolkit;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
@@ -10,14 +11,18 @@ public class Screen extends JPanel {
 	
     private Metropolis metropolis;
     private Dimension size;
-
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
 
+
     public Screen(Metropolis metropolis) {
+    
         this.metropolis = metropolis;
         setPanelSize();
+        setFocusable(true);
+        requestFocus();
     }
+
 
     public void initInputs() {
         myMouseListener = new MyMouseListener(metropolis);
@@ -28,9 +33,11 @@ public class Screen extends JPanel {
         addKeyListener(keyboardListener);
         requestFocus();
     }
+    
 
     private void setPanelSize() {
-        size = new Dimension(700, 700);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        size = new Dimension(screenSize.width, screenSize.height);
         setMinimumSize(size);
         setPreferredSize(size);
         setMaximumSize(size);

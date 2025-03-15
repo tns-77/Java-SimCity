@@ -17,6 +17,7 @@ public class Render {
 
     private Metropolis metropolis;
 
+
     /**
      * Constructeur de la classe Render.
      *

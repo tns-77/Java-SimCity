@@ -20,7 +20,7 @@ public class GrilleManager {
     /**
      * Taille d'une case en pixels.
      */
-    public static final int TILE_SIZE = 50;
+    public static final int TILE_SIZE = 30;
 
     private CaseType currentType = CaseType.CLEARED;
     private Metropolis metropolis;
