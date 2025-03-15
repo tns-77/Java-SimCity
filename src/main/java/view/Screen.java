@@ -1,6 +1,10 @@
 package main.java.view;
 
+import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Toolkit;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
@@ -12,18 +16,22 @@ public class Screen extends JPanel {
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private Building trackedBuilding;
+    private Dimension size;
 
     public Screen(Metropolis metropolis) {
         this.metropolis = metropolis;
         setLayout(null);
         setFocusable(true);
         requestFocus();
+        setPanelSize();
     }
 
+    /**
+     * Initialise les entrées clavier et souris.
+     */
     public void initInputs() {
         myMouseListener = new MyMouseListener(metropolis);
         keyboardListener = new KeyboardListener(metropolis);
-
         addMouseListener(myMouseListener);
         addMouseMotionListener(myMouseListener);
         addKeyListener(keyboardListener);
@@ -33,10 +41,16 @@ public class Screen extends JPanel {
         trackedBuilding = building;
         metropolis.getBuildingInfoPanel().updateInfo(building);
         metropolis.getBuildingInfoPanel().setVisible(true);
-    
-        updateBuildingInfoPosition(); // 🔥 Positionner immédiatement le panneau
+        updateBuildingInfoPosition();
+
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                handleZoomWithKeys(e);
+            }
+        });
+        requestFocus();
     }
-    
 
     public void hideBuildingInfo() {
         trackedBuilding = null;
@@ -49,27 +63,49 @@ public class Screen extends JPanel {
         int cameraX = metropolis.getCamera().getX();
         int cameraY = metropolis.getCamera().getY();
     
-        // Calculer la position réelle du bâtiment en tenant compte de la caméra
         int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - cameraX;
         int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - cameraY;
     
-        // 🔥 NE PAS limiter le panneau à la fenêtre pour qu’il puisse dépasser
-        int panelX = screenX + 15; // 15px de décalage pour ne pas superposer au bâtiment
+        int panelX = screenX + 15;
         int panelY = screenY - metropolis.getBuildingInfoPanel().getPreferredSize().height - 10;
     
-        // Appliquer la nouvelle position
         metropolis.getBuildingInfoPanel().setBounds(panelX, panelY, 
             metropolis.getBuildingInfoPanel().getPreferredSize().width, 
             metropolis.getBuildingInfoPanel().getPreferredSize().height);
     
-        // Mise à jour de l'affichage
         metropolis.getBuildingInfoPanel().revalidate();
         metropolis.getBuildingInfoPanel().repaint();
     }
-    
 
     public Building getTrackedBuilding() {
         return trackedBuilding;
+    }
+
+    /**
+     * Gère le zoom à l'aide des touches 'I' et 'O'.
+     * @param e L'événement de touche pressée
+     */
+    private void handleZoomWithKeys(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+
+        if (keyCode == KeyEvent.VK_I) {
+            metropolis.getCamera().zoomIn();
+        } else if (keyCode == KeyEvent.VK_O) {
+            metropolis.getCamera().zoomOut();
+        }
+
+        repaint();
+    }
+
+    /**
+     * Définit la taille du panneau pour qu'il occupe tout l'écran.
+     */
+    private void setPanelSize() {
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        size = new Dimension(screenSize.width, screenSize.height);
+        setMinimumSize(size);
+        setPreferredSize(size);
+        setMaximumSize(size);
     }
 
     @Override
@@ -77,5 +113,13 @@ public class Screen extends JPanel {
         super.paintComponent(g);
         metropolis.getRender().render(g);
         updateBuildingInfoPosition();
+    }
+
+    public int getWidth() {
+        return size.width;
+    }
+
+    public int getHeight() {
+        return size.height;
     }
 }
