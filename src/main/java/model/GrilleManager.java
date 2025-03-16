@@ -1,8 +1,12 @@
 package main.java.model;
 
 import main.java.view.Metropolis;
+
+import java.util.List;
+
 import main.java.controller.EventController;
 import main.java.model.Building.*;
+import main.java.model.Building.Building;
 
 /**
  * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
@@ -169,6 +173,22 @@ public class GrilleManager {
         return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
     }
 
+    public void refreshGrid() {
+        // Parcourir toutes les cases de la grille et les mettre à jour
+        for (int x = 0; x < grille.getWidth(); x++) {
+            for (int y = 0; y < grille.getHeight(); y++) {
+                Case currentCase = grille.getCase(x, y);
+                // Mettre à jour l'affichage de la case (par exemple, changer la couleur ou le texte)
+                // Vous pouvez utiliser un système de rendu ou de notification pour cela
+            }
+        }
+    
+        // Notifier l'interface graphique que la grille a été mise à jour
+        if (metropolis != null) {
+            metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
+        }
+    }
+
     /**
      * @return L'instance de la grille du jeu.
      */
@@ -232,4 +252,54 @@ public class GrilleManager {
     public DemolishManager getDemolishManager() {
         return demolishManager;
     }
+
+    public BuildingManager getBuildingManager() {
+        return buildingManager;
+    }
+
+    public List<Building> getBuildings() {
+        return map.getBuildings();
+    }
+
+    public void setBuildings(List<Building> buildings) {
+        map.setBuildings(buildings);
+    }
+
+    public void setEconomy(Economy economy) {
+        this.economy = economy;
+    }
+
+    public void setGrille(Grille grille) {
+        this.grille = grille;
+    }
+
+    public void setMetropolis(Metropolis metropolis) {
+        this.metropolis = metropolis;
+    }
+
+    public void setPopulationManager(PopulationManager populationManager) {
+        this.populationManager = populationManager;
+    }
+
+    public void setSatisfactionManager(SatisfactionManager satisfactionManager) {
+        this.satisfactionManager = satisfactionManager;
+    }
+
+    public void setServiceManager(ServiceManager serviceManager) {
+        this.serviceManager = serviceManager;
+    }
+
+    public void setTaxManager(TaxManager taxManager) {
+        this.taxManager = taxManager;
+    }
+
+    public void setUtilityManager(UtilityManager utilityManager) {
+        this.utilityManager = utilityManager;
+    }
+
+    public void setBuildingManager(BuildingManager buildingManager) {
+        this.buildingManager = buildingManager;
+    }
+
+    
 }

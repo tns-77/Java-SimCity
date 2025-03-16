@@ -9,8 +9,8 @@ import main.java.controller.MyMouseListener;
 
 public class Screen extends JPanel {
 	
-    private Metropolis metropolis;
-    private Dimension size;
+    private transient Metropolis metropolis;
+    private transient Dimension size;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
 

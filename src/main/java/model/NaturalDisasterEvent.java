@@ -21,7 +21,7 @@ public class NaturalDisasterEvent extends Event {
     private BuildingManager buildingManager;
     private boolean isPonctualDamage;
     private boolean isGlobalDamage;
-    private List<BufferedImage> images; // Liste des images pour l'animation
+    private transient List<BufferedImage> images; // Liste des images pour l'animation
     private int currentFrame = 0; // Frame actuelle de l'animation
     private int animationSpeed = 15; // Vitesse de l'animation (en frames)
     private int animationCounter = 0;

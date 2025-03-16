@@ -4,8 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 
 public class EventDescriptionPanel extends JPanel {
-    private JLabel titleLabel;
-    private JTextArea descriptionArea;
+    private transient JLabel titleLabel;
+    private transient JTextArea descriptionArea;
 
     public EventDescriptionPanel(String title, String description) {
         setLayout(new BorderLayout());
