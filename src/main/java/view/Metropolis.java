@@ -1,15 +1,16 @@
 package main.java.view;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Toolkit;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import main.java.GameEngine;
+import main.java.model.Building.CompanyBuilding;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
@@ -22,8 +23,10 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+
     private Menu menu;
 
+    private BuildingInfoPanel buildingInfoPanel;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -31,31 +34,37 @@ public class Metropolis extends JFrame {
         initGame();
         initWindow();
         initStatView();
-        
+        initTestBuilding();
         
     }
 
     private void initWindow() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setContentPane(layeredPane); // Définit le JLayeredPane comme contenu principal
-
-        
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(1200, 1200); // Taille alignée avec Screen
-        setLocation(screenSize.width/2 - 600, screenSize.height/2 - 600);
-
-        
+        setContentPane(layeredPane);
+    
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        setUndecorated(true);
+        setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight());
+    
         screen = new Screen(this);
-        screen.setBounds(0, 0, 1200, 1200);
+        screen.setOpaque(true);
+        screen.setBounds(0, 0, getWidth(), getHeight());
         layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
 
         menu = new Menu(this);
         
         render = new Render(this);
+    
+        // 🔥 Initialisation du panneau d'infos des bâtiments
+        buildingInfoPanel = new BuildingInfoPanel();
+        buildingInfoPanel.setVisible(false);
+        layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
+    
         setVisible(true);
     }
-
+    
+    
     /**
      * Crée le panneau de statistiques semi-transparent :
      * - Sections économie/population/satisfaction/infrastructure
@@ -68,6 +77,34 @@ public class Metropolis extends JFrame {
         statView.setVisible(false);
         layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
     }
+
+    private void initTestBuilding() {
+    // Création d'un CompanyBuilding de test
+    CompanyBuilding testBuilding = new CompanyBuilding(5, 5); // Position grille (5,5)
+    
+    // Configuration des propriétés
+    testBuilding.setCostBuilding(5000);
+    testBuilding.setHumanCapacity(50);
+    testBuilding.setRevenue(2000);
+    testBuilding.setOperationalCost(800);
+    testBuilding.setAccesElectricity(true);
+    testBuilding.setAccesWater(true);
+
+    CompanyBuilding testBuilding2= new CompanyBuilding(20, 20); // Position grille (5,5)
+    
+    // Configuration des propriétés
+    testBuilding2.setCostBuilding(2000);
+    testBuilding2.setHumanCapacity(10);
+    testBuilding2.setRevenue(500);
+    testBuilding2.setOperationalCost(100);
+    testBuilding2.setAccesElectricity(true);
+    testBuilding2.setAccesWater(false);
+
+    // Ajout direct à la liste
+    grilleManager.getBuildings().add(testBuilding);
+    grilleManager.getBuildings().add(testBuilding2);
+
+}
 
     //sera utilisé à l'avenir
 private JTextArea createNonFocusableTextArea(String text) {
@@ -130,6 +167,12 @@ private JTextArea createNonFocusableTextArea(String text) {
     public Screen getScreen(){
         return screen;
     }
+    public BuildingInfoPanel getBuildingInfoPanel() {
+        return buildingInfoPanel;
+    }
+    
+    
+
 
     public Menu getMenu() {
         return menu;
