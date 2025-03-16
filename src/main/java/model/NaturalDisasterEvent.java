@@ -16,9 +16,9 @@ import javax.imageio.ImageIO;
 
 public class NaturalDisasterEvent extends Event {
     private int damageIntensity;
-    private Map map;
     private SatisfactionManager satisfactionManager;
     private BuildingManager buildingManager;
+    private GrilleManager grilleManager;
     private boolean isPonctualDamage;
     private boolean isGlobalDamage;
     private transient List<BufferedImage> images; // Liste des images pour l'animation
@@ -26,12 +26,12 @@ public class NaturalDisasterEvent extends Event {
     private int animationSpeed = 15; // Vitesse de l'animation (en frames)
     private int animationCounter = 0;
 
-    public NaturalDisasterEvent(String name, int duration, Grille grille, int damageIntensity, Map map, SatisfactionManager satisfactionManager, BuildingManager buildingManager, Boolean isPonctualDamage, Boolean isGlobalDamage) {
+    public NaturalDisasterEvent(String name, int duration, Grille grille, int damageIntensity, SatisfactionManager satisfactionManager, BuildingManager buildingManager, GrilleManager grilleManager, Boolean isPonctualDamage, Boolean isGlobalDamage) {
         super(name,duration,false,grille);
         this.damageIntensity = damageIntensity;
-        this.map = map;
         this.satisfactionManager = satisfactionManager;
         this.buildingManager = buildingManager;
+        this.grilleManager = grilleManager;
         this.isPonctualDamage = isPonctualDamage;
         this.isGlobalDamage = isGlobalDamage;
         loadImages(); // Charger les images
@@ -91,14 +91,14 @@ public class NaturalDisasterEvent extends Event {
             eventScheduler.scheduleAtFixedRate(() -> {
                 System.out.println("Application des dommages globaux");
                 // Appliquer les dommages aux bâtiments
-                for (Building building : map.getBuildings()) {
+                for (Building building : grilleManager.getBuildings()) {
                     buildingManager.takeDamage(building, damagePerInterval);
                     // Associer l'événement à la case du bâtiment
                     grille.getCase(building.getXpos(), building.getYpos()).setNaturalDisaster(this);
                 }
 
                 // Appliquer la réduction de bonheur aux citoyens
-                for (Citizen citizen : map.getPopulation()) {
+                for (Citizen citizen : grilleManager.getPopulation()) {
                     citizen.setHappiness(citizen.getHappiness() - happinessReductionPerInterval);
                 }
             }, 0, 1, TimeUnit.SECONDS); // Toutes les secondes
@@ -162,14 +162,6 @@ public class NaturalDisasterEvent extends Event {
                    "Dommages : " + damageIntensity + " / 100\n";
         }
         return "Un événement naturel imprévu s'est produit.";
-    }
-
-    public Map getMap() {
-        return map;
-    }
-
-    public void setMap(Map map) {
-        this.map = map;
     }
 
     public SatisfactionManager getSatisfactionManager() {

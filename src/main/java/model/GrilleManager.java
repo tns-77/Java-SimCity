@@ -1,5 +1,8 @@
 package main.java.model;
 
+import java.util.ArrayList;
+import java.util.List;
+import main.java.model.Building.Building;
 import main.java.view.Metropolis;
 
 import java.util.List;
@@ -44,9 +47,13 @@ public class GrilleManager {
     private EventController eventController;
 
     private Grille grille;
-    private Map map;
     private boolean cableView;
     private Time gameTime;
+     private List<Citizen> population;
+    private List<Building> buildings;
+    
+
+
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
      * différents gestionnaires du jeu.
@@ -56,7 +63,6 @@ public class GrilleManager {
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
-        map = new Map();
         economy = new Economy(100001);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
@@ -67,7 +73,8 @@ public class GrilleManager {
         buildingManager = new BuildingManager();
         resourceManager = new ResourceManager(1000000);
         eventController = new EventController(metropolis);
-        eventManager = new EventManager(grille, map, satisfactionManager, buildingManager, resourceManager, eventController);
+        eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
+        buildings=new ArrayList<>();
 
         gameTime = new Time(10);
 
@@ -78,6 +85,7 @@ public class GrilleManager {
     
     public void startTimeCycles() {
         gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        
     }
 
     public void stopTimeCycles() {
@@ -257,14 +265,6 @@ public class GrilleManager {
         return buildingManager;
     }
 
-    public List<Building> getBuildings() {
-        return map.getBuildings();
-    }
-
-    public void setBuildings(List<Building> buildings) {
-        map.setBuildings(buildings);
-    }
-
     public void setEconomy(Economy economy) {
         this.economy = economy;
     }
@@ -302,4 +302,17 @@ public class GrilleManager {
     }
 
     
+    public List<Citizen> getPopulation() {
+        return population;
+    }
+    public void setPopulation(List<Citizen> population) {
+        this.population = population;
+    }
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+    }
+
 }

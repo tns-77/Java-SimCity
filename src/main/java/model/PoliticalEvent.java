@@ -14,11 +14,11 @@ public class PoliticalEvent extends Event {
     private int expenditureIncrease;
     private Boolean areLocalConsequences;
     private Boolean areGlobalConsequences;
-    private Map map;
+    private GrilleManager grilleManager;
     private ResourceManager resourceManager;
 
 
-    public PoliticalEvent(String name, Grille grille, int duration, int taxReduction, int taxIncrease, int priceReduction, int priceIncrease, int expenditureReduction, int expenditureIncrease, Boolean areLocalConsequences, Boolean areGlobalConsequences, Map map, ResourceManager resourceManager) {
+    public PoliticalEvent(String name, Grille grille, int duration, int taxReduction, int taxIncrease, int priceReduction, int priceIncrease, int expenditureReduction, int expenditureIncrease, Boolean areLocalConsequences, Boolean areGlobalConsequences, GrilleManager grilleManager, ResourceManager resourceManager) {
         super(name,duration,false,grille);
         this.taxReduction = taxReduction;
         this.taxIncrease = taxIncrease;
@@ -28,7 +28,7 @@ public class PoliticalEvent extends Event {
         this.expenditureIncrease = expenditureIncrease;
         this.areLocalConsequences = areLocalConsequences;
         this.areGlobalConsequences = areGlobalConsequences;
-        this.map = map;
+        this.grilleManager = grilleManager;
         this.resourceManager = resourceManager;
     }
 
@@ -82,7 +82,7 @@ public class PoliticalEvent extends Event {
             eventScheduler.scheduleAtFixedRate(() -> {
                 System.out.println("Application des impacts locaux");
                 // Appliquer les impacts sur le bonheur
-                for (Citizen citizen : map.getPopulation()) {
+                for (Citizen citizen : grilleManager.getPopulation()) {
                     citizen.setHappiness(citizen.getHappiness() + finalHappinessImpactPerInterval);
                 }
 
