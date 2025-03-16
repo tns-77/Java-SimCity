@@ -11,6 +11,7 @@ import java.awt.Image;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
+import main.java.model.GameConfig;
 
 /**
  * Gère l'affichage des éléments de la simulation sur la carte.
@@ -59,6 +60,16 @@ public class Render {
                 if (caseImage != null)
                 {
                     g2.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
+                }
+                
+                if (buildingType != null) {
+                    Image buildingImage = buildingType.getImage();
+                    int sizeMultiplier = GameConfig.structureSizes.getOrDefault(buildingType, 1);
+                    int buildingSize = sizeMultiplier * tileSize;
+        
+                    if (buildingImage != null) {
+                        g2.drawImage(buildingImage, i * tileSize, j * tileSize, buildingSize, buildingSize, null);
+                    }
                 }
 
             }
