@@ -3,6 +3,10 @@ package main.java.model;
 import main.java.model.Building.Building;
 import main.java.model.Building.FactoryBuilding;
 import main.java.model.Building.House;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import main.java.view.Metropolis;
 
 /**
@@ -23,7 +27,7 @@ public class GrilleManager {
     /**
      * Taille d'une case en pixels.
      */
-    public static final int TILE_SIZE = 50;
+    public static final int TILE_SIZE = 30;
 
     private CaseType currentType = CaseType.CLEARED;
     private Metropolis metropolis;
@@ -38,6 +42,10 @@ public class GrilleManager {
 
     private Grille grille;
     private boolean cableView;
+     private List<Citizen> population;
+    private List<Building> buildings;
+    
+
 
     private boolean buildingOption;
     private Building selectedBuilding;
@@ -58,6 +66,7 @@ public class GrilleManager {
         taxManager = new TaxManager(10);
         utilityManager = new UtilityManager();
         demolishManager = new DemolishManager();
+        buildings=new ArrayList<>();
     }
 
     public void showOption(int x, int y) {
@@ -263,4 +272,18 @@ public class GrilleManager {
     public Building getSelectedBuilding() {
         return selectedBuilding;
     }
+
+    public List<Citizen> getPopulation() {
+        return population;
+    }
+    public void setPopulation(List<Citizen> population) {
+        this.population = population;
+    }
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+    }
+
 }

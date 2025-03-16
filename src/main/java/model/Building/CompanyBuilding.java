@@ -111,4 +111,12 @@ public class CompanyBuilding extends Building {
         setOperationalCost(getOperationalCost() * 0.95);
         System.out.println("Le bâtiment a été amélioré au niveau " + getLevel() + " !");
     }
+
+    public double getPollutionLevel() {
+        return pollutionLevel;
+    }
+
+    public void setPollutionLevel(double pollutionLevel) {
+        this.pollutionLevel = pollutionLevel;
+    }
 }
