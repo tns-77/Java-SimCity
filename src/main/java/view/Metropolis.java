@@ -23,9 +23,10 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+
+    private Menu menu;
+
     private BuildingInfoPanel buildingInfoPanel;
-
-
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -50,7 +51,9 @@ public class Metropolis extends JFrame {
         screen.setOpaque(true);
         screen.setBounds(0, 0, getWidth(), getHeight());
         layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
-    
+
+        menu = new Menu(this);
+        
         render = new Render(this);
     
         // 🔥 Initialisation du panneau d'infos des bâtiments
@@ -170,6 +173,10 @@ private JTextArea createNonFocusableTextArea(String text) {
     
     
 
+
+    public Menu getMenu() {
+        return menu;
+    }
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();
