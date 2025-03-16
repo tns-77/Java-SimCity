@@ -19,7 +19,8 @@ public class GridController {
 
     public boolean isPlacementValid (Building b , int x , int y)
     {
-        if (!(grille.isPlacementValid(x, y)))
+        int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
+        if (!(grille.isPlacementValid(x, y,size)))
         {
             return false ;
         }

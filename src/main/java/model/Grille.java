@@ -52,24 +52,38 @@ public class Grille {
     }
 
 
-    public boolean isPlacementValid(int x, int y) {
-        if (x < 0 || x >= width || y < 0 || y >= height) {
-            return false; 
-        }
 
-        Case selectedCase = grid[x][y] ;
-        return !(selectedCase.isOccupied()) ;
+    public boolean isPlacementValid(int x, int y, int size) {
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (x + i >= grid.length || y + j >= grid[0].length || grid[x + i][y + j].getCaseType() == CaseType.OCCUPIED) {
+                    return false; 
+                }
+            }
+        }
+        return true;
     }
+    
 
  
+
     public void placerBatiment(Building b, int x, int y) {
-        if (isPlacementValid(x, y)) {
-        Case selectedCase = grid[x][y] ;
-        selectedCase.setBuilding(b);
-        selectedCase.setCaseType(CaseType.OCCUPIED);
-        selectedCase.setBuildingType(b.getBuildingType());
+        int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
+    
+        if (isPlacementValid(x, y, size)) {
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (x + i < grid.length && y + j < grid[0].length) { 
+                        Case selectedCase = grid[x + i][y + j];
+                        selectedCase.setBuilding(b);
+                        selectedCase.setCaseType(CaseType.OCCUPIED);
+                        selectedCase.setBuildingType(b.getBuildingType());
+                    }
+                }
+            }
         }
     }
+    
 
     public boolean isSuppressionValid(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
