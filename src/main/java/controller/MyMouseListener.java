@@ -3,6 +3,9 @@ package main.java.controller;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+
+import main.java.view.GameStates;
+
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.GrilleManager;
@@ -20,51 +23,66 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        lastX = e.getX();
-        lastY = e.getY();
-        press = true;
+        if (GameStates.gameState == GameStates.GAME) {
+            // On commence le drag, on mémorise la position initiale
+            lastX = e.getX();
+            lastY = e.getY();
+            press = true;
+        }
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        press = false;
+        if (GameStates.gameState == GameStates.GAME) {
+            press = false;
+        }
     }
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (press) {
-            int currentX = e.getX();
-            int currentY = e.getY();
-            int dx = currentX - lastX;
-            int dy = currentY - lastY;
-            metropolis.getCamera().move(-dx, -dy);
-            lastX = currentX;
-            lastY = currentY;
+        if (GameStates.gameState == GameStates.GAME) {
+            if (press) {
+                int currentX = e.getX();
+                int currentY = e.getY();
+                int dx = currentX - lastX;
+                int dy = currentY - lastY;
+                // on déplace la camera dans le sens opposé
+                metropolis.getCamera().move(-dx, -dy);
+                lastX = currentX;
+                lastY = currentY;
+            }
         }
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        int worldX = e.getX() + metropolis.getCamera().getX();
-        int worldY = e.getY() + metropolis.getCamera().getY();
+        if (GameStates.gameState == GameStates.GAME) {
+            int worldX = e.getX() + metropolis.getCamera().getX();
+            int worldY = e.getY() + metropolis.getCamera().getY();
 
-        if (e.getButton() == MouseEvent.BUTTON1) {
-            metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-        } 
-        else if (e.getButton() == MouseEvent.BUTTON3) {
-            // Clic droit -> Afficher les stats si on clique sur un bâtiment
-            List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+            } 
+            else if (e.getButton() == MouseEvent.BUTTON3) {
+                // Clic droit -> Afficher les stats si on clique sur un bâtiment
+                List<Building> buildings = metropolis.getGrilleManager().getBuildings();
 
-            for (Building b : buildings) {
-                if (isInBuilding(worldX, worldY, b)) {
-                    // Affiche uniquement si on clique sur un bâtiment
-                    metropolis.getScreen().showBuildingInfo(b);
-                    return;
+                for (Building b : buildings) {
+                    if (isInBuilding(worldX, worldY, b)) {
+                        // Affiche uniquement si on clique sur un bâtiment
+                        metropolis.getScreen().showBuildingInfo(b);
+                        return;
+                    }
                 }
-            }
 
-            // Si on clique ailleurs, on cache le panneau
-            metropolis.getScreen().hideBuildingInfo();
+                // Si on clique ailleurs, on cache le panneau
+                metropolis.getScreen().hideBuildingInfo();
+            }
+        }
+        else {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
         }
     }
 
