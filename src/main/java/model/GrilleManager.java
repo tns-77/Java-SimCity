@@ -1,8 +1,12 @@
 package main.java.model;
 
+import main.java.model.Building.Building;
+import main.java.model.Building.FactoryBuilding;
+import main.java.model.Building.House;
+
 import java.util.ArrayList;
 import java.util.List;
-import main.java.model.Building.Building;
+
 import main.java.view.Metropolis;
 
 /**
@@ -43,6 +47,9 @@ public class GrilleManager {
     
 
 
+    private boolean buildingOption;
+    private Building selectedBuilding;
+
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
      * différents gestionnaires du jeu.
@@ -62,6 +69,20 @@ public class GrilleManager {
         buildings=new ArrayList<>();
     }
 
+    public void showOption(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            int xGrid = xWOffset / TILE_SIZE;
+            int yGrid = yWOffset / TILE_SIZE;
+            if (grille.getCase(xGrid, yGrid).getCaseType() == CaseType.OCCUPIED) {
+                selectedBuilding = grille.getCase(xGrid, yGrid).getBuilding();
+                buildingOption = true;
+            }
+        }
+    }
+
+
     /**
      * Gère le clic de la souris sur la grille et change le type de la case
      * cliquée.
@@ -73,16 +94,44 @@ public class GrilleManager {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
-            int xGrid = xWOffset / TILE_SIZE;
-            int yGrid = yWOffset / TILE_SIZE;
-            if (!cableView) {
-                grille.setTypeCase(xGrid, yGrid, currentType);
-            } else {
-                grille.setElectricityCable(xGrid, yGrid);
+            if (!buildingOption) {
+                int xGrid = xWOffset / TILE_SIZE;
+                int yGrid = yWOffset / TILE_SIZE;
+                if (!cableView) {
+                    grille.setTypeCase(xGrid, yGrid, currentType);
+                }
+                else {
+                    grille.setElectricityCable(xGrid, yGrid);
+                }
             }
-
+            else {
+                if (isInsideRect(selectedBuilding.getXpos() - 12 - 45, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("1");
+                    // buildingManager.fireStaff(citizens, selectedBuilding, 1);
+                }
+                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 30, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("2");
+                    // buildingManager.hireStaff(citizens, selectedBuilding, 1);
+                }
+                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 60, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("3");
+                    // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
+                }
+                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 90, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("4");
+                    // buildingManager.addResidents(selectedBuilding, citizen);
+                }
+                else {
+                    buildingOption = false;
+                }
+            }
         }
     }
+
+    private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
+        return x < x2 && y < y2 && x + width > x2 && y + height > y2;
+    }
+
 
     /**
      * Affiche le type de la case située aux coordonnées spécifiées.
@@ -214,6 +263,14 @@ public class GrilleManager {
      */
     public DemolishManager getDemolishManager() {
         return demolishManager;
+    }
+
+    public boolean isBuildingOption() {
+        return buildingOption;
+    }
+
+    public Building getSelectedBuilding() {
+        return selectedBuilding;
     }
 
     public List<Citizen> getPopulation() {

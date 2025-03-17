@@ -62,7 +62,10 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
             if (e.getButton() == MouseEvent.BUTTON1) {
                 metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-            } 
+            }
+            else if (e.getButton() == MouseEvent.BUTTON2) {
+                metropolis.getGrilleManager().showOption(e.getX(), e.getY());
+            }
             else if (e.getButton() == MouseEvent.BUTTON3) {
                 // Clic droit -> Afficher les stats si on clique sur un bâtiment
                 List<Building> buildings = metropolis.getGrilleManager().getBuildings();

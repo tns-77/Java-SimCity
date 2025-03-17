@@ -108,6 +108,9 @@ public class Render {
                     g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
                 }
             }
+            if (metropolis.getGrilleManager().isBuildingOption()) {
+                drawBuildingOption(g2);
+            }
         }
         else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
@@ -116,5 +119,17 @@ public class Render {
             
         }
     }
-    
+
+    private void drawBuildingOption(Graphics2D g) {
+        int x = metropolis.getGrilleManager().getSelectedBuilding().getXpos();
+        int y = metropolis.getGrilleManager().getSelectedBuilding().getYpos();
+        g.setColor(Color.lightGray);
+        g.fillRect(x - 12 - 45 - 5, y - 65, 125, 35);
+        g.setColor(Color.BLUE);
+        g.fillRect(x - 12 - 45, y - 60, 25, 25);
+        g.fillRect(x - 12 - 45 + 30, y - 60, 25, 25);
+        g.fillRect(x - 12 - 45 + 60, y - 60, 25, 25);
+        g.fillRect(x - 12 - 45 + 90, y - 60, 25, 25);
+        // System.out.println("asd");
+    }
 }
