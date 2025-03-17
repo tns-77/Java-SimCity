@@ -24,7 +24,7 @@ public class GameConfig {
     // Initialisation des tailles et coûts des bâtiments
     static {
         // Définition des tailles des bâtiments en nombre de cases
-        structureSizes.put(BuildingType.HOUSE, 3); // Maison = 3x3
+        structureSizes.put(BuildingType.HOUSE, 1); // Maison = 3x3
         structureSizes.put(BuildingType.FACTORY_PROCESSING, 4); // Usine de traitement = 4x4
         structureSizes.put(BuildingType.FACTORY_CHEMICAL, 3); // Usine chimique = 3x3
         structureSizes.put(BuildingType.POLICE, 3); // Poste de police = 3x3
