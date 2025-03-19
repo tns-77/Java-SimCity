@@ -103,6 +103,7 @@ public class Metropolis extends JFrame {
                     if (gridController.isPlacementValid(b, gridX, gridY))
                     {
                         gridController.placerBatiment(b, gridX, gridY);
+                        grilleManager.getGrille().addBatiment(b);
                     }
                     repaint();
                     selectedBuilding = null;

@@ -36,6 +36,8 @@ public class GrilleManager {
 
     private Grille grille;
     private boolean cableView;
+    
+
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les

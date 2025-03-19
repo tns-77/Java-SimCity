@@ -1,5 +1,10 @@
 package main.java.model;
 
+
+
+import java.util.ArrayList;
+import java.util.List;
+
 import main.java.model.Building.*;
 
 
@@ -8,6 +13,7 @@ public class Grille {
     private Case[][] grid;
     private int width;
     private int height;
+    private List<Building> batiments ;
 
     public Grille(int width, int height) {
         this.height = height;
@@ -20,6 +26,18 @@ public class Grille {
                 grid[i][j] = new Case(CaseType.CLEARED);
             }
         }
+        batiments = new ArrayList<Building>() ;
+
+    }
+
+    public void addBatiment (Building batiment)
+    {
+        batiments.add(batiment) ;
+    }
+
+    public List<Building> getBatiments ()
+    {
+        return this.batiments ;
     }
 
     public int countSpecificTileType(CaseType type) {

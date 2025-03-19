@@ -11,6 +11,7 @@ import java.awt.Image;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
+import main.java.model.Building.Building;
 import main.java.model.GameConfig;
 
 /**
@@ -55,26 +56,29 @@ public class Render {
             for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
 
                 CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
-                BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
                 Image caseImage = caseType.getImage();
-                if (caseImage != null)
+                if (caseImage != null && caseType != CaseType.OCCUPIED)
                 {
                     g2.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
                 }
-                
-                if (buildingType != null) {
-                    Image buildingImage = buildingType.getImage();
-                    int sizeMultiplier = GameConfig.structureSizes.getOrDefault(buildingType, 1);
-                    int buildingSize = sizeMultiplier * tileSize;
-        
-                    if (buildingImage != null) {
-                        g2.drawImage(buildingImage, i * tileSize, j * tileSize, buildingSize, buildingSize, null);
-                    }
-                }
-
+ 
             }
         }
 
+
+
+        for (Building bat : metropolis.getGrilleManager().getGrille().getBatiments())
+        {
+            Image buildingImage = bat.getBuildingType().getImage() ;
+            int sizeMultiplier = GameConfig.structureSizes.getOrDefault(bat.getBuildingType(), 1);
+            int buildingSize = sizeMultiplier * tileSize;
+        
+            if (buildingImage != null) {
+                g2.drawImage(buildingImage, bat.getXpos() * tileSize, bat.getYpos() * tileSize, buildingSize, buildingSize, null);
+            }
+        }
+
+        
 
 
         
@@ -86,5 +90,7 @@ public class Render {
 
         }
     }
+
+
 
 }
