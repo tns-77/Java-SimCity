@@ -13,7 +13,7 @@ import main.java.view.Metropolis;
 
 public class MyMouseListener implements MouseListener, MouseMotionListener {
 
-    private Metropolis metropolis;
+    private transient Metropolis metropolis;
     private int lastX, lastY;
     private boolean press = false;
 

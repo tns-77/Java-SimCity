@@ -15,14 +15,14 @@ import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
 public class Metropolis extends JFrame {
-    private JLayeredPane layeredPane;
-    private Screen screen;
+    private transient JLayeredPane layeredPane;
+    private transient Screen screen;
     private GameEngine gameEngine;
     private Render render;
-    private JPanel statMenu;
+    private transient JPanel statMenu;
     private GrilleManager grilleManager;
     private Camera camera;
-    private StatGeneralView statView;
+    private transient StatGeneralView statView;
 
     private Menu menu;
 
@@ -144,8 +144,13 @@ private JTextArea createNonFocusableTextArea(String text) {
         gameEngine.start();
     }
 
+    public void startGame2() {
+        grilleManager.startTimeCycles(); // Démarrer le cycle de temps
+    }
+
     public void stopGame() {
         gameEngine.stop();
+        grilleManager.stopTimeCycles();
     }
 
     public Render getRender() {
@@ -174,6 +179,22 @@ private JTextArea createNonFocusableTextArea(String text) {
     
 
 
+    public void refreshView() {
+        // Rafraîchir l'affichage de la grille
+        if (grilleManager != null) {
+            grilleManager.refreshGrid();
+        }
+    
+        // Rafraîchir l'affichage des statistiques
+        if (statView != null) {
+            statView.updateStats();
+        }
+    
+        // Rafraîchir l'interface graphique
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    }
+    
     public Menu getMenu() {
         return menu;
     }

@@ -9,13 +9,15 @@ import java.awt.Graphics2D;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
+import main.java.model.NaturalDisasterEvent;
+import java.awt.image.BufferedImage;
 
 /**
  * Gère l'affichage des éléments de la simulation sur la carte.
  */
 public class Render {
 
-    private Metropolis metropolis;
+    private transient Metropolis metropolis;
 
 
     /**
@@ -106,6 +108,21 @@ public class Render {
         
                     // Dessin du rectangle représentant la case
                     g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
+                    
+                    // Dessin des événements naturels
+                    if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
+                        NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
+                        if (event.isActive()) { // Vérifier si l'événement est actif
+                            BufferedImage img = event.getCurrentFrame();
+                            if (img != null) {
+                                g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
+                                event.updateAnimation(); // Mettre à jour l'animation
+                                System.out.println("Image dessinée à (" + i + ", " + j + ")"); // Log pour vérifier
+                            } else {
+                                System.err.println("Image non chargée pour l'événement naturel."); // Log en cas d'image manquante
+                            }
+                        }
+                    }
                 }
             }
             if (metropolis.getGrilleManager().isBuildingOption()) {
@@ -119,6 +136,7 @@ public class Render {
             
         }
     }
+
 
     private void drawBuildingOption(Graphics2D g) {
         int x = metropolis.getGrilleManager().getSelectedBuilding().getXpos();

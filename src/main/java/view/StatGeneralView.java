@@ -12,7 +12,7 @@ import main.java.model.GrilleManager;
 public class StatGeneralView extends JPanel {
 
     private final GrilleManager grilleManager;
-    private final javax.swing.Timer refreshTimer;
+    private final transient javax.swing.Timer refreshTimer;
 
     public StatGeneralView(GrilleManager grilleManager) {
         this.grilleManager = grilleManager;
@@ -184,5 +184,11 @@ public class StatGeneralView extends JPanel {
 
     public void toggleVisibility() {
         setVisible(!isVisible());
+    }
+
+    public void updateStats() {
+        // Rafraîchir l'affichage du panneau de statistiques
+        this.revalidate();
+        this.repaint();
     }
 }
