@@ -21,7 +21,7 @@ public class GameState {
     private GrilleManager grilleManager; // Gestion de la grille
     private List<Building> buildings; // Liste des bâtiments
     private BuildingManager buildingManager; // Gestion des bâtiments
-    private transient Metropolis metropolis; // État de l'interface utilisateur (optionnel)
+    private Metropolis metropolis; // État de l'interface utilisateur (optionnel)
 
     public GameState(Grille grille,Economy economy,int population,ServiceManager serviceManager,PopulationManager populationManager,SatisfactionManager satisfactionManager,TaxManager taxManager,UtilityManager utilityManager,GrilleManager grilleManager,List<Building> buildings,BuildingManager buildingManager,Metropolis metropolis) {
         this.grille = grille;

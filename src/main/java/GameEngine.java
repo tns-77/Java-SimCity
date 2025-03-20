@@ -4,7 +4,7 @@ import main.java.view.Metropolis;
 
 public class GameEngine implements Runnable {
 
-    private transient Metropolis metropolis;
+    private Metropolis metropolis;
     
     private boolean running = true;
     private final double FPS_SET = 120.0;

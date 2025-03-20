@@ -15,14 +15,14 @@ import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
 public class Metropolis extends JFrame {
-    private transient JLayeredPane layeredPane;
-    private transient Screen screen;
+    private JLayeredPane layeredPane;
+    private Screen screen;
     private GameEngine gameEngine;
     private Render render;
-    private transient JPanel statMenu;
+    private JPanel statMenu;
     private GrilleManager grilleManager;
     private Camera camera;
-    private transient StatGeneralView statView;
+    private StatGeneralView statView;
 
     private Menu menu;
 

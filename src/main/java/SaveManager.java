@@ -1,52 +1,214 @@
 package main.java;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-
-import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
-
-import java.lang.reflect.Modifier;
-
-import javax.swing.JPanel;
+import java.util.ArrayList;
+import java.util.List;
+import main.java.model.*;
+import main.java.model.Building.*;
+import main.java.model.Building.Building;
 
 public class SaveManager {
 
-    private static final Gson gson = new GsonBuilder()
-        .setExclusionStrategies(new NonSerializableExclusionStrategy())
-        .setPrettyPrinting() // Ajout de cette ligne pour activer le formatage lisible
-        .create();
-
     /**
-     * Sauvegarde l'état du jeu dans un fichier JSON.
+     * Sauvegarde l'état du jeu dans un fichier texte.
      *
      * @param gameState L'état du jeu à sauvegarder.
      * @param filePath  Le chemin du fichier où sauvegarder.
      */
     public static void saveGame(GameState gameState, String filePath) {
         try (FileWriter writer = new FileWriter(filePath)) {
-            gson.toJson(gameState, writer);
-            System.out.println("Jeu sauvegardé en JSON : " + filePath);
+            // Sérialisation manuelle des données du jeu
+            writer.write("Grille:\n");
+            writer.write(gameState.getGrille().toString());
+
+            writer.write("Economy:\n");
+            writer.write(gameState.getEconomy().getBudget() + "\n");
+
+            writer.write("Population:\n");
+            writer.write(gameState.getPopulation() + "\n");
+
+            writer.write("ServiceManager:\n");
+            writer.write(gameState.getServiceManager().getPoliceCoverage() + "," +
+                         gameState.getServiceManager().getFireCoverage() + "," +
+                         gameState.getServiceManager().getHealthCoverage() + "," +
+                         gameState.getServiceManager().getEducationCoverage() + "\n");
+
+            writer.write("PopulationManager:\n");
+            writer.write(gameState.getPopulationManager().getPopulation() + "," +
+                         gameState.getPopulationManager().getResidentialDemand() + "," +
+                         gameState.getPopulationManager().getCommercialDemand() + "," +
+                         gameState.getPopulationManager().getIndustrialDemand() + "\n");
+
+            writer.write("SatisfactionManager:\n");
+            writer.write(SatisfactionManager.getSatisfaction() + "\n");
+
+            writer.write("TaxManager:\n");
+            writer.write(gameState.getTaxManager().getTaxRate() + "\n");
+
+            writer.write("UtilityManager:\n");
+            writer.write(gameState.getUtilityManager().hasWater() + "," +
+                         gameState.getUtilityManager().hasElectricity() + "\n");
+
+            writer.write("Buildings:\n");
+            for (Building building : gameState.getBuildings()) {
+                if(building instanceof CompanyBuilding)
+                writer.write(((CompanyBuilding)building).toString() + "\n");
+                else if (building instanceof SocialHousing) {
+                    writer.write(((SocialHousing)building).toString() + "\n");
+                }
+            }
+
+            System.out.println("Jeu sauvegardé en texte : " + filePath);
         } catch (IOException e) {
             System.err.println("Erreur lors de la sauvegarde : " + e.getMessage());
         }
     }
 
     /**
-     * Charge l'état du jeu à partir d'un fichier JSON.
+     * Charge l'état du jeu à partir d'un fichier texte.
      *
      * @param filePath Le chemin du fichier à charger.
      * @return L'état du jeu chargé, ou null en cas d'erreur.
      */
     public static GameState loadGame(String filePath) {
-        try (FileReader reader = new FileReader(filePath)) {
-            GameState gameState = gson.fromJson(reader, GameState.class);
-            System.out.println("Jeu chargé depuis JSON : " + filePath);
-            return gameState;
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            Grille grille = null;
+            Economy economy = null;
+            int population = 0;
+            ServiceManager serviceManager = new ServiceManager();
+            PopulationManager populationManager = new PopulationManager();
+            SatisfactionManager satisfactionManager = new SatisfactionManager();
+            TaxManager taxManager = new TaxManager(10);
+            UtilityManager utilityManager = new UtilityManager();
+            List<Building> buildings = new ArrayList<>();
+
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("Grille:")) {
+                    grille = parseGrille(reader);
+                } else if (line.startsWith("Economy:")) {
+                    economy = new Economy(Integer.parseInt(reader.readLine()));
+                } else if (line.startsWith("Population:")) {
+                    population = Integer.parseInt(reader.readLine());
+                } else if (line.startsWith("ServiceManager:")) {
+                    String[] parts = reader.readLine().split(",");
+                    serviceManager.setPoliceCoverage(Integer.parseInt(parts[0]));
+                    serviceManager.setFireCoverage(Integer.parseInt(parts[1]));
+                    serviceManager.setHealthCoverage(Integer.parseInt(parts[2]));
+                    serviceManager.setEducationCoverage(Integer.parseInt(parts[3]));
+                } else if (line.startsWith("PopulationManager:")) {
+                    String[] parts = reader.readLine().split(",");
+                    populationManager.setPopulation(Integer.parseInt(parts[0]));
+                    populationManager.setResidentialDemand(Integer.parseInt(parts[1]));
+                    populationManager.setCommercialDemand(Integer.parseInt(parts[2]));
+                    populationManager.setIndustrialDemand(Integer.parseInt(parts[3]));
+                } else if (line.startsWith("SatisfactionManager:")) {
+                    satisfactionManager.setSatisfaction(Integer.parseInt(reader.readLine()));
+                } else if (line.startsWith("TaxManager:")) {
+                    taxManager.setTaxRate(Integer.parseInt(reader.readLine()));
+                } else if (line.startsWith("UtilityManager:")) {
+                    String[] parts = reader.readLine().split(",");
+                    utilityManager.setHasWater(Boolean.parseBoolean(parts[0]));
+                    utilityManager.setHasElectricity(Boolean.parseBoolean(parts[1]));
+                } else if (line.startsWith("Buildings:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        buildings.add(parseBuilding(line));
+                    }
+                }
+            }
+
+            return new GameState(grille, economy, population, serviceManager, populationManager,
+                                satisfactionManager, taxManager, utilityManager, null, buildings, null, null);
         } catch (IOException e) {
             System.err.println("Erreur lors du chargement : " + e.getMessage());
             return null;
         }
+    }
+
+    private static Grille parseGrille(BufferedReader reader) throws IOException {
+        // Lire la première ligne (elle contient les dimensions de la grille)
+        String dimensionsLine = reader.readLine();
+        String[] dimensions = dimensionsLine.split(",");
+        int width = Integer.parseInt(dimensions[0]);
+        int height = Integer.parseInt(dimensions[1]);
+
+        // Créer une nouvelle grille avec les dimensions lues
+        Grille grille = new Grille(width, height);
+
+        // Lire les lignes suivantes pour remplir la grille
+        for (int x = 0; x < height; x++) {
+            String line = reader.readLine();
+            String[] cases = line.split(",");
+            for (int y = 0; y < width; y++) {
+                CaseType caseType = CaseType.valueOf(cases[y]); // Convertir la chaîne en enum CaseType
+                grille.setTypeCase(x, y, caseType); // Définir le type de la case
+            }
+        }
+
+        return grille;
+    }
+
+    private static Building parseBuilding(String line) {
+        // Diviser la ligne en parties séparées par des virgules
+        String[] parts = line.split(",");
+    
+        // Extraire le type de bâtiment
+        String buildingType = parts[0];
+    
+        // Créer le bâtiment en fonction du type
+        switch (buildingType) {
+            case "CompanyBuilding":
+                return parseCompanyBuilding(parts);
+            case "SocialHousing":
+                return parseSocialHousing(parts);
+            default:
+                throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
+        }
+    }
+    
+    private static CompanyBuilding parseCompanyBuilding(String[] parts) {
+        int x = Integer.parseInt(parts[1]);
+        int y = Integer.parseInt(parts[2]);
+        int health = Integer.parseInt(parts[3]);
+        boolean destroyed = Boolean.parseBoolean(parts[4]);
+        int humanCapacity = Integer.parseInt(parts[5]);
+        double revenue = Double.parseDouble(parts[6]);
+        double operationalCost = Double.parseDouble(parts[7]);
+        boolean accessElectricity = Boolean.parseBoolean(parts[8]);
+        boolean accessWater = Boolean.parseBoolean(parts[9]);
+        double pollutionLevel = Double.parseDouble(parts[10]);
+    
+        CompanyBuilding building = new CompanyBuilding(x, y);
+        building.setHealth(health);
+        building.setDestroyed(destroyed);
+        building.setHumanCapacity(humanCapacity);
+        building.setRevenue(revenue);
+        building.setOperationalCost(operationalCost);
+        building.setAccesElectricity(accessElectricity);
+        building.setAccesWater(accessWater);
+        building.setPollutionLevel(pollutionLevel);
+    
+        return building;
+    }
+    
+    private static SocialHousing parseSocialHousing(String[] parts) {
+        int x = Integer.parseInt(parts[1]);
+        int y = Integer.parseInt(parts[2]);
+        int health = Integer.parseInt(parts[3]);
+        boolean destroyed = Boolean.parseBoolean(parts[4]);
+        int address = Integer.parseInt(parts[5]);
+        int maxResidents = Integer.parseInt(parts[6]);
+        double happinessLevel = Double.parseDouble(parts[7]);
+    
+        SocialHousing building = new SocialHousing(x, y, address);
+        building.setHealth(health);
+        building.setDestroyed(destroyed);
+        building.setMaxResidents(maxResidents);
+        building.setHappinessLevel(happinessLevel);
+    
+        return building;
     }
 }

@@ -119,4 +119,10 @@ public class CompanyBuilding extends Building {
     public void setPollutionLevel(double pollutionLevel) {
         this.pollutionLevel = pollutionLevel;
     }
+
+    @Override
+    public String toString() {
+        return "CompanyBuilding," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
+            getHumanCapacity() + "," + getRevenue() + "," + getOperationalCost() + "," + isAccesElectricity() + "," + isAccesWater() + "," + getPollutionLevel();
+    }
 }

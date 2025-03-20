@@ -137,4 +137,15 @@ public class Grille {
     public void setTypeCase(int x, int y, CaseType type) {
         grid[x][y].setCaseType(type);
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int x = 0; x < getWidth(); x++) {
+            for (int y = 0; y < getHeight(); y++) {
+                sb.append("case ("+x+","+y+") : ").append(getCase(x, y).getCaseType()).append(",\n");
+            }
+        }
+        return sb.toString();
+    }
 }

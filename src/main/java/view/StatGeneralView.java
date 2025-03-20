@@ -12,7 +12,7 @@ import main.java.model.GrilleManager;
 public class StatGeneralView extends JPanel {
 
     private final GrilleManager grilleManager;
-    private final transient javax.swing.Timer refreshTimer;
+    private final javax.swing.Timer refreshTimer;
 
     public StatGeneralView(GrilleManager grilleManager) {
         this.grilleManager = grilleManager;

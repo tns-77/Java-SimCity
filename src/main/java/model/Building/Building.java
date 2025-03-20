@@ -375,5 +375,4 @@ public boolean isInDisasterZone() {
 public void reduceHealth(int damageIntensity) {
     health-=damageIntensity;
 }
-
 }

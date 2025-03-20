@@ -6,7 +6,7 @@ import main.java.view.EventDescriptionDialog;
 import main.java.view.Metropolis;
 
 public class EventController {
-    private transient Metropolis metropolis;
+    private Metropolis metropolis;
 
     public EventController(Metropolis metropolis) {
         this.metropolis = metropolis;

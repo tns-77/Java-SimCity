@@ -17,7 +17,7 @@ import java.awt.image.BufferedImage;
  */
 public class Render {
 
-    private transient Metropolis metropolis;
+    private Metropolis metropolis;
 
 
     /**

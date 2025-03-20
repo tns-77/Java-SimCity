@@ -12,8 +12,8 @@ import main.java.model.Building.Building;
 
 public class Screen extends JPanel {
 	
-    private transient Metropolis metropolis;
-    private transient Dimension size;
+    private Metropolis metropolis;
+    private Dimension size;
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private Building trackedBuilding;

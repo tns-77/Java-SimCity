@@ -9,7 +9,7 @@ import main.java.view.Metropolis;
 
 public class KeyboardListener implements KeyListener {
 
-    private transient Metropolis metropolis;
+    private Metropolis metropolis;
 
     public KeyboardListener(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -44,11 +44,11 @@ public class KeyboardListener implements KeyListener {
                     metropolis
                 );
                 
-                SaveManager.saveGame(gameState, "saves/game_save.json"); // Utiliser l'extension .json
+                SaveManager.saveGame(gameState, "saves/game_save.txt"); // Utiliser l'extension .json
                 break;
     
             case 'l': // Charger l'état du jeu
-                GameState loadedGameState = SaveManager.loadGame("saves/game_save.json");
+                GameState loadedGameState = SaveManager.loadGame("saves/game_save.txt");
                 if (loadedGameState != null) {
                     // Restaurer tous les composants du jeu
                     metropolis = loadedGameState.getMetropolis();
