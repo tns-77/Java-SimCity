@@ -17,6 +17,10 @@ public class Screen extends JPanel {
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private Building trackedBuilding;
+    private boolean isSelectingZone = false;
+    private String selectedZoneType = null;
+    private int startX, startY, endX, endY;
+
 
     public Screen(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -35,6 +39,15 @@ public class Screen extends JPanel {
         addMouseListener(myMouseListener);
         addMouseMotionListener(myMouseListener);
         addKeyListener(keyboardListener);
+        addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            @Override
+            public void mouseMoved(java.awt.event.MouseEvent e) {
+                metropolis.getZoneSelectionController().updateMousePosition(e.getX(), e.getY());
+                repaint(); // Redessine pour suivre la souris
+            }
+        });
+        
+        
     }
 
     public void showBuildingInfo(Building building) {
@@ -108,12 +121,24 @@ public class Screen extends JPanel {
         setMaximumSize(size);
     }
 
+    public void activateZoneSelection(String zoneType) {
+        isSelectingZone = true;
+        selectedZoneType = zoneType;
+    }
+
+    
+    
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         metropolis.getRender().render(g);
         updateBuildingInfoPosition();
+    
+        // 🔥 Dessin de la sélection de zone si active
+        metropolis.getZoneSelectionController().render(g);
     }
+    
 
     public int getWidth() {
         return size.width;

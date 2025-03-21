@@ -10,6 +10,7 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import main.java.GameEngine;
+import main.java.controller.ZoneSelectionController;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
@@ -23,6 +24,10 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+    private ZoneSelectionPanel zoneSelectionPanel;
+    private ZoneSelectionController zoneSelectionController;
+
+
 
     private Menu menu;
 
@@ -60,7 +65,14 @@ public class Metropolis extends JFrame {
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
-    
+        
+        zoneSelectionPanel = new ZoneSelectionPanel(this);
+        zoneSelectionPanel.setBounds(0, getHeight() - 120, getWidth(), 50);
+        layeredPane.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER);
+        zoneSelectionController = new ZoneSelectionController(this);
+        screen.addMouseListener(zoneSelectionController);
+
+
         setVisible(true);
     }
     
@@ -198,6 +210,11 @@ private JTextArea createNonFocusableTextArea(String text) {
     public Menu getMenu() {
         return menu;
     }
+
+    public ZoneSelectionController getZoneSelectionController() {
+        return zoneSelectionController;
+    }
+    
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();

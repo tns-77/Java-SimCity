@@ -3,14 +3,17 @@
  */
 package main.java.view;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Stroke;
+import java.awt.image.BufferedImage;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
-import java.awt.image.BufferedImage;
+import main.java.model.ZoneStatistique;
 
 /**
  * Gère l'affichage des éléments de la simulation sur la carte.
@@ -117,7 +120,7 @@ public class Render {
                             if (img != null) {
                                 g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
                                 event.updateAnimation(); // Mettre à jour l'animation
-                                System.out.println("Image dessinée à (" + i + ", " + j + ")"); // Log pour vérifier
+                                //System.out.println("Image dessinée à (" + i + ", " + j + ")"); // Log pour vérifier
                             } else {
                                 System.err.println("Image non chargée pour l'événement naturel."); // Log en cas d'image manquante
                             }
@@ -125,6 +128,47 @@ public class Render {
                     }
                 }
             }
+            for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+                int x = zone.getX() * tileSize;
+                int y = zone.getY() * tileSize;
+                int width = zone.getWidth() * tileSize;
+                int height = zone.getHeight() * tileSize;
+            
+                Color zoneColor = switch (zone.getType().toUpperCase()) {
+                    case "RESIDENTIEL" -> new Color(0, 255, 0);
+                    case "COMMERCIAL"  -> new Color(0, 0, 255);
+                    case "INDUSTRIEL"  -> new Color(255, 165, 0);
+                    case "AFFAIRES"    -> new Color(128, 0, 128);
+                    default            -> Color.GRAY;
+                };
+            
+                // Détection du survol
+                boolean isHovered = false;
+                if (metropolis.getScreen().getMousePosition() != null) {
+                    int mouseX = metropolis.getScreen().getMousePosition().x + metropolis.getCamera().getX();
+                    int mouseY = metropolis.getScreen().getMousePosition().y + metropolis.getCamera().getY();
+                    int tileX = mouseX / tileSize;
+                    int tileY = mouseY / tileSize;
+            
+                    isHovered = zone.containsTile(tileX, tileY);
+                }
+            
+                Graphics2D g2d = (Graphics2D) g;
+            
+                if (isHovered) {
+                    g2d.setColor(new Color(zoneColor.getRed(), zoneColor.getGreen(), zoneColor.getBlue(), 40));
+                    g2d.fillRect(x, y, width, height);
+                }
+            
+                // 🔲 Contour plus épais
+                Stroke oldStroke = g2d.getStroke();
+                g2d.setStroke(new BasicStroke(2.5f));
+                g2d.setColor(zoneColor);
+                g2d.drawRect(x, y, width, height);
+                g2d.setStroke(oldStroke);
+            }
+            
+
             if (metropolis.getGrilleManager().isBuildingOption()) {
                 drawBuildingOption(g2);
             }
@@ -136,6 +180,7 @@ public class Render {
             
         }
     }
+    
 
 
     private void drawBuildingOption(Graphics2D g) {

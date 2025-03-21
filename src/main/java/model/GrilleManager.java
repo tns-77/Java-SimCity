@@ -1,19 +1,10 @@
 package main.java.model;
 
-import main.java.model.Building.Building;
-import main.java.model.Building.FactoryBuilding;
-import main.java.model.Building.House;
-
 import java.util.ArrayList;
 import java.util.List;
-
-import main.java.view.Metropolis;
-
-import java.util.List;
-
 import main.java.controller.EventController;
 import main.java.model.Building.*;
-import main.java.model.Building.Building;
+import main.java.view.Metropolis;
 
 /**
  * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
@@ -55,6 +46,8 @@ public class GrilleManager {
     private Time gameTime;
      private List<Citizen> population;
     private List<Building> buildings;
+    private List<ZoneStatistique> zones = new ArrayList<>();
+
     
 
 
@@ -245,6 +238,15 @@ public class GrilleManager {
             metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
         }
     }
+
+
+    public void ajouterZone(ZoneStatistique zone) {
+        zones.add(zone);
+    }
+    public List<ZoneStatistique> getZones() {
+        return zones;
+    }
+        
 
     /**
      * @return L'instance de la grille du jeu.
