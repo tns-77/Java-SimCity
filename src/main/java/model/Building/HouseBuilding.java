@@ -1,4 +1,4 @@
-package main.java.model.Building;
+package main.java.model.Building; 
 
 /**
  * Classe représentant un batiment d'habitation.
@@ -9,7 +9,7 @@ public class HouseBuilding extends ResidentialBuilding {
 
     /**
      * Constructeur de la classe SocialHousing.
-     * Initialise un logement social avec une capacité initiale et des coûts spécifiques.
+     * Initialise   avec une capacité initiale et des coûts spécifiques.
      *
      * @param xpos La position en X du bâtiment sur la carte.
      * @param ypos La position en Y du bâtiment sur la carte.

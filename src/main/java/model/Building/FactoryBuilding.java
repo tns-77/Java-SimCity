@@ -2,8 +2,7 @@ package main.java.model.Building;
 
 /**
  * Classe abstraite représentant un bâtiment d'usine dans le jeu.
- * Un bâtiment d'usine produit des ressources ou des produits spécifiques, et ses caractéristiques peuvent être modifiées par des améliorations.
- * Cette classe hérite de la classe `CompanyBuilding` et inclut des méthodes pour simuler un cycle de production, calculer l'impact environnemental et la rentabilité, et gérer l'efficacité de la production.
+ * Elle engloble les usines , les batiments qui gère les ressources : Eau , electrécité ainsi que les chatêaux d'aux et les éoliennes
  */
 public abstract class FactoryBuilding extends Building {
     
@@ -21,17 +20,6 @@ public abstract class FactoryBuilding extends Building {
         super(xpos, ypos);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
     }
-
-    /**
-     * Méthode abstraite qui définit la production spécifique de l'usine.
-     * Chaque type d'usine implémente cette méthode pour produire un produit spécifique.
-     */
-    public abstract void produce(); 
-
-
-    
-
-    // Getters et setters
 
     /**
      * Retourne l'efficacité de la production de l'usine.
