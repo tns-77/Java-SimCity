@@ -23,6 +23,8 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+    private JButton stopTimerButton;
+    private JButton startTimerButton;
 
     private Menu menu;
 
@@ -60,6 +62,33 @@ public class Metropolis extends JFrame {
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
+
+        // Création des boutons pour arrêter et relancer le timer
+        stopTimerButton = new JButton("Arrêter le Timer");
+        startTimerButton = new JButton("Relancer le Timer");
+
+        // Positionnement des boutons en bas au centre de l'écran
+        int buttonWidth = 150;
+        int buttonHeight = 30;
+        int gap = 10; // Espace entre les boutons
+        int totalWidth = 2 * buttonWidth + gap;
+        int x = (getWidth() - totalWidth) / 2;
+        int y = getHeight() - buttonHeight - 20; // 20 pixels du bas
+
+        stopTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
+        startTimerButton.setBounds(x + buttonWidth + gap, y, buttonWidth, buttonHeight);
+
+        // Masquer les boutons initialement
+        stopTimerButton.setVisible(false);
+        startTimerButton.setVisible(false);
+
+        // Ajout des boutons au layeredPane
+        layeredPane.add(stopTimerButton, JLayeredPane.PALETTE_LAYER);
+        layeredPane.add(startTimerButton, JLayeredPane.PALETTE_LAYER);
+
+        // Ajout des actions aux boutons
+        stopTimerButton.addActionListener(e -> grilleManager.stopTimeCycles());
+        startTimerButton.addActionListener(e -> grilleManager.startTimeCycles());
     
         setVisible(true);
     }
@@ -138,7 +167,12 @@ private JTextArea createNonFocusableTextArea(String text) {
         gameEngine = new GameEngine(this);
     }
 
-
+    public void showTimerButtons() {
+        stopTimerButton.setVisible(true);
+        startTimerButton.setVisible(true);
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    }
 
     public void startGame() {
         gameEngine.start();

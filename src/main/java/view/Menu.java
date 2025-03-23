@@ -17,11 +17,13 @@ public class Menu {
         bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 4 - 50 / 2, 150, 50);
         bOption = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
         bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 3 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
+        this.metropolis = metropolis;
     }
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
             GameStates.gameState = GameStates.GAME;
+            metropolis.showTimerButtons();
         }
         else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;
