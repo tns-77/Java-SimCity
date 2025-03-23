@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import main.java.model.Citizen;
 
 /**
@@ -16,16 +15,6 @@ import main.java.model.Citizen;
  * </p>
  */
 public abstract class Building {
-
-    /**
-     * Largeur du bâtiment en unités de jeu.
-     */
-    private int width;
-
-    /**
-     * Hauteur du bâtiment en unités de jeu.
-     */
-    private int height;
 
     /**
      * Position X du bâtiment sur la carte du jeu.
@@ -118,11 +107,9 @@ public abstract class Building {
      * @param costMaintainingBuilding Coût de maintenance du bâtiment.
      * @param humanCapacity Capacité humaine maximale du bâtiment.
      */
-    public Building(int xpos, int ypos, int width, int height, int costBuilding, int costMaintainingBuilding, int humanCapacity) {
+    public Building(int xpos, int ypos, int costBuilding, int costMaintainingBuilding, int humanCapacity) {
         this.xpos = xpos;
         this.ypos = ypos;
-        this.width = width;
-        this.height = height;
         this.costBuilding = costBuilding;
         this.costMaintainingBuilding = costMaintainingBuilding;
         this.humanCapacity = humanCapacity;
@@ -324,23 +311,7 @@ public abstract class Building {
         this.isDestroyed = isDestroyed;
     }
 
-    /**
-     * Retourne la largeur du bâtiment.
-     *
-     * @return La largeur du bâtiment.
-     */
-    public int getWidth() {
-        return width;
-    }
-
-    /**
-     * Retourne la hauteur du bâtiment.
-     *
-     * @return La hauteur du bâtiment.
-     */
-    public int getHeight() {
-        return height;
-    }
+   
 
     /**
  * Retourne la liste des employés travaillant dans ce bâtiment.
