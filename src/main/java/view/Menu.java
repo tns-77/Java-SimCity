@@ -23,7 +23,9 @@ public class Menu {
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
             GameStates.gameState = GameStates.GAME; // Changer l'état du jeu
-            metropolis.showTimerButton(); // Afficher le bouton du timer
+            metropolis.showTimerButtons(); // Afficher le bouton du timer
+            // Forcer l'état "en cours" au démarrage
+            metropolis.setTimerRunning(true);
         }
         else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;

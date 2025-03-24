@@ -24,6 +24,7 @@ public class Metropolis extends JFrame {
     private Camera camera;
     private StatGeneralView statView;
     private JButton toggleTimerButton; // Bouton unique pour arrêter/relancer le timer
+    private JButton advanceTimeButton;
     private boolean isTimerRunning = false; // État du timer
 
     private Menu menu;
@@ -65,23 +66,32 @@ public class Metropolis extends JFrame {
 
         // Création du bouton unique pour arrêter/relancer le timer
         toggleTimerButton = new JButton("Arrêter le Timer"); // Texte initial
+        advanceTimeButton = new JButton("+ 1 jour");
 
-        // Positionnement du bouton en bas au centre de l'écran
-        int buttonWidth = 150;
-        int buttonHeight = 30;
-        int x = (getWidth() - buttonWidth) / 2;
-        int y = getHeight() - buttonHeight - 20; // 20 pixels du bas
-
-        toggleTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
-
-        // Masquer le bouton initialement
-        toggleTimerButton.setVisible(false);
-
-        // Ajout du bouton au layeredPane
-        layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
-
-        // Ajout de l'action au bouton
-        toggleTimerButton.addActionListener(e -> toggleTimer());
+         // Configuration des dimensions
+         int buttonWidth = 150;
+         int buttonHeight = 30;
+         int gap = 20; // Espace entre les boutons
+         int totalWidth = 2 * buttonWidth + gap;
+         
+         // Positionnement centré
+         int x = (getWidth() - totalWidth) / 2;
+         int y = getHeight() - buttonHeight - 20;
+ 
+         toggleTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
+         advanceTimeButton.setBounds(x + buttonWidth + gap, y, buttonWidth, buttonHeight);
+ 
+         // Masquage initial
+         toggleTimerButton.setVisible(false);
+         advanceTimeButton.setVisible(false);
+ 
+         // Ajout au layeredPane
+         layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
+         layeredPane.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
+ 
+         // Actions
+         toggleTimerButton.addActionListener(e -> toggleTimer());
+         advanceTimeButton.addActionListener(e -> advanceTime(5)); // Avance de 5s
 
         setVisible(true);
     }
@@ -165,31 +175,67 @@ private JTextArea createNonFocusableTextArea(String text) {
      */
     private void toggleTimer() {
         if (isTimerRunning) {
-            grilleManager.stopTimeCycles(); // Arrêter le timer
-            toggleTimerButton.setText("Relancer le Timer"); // Changer le texte du bouton
+            grilleManager.stopTimeCycles();
+            toggleTimerButton.setText("Relancer le Timer");
+            advanceTimeButton.setVisible(false); // Masquer le bouton +5s quand le timer s'arrête
         } else {
-            grilleManager.startTimeCycles(); // Relancer le timer
-            toggleTimerButton.setText("Arrêter le Timer"); // Changer le texte du bouton
+            grilleManager.startTimeCycles();
+            toggleTimerButton.setText("Arrêter le Timer");
+            advanceTimeButton.setVisible(true); // Afficher le bouton +5s quand le timer démarre
         }
-        isTimerRunning = !isTimerRunning; // Inverser l'état du timer
+        isTimerRunning = !isTimerRunning;
+        repositionButtons(); // Recentrer les boutons
     }
 
-    /**
-     * Affiche le bouton du timer.
-     */
-    public void showTimerButton() {
+    private void repositionButtons() {
+        int buttonWidth = 150;
+        int buttonHeight = 30;
+        int gap = 20;
+        int totalWidth = isTimerRunning ? (2 * buttonWidth + gap) : buttonWidth;
+        
+        int x = (getWidth() - totalWidth) / 2;
+        int y = getHeight() - buttonHeight - 20;
+
+        toggleTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
+        if (isTimerRunning) {
+            advanceTimeButton.setBounds(x + buttonWidth + gap, y, buttonWidth, buttonHeight);
+        }
+    }
+
+    private void advanceTime(int seconds) {
+        // Implémentez la logique pour avancer le temps
+        System.out.println("Avance le temps de " + seconds + " secondes");
+        // Exemple : déclencher manuellement les actions du timer
+        grilleManager.getGameTime().executeCycleActions2();
+    }
+
+    public void showTimerButtons() {
         toggleTimerButton.setVisible(true);
+        if (isTimerRunning) {
+            advanceTimeButton.setVisible(true);
+        }
+        repositionButtons();
         layeredPane.revalidate();
         layeredPane.repaint();
     }
 
-    /**
-     * Masque le bouton du timer.
-     */
-    public void hideTimerButton() {
+    public void hideTimerButtons() {
         toggleTimerButton.setVisible(false);
+        advanceTimeButton.setVisible(false);
         layeredPane.revalidate();
         layeredPane.repaint();
+    }
+
+    public void setTimerRunning(boolean running) {
+        this.isTimerRunning = running;
+        if (running) {
+            toggleTimerButton.setText("Arrêter le Timer");
+            advanceTimeButton.setVisible(true);
+        } else {
+            toggleTimerButton.setText("Relancer le Timer");
+            advanceTimeButton.setVisible(false);
+        }
+        repositionButtons();
     }
 
     public void startGame() {

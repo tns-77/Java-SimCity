@@ -57,4 +57,8 @@ public class Time {
         long endTime = System.currentTimeMillis();
         System.out.println("Cycle terminé en : " + (endTime - startTime) + " ms");
     }
+
+    public void executeCycleActions2() {
+        this.executeCycleActions(); // Rend la méthode publique
+    }
 }

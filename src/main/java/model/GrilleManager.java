@@ -1,8 +1,6 @@
 package main.java.model;
 
 import main.java.model.Building.Building;
-import main.java.model.Building.FactoryBuilding;
-import main.java.model.Building.House;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +47,7 @@ public class GrilleManager {
     private BuildingManager buildingManager;
     private ResourceManager resourceManager;
     private EventController eventController;
+    private SeasonManager seasonManager;
 
     private Grille grille;
     private boolean cableView;
@@ -82,10 +81,11 @@ public class GrilleManager {
         eventController = new EventController(metropolis);
         eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
         buildings=new ArrayList<>();
+        this.seasonManager = new SeasonManager(this);
 
         gameTime = new Time(10);
 
-        gameTime.addCycleAction(eventManager::triggerRandomEvent); // Déclencher un événement aléatoire
+        seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent
 
         
     }
@@ -314,6 +314,10 @@ public class GrilleManager {
         return buildingManager;
     }
 
+    public SeasonManager getSeasonManager() {
+        return seasonManager;
+    }
+
     public void setEconomy(Economy economy) {
         this.economy = economy;
     }
@@ -372,4 +376,18 @@ public class GrilleManager {
         this.buildings = buildings;
     }
 
+    public Time getGameTime() {
+        return gameTime;
+    }
+
+    public EventManager getEventManager() {
+        return eventManager;
+    }
+
+    public ResourceManager getResourceManager() {
+        return resourceManager;
+    }
+
+    
+    
 }
