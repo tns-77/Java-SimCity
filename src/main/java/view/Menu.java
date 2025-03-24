@@ -22,8 +22,8 @@ public class Menu {
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
-            GameStates.gameState = GameStates.GAME;
-            metropolis.showTimerButtons();
+            GameStates.gameState = GameStates.GAME; // Changer l'état du jeu
+            metropolis.showTimerButton(); // Afficher le bouton du timer
         }
         else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;
