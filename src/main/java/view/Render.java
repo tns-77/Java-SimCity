@@ -82,10 +82,10 @@ public class Render {
 
 
         
-        if (metropolis.getSelectedBuilding() != null && metropolis.getMouseX() != -1) {
-            Image buildingImage = metropolis.getSelectedBuilding().getImage();
-                int gridX = (metropolis.getMouseX() + metropolis.getCamera().getX()) / tileSize;
-                int gridY = (metropolis.getMouseY() + metropolis.getCamera().getY()) / tileSize;   
+        if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+            Image buildingImage = metropolis.getGrilleManager().getSelectedBuilding().getImage();
+                int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
+                int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;   
                 g2.drawImage(buildingImage, gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);     
 
         }

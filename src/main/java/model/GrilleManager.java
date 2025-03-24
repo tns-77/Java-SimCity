@@ -24,6 +24,7 @@ public class GrilleManager {
 
     private CaseType currentType = CaseType.CLEARED;
     private BuildingType currentBuildingType = BuildingType.HOUSE ;
+    private BuildingType selectedBuilding = null;
     private Metropolis metropolis;
 
     private Economy economy;
@@ -57,26 +58,26 @@ public class GrilleManager {
         demolishManager = new DemolishManager();
     }
 
-    /**
-     * Gère le clic de la souris sur la grille et change le type de la case
-     * cliquée.
-     *
-     * @param x Coordonnée X de la souris en pixels.
-     * @param y Coordonnée Y de la souris en pixels.
-     */
-    public void mouseClicked(int x, int y) {
+    public void setCable(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            if (!cableView) {
-                grille.setTypeCase(xGrid, yGrid, currentType);
-            } else {
+            if (cableView) {
                 grille.setElectricityCable(xGrid, yGrid);
             }
 
         }
+    }
+
+    public BuildingType getSelectedBuilding()
+    {
+        return this.selectedBuilding ;
+    }
+    public void setSelectedBuilding(BuildingType b)
+    {
+        this.selectedBuilding = b ;
     }
 
     /**

@@ -34,7 +34,7 @@ public class BuildingSelectorDialog extends JDialog {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     metropolis.getGrilleManager().setCurrentBuildingType(type);
-                    metropolis.setSelectedBuilding(type);
+                    metropolis.getGrilleManager().setSelectedBuilding(type);
                     dispose();
                 }
             });

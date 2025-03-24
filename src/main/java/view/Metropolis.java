@@ -32,9 +32,6 @@ public class Metropolis extends JFrame {
     private Camera camera;
     private StatGeneralView statView;
     private JButton placeBuildingButton ;
-    private int mouseX = -1;
-    private int mouseY = -1;
-    private BuildingType selectedBuilding = null;
     private GridController gridController ;
 
 
@@ -76,41 +73,6 @@ public class Metropolis extends JFrame {
         placeBuildingButton.addActionListener(e -> openBuildingSelector());   
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
-
-        addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-            @Override
-            public void mouseMoved(java.awt.event.MouseEvent e) {
-                if (selectedBuilding != null) {
-                    mouseX = e.getX();
-                    mouseY = e.getY();
-                    repaint(); 
-                }
-            }
-        });
-        
-        addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                if (selectedBuilding != null) {
-                    int tileSize = GrilleManager.TILE_SIZE;
-                    int gridX = (e.getX() + camera.getX()) / tileSize;
-                    int gridY = (e.getY() + camera.getY()) / tileSize;
-                    //System.out.println(gridX);
-                    //System.out.println(gridY);
-                    //System.out.println(grilleManager.getGrille().getHeight());
-                    //System.out.println(grilleManager.getGrille().getWidth());
-                    House b = new House(gridX, gridY) ;   //A modifier 
-                    if (gridController.isPlacementValid(b, gridX, gridY))
-                    {
-                        gridController.placerBatiment(b, gridX, gridY);
-                        grilleManager.getGrille().addBatiment(b);
-                    }
-                    repaint();
-                    selectedBuilding = null;
-                    repaint();
-                }
-            }
-        });
         
         setVisible(true);
     }
@@ -157,7 +119,13 @@ public class Metropolis extends JFrame {
     }
 
 
+    public GridController getGridController() {
+        return gridController;
+    }
 
+    public void setGridController(GridController gridController) {
+        this.gridController = gridController;
+    }
 
 
     private void initGame() {
@@ -167,7 +135,6 @@ public class Metropolis extends JFrame {
 
     private void openBuildingSelector() {
         BuildingSelectorDialog dialog = new BuildingSelectorDialog(this);
-        dialog.setVisible(true);
     }
 
     public void startGame() {
@@ -198,24 +165,10 @@ public class Metropolis extends JFrame {
         return screen;
     }
 
-    public BuildingType getSelectedBuilding() {
-        return selectedBuilding;
-    }
+
     
-    public int getMouseX() {
-        return mouseX;
-    }
-    
-    public int getMouseY() {
-        return mouseY;
-    }
-    
-    public void setSelectedBuilding(BuildingType building) {
-        this.selectedBuilding = building;
-        mouseX = -1; 
-        mouseY = -1;
-        repaint();
-    }
+
+
     
 
     public static void main(String[] args) {

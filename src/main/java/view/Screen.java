@@ -56,4 +56,10 @@ public class Screen extends JPanel {
     public int getHeight() {
         return size.height;
     }
+
+    public MyMouseListener getMyMouseListener() {
+        return myMouseListener;
+    }
+
+    
 }
