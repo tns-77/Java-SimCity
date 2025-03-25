@@ -72,5 +72,8 @@ public enum BuildingType {
     /**
      * Chateau d'eau
      */
-    WATER_TOWER;
+    WATER_TOWER,
+    AIRPORT,
+    BUS,
+    SUBWAY;
 }
