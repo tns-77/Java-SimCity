@@ -7,14 +7,14 @@ package main.java.model.Building;
 public enum FactoryType {
 
     /**
-     * Usine de production manufacturière.
+     * Usine de traitement d'eau
      */
-    MANUFACTURING,
+    WATER_TREATMENT,
 
     /**
-     * Usine de traitement des matières premières.
+     * Central electrique
      */
-    PROCESSING,
+    POWER_PLANT,
 
     /**
      * Usine chimique.
@@ -25,5 +25,13 @@ public enum FactoryType {
      * Usine électronique.
      */
     ELECTRONICS,
+    /**
+     * éolienne pour le transport d'electricité.
+     */
+    WIND_TURBINE,
+/**
+     * CHateau d'eau pour le transport d'eau
+     */
+    WATER_TOWER;
 
 }

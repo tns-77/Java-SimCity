@@ -75,6 +75,10 @@ public abstract class Building {
      * Liste des employés du bâtiment.
      */
     private List<Citizen> employees; 
+    /**
+     * Le taux de pollution du batiment.
+     */
+    private double polution ; 
 
 
     /**
@@ -93,6 +97,7 @@ public abstract class Building {
         this.accesElectricity = false;
         this.health = 100;
         this.employees = new ArrayList<>();
+        this.polution = 50 ; 
 
     }
 
@@ -119,6 +124,7 @@ public abstract class Building {
         this.accesElectricity = false;
         this.health = 100;
         this.employees = new ArrayList<>();
+        this.polution = 50 ;
 
     }
 
@@ -314,36 +320,56 @@ public abstract class Building {
    
 
     /**
- * Retourne la liste des employés travaillant dans ce bâtiment.
- *
- * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
- */
-public List<Citizen> getEmployees() {
-    return employees;
+     * Retourne la liste des employés travaillant dans ce bâtiment.
+     *
+     * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
+     */
+    public List<Citizen> getEmployees() {
+        return employees;
+    }
+
+    /**
+     * Ajoute un citoyen à la liste des employés du bâtiment.
+     *
+     * @param citizen le citoyen à embaucher et ajouter à la liste des employés.
+     */
+    public void addEmployee(Citizen citizen) {
+        employees.add(citizen);
+    }
+
+    /**
+     * Retire un citoyen de la liste des employés du bâtiment.
+     *
+     */
+    public void removeEmployee() {
+        employees.remove(0);
+    }
+
+    public boolean isInDisasterZone() {
+        return isInDisasterZone;
+    }
+
+    public void reduceHealth(int damageIntensity) {
+        health-=damageIntensity;
+    }
+
+    /**
+     * Retourne le taux de polution du bâtiment.
+     *
+     * @return Le coût de construction du bâtiment.
+     */
+    public double  getPolution() {
+        return polution;
+    }
+
+    /**
+     * Modifie le taux de polution.
+     *
+     * @param costBuilding Le nouveau taux de polution du bâtiment.
+     */
+    public void setPolution(double polution) {
+        this.polution = polution;
+    }
+
 }
 
-/**
- * Ajoute un citoyen à la liste des employés du bâtiment.
- *
- * @param citizen le citoyen à embaucher et ajouter à la liste des employés.
- */
-public void addEmployee(Citizen citizen) {
-    employees.add(citizen);
-}
-
-/**
- * Retire un citoyen de la liste des employés du bâtiment.
- *
- */
-public void removeEmployee() {
-    employees.remove(0);
-}
-
-public boolean isInDisasterZone() {
-    return isInDisasterZone;
-}
-
-public void reduceHealth(int damageIntensity) {
-    health-=damageIntensity;
-}
-}

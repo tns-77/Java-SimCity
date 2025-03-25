@@ -8,6 +8,7 @@ public abstract class FactoryBuilding extends Building {
     
     private FactoryType factoryType;  // Le type d'usine (par exemple, usine de fabrication, centrale électrique, etc.)
     private double efficiency;  // L'efficacité de la production
+    
 
     /**
      * Constructeur de la classe FactoryBuilding.
@@ -19,6 +20,7 @@ public abstract class FactoryBuilding extends Building {
     public FactoryBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
+        
     }
 
     /**
@@ -29,6 +31,14 @@ public abstract class FactoryBuilding extends Building {
     public double getEfficiency() { 
         return efficiency; 
     }
+
+     /**
+     * RMéthode qui gère le fonctionnement de l'usine : 
+     * l'usine fourni des revenues à la ville est impacte les batiments situés dans sa zone , et pollue
+     * 
+     */
+    public abstract  void produce(); 
+
 
     /**
      * Définit l'efficacité de la production de l'usine.
