@@ -16,11 +16,19 @@ public class HouseBuilding extends ResidentialBuilding {
      * @param address L'adresse unique du bâtiment.
      * @see ResidentialBuilding#ResidentialBuilding(int, int, int, int)
      */
-    public HouseBuilding(int xpos, int ypos, int address) {
-        super(xpos, ypos, address, 20);  // Capacité initiale : 20 résidents
+    public HouseBuilding(int xpos, int ypos) {
+        super(xpos, ypos, 20);  // Capacité initiale : 20 résidents
         setCostBuilding(7000);           // Coût de construction réduit
         setCostMaintainingBuilding(500); // Coût de maintenance plus faible
+        setPolution(20);
+
     }
 
+    @Override
+    public void levelUp(){
+        setLevel(getLevel() + 1);
+        this.setMaxResidents(this.getMaxResidents() + 2);  // Augmente la capacité maximale de résidents  dans le batiments de  2 personnes
+        this.setPolution(getPolution()-2);
+    }
     
 }

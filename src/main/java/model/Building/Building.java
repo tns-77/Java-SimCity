@@ -17,6 +17,11 @@ import main.java.model.Citizen;
 public abstract class Building {
 
     /**
+     * Zone d'effet du batiment 
+    */
+    private int coverage ; 
+
+    /**
      * Position X du bâtiment sur la carte du jeu.
      */
     private int xpos;
@@ -98,6 +103,8 @@ public abstract class Building {
         this.health = 100;
         this.employees = new ArrayList<>();
         this.polution = 50 ; 
+        this.coverage = 50 ; 
+
 
     }
 
@@ -125,6 +132,7 @@ public abstract class Building {
         this.health = 100;
         this.employees = new ArrayList<>();
         this.polution = 50 ;
+        this.coverage = 50 ; 
 
     }
 
@@ -162,6 +170,24 @@ public abstract class Building {
      */
     public int getYpos() {
         return ypos;
+    }
+
+    /**
+     * Modifie la zone d'effet Y du bâtiment.
+     *
+     * @param coverage La nouvelle zone d'effet  du bâtiment.
+     */
+    public void setcoverage(int coverage) {
+        this.coverage = coverage;
+    }
+
+     /**
+     * Retourne la zone d'effet du batiment .
+     *
+     * @return La nouvelle zone d'effet.
+     */
+    public int getCoverage() {
+        return coverage;
     }
 
     /**

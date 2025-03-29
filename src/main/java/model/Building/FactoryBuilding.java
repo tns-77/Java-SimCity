@@ -8,6 +8,7 @@ public abstract class FactoryBuilding extends Building {
     
     private FactoryType factoryType;  // Le type d'usine (par exemple, usine de fabrication, centrale électrique, etc.)
     private double efficiency;  // L'efficacité de la production
+    private int consomation ; // la consommation (stat à utiliser pour )
     
 
     /**
@@ -20,6 +21,8 @@ public abstract class FactoryBuilding extends Building {
     public FactoryBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
+        setAccesWater(false);          
+        setAccesElectricity(false);
         
     }
 

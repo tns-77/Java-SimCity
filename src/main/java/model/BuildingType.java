@@ -25,6 +25,10 @@ public enum BuildingType {
      * HLM.
      */
     SOCIALHOUSING,
+     /**
+     * Batiment d'habitations.
+     */
+    HOUSEBUILDING,
     /**
      * Pavillon.
      */
@@ -72,5 +76,58 @@ public enum BuildingType {
     /**
      * Chateau d'eau
      */
-    WATER_TOWER;
+    WATER_TOWER,
+    /*
+     * éolienne
+     */
+    WINDTURBINE,
+    /*
+    * banque
+     */
+    BANK,
+    /*
+    * Cimetière
+     */
+    GRAVEYARD,
+    /*
+     * Université
+     */
+    UNIVERSITY,
+    /*
+     * Prefecture
+     */
+    PREFECTURE,
+    /**
+    *Musée
+    */
+    MESEUM,
+    /**
+     *Cinéma
+     */
+    CINEMA,
+    /**
+     * Stade
+     */
+    STADIUM,
+    /**
+     * Jardin
+     */
+    GARDEN,
+    /**
+    *Magasin
+     */
+    Store,
+    /**
+     *AEROPORT
+    */
+    AIRPORT,
+    /**
+     * Restaurant
+     */
+    RESTAURANT,
+    /**
+     * Hotel
+     */
+    HOTEL;
+
 }
