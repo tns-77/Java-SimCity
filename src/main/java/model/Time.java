@@ -7,43 +7,43 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class Time {
-    private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-    private final List<Runnable> cycleActions = new ArrayList<>(); // Liste des actions à exécuter
-    private final int cycleDuration; // en secondes
+    private ScheduledExecutorService scheduler;
+    private final List<Runnable> cycleActions = new ArrayList<>();
+    private final int cycleDuration;
 
     public Time(int cycleDuration) {
         this.cycleDuration = cycleDuration;
+        this.scheduler = Executors.newScheduledThreadPool(1); // Initialisation du scheduler
     }
 
-    // Ajouter une action à exécuter à chaque cycle
     public void addCycleAction(Runnable action) {
         cycleActions.add(action);
     }
 
-    // Démarrer les cycles
     public void startTimeCycles() {
+        if (scheduler.isShutdown()) {
+            // Recréer le scheduler s'il a été arrêté
+            this.scheduler = Executors.newScheduledThreadPool(1);
+        }
         scheduler.scheduleAtFixedRate(
-            this::executeCycleActions, // Méthode à exécuter à chaque cycle
-            cycleDuration, // délai initial
+            this::executeCycleActions,
+            cycleDuration,
             cycleDuration,
             TimeUnit.SECONDS
         );
         System.out.println("Cycles démarrés avec une durée de " + cycleDuration + " secondes.");
     }
 
-    // Arrêter les cycles
     public void stopTimeCycles() {
         scheduler.shutdown();
         System.out.println("Cycles arrêtés.");
     }
 
-    // Exécuter toutes les actions du cycle
     private void executeCycleActions() {
         long startTime = System.currentTimeMillis();
         System.out.println("Déclenchement du cycle à : " + startTime);
         for (Runnable action : cycleActions) {
             try {
-                // Exécuter l'action dans un thread séparé
                 new Thread(() -> {
                     long actionStartTime = System.currentTimeMillis();
                     action.run();
@@ -56,5 +56,9 @@ public class Time {
         }
         long endTime = System.currentTimeMillis();
         System.out.println("Cycle terminé en : " + (endTime - startTime) + " ms");
+    }
+
+    public void executeCycleActions2() {
+        this.executeCycleActions(); // Rend la méthode publique
     }
 }

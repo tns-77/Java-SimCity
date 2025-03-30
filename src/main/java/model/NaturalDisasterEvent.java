@@ -42,11 +42,11 @@ public class NaturalDisasterEvent extends Event {
         System.out.println("Déclenchement de l'événement : " + name);
         isActive = true;
         ScheduledExecutorService eventScheduler = Executors.newScheduledThreadPool(1);
-
+        Random random = new Random();
+        
         if (isPonctualDamage) {
             System.out.println("Dommages ponctuels activés pour " + duration + " secondes.");
             eventScheduler.scheduleAtFixedRate(() -> {
-                Random random = new Random();
                 int x = random.nextInt(53) + 2;
                 int y = random.nextInt(53) + 2;
                 if (grille.getCase(x, y).getBuilding() != null) {
