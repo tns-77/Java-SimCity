@@ -23,6 +23,7 @@ public abstract class ServiceBuilding extends Building {
     public ServiceBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         this.serviceQuality = 1.0; // Qualité de service maximale par défaut
+        setMaxLevel(2);
     }
 
     /**

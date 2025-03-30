@@ -17,13 +17,10 @@ public class ElectricalFactory extends FactoryBuilding {
      */
     public ElectricalFactory(int xpos, int ypos) {
         super(xpos, ypos);
-        this.setPolution(35);
         this.setEfficiency(0.5); 
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
-
-        
     }
 
 

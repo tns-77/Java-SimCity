@@ -1,0 +1,44 @@
+package main.java.model.Building;
+
+/**
+ * Représente un hôpital dans le jeu.
+ * Ce bâtiment fournit un service de soins médicaux et peut être amélioré en niveau.
+ */
+public class Hospital extends ServiceBuilding {
+    
+    /**
+     * Constructeur de la classe Hospital.
+     * 
+     * @param xpos La position en x du bâtiment.
+     * @param ypos La position en y du bâtiment.
+     */
+    public Hospital(int xpos, int ypos) {
+        super(xpos, ypos);
+        setServiceQuality(0.5); 
+        setCostBuilding(200000);            
+        setCostMaintainingBuilding(8000);   
+        setPolution(25);
+    }
+
+    /**
+     * Fournit le service de l'hôpital.
+     * Actuellement, cette méthode ne contient aucune implémentation.
+     */
+    public void provideService() {}
+
+    /**
+     * Améliore le niveau de l'hôpital si le niveau maximum n'est pas atteint.
+     * L'amélioration réduit la pollution, augmente la santé, la qualité du service
+     * et la couverture de l'hôpital.
+     */
+    @Override
+    public void levelUp() {
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+            this.setPolution(getPolution() - 5);
+            setHealth(getHealth() + 10);
+            setServiceQuality(getServiceQuality() * 1.1);
+            setcoverage(getCoverage() + 4);
+        }
+    }
+}
