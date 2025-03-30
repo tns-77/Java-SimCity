@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import main.java.model.Citizen;
 
 /**
@@ -18,14 +17,9 @@ import main.java.model.Citizen;
 public abstract class Building {
 
     /**
-     * Largeur du bâtiment en unités de jeu.
-     */
-    private int width;
-
-    /**
-     * Hauteur du bâtiment en unités de jeu.
-     */
-    private int height;
+     * Zone d'effet du batiment 
+    */
+    private int coverage ; 
 
     /**
      * Position X du bâtiment sur la carte du jeu.
@@ -73,6 +67,12 @@ public abstract class Building {
     private int level;
 
     /**
+     * Niveau amaximal
+     */
+    private int MaxLevel;
+
+
+    /**
      * Indique si le bâtiment est détruit.
      */
     private boolean isDestroyed;
@@ -86,6 +86,10 @@ public abstract class Building {
      * Liste des employés du bâtiment.
      */
     private List<Citizen> employees; 
+    /**
+     * Le taux de pollution du batiment.
+     */
+    private double polution ; 
 
 
     /**
@@ -104,6 +108,9 @@ public abstract class Building {
         this.accesElectricity = false;
         this.health = 100;
         this.employees = new ArrayList<>();
+        this.polution = 50 ; 
+        this.coverage = 50 ; 
+
 
     }
 
@@ -118,11 +125,9 @@ public abstract class Building {
      * @param costMaintainingBuilding Coût de maintenance du bâtiment.
      * @param humanCapacity Capacité humaine maximale du bâtiment.
      */
-    public Building(int xpos, int ypos, int width, int height, int costBuilding, int costMaintainingBuilding, int humanCapacity) {
+    public Building(int xpos, int ypos, int costBuilding, int costMaintainingBuilding, int humanCapacity) {
         this.xpos = xpos;
         this.ypos = ypos;
-        this.width = width;
-        this.height = height;
         this.costBuilding = costBuilding;
         this.costMaintainingBuilding = costMaintainingBuilding;
         this.humanCapacity = humanCapacity;
@@ -132,6 +137,8 @@ public abstract class Building {
         this.accesElectricity = false;
         this.health = 100;
         this.employees = new ArrayList<>();
+        this.polution = 50 ;
+        this.coverage = 50 ; 
 
     }
 
@@ -169,6 +176,24 @@ public abstract class Building {
      */
     public int getYpos() {
         return ypos;
+    }
+
+    /**
+     * Modifie la zone d'effet Y du bâtiment.
+     *
+     * @param coverage La nouvelle zone d'effet  du bâtiment.
+     */
+    public void setcoverage(int coverage) {
+        this.coverage = coverage;
+    }
+
+     /**
+     * Retourne la zone d'effet du batiment .
+     *
+     * @return La nouvelle zone d'effet.
+     */
+    public int getCoverage() {
+        return coverage;
     }
 
     /**
@@ -324,55 +349,77 @@ public abstract class Building {
         this.isDestroyed = isDestroyed;
     }
 
+   
+
     /**
-     * Retourne la largeur du bâtiment.
+     * Retourne la liste des employés travaillant dans ce bâtiment.
      *
-     * @return La largeur du bâtiment.
+     * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
      */
-    public int getWidth() {
-        return width;
+    public List<Citizen> getEmployees() {
+        return employees;
     }
 
     /**
-     * Retourne la hauteur du bâtiment.
+     * Ajoute un citoyen à la liste des employés du bâtiment.
      *
-     * @return La hauteur du bâtiment.
+     * @param citizen le citoyen à embaucher et ajouter à la liste des employés.
      */
-    public int getHeight() {
-        return height;
+    public void addEmployee(Citizen citizen) {
+        employees.add(citizen);
     }
 
     /**
- * Retourne la liste des employés travaillant dans ce bâtiment.
- *
- * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
- */
-public List<Citizen> getEmployees() {
-    return employees;
+     * Retire un citoyen de la liste des employés du bâtiment.
+     *
+     */
+    public void removeEmployee() {
+        employees.remove(0);
+    }
+
+    public boolean isInDisasterZone() {
+        return isInDisasterZone;
+    }
+
+    public void reduceHealth(int damageIntensity) {
+        health-=damageIntensity;
+    }
+
+    /**
+     * Retourne le taux de polution du bâtiment.
+     *
+     * @return Le coût de construction du bâtiment.
+     */
+    public double  getPolution() {
+        return polution;
+    }
+
+    /**
+     * Modifie le taux de polution.
+     *
+     * @param costBuilding Le nouveau taux de polution du bâtiment.
+     */
+    public void setPolution(double polution) {
+        this.polution = polution;
+    }
+
+     /**
+     * Retourne le niveau maximal du bâtiment.
+     *
+     * @return Le niveau du bâtiment.
+     */
+    public int getMaxLevel() {
+        return MaxLevel;
+    }
+
+    /**
+     * Modifie le niveau maximal du bâtiment.
+     *
+     * @param level Le nouveau niveau du bâtiment.
+     */
+    public void setMaxLevel(int MaxLevelevel) {
+        this.MaxLevel = MaxLevelevel;
+    }
+
 }
 
-/**
- * Ajoute un citoyen à la liste des employés du bâtiment.
- *
- * @param citizen le citoyen à embaucher et ajouter à la liste des employés.
- */
-public void addEmployee(Citizen citizen) {
-    employees.add(citizen);
-}
-
-/**
- * Retire un citoyen de la liste des employés du bâtiment.
- *
- */
-public void removeEmployee() {
-    employees.remove(0);
-}
-
-public boolean isInDisasterZone() {
-    return isInDisasterZone;
-}
-
-public void reduceHealth(int damageIntensity) {
-    health-=damageIntensity;
-}
-}
