@@ -18,11 +18,15 @@ public class ChimicalFactory extends FactoryBuilding {
     public ChimicalFactory(int xpos, int ypos, double polution) {
         super(xpos, ypos);
         this.setPolution(polution);
+        this.setEfficiency(0.5); 
+        setCostBuilding(100000);            // Coût de construction
+        setCostMaintainingBuilding(5000);    // Coût de maintenance
+        setPolution(60);
+
     }
 
 
     public void produce(){
-        
     }
 
     /**
@@ -30,10 +34,13 @@ public class ChimicalFactory extends FactoryBuilding {
      */
     @Override
     public void levelUp() {
-        // Implémentation d'amélioration spécifique de l'usine de traitement
-        // Par exemple, augmenter le taux de production ou l'efficacité
-        System.out.println("Upgrading processing factory to increase production.");
-        setEfficiency(getEfficiency() * 1.2);  // Augmenter l'efficacité de la production
-        setPolution(getPolution() *0.9);
-    }    
+        if (getLevel() < getMaxLevel()) {  
+             setLevel(getLevel() + 1);
+            setEfficiency(getEfficiency() * 1.2);  
+            setPolution(getPolution() *0.9);
+            setHealth(getHealth()+10);
+            setCostMaintainingBuilding(getCostMaintainingBuilding() - 500);
+            setcoverage(getCoverage()-10);
+        }    
+    }
 }

@@ -21,14 +21,17 @@ public class SocialHousing extends ResidentialBuilding {
         super(xpos, ypos, 40);  // Capacité initiale : 20 résidents
         setCostBuilding(5000);           // Coût de construction réduit
         setCostMaintainingBuilding(300); // Coût de maintenance plus faible
-        setPolution(40);
+        setPolution(50);
     }
 
     @Override
     public void levelUp(){
-        setLevel(getLevel() + 1);
-        this.setMaxResidents(this.getMaxResidents() + 2);  // Augmente la capacité maximale de résidents  dans le batiments de  2 personnes
-        this.setPolution(getPolution()-5);
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+             this.setMaxResidents(this.getMaxResidents() + 2);  // Augmente la capacité maximale de résidents  dans le batiments de  2 personnes
+            this.setPolution(getPolution()-5);
+            setHealth(getHealth()+10);
+        }
     }
 
     

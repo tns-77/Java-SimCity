@@ -19,6 +19,10 @@ public class ElectricalFactory extends FactoryBuilding {
         super(xpos, ypos);
         this.setPolution(35);
         this.setEfficiency(0.5); 
+        setCostBuilding(100000);            // Coût de construction
+        setCostMaintainingBuilding(5000);    // Coût de maintenance
+        setPolution(60);
+
         
     }
 
@@ -33,9 +37,14 @@ public class ElectricalFactory extends FactoryBuilding {
      */
     @Override
     public void levelUp() {
-        // Implémentation d'amélioration spécifique de l'usine de traitement
-        System.out.println("Upgrading processing factory to increase production.");
-        setEfficiency(getEfficiency() * 1.2);  // Augmenter l'efficacité de la production
-        setPolution(getPolution() *0.7);
-    }    
+        if (getLevel() < getMaxLevel()) {  
+             setLevel(getLevel() + 1);
+            setEfficiency(getEfficiency() * 1.2);  
+            setPolution(getPolution() *0.9);
+            setHealth(getHealth()+10);
+            setCostMaintainingBuilding(getCostMaintainingBuilding() - 500);
+            setcoverage(getCoverage()-10);
+
+        }    
+    }
 }

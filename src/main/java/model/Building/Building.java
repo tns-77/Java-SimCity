@@ -67,6 +67,12 @@ public abstract class Building {
     private int level;
 
     /**
+     * Niveau amaximal
+     */
+    private int MaxLevel;
+
+
+    /**
      * Indique si le bâtiment est détruit.
      */
     private boolean isDestroyed;
@@ -395,6 +401,24 @@ public abstract class Building {
      */
     public void setPolution(double polution) {
         this.polution = polution;
+    }
+
+     /**
+     * Retourne le niveau maximal du bâtiment.
+     *
+     * @return Le niveau du bâtiment.
+     */
+    public int getMaxLevel() {
+        return MaxLevel;
+    }
+
+    /**
+     * Modifie le niveau maximal du bâtiment.
+     *
+     * @param level Le nouveau niveau du bâtiment.
+     */
+    public void setMaxLevel(int MaxLevelevel) {
+        this.MaxLevel = MaxLevelevel;
     }
 
 }

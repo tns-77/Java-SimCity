@@ -16,7 +16,10 @@ package main.java.model.Building;
             super(xpos, ypos);
             this.setPolution(45);
             this.setEfficiency(0.5); 
-            
+            setCostBuilding(150000);            // Coût de construction
+            setCostMaintainingBuilding(7500);    // Coût de maintenance
+            setPolution(50);
+
         }
     
         public void produce(){
@@ -24,10 +27,15 @@ package main.java.model.Building;
         }
     
         @Override
-        public void levelUp() {
-            // Implémentation d'amélioration spécifique de l'usine 
-            System.out.println("Upgrading processing factory to increase production.");
-            setEfficiency(getEfficiency() * 1.1);  
+    public void levelUp() {
+        if (getLevel() < getMaxLevel()) {  
+             setLevel(getLevel() + 1);
+            setEfficiency(getEfficiency() * 1.2);  
             setPolution(getPolution() *0.8);
+            setHealth(getHealth()+10);
+            setCostMaintainingBuilding(getCostMaintainingBuilding() - 500);
+            setcoverage(getCoverage()-10);
+
         }    
+    }
     }

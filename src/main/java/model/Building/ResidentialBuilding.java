@@ -33,6 +33,7 @@ public abstract class ResidentialBuilding extends Building {
         setAccesWater(false);          
         setAccesElectricity(false);
         adress ++ ; 
+        setMaxLevel(3);
 
 
     }

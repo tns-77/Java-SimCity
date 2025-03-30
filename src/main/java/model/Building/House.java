@@ -17,16 +17,19 @@ public class House extends ResidentialBuilding {
     public House(int xpos, int ypos) {
 
         super(xpos, ypos,5); 
-        setCostBuilding(10_000);            // Coût de construction
+        setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);    // Coût de maintenance
         setPolution(30);
     }
 
     @Override
     public void levelUp(){
-        setLevel(getLevel() + 1);
-        this.setMaxResidents(this.getMaxResidents() + 1);  // Augmente la capacité maximale de résidents  dans le batiments de  1 personnes
-        this.setPolution(getPolution()-3);
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+             this.setMaxResidents(this.getMaxResidents() +1);  
+            this.setPolution(getPolution()-3);
+            setHealth(getHealth()+10);
+        }
     }
 
 }

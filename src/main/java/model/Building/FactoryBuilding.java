@@ -6,9 +6,7 @@ package main.java.model.Building;
  */
 public abstract class FactoryBuilding extends Building {
     
-    private FactoryType factoryType;  // Le type d'usine (par exemple, usine de fabrication, centrale électrique, etc.)
     private double efficiency;  // L'efficacité de la production
-    private int consomation ; // la consommation (stat à utiliser pour )
     
 
     /**
@@ -23,7 +21,8 @@ public abstract class FactoryBuilding extends Building {
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
         setAccesWater(false);          
         setAccesElectricity(false);
-        
+        setMaxLevel(2);
+
     }
 
     /**
@@ -41,7 +40,7 @@ public abstract class FactoryBuilding extends Building {
      * 
      */
     public abstract  void produce(); 
-
+    // produit très peu de recettes selon le facteur efficency 
 
     /**
      * Définit l'efficacité de la production de l'usine.
@@ -52,9 +51,7 @@ public abstract class FactoryBuilding extends Building {
         this.efficiency = efficiency; 
     }
 
-    public void setFactoryType(FactoryType factoryType) {
-        this.factoryType = factoryType;
-    }
+    
 
 }
 

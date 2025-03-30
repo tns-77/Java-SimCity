@@ -16,7 +16,10 @@ public class WaterTower extends FactoryBuilding {
         super(xpos, ypos);
         this.setPolution(15);
         this.setEfficiency(0.5); 
-        
+        setCostBuilding(15000);            // Coût de construction
+        setCostMaintainingBuilding(1000);    // Coût de maintenance
+        setPolution(40);
+
     }
 
     public void produce(){
@@ -25,9 +28,14 @@ public class WaterTower extends FactoryBuilding {
 
     @Override
     public void levelUp() {
-        // Implémentation d'amélioration spécifique de l'usine 
-        System.out.println("Upgrading processing factory to increase production.");
-        setEfficiency(getEfficiency() * 1.1);  
-        setPolution(getPolution() *0.8);
-    }    
+        if (getLevel() < getMaxLevel()) {  
+             setLevel(getLevel() + 1);
+            setEfficiency(getEfficiency() * 1.1);  
+            setPolution(getPolution() *0.8);
+            setHealth(getHealth()+10);
+            setCostMaintainingBuilding(getCostMaintainingBuilding() - 100);
+            setcoverage(getCoverage()-10);
+
+         }    
+    }
 }

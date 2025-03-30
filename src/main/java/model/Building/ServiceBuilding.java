@@ -12,15 +12,6 @@ public abstract class ServiceBuilding extends Building {
      */
     private double serviceQuality;
 
-    /**
-     * Zone de couverture du service (en blocs ).
-     */
-    private double coverageArea;
-
-    /**
-     * Type de service fourni par le bâtiment (exemple : "Hôpital", "École", "Pompiers").
-     */
-    private ServiceType serviceType;
 
     /**
      * Constructeur de la classe `ServiceBuilding`.
@@ -32,8 +23,6 @@ public abstract class ServiceBuilding extends Building {
     public ServiceBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         this.serviceQuality = 1.0; // Qualité de service maximale par défaut
-        this.coverageArea = 0.0;   // Zone de couverture initiale à zéro
-        this.serviceType = null ;     // Type de service non défini
     }
 
     /**
@@ -42,12 +31,7 @@ public abstract class ServiceBuilding extends Building {
      */
     public abstract void provideService();
 
-    /**
-     * Améliore la qualité du service ou agrandit sa zone de couverture.
-     * Chaque sous-classe peut implémenter cette méthode différemment selon le type de bâtiment.
-     */
-    public abstract void upgradeService();
-
+ 
 
     /**
      * Améliore le niveau du bâtiment de service.
@@ -58,8 +42,6 @@ public abstract class ServiceBuilding extends Building {
     public void levelUp() {
         setLevel(getLevel() + 1); // Augmente le niveau du bâtiment
         this.serviceQuality = Math.min(1.0, this.serviceQuality + 0.1); // Amélioration de la qualité (max 1.0)
-        this.coverageArea *= 1.2; // Augmente la zone de couverture de 20%
-        System.out.println("Le service " + serviceType + " a été amélioré au niveau " + getLevel() + " !");
     }
 
     /**
@@ -78,36 +60,8 @@ public abstract class ServiceBuilding extends Building {
         this.serviceQuality = serviceQuality;
     }
 
-    /**
-     * Retourne la zone de couverture du service fourni par le bâtiment.
-     * @return Un double représentant la zone de couverture.
-     */
-    public double getCoverageArea() {
-        return coverageArea;
-    }
 
-    /**
-     * Définit la zone de couverture du service fourni par le bâtiment.
-     * @param coverageArea Nouvelle valeur de la zone de couverture.
-     */
-    public void setCoverageArea(double coverageArea) {
-        this.coverageArea = coverageArea;
-    }
 
-    /**
-     * Retourne le type de service fourni par le bâtiment (exemple : "Hôpital", "École").
-     * @return Une chaîne de caractères représentant le type de service.
-     */
-    public ServiceType getServiceType() {
-        return serviceType;
-    }
 
-    /**
-     * Définit le type de service fourni par le bâtiment.
-     * @param serviceType Nouveau type de service du bâtiment.
-     */
-    public void setServiceType(ServiceType serviceType) {
-        this.serviceType = serviceType;
-    }
 }
 

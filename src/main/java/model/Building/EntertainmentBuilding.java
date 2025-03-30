@@ -1,7 +1,5 @@
 package main.java.model.Building;
 
-import main.java.model.ResourceType;
-
 /**
  * Classe abstraite représentant un bâtiment d'entertainment ou de loisir
  * Ces batiments génère des revenues minimes mais augmente considérablement les taux de satistafactions
@@ -9,7 +7,7 @@ import main.java.model.ResourceType;
  */
 public abstract class EntertainmentBuilding extends Building {
 
-    private int productionRate;              // Taux de production des revenues par cycle
+    private double productionRate;              // Taux de production des revenues par cycle valeurs de 0 à 100266666666
 
     /**
      * Constructeur de la classe EntertainmentBuilding.
@@ -19,16 +17,19 @@ public abstract class EntertainmentBuilding extends Building {
      * @param ypos            La position en Y du bâtiment.
      * @param productionRate  Le taux de production des revenues.
      */
-    public EntertainmentBuilding(int xpos, int ypos, ResourceType resourceType, int productionRate) {
+    public EntertainmentBuilding(int xpos, int ypos) {
         super(xpos, ypos);
         setAccesWater(false);          // Par défaut, pas besoin d'eau
         setAccesElectricity(false);    // Par défaut, pas besoin d'électricité
+        setMaxLevel(3);
+
 
     }
 
     /**
      * Méthode abstraite pour produire des revenues.
      * Cette méthode doit être implémentée par les sous-classes pour définir les conséquences sur les batiments d'a côté.
+     * les revenues générés dépendent du timer et du ProductionRate
      */
     public abstract void produce();
 
@@ -46,7 +47,7 @@ public abstract class EntertainmentBuilding extends Building {
      *
      * @return Le taux de production par cycle.
      */
-    public int getProductionRate() {
+    public double getProductionRate() {
         return productionRate;
     }
 
@@ -55,7 +56,7 @@ public abstract class EntertainmentBuilding extends Building {
      *
      * @param productionRate Le taux de production à définir.
      */
-    public void setProductionRate(int productionRate) {
+    public void setProductionRate(double  productionRate) {
         this.productionRate = productionRate;
     }
 }

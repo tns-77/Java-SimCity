@@ -3,7 +3,7 @@ package main.java.model.Building;
      * Sous-classe représentant une station une éolienne dans le jeu.
      * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
      */
-    public class Windturbine extends FactoryBuilding {
+    public class WindTurbine extends FactoryBuilding {
         
     /**
          * Constructeur de la classe PowerPlant.
@@ -12,11 +12,14 @@ package main.java.model.Building;
          * @param xpos La position en X du bâtiment sur la carte.
          * @param ypos La position en Y du bâtiment sur la carte.
          */
-        public Windturbine(int xpos, int ypos) {
+        public WindTurbine(int xpos, int ypos) {
             super(xpos, ypos);
             this.setPolution(45);
             this.setEfficiency(0.5); 
-            
+            setCostBuilding(15000);            // Coût de construction
+            setCostMaintainingBuilding(1000);    // Coût de maintenance
+            setPolution(40);
+
         }
     
         public void produce(){
@@ -24,10 +27,15 @@ package main.java.model.Building;
         }
     
         @Override
-        public void levelUp() {
-            // Implémentation d'amélioration spécifique de l'usine 
-            System.out.println("Upgrading processing factory to increase production.");
+    public void levelUp() {
+        if (getLevel() < getMaxLevel()) {  
+             setLevel(getLevel() + 1);
             setEfficiency(getEfficiency() * 1.1);  
             setPolution(getPolution() *0.8);
+            setHealth(getHealth()+10);
+            setCostMaintainingBuilding(getCostMaintainingBuilding() - 100);
+            setcoverage(getCoverage()-10);
+
         }    
+    }
     }
