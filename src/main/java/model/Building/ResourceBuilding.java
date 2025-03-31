@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
 import main.java.model.ResourceType;
 
 /**
@@ -22,7 +23,7 @@ public abstract class ResourceBuilding extends Building {
      * @param productionRate  Le taux de production de ressources par cycle.
      */
     public ResourceBuilding(int xpos, int ypos, ResourceType resourceType, int productionRate) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.FACTORY_ELECTRONICS);
         this.resourceType = resourceType;
         this.productionRate = productionRate;
         // Initialisation des attributs de Building

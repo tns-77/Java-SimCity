@@ -6,11 +6,18 @@ package main.java.view;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Image;
+
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
+
+import main.java.model.Building.Building;
+import main.java.model.GameConfig;
+
 import main.java.model.NaturalDisasterEvent;
 import java.awt.image.BufferedImage;
+
 
 /**
  * Gère l'affichage des éléments de la simulation sur la carte.
@@ -38,77 +45,47 @@ public class Render {
     public void render(Graphics g) {
         if (GameStates.gameState == GameStates.GAME) {
             Graphics2D g2 = (Graphics2D) g;
-        
+
             // Remplissage du fond
             g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
-        
-            // Translation pour suivre la caméra et appliquer le zoom
+
+            // Translation pour suivre la caméra
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
-            g2.scale(metropolis.getCamera().getZoomFactor(), metropolis.getCamera().getZoomFactor()); // Applique le zoom
-        
+
             // Dessin de la grille
             g2.setColor(Color.GRAY);
             int tileSize = GrilleManager.TILE_SIZE;
-        
-            // Parcours de la grille pour dessiner chaque case
+
+            // Parcours de la grille pour dessiner chaque case selon son type
             for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
                 for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
-        
+
                     CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
-                    BuildingType buildingType = metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType();
-        
-                    // Définition de la couleur en fonction du type de case
-                    if (caseType == CaseType.WILD) {
-                        g2.setColor(Color.GRAY); // Terrain sauvage
-                    } else if (caseType == CaseType.CLEARED) {
-                        g2.setColor(Color.LIGHT_GRAY); // Terrain nettoyé
-                    } else if (caseType == CaseType.OCCUPIED && buildingType != null) {
-                        // Définition de la couleur en fonction du type de bâtiment
-                        switch (buildingType) {
-                            case FACTORY_MANUFACTURING:
-                                g2.setColor(Color.YELLOW);
-                                break;
-                            case FACTORY_PROCESSING:
-                                g2.setColor(Color.ORANGE);
-                                break;
-                            case FACTORY_CHEMICAL:
-                                g2.setColor(Color.RED);
-                                break;
-                            case FACTORY_ELECTRONICS:
-                                g2.setColor(Color.BLUE);
-                                break;
-                            case SOCIALHOUSING:
-                                g2.setColor(Color.GREEN);
-                                break;
-                            case HOUSE:
-                                g2.setColor(Color.CYAN);
-                                break;
-                            case MAYOR:
-                                g2.setColor(Color.PINK);
-                                break;
-                            case POLICE:
-                                g2.setColor(Color.CYAN);
-                                break;
-                            case PRISON:
-                                g2.setColor(Color.DARK_GRAY);
-                                break;
-                            case POST:
-                                g2.setColor(Color.LIGHT_GRAY);
-                                break;
-                            case LIBRARY:
-                                g2.setColor(Color.MAGENTA);
-                                break;
-                            default:
-                                g2.setColor(Color.GRAY); // Couleur par défaut
-                        }
-                    } else {
-                        g2.setColor(Color.GRAY); // Par défaut pour les autres cas
+                    Image caseImage = caseType.getImage();
+                    if (caseImage != null && caseType != CaseType.OCCUPIED)
+                    {
+                        g2.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
                     }
-        
-                    // Dessin du rectangle représentant la case
-                    g2.fillRect(i * tileSize, j * tileSize, tileSize - 1, tileSize - 1);
-                    
+    
+                }
+            }
+
+
+
+            for (Building bat : metropolis.getGrilleManager().getGrille().getBatiments())
+            {
+                Image buildingImage = bat.getBuildingType().getImage() ;
+                int sizeMultiplier = GameConfig.structureSizes.getOrDefault(bat.getBuildingType(), 1);
+                int buildingSize = sizeMultiplier * tileSize;
+            
+                if (buildingImage != null) {
+                    g2.drawImage(buildingImage, bat.getXpos() * tileSize, bat.getYpos() * tileSize, buildingSize, buildingSize, null);
+                }
+            }
+
+            for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
+                for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
                     // Dessin des événements naturels
                     if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
                         NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
@@ -125,22 +102,38 @@ public class Render {
                     }
                 }
             }
+
+            
+
+
+            
+            if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                Image buildingImage = metropolis.getGrilleManager().getSelectedBuilding().getImage();
+                    int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
+                    int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;   
+                    g2.drawImage(buildingImage, gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);     
+
+            }
+
             if (metropolis.getGrilleManager().isBuildingOption()) {
                 drawBuildingOption(g2);
             }
+            metropolis.getPlaceBuildingButton().setVisible(true);
+
         }
         else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
+            metropolis.getPlaceBuildingButton().setVisible(false);
         }
         else if (GameStates.gameState == GameStates.OPTION) {
-            
+        
         }
     }
 
 
     private void drawBuildingOption(Graphics2D g) {
-        int x = metropolis.getGrilleManager().getSelectedBuilding().getXpos();
-        int y = metropolis.getGrilleManager().getSelectedBuilding().getYpos();
+        int x = metropolis.getGrilleManager().getBatimentSelectionne().getXpos();
+        int y = metropolis.getGrilleManager().getBatimentSelectionne().getYpos();
         g.setColor(Color.lightGray);
         g.fillRect(x - 12 - 45 - 5, y - 65, 125, 35);
         g.setColor(Color.BLUE);
@@ -148,6 +141,9 @@ public class Render {
         g.fillRect(x - 12 - 45 + 30, y - 60, 25, 25);
         g.fillRect(x - 12 - 45 + 60, y - 60, 25, 25);
         g.fillRect(x - 12 - 45 + 90, y - 60, 25, 25);
-        // System.out.println("asd");
+        
     }
+
+
+
 }

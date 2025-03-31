@@ -34,6 +34,8 @@ public class GrilleManager {
     public static final int TILE_SIZE = 30;
 
     private CaseType currentType = CaseType.CLEARED;
+    private BuildingType currentBuildingType = BuildingType.HOUSE ;
+    private BuildingType selectedBuilding = null;
     private Metropolis metropolis;
 
     private Economy economy;
@@ -51,6 +53,7 @@ public class GrilleManager {
 
     private Grille grille;
     private boolean cableView;
+
     private Time gameTime;
      private List<Citizen> population;
     private List<Building> buildings;
@@ -58,7 +61,8 @@ public class GrilleManager {
 
 
     private boolean buildingOption;
-    private Building selectedBuilding;
+    private Building batimentSelectionne;
+
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -105,21 +109,14 @@ public class GrilleManager {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
             if (grille.getCase(xGrid, yGrid).getCaseType() == CaseType.OCCUPIED) {
-                selectedBuilding = grille.getCase(xGrid, yGrid).getBuilding();
+                batimentSelectionne = grille.getCase(xGrid, yGrid).getBuilding();
                 buildingOption = true;
             }
         }
     }
 
 
-    /**
-     * Gère le clic de la souris sur la grille et change le type de la case
-     * cliquée.
-     *
-     * @param x Coordonnée X de la souris en pixels.
-     * @param y Coordonnée Y de la souris en pixels.
-     */
-    public void mouseClicked(int x, int y) {
+    public void setCable(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
@@ -134,19 +131,19 @@ public class GrilleManager {
                 }
             }
             else {
-                if (isInsideRect(selectedBuilding.getXpos() - 12 - 45, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
                     // System.out.println("1");
                     // buildingManager.fireStaff(citizens, selectedBuilding, 1);
                 }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 30, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 30, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
                     // System.out.println("2");
                     // buildingManager.hireStaff(citizens, selectedBuilding, 1);
                 }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 60, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 60, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
                     // System.out.println("3");
                     // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
                 }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 90, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 90, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
                     // System.out.println("4");
                     // buildingManager.addResidents(selectedBuilding, citizen);
                 }
@@ -155,6 +152,16 @@ public class GrilleManager {
                 }
             }
         }
+    }
+
+
+    public BuildingType getSelectedBuilding()
+    {
+        return this.selectedBuilding ;
+    }
+    public void setSelectedBuilding(BuildingType b)
+    {
+        this.selectedBuilding = b ;
     }
 
     private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
@@ -217,6 +224,16 @@ public class GrilleManager {
                 return;
             }
         }
+    }
+
+    public BuildingType getCurrentBuildingType()
+    {
+        return this.currentBuildingType ;
+    }
+
+    public void setCurrentBuildingType(BuildingType buildingType)
+    {
+        this.currentBuildingType = buildingType ;
     }
 
     /**
@@ -359,8 +376,8 @@ public class GrilleManager {
         return buildingOption;
     }
 
-    public Building getSelectedBuilding() {
-        return selectedBuilding;
+    public Building getBatimentSelectionne() {
+        return batimentSelectionne;
     }
 
     public List<Citizen> getPopulation() {

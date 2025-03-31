@@ -4,15 +4,26 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+
+
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+
 import main.java.GameEngine;
+
+import main.java.controller.GridController;
+import main.java.model.BuildingType;
 import main.java.model.Building.CompanyBuilding;
+
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.Building.House;
+
+
 
 public class Metropolis extends JFrame {
     private JLayeredPane layeredPane;
@@ -23,6 +34,10 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
+
+    private JButton placeBuildingButton ;
+    private GridController gridController ;
+
     private JButton toggleTimerButton; // Bouton unique pour arrêter/relancer le timer
     private JButton advanceTimeButton;
     private boolean isTimerRunning = false; // État du timer
@@ -37,6 +52,8 @@ public class Metropolis extends JFrame {
         initGame();
         initWindow();
         initStatView();
+
+        this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         initTestBuilding();
         
     }
@@ -58,8 +75,21 @@ public class Metropolis extends JFrame {
         menu = new Menu(this);
         
         render = new Render(this);
+
+        placeBuildingButton = new JButton("Placer un bâtiment");
+        placeBuildingButton.setFocusable(false);
+        placeBuildingButton.setBounds(50, 50, 200, 50); 
+        placeBuildingButton.setFocusable(false);
+        
+        placeBuildingButton.addActionListener(e -> openBuildingSelector());   
+        
+        layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
+        placeBuildingButton.setVisible(false);
+        
+        setVisible(true);
+
     
-        // 🔥 Initialisation du panneau d'infos des bâtiments
+        //  Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
@@ -95,8 +125,6 @@ public class Metropolis extends JFrame {
 
         setVisible(true);
     }
-    
-    
     /**
      * Crée le panneau de statistiques semi-transparent :
      * - Sections économie/population/satisfaction/infrastructure
@@ -109,6 +137,9 @@ public class Metropolis extends JFrame {
         statView.setVisible(false);
         layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
     }
+
+
+        
 
     private void initTestBuilding() {
     // Création d'un CompanyBuilding de test
@@ -136,7 +167,7 @@ public class Metropolis extends JFrame {
     grilleManager.getBuildings().add(testBuilding);
     grilleManager.getBuildings().add(testBuilding2);
 
-}
+    }
 
     //sera utilisé à l'avenir
 private JTextArea createNonFocusableTextArea(String text) {
@@ -148,6 +179,7 @@ private JTextArea createNonFocusableTextArea(String text) {
     textArea.setFont(new Font("Arial", Font.BOLD, 16));
     return textArea;
 }
+
     //sera utilisé à l'avenir
     private JButton createNonFocusableButton(String text) {
         JButton button = new JButton(text);
@@ -165,11 +197,24 @@ private JTextArea createNonFocusableTextArea(String text) {
         layeredPane.repaint();
     }
 
+
+    public GridController getGridController() {
+        return gridController;
+    }
+
+    public void setGridController(GridController gridController) {
+        this.gridController = gridController;
+    }
+
+
     private void initGame() {
         grilleManager = new GrilleManager(this);
         gameEngine = new GameEngine(this);
     }
 
+    private void openBuildingSelector() {
+        BuildingSelectorDialog dialog = new BuildingSelectorDialog(this);
+    }
     /**
      * Méthode pour basculer l'état du timer (arrêter/relancer).
      */
@@ -297,9 +342,22 @@ private JTextArea createNonFocusableTextArea(String text) {
         return menu;
     }
 
+    public JButton getPlaceBuildingButton() {
+        return placeBuildingButton;
+    }
+
+    
+
+
+    
+
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();
         metropolis.screen.initInputs(); 
         metropolis.startGame();
     }
+
+
+
+    
 }
