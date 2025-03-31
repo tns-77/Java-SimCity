@@ -3,79 +3,23 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 
-import main.java.model.Citizen;
+import main.java.model.*;
 
-/**
- * Classe abstraite représentant un bâtiment dans le jeu.
- * <p>
- * Cette classe contient les informations de base sur un bâtiment, telles que sa position,
- * ses dimensions, son état de santé, sa capacité humaine, son niveau d'évolution, et son accès
- * aux ressources comme l'eau et l'électricité. Chaque type spécifique de bâtiment devra hériter
- * de cette classe et définir son propre comportement, notamment en matière d'évolution via la méthode
- * abstraite {@link #levelUp()}.
- * </p>
- */
 public abstract class Building {
 
-    /**
-     * Largeur du bâtiment en unités de jeu.
-     */
     private int width;
-
-    /**
-     * Hauteur du bâtiment en unités de jeu.
-     */
     private int height;
-
-    /**
-     * Position X du bâtiment sur la carte du jeu.
-     */
     private int xpos;
-
-    /**
-     * Position Y du bâtiment sur la carte du jeu.
-     */
     private int ypos;
-
-    /**
-     * Indique si le bâtiment a accès à l'eau.
-     */
-    private boolean accesWater;
-
-    /**
-     * Indique si le bâtiment a accès à l'électricité.
-     */
+    boolean accesWater;
     private boolean accesElectricity;
-
-    /**
-     * Coût de construction du bâtiment en unités de la monnaie du jeu.
-     */
     private int costBuilding;
-
-    /**
-     * Coût de maintenance du bâtiment ( exemple : coût mensuel)
-     */
     private int costMaintainingBuilding;
-
-    /**
-     * Santé actuelle du bâtiment (entre 0 et 100).
-     */
     private int health;
-
-    /**
-     * Capacité humaine maximale que peut accueillir le bâtiment.
-     */
     private int humanCapacity;
-
-    /**
-     * Niveau actuel du bâtiment (commence à 1).
-     */
     private int level;
-
-    /**
-     * Indique si le bâtiment est détruit.
-     */
     private boolean isDestroyed;
+
 
     /**
      * Indique si le bâtiment est dans une zone de danger.
@@ -85,17 +29,12 @@ public abstract class Building {
     /**
      * Liste des employés du bâtiment.
      */
+
     private List<Citizen> employees; 
+    private BuildingType buildingType ;
 
 
-    /**
-     * Constructeur de la classe Building. Initialise les valeurs par défaut pour la position,
-     * le niveau, l'accès aux ressources et la santé du bâtiment.
-     *
-     * @param xpos La position X du bâtiment sur la carte.
-     * @param ypos La position Y du bâtiment sur la carte.
-     */
-    public Building(int xpos, int ypos) {
+    public Building(int xpos, int ypos , BuildingType buildingType) {
         this.xpos = xpos;
         this.ypos = ypos;
         this.level = 1;
@@ -104,7 +43,7 @@ public abstract class Building {
         this.accesElectricity = false;
         this.health = 100;
         this.employees = new ArrayList<>();
-
+        this.buildingType = buildingType ;
     }
 
     /**
@@ -340,6 +279,14 @@ public abstract class Building {
      */
     public int getHeight() {
         return height;
+    }
+    public BuildingType getBuildingType()
+    {
+        return this.buildingType ;
+    }
+    public void setBuildingType(BuildingType buildingType)
+    {
+        this.buildingType = buildingType ;
     }
 
     /**

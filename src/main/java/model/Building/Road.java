@@ -1,11 +1,13 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 public class Road extends Building {
 
     private int direction;
 
     public Road (int x, int y) {
-        super(x, y);
+        super(x, y, BuildingType.ROAD);
     }
 
     @Override

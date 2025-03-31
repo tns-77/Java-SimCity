@@ -4,11 +4,16 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
+
+import main.java.model.GrilleManager;
+import main.java.model.Building.House;
+
 import main.java.view.GameStates;
 
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.GrilleManager;
+
 import main.java.view.Metropolis;
 
 public class MyMouseListener implements MouseListener, MouseMotionListener {
@@ -16,6 +21,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     private Metropolis metropolis;
     private int lastX, lastY;
     private boolean press = false;
+    private int mouseX = -1;
+    private int mouseY = -1;
 
     public MyMouseListener(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -54,6 +61,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
         }
     }
 
+
+
     @Override
     public void mouseClicked(MouseEvent e) {
         if (GameStates.gameState == GameStates.GAME) {
@@ -61,7 +70,22 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             int worldY = e.getY() + metropolis.getCamera().getY();
 
             if (e.getButton() == MouseEvent.BUTTON1) {
-                metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+                if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                    int tileSize = GrilleManager.TILE_SIZE;
+                    int gridX = worldX / tileSize;
+                    int gridY = worldY / tileSize;
+                    //System.out.println(gridX);
+                    //System.out.println(gridY);
+                    //System.out.println(grilleManager.getGrille().getHeight());
+                    //System.out.println(grilleManager.getGrille().getWidth());
+                    House b = new House(gridX, gridY) ;   //A modifier 
+                    if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
+                    {
+                        metropolis.getGridController().placerBatiment(b, gridX, gridY);
+                        metropolis.getGrilleManager().getGrille().addBatiment(b);
+                    }
+                    metropolis.getGrilleManager().setSelectedBuilding(null);
+                }
             }
             else if (e.getButton() == MouseEvent.BUTTON2) {
                 metropolis.getGrilleManager().showOption(e.getX(), e.getY());
@@ -89,6 +113,22 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
         }
     }
 
+
+    @Override 
+    public void mouseMoved(MouseEvent e) {
+        if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+            mouseX = e.getX();
+            mouseY = e.getY();
+        }
+    }
+
+    public int getMouseX() {
+        return mouseX;
+    }
+    public int getMouseY() {
+        return mouseY;
+    }
+
     private boolean isInBuilding(int x, int y, Building building) {
         int buildingX = building.getXpos() * GrilleManager.TILE_SIZE;
         int buildingY = building.getYpos() * GrilleManager.TILE_SIZE;
@@ -99,7 +139,10 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                y <= buildingY + 50;
     }
 
+    @Override public void mouseExited(MouseEvent e) {
+
+    }
+    
+
     @Override public void mouseEntered(MouseEvent e) {}
-    @Override public void mouseExited(MouseEvent e) {}
-    @Override public void mouseMoved(MouseEvent e) {} // Désactivé : plus d'affichage au survol
 }

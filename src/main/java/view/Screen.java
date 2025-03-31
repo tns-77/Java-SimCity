@@ -5,6 +5,8 @@ import java.awt.Graphics;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
@@ -122,4 +124,13 @@ public class Screen extends JPanel {
     public int getHeight() {
         return size.height;
     }
+
+
+    public MyMouseListener getMyMouseListener() {
+        return myMouseListener;
+    }
+
+    
+
 }
+

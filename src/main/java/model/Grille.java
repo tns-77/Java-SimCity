@@ -1,35 +1,20 @@
 package main.java.model;
 
-/**
- * Représente une grille de cases dans le jeu. Chaque case de la grille peut
- * avoir un type spécifique (sauvage, nettoyée, occupée par un bâtiment, etc.).
- * La grille est une matrice de type {@link Case}.
- */
+
+
+import java.util.ArrayList;
+import java.util.List;
+
+import main.java.model.Building.*;
+
+
 public class Grille {
 
-    /**
-     * La matrice représentant la grille de cases.
-     */
     private Case[][] grid;
-
-    /**
-     * La largeur de la grille, c'est-à-dire le nombre de colonnes.
-     */
     private int width;
-
-    /**
-     * La hauteur de la grille, c'est-à-dire le nombre de lignes.
-     */
     private int height;
+    private List<Building> batiments ;
 
-    /**
-     * Constructeur de la classe {@link Grille}. Initialise une grille avec un
-     * nombre spécifié de lignes et de colonnes. Chaque case est initialisée
-     * avec le type {@link CaseType#WILD}.
-     *
-     * @param width La largeur de la grille (nombre de colonnes).
-     * @param height La hauteur de la grille (nombre de lignes).
-     */
     public Grille(int width, int height) {
         this.height = height;
         this.width = width;
@@ -41,14 +26,20 @@ public class Grille {
                 grid[i][j] = new Case(CaseType.CLEARED);
             }
         }
+        batiments = new ArrayList<Building>() ;
+
     }
 
-    /**
-     * Compte le nombre de cases dans la grille ayant un type spécifique.
-     *
-     * @param type Le type de case à rechercher.
-     * @return Le nombre de cases du type spécifié.
-     */
+    public void addBatiment (Building batiment)
+    {
+        batiments.add(batiment) ;
+    }
+
+    public List<Building> getBatiments ()
+    {
+        return this.batiments ;
+    }
+
     public int countSpecificTileType(CaseType type) {
         int count = 0;
         for (int i = 0; i < this.height; i++) {
@@ -65,14 +56,7 @@ public class Grille {
         grid[x][y].setElectricityCable(!getCase(x, y).isElectricityCable());
 
     }
-
-    /**
-     * Compte le nombre de cases dans la grille ayant un type de batiment
-     * spécifique.
-     *
-     * @param type Le type de case à rechercher.
-     * @return Le nombre de cases du type spécifié.
-     */
+    
     public int countSpecificTileBuildingType(BuildingType type) {
         int count = 0;
         for (int i = 0; i < this.height; i++) {
@@ -85,55 +69,82 @@ public class Grille {
         return count;
     }
 
-    /**
-     * Récupère la largeur de la grille.
-     *
-     * @return La largeur de la grille (nombre de colonnes).
-     */
+
+
+    public boolean isPlacementValid(int x, int y, int size) {
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (x + i >= grid.length || y + j >= grid[0].length || grid[x + i][y + j].getCaseType() == CaseType.OCCUPIED) {
+                    return false; 
+                }
+            }
+        }
+        return true;
+    }
+    
+
+ 
+
+    public void placerBatiment(Building b, int x, int y) {
+        int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
+    
+        if (isPlacementValid(x, y, size)) {
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (x + i < grid.length && y + j < grid[0].length) { 
+                        Case selectedCase = grid[x + i][y + j];
+                        selectedCase.setBuilding(b);
+                        selectedCase.setCaseType(CaseType.OCCUPIED);
+                        selectedCase.setBuildingType(b.getBuildingType());
+                    }
+                }
+            }
+        }
+    }
+    
+
+    public boolean isSuppressionValid(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return false; 
+        }
+        Case selectedCase = grid[x][y] ;
+        return selectedCase.isOccupied(); 
+    }
+
+
+    public void supprimerBatiment(int x, int y) {
+        if (isSuppressionValid(x, y)) {
+        Case selectedCase = grid[x][y] ;
+        selectedCase.setBuilding(null);
+        selectedCase.setCaseType(CaseType.CLEARED);
+        selectedCase.setBuildingType(null);
+        }
+    }
+
+
     public int getWidth() {
         return this.width;
     }
 
-    /**
-     * Récupère la hauteur de la grille.
-     *
-     * @return La hauteur de la grille (nombre de lignes).
-     */
+
     public int getHeight() {
         return this.height;
     }
 
-    /**
-     * Récupère la case située à la position spécifiée (x, y).
-     *
-     * @param x La position en x (colonne) de la case à récupérer.
-     * @param y La position en y (ligne) de la case à récupérer.
-     * @return La case à la position (x, y).
-     */
+
     public Case getCase(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height)
+        {   
+            return null ;
+        }
         return grid[x][y];
     }
 
-    /**
-     * Définit le type de batiment d'une case située à la position spécifiée (x,
-     * y).
-     *
-     * @param x La position en x (colonne) de la case à modifier.
-     * @param y La position en y (ligne) de la case à modifier.
-     * @param type Le nouveau type de la case.
-     */
+
     public void setBuildingTypeCase(int x, int y, BuildingType type) {
         grid[x][y].setBuildingType(type);
     }
 
-    /**
-     * Définit le type de batiment d'une case située à la position spécifiée (x,
-     * y).
-     *
-     * @param x La position en x (colonne) de la case à modifier.
-     * @param y La position en y (ligne) de la case à modifier.
-     * @param type Le nouveau type de la case.
-     */
     public void setTypeCase(int x, int y, CaseType type) {
         grid[x][y].setCaseType(type);
     }

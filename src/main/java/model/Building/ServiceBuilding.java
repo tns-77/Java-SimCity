@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe abstraite représentant un bâtiment de service public.
  * Les bâtiments de service public n'engendrent pas directement de revenus, 
@@ -30,7 +32,7 @@ public abstract class ServiceBuilding extends Building {
      * @param ypos Position en Y du bâtiment sur la carte.
      */
     public ServiceBuilding(int xpos, int ypos) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.WATER_TOWER);
         this.serviceQuality = 1.0; // Qualité de service maximale par défaut
         this.coverageArea = 0.0;   // Zone de couverture initiale à zéro
         this.serviceType = null ;     // Type de service non défini
