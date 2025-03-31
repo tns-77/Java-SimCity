@@ -5,19 +5,17 @@ import main.java.model.*;
 public class Stadium extends EntertainmentBuilding {
     
     public Stadium(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
-        super(xpos, ypos, grilleManager, gameTime); 
+        super(xpos, ypos);
+        setGrilleManager(grilleManager);
+        setGameTime(gameTime); 
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
+        setupRevenue(35000);
     }
 
     public void produce() {
-        // Génère 35000€ par semaine
-        if (gameTime.getCycleCount() % 7 == 0) {
-            grilleManager.getEconomy().earn(35000);
-            System.out.println("Stade a généré 35000€");
-        }
     }
 
     @Override

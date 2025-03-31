@@ -97,9 +97,11 @@ public abstract class Building {
 
     protected transient Time gameTime;
 
-    private double accumulatedRevenue = 0;
+    private int weeklyRevenue;
 
-    private double dailyRevenue;
+    private int accumulatedRevenue = 0;
+
+    private int cyclesSinceLastPayout = 0;
 
 
     /**
@@ -166,8 +168,8 @@ public abstract class Building {
         this.gameTime = gameTime;
     }
 
-    protected void setupDailyRevenue(double weeklyRevenue) {
-        this.dailyRevenue = weeklyRevenue / 7;
+    protected void setupRevenue(int weeklyRevenue) {
+        this.weeklyRevenue = weeklyRevenue;
     }
 
     /**
@@ -439,16 +441,25 @@ public void setMaxLevel(int MaxLevelevel) {
 }
 
 public void updateDailyRevenue() {
-    if (isPlaced && grilleManager != null) {
-        accumulatedRevenue += dailyRevenue;
+    if (isDestroyed) return;
+    
+    // Micro-versement quotidien = weeklyRevenue / 7
+    int dailyAmount = weeklyRevenue / 7;
+    accumulatedRevenue += dailyAmount;
+    cyclesSinceLastPayout++;
+    
+    // Paiement progressif (1/7ème chaque jour)
+    if (cyclesSinceLastPayout >= 1) {
+        transferRevenue();
+        cyclesSinceLastPayout = 0;
     }
 }
 
-public void payoutAccumulatedRevenue() {
+private void transferRevenue() {
     if (accumulatedRevenue > 0 && grilleManager != null) {
-        grilleManager.getEconomy().addMoney(accumulatedRevenue);
-        accumulatedRevenue = 0;
+        int amountToTransfer = weeklyRevenue / 7; // Montant quotidien exact
+        grilleManager.getEconomy().earn(amountToTransfer);
+        accumulatedRevenue -= amountToTransfer;
     }
 }
-
 }

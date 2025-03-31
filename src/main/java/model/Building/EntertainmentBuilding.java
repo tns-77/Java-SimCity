@@ -10,8 +10,6 @@ import main.java.model.*;
 public abstract class EntertainmentBuilding extends Building {
 
     private double productionRate;              // Taux de production des revenues par cycle valeurs de 0 à 100266666666
-    protected Time gameTime;
-    protected GrilleManager grilleManager;
 
     /**
      * Constructeur de la classe EntertainmentBuilding.
@@ -21,10 +19,8 @@ public abstract class EntertainmentBuilding extends Building {
      * @param ypos            La position en Y du bâtiment.
      * @param productionRate  Le taux de production des revenues.
      */
-    public EntertainmentBuilding(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
+    public EntertainmentBuilding(int xpos, int ypos) {
         super(xpos, ypos);
-        this.grilleManager = grilleManager;
-        this.gameTime = gameTime;
         setAccesWater(false);          // Par défaut, pas besoin d'eau
         setAccesElectricity(false);    // Par défaut, pas besoin d'électricité
         setMaxLevel(3);

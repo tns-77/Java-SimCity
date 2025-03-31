@@ -8,9 +8,6 @@ import main.java.model.*;
  */
 public class ChimicalFactory extends FactoryBuilding {
 
-    private Time gameTime;
-    private GrilleManager grilleManager;
-
     /**
      * Constructeur de la classe chimicalFactory.
      * Initialise les valeurs spécifiques à l'usine chimique.
@@ -23,21 +20,16 @@ public class ChimicalFactory extends FactoryBuilding {
         super(xpos, ypos);
         this.setPolution(polution);
         this.setEfficiency(0.5); 
-        this.grilleManager = grilleManager;
-        this.gameTime = gameTime;
+        setGrilleManager(grilleManager);
+        setGameTime(gameTime);
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
-
+        setupRevenue(63000);
     }
 
 
     public void produce() {
-        // Génère 18000€ tous les 2 jours
-        if (gameTime.getCycleCount() % 2 == 0) {
-            grilleManager.getEconomy().earn(18000);
-            System.out.println("Usine chimique a généré 18000€");
-        }
     }
 
     /**

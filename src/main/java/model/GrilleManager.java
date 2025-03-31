@@ -104,6 +104,12 @@ public class GrilleManager {
     }
     
     public void startTimeCycles() {
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.updateDailyRevenue();
+            }
+        });
         gameTime.startTimeCycles(); // Démarrer le cycle de temps
         
     }

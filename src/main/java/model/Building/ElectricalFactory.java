@@ -9,9 +9,6 @@ import main.java.model.*;
  */
 public class ElectricalFactory extends FactoryBuilding {
 
-    private Time gameTime;
-    private GrilleManager grilleManager;
-
     /**
      * Constructeur de la classe ElectricalFactory.
      * Initialise les valeurs spécifiques à l'usine .
@@ -22,11 +19,12 @@ public class ElectricalFactory extends FactoryBuilding {
     public ElectricalFactory(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
         super(xpos, ypos);
         this.setEfficiency(0.5); 
-        this.grilleManager = grilleManager;
-        this.gameTime = gameTime;
+        setGrilleManager(grilleManager);
+        setGameTime(gameTime);
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
+        setupRevenue(70000);
     }
 
 
