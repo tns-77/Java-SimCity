@@ -3,7 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 
-import main.java.model.Citizen;
+import main.java.model.*;
 
 /**
  * Classe abstraite représentant un bâtiment dans le jeu.
@@ -93,6 +93,13 @@ public abstract class Building {
      */
     private double polution ; 
 
+    protected transient GrilleManager grilleManager;
+
+    protected transient Time gameTime;
+
+    private double accumulatedRevenue = 0;
+
+    private double dailyRevenue;
 
 
     /**
@@ -150,6 +157,18 @@ public abstract class Building {
     public abstract void levelUp();
 
     // Getters et Setters
+
+    public void setGrilleManager(GrilleManager grilleManager) {
+        this.grilleManager = grilleManager;
+    }
+
+    public void setGameTime(Time gameTime) {
+        this.gameTime = gameTime;
+    }
+
+    protected void setupDailyRevenue(double weeklyRevenue) {
+        this.dailyRevenue = weeklyRevenue / 7;
+    }
 
     /**
      * Retourne la position X du bâtiment.
@@ -417,6 +436,19 @@ public int getMaxLevel() {
  */
 public void setMaxLevel(int MaxLevelevel) {
     this.MaxLevel = MaxLevelevel;
+}
+
+public void updateDailyRevenue() {
+    if (isPlaced && grilleManager != null) {
+        accumulatedRevenue += dailyRevenue;
+    }
+}
+
+public void payoutAccumulatedRevenue() {
+    if (accumulatedRevenue > 0 && grilleManager != null) {
+        grilleManager.getEconomy().addMoney(accumulatedRevenue);
+        accumulatedRevenue = 0;
+    }
 }
 
 }

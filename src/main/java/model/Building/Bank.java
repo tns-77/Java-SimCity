@@ -1,10 +1,15 @@
 package main.java.model.Building;
 
+import main.java.model.*;
+
 /**
  * Représente une banque dans le jeu.
  * Ce bâtiment fournit des services financiers et peut être amélioré en niveau.
  */
 public class Bank extends ServiceBuilding {
+
+    private Time gameTime;
+    private GrilleManager grilleManager;
     
     /**
      * Constructeur de la classe Bank.
@@ -12,8 +17,10 @@ public class Bank extends ServiceBuilding {
      * @param xpos La position en x de la banque.
      * @param ypos La position en y de la banque.
      */
-    public Bank(int xpos, int ypos) {
+    public Bank(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
         super(xpos, ypos);
+        this.grilleManager = grilleManager;
+        this.gameTime = gameTime;
         setServiceQuality(0.5); 
         setCostBuilding(400000);            
         setCostMaintainingBuilding(15000);   
@@ -28,8 +35,8 @@ public class Bank extends ServiceBuilding {
         // La banque génère 300000€ toutes les semaines (7 jours)
         // Comme le cycle du timer est en secondes, nous allons compter les cycles
         // Supposons que 1 cycle = 1 jour (vous pouvez ajuster)
-        if (getGameTime().getCycleCount() % 7 == 0) { // Toutes les 7 jours
-            getGrilleManager().getEconomy().addMoney(300000);
+        if (gameTime.getCycleCount() % 7 == 0) { // Toutes les 7 jours
+            grilleManager.getEconomy().earn(300000);
             System.out.println("Banque a généré 300000€");
         }
     }

@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.*;
+
 /**
  * Sous-classe représentant une usine de traitement dans le jeu.
  * Une usine de traitement transforme des matières premières en un produit intermédiaire ou final.
@@ -7,6 +9,8 @@ package main.java.model.Building;
  */
 public class ElectricalFactory extends FactoryBuilding {
 
+    private Time gameTime;
+    private GrilleManager grilleManager;
 
     /**
      * Constructeur de la classe ElectricalFactory.
@@ -15,9 +19,11 @@ public class ElectricalFactory extends FactoryBuilding {
      * @param xpos La position en X du bâtiment sur la carte.
      * @param ypos La position en Y du bâtiment sur la carte.
      */
-    public ElectricalFactory(int xpos, int ypos) {
+    public ElectricalFactory(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
         super(xpos, ypos);
         this.setEfficiency(0.5); 
+        this.grilleManager = grilleManager;
+        this.gameTime = gameTime;
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
@@ -26,8 +32,8 @@ public class ElectricalFactory extends FactoryBuilding {
 
     public void produce() {
         // Génère 20000€ tous les 2 jours
-        if (getGameTime().getCycleCount() % 2 == 0) {
-            getGrilleManager().getEconomy().addMoney(20000);
+        if (gameTime.getCycleCount() % 2 == 0) {
+            grilleManager.getEconomy().earn(20000);
             System.out.println("Usine électrique a généré 20000€");
         }
     }

@@ -1,17 +1,23 @@
 package main.java.model.Building;
 
+import main.java.model.*;
+
 public class Museum extends EntertainmentBuilding {
     
-    public Museum(int xpos, int ypos ) {
-        super(xpos, ypos); 
+    public Museum(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
+        super(xpos, ypos, grilleManager, gameTime); 
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
     }
 
-    public void produce(){
-        // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
+    public void produce() {
+        // Génère 10000€ par semaine
+        if (gameTime.getCycleCount() % 7 == 0) {
+            grilleManager.getEconomy().earn(10000);
+            System.out.println("Musée a généré 10000€");
+        }
     }
 
     @Override

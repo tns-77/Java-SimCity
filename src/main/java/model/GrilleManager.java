@@ -85,6 +85,19 @@ public class GrilleManager {
 
         gameTime = new Time(10);
 
+        // Enregistrer l'action de production pour tous les bâtiments
+        gameTime.addCycleAction(() -> {
+            for (Building building : buildings) {
+                if (building instanceof FactoryBuilding) {
+                    ((FactoryBuilding) building).produce();
+                } else if (building instanceof EntertainmentBuilding) {
+                    ((EntertainmentBuilding) building).produce();
+                } else if (building instanceof Bank) {
+                    ((Bank) building).provideService();
+                }
+            }
+        });
+
         seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent
 
         
