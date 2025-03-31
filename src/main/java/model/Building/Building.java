@@ -19,6 +19,17 @@ public abstract class Building {
     private int humanCapacity;
     private int level;
     private boolean isDestroyed;
+
+
+    /**
+     * Indique si le bâtiment est dans une zone de danger.
+     */
+    private boolean isInDisasterZone;
+
+    /**
+     * Liste des employés du bâtiment.
+     */
+
     private List<Citizen> employees; 
     private BuildingType buildingType ;
 
@@ -304,4 +315,11 @@ public void removeEmployee() {
     employees.remove(0);
 }
 
+public boolean isInDisasterZone() {
+    return isInDisasterZone;
+}
+
+public void reduceHealth(int damageIntensity) {
+    health-=damageIntensity;
+}
 }

@@ -72,4 +72,5 @@ public class Economy {
         BuildingType tmp = cell.getBuildingType();   // Coût de construction
         return (int) (GameConfig.tileCost.get(tmp) * PERCENTAGE); // Remboursement de la moitié
     }
+
 }

@@ -12,6 +12,7 @@ public class GameEngine implements Runnable {
 
     public GameEngine(Metropolis metropolis) {
         this.metropolis = metropolis;
+        metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
     }
 
     public void start() {

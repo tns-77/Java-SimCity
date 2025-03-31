@@ -4,8 +4,16 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
+
 import main.java.model.GrilleManager;
 import main.java.model.Building.House;
+
+import main.java.view.GameStates;
+
+import java.util.List;
+import main.java.model.Building.Building;
+import main.java.model.GrilleManager;
+
 import main.java.view.Metropolis;
 
 public class MyMouseListener implements MouseListener, MouseMotionListener {
@@ -22,56 +30,89 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        // On commence le drag, on mémorise la position initiale
-        lastX = e.getX();
-        lastY = e.getY();
-        press = true;
+        if (GameStates.gameState == GameStates.GAME) {
+            // On commence le drag, on mémorise la position initiale
+            lastX = e.getX();
+            lastY = e.getY();
+            press = true;
+        }
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        press = false;
+        if (GameStates.gameState == GameStates.GAME) {
+            press = false;
+        }
     }
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (press) {
-            int currentX = e.getX();
-            int currentY = e.getY();
-            int dx = currentX - lastX;
-            int dy = currentY - lastY;
-            // on déplace la camera dans le sens opposé
-            metropolis.getCamera().move(-dx, -dy);
-            lastX = currentX;
-            lastY = currentY;
-        }
-    }
-
-
-    @Override public void mouseClicked(MouseEvent e) {
-        if (e.getButton() == MouseEvent.BUTTON1) {
-            if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
-                int tileSize = GrilleManager.TILE_SIZE;
-                int gridX = (e.getX() + metropolis.getCamera().getX()) / tileSize;
-                int gridY = (e.getY() + metropolis.getCamera().getY()) / tileSize;
-                //System.out.println(gridX);
-                //System.out.println(gridY);
-                //System.out.println(grilleManager.getGrille().getHeight());
-                //System.out.println(grilleManager.getGrille().getWidth());
-                House b = new House(gridX, gridY) ;   //A modifier 
-                if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
-                {
-                    metropolis.getGridController().placerBatiment(b, gridX, gridY);
-                    metropolis.getGrilleManager().getGrille().addBatiment(b);
-                }
-                metropolis.getGrilleManager().setSelectedBuilding(null);
+        if (GameStates.gameState == GameStates.GAME) {
+            if (press) {
+                int currentX = e.getX();
+                int currentY = e.getY();
+                int dx = currentX - lastX;
+                int dy = currentY - lastY;
+                // on déplace la camera dans le sens opposé
+                metropolis.getCamera().move(-dx, -dy);
+                lastX = currentX;
+                lastY = currentY;
             }
         }
+    }
 
-        if (e.getButton() == MouseEvent.BUTTON3) {
-            metropolis.getGrilleManager().getCaseType(e.getX(), e.getY());
+
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        if (GameStates.gameState == GameStates.GAME) {
+            int worldX = e.getX() + metropolis.getCamera().getX();
+            int worldY = e.getY() + metropolis.getCamera().getY();
+
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                    int tileSize = GrilleManager.TILE_SIZE;
+                    int gridX = worldX / tileSize;
+                    int gridY = worldY / tileSize;
+                    //System.out.println(gridX);
+                    //System.out.println(gridY);
+                    //System.out.println(grilleManager.getGrille().getHeight());
+                    //System.out.println(grilleManager.getGrille().getWidth());
+                    House b = new House(gridX, gridY) ;   //A modifier 
+                    if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
+                    {
+                        metropolis.getGridController().placerBatiment(b, gridX, gridY);
+                        metropolis.getGrilleManager().getGrille().addBatiment(b);
+                    }
+                    metropolis.getGrilleManager().setSelectedBuilding(null);
+                }
+            }
+            else if (e.getButton() == MouseEvent.BUTTON2) {
+                metropolis.getGrilleManager().showOption(e.getX(), e.getY());
+            }
+            else if (e.getButton() == MouseEvent.BUTTON3) {
+                // Clic droit -> Afficher les stats si on clique sur un bâtiment
+                List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+                for (Building b : buildings) {
+                    if (isInBuilding(worldX, worldY, b)) {
+                        // Affiche uniquement si on clique sur un bâtiment
+                        metropolis.getScreen().showBuildingInfo(b);
+                        return;
+                    }
+                }
+
+                // Si on clique ailleurs, on cache le panneau
+                metropolis.getScreen().hideBuildingInfo();
+            }
+        }
+        else {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
         }
     }
+
 
     @Override 
     public void mouseMoved(MouseEvent e) {
@@ -87,11 +128,21 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     public int getMouseY() {
         return mouseY;
     }
-    @Override public void mouseEntered(MouseEvent e) {
 
+    private boolean isInBuilding(int x, int y, Building building) {
+        int buildingX = building.getXpos() * GrilleManager.TILE_SIZE;
+        int buildingY = building.getYpos() * GrilleManager.TILE_SIZE;
+        
+        return x >= buildingX - 50 && 
+               x <= buildingX + 50 && 
+               y >= buildingY - 50 && 
+               y <= buildingY + 50;
     }
+
     @Override public void mouseExited(MouseEvent e) {
 
     }
     
+
+    @Override public void mouseEntered(MouseEvent e) {}
 }

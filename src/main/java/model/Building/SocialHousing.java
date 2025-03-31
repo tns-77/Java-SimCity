@@ -22,4 +22,10 @@ public class SocialHousing extends ResidentialBuilding {
         setCostBuilding(5000);           // Coût de construction réduit
         setCostMaintainingBuilding(300); // Coût de maintenance plus faible
     }
+
+    @Override
+    public String toString() {
+        return "SocialHousing," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
+            getAddress() + "," + getMaxResidents() + "," + getHappinessLevel();
+    }
 }

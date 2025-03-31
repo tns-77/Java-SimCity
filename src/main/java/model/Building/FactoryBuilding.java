@@ -52,5 +52,10 @@ public abstract class FactoryBuilding extends Building {
     public void setEfficiency(double efficiency) { 
         this.efficiency = efficiency; 
     }
+
+    public void setFactoryType(FactoryType factoryType) {
+        this.factoryType = factoryType;
+    }
+
 }
 

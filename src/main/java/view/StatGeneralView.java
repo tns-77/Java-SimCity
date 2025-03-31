@@ -185,4 +185,10 @@ public class StatGeneralView extends JPanel {
     public void toggleVisibility() {
         setVisible(!isVisible());
     }
+
+    public void updateStats() {
+        // Rafraîchir l'affichage du panneau de statistiques
+        this.revalidate();
+        this.repaint();
+    }
 }

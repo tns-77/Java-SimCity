@@ -1,6 +1,17 @@
 package main.java.model;
 
+import main.java.model.Building.Building;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import main.java.view.Metropolis;
+
+import java.util.List;
+
+import main.java.controller.EventController;
+import main.java.model.Building.*;
+import main.java.model.Building.Building;
 
 /**
  * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
@@ -34,10 +45,23 @@ public class GrilleManager {
     private TaxManager taxManager;
     private UtilityManager utilityManager;
     private DemolishManager demolishManager;
+    private EventManager eventManager;
+    private BuildingManager buildingManager;
+    private ResourceManager resourceManager;
+    private EventController eventController;
+    private SeasonManager seasonManager;
 
     private Grille grille;
     private boolean cableView;
+
+    private Time gameTime;
+     private List<Citizen> population;
+    private List<Building> buildings;
     
+
+
+    private boolean buildingOption;
+    private Building batimentSelectionne;
 
 
     /**
@@ -56,20 +80,80 @@ public class GrilleManager {
         taxManager = new TaxManager(10);
         utilityManager = new UtilityManager();
         demolishManager = new DemolishManager();
+        buildingManager = new BuildingManager();
+        resourceManager = new ResourceManager(1000000);
+        eventController = new EventController(metropolis);
+        eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
+        buildings=new ArrayList<>();
+        this.seasonManager = new SeasonManager(this);
+
+        gameTime = new Time(10);
+
+        seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent
+
+        
+    }
+    
+    public void startTimeCycles() {
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        
     }
 
-    public void setCable(int x, int y) {
+    public void stopTimeCycles() {
+        gameTime.stopTimeCycles(); // Démarrer le cycle de temps
+    }
+    public void showOption(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
             int xGrid = xWOffset / TILE_SIZE;
             int yGrid = yWOffset / TILE_SIZE;
-            if (cableView) {
-                grille.setElectricityCable(xGrid, yGrid);
+            if (grille.getCase(xGrid, yGrid).getCaseType() == CaseType.OCCUPIED) {
+                batimentSelectionne = grille.getCase(xGrid, yGrid).getBuilding();
+                buildingOption = true;
             }
-
         }
     }
+
+
+    public void setCable(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            if (!buildingOption) {
+                int xGrid = xWOffset / TILE_SIZE;
+                int yGrid = yWOffset / TILE_SIZE;
+                if (!cableView) {
+                    grille.setTypeCase(xGrid, yGrid, currentType);
+                }
+                else {
+                    grille.setElectricityCable(xGrid, yGrid);
+                }
+            }
+            else {
+                if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("1");
+                    // buildingManager.fireStaff(citizens, selectedBuilding, 1);
+                }
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 30, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("2");
+                    // buildingManager.hireStaff(citizens, selectedBuilding, 1);
+                }
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 60, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("3");
+                    // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
+                }
+                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 90, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
+                    // System.out.println("4");
+                    // buildingManager.addResidents(selectedBuilding, citizen);
+                }
+                else {
+                    buildingOption = false;
+                }
+            }
+        }
+    }
+
 
     public BuildingType getSelectedBuilding()
     {
@@ -79,6 +163,11 @@ public class GrilleManager {
     {
         this.selectedBuilding = b ;
     }
+
+    private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
+        return x < x2 && y < y2 && x + width > x2 && y + height > y2;
+    }
+
 
     /**
      * Affiche le type de la case située aux coordonnées spécifiées.
@@ -158,6 +247,22 @@ public class GrilleManager {
         return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
     }
 
+    public void refreshGrid() {
+        // Parcourir toutes les cases de la grille et les mettre à jour
+        for (int x = 0; x < grille.getWidth(); x++) {
+            for (int y = 0; y < grille.getHeight(); y++) {
+                Case currentCase = grille.getCase(x, y);
+                // Mettre à jour l'affichage de la case (par exemple, changer la couleur ou le texte)
+                // Vous pouvez utiliser un système de rendu ou de notification pour cela
+            }
+        }
+    
+        // Notifier l'interface graphique que la grille a été mise à jour
+        if (metropolis != null) {
+            metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
+        }
+    }
+
     /**
      * @return L'instance de la grille du jeu.
      */
@@ -221,4 +326,85 @@ public class GrilleManager {
     public DemolishManager getDemolishManager() {
         return demolishManager;
     }
+
+    public BuildingManager getBuildingManager() {
+        return buildingManager;
+    }
+
+    public SeasonManager getSeasonManager() {
+        return seasonManager;
+    }
+
+    public void setEconomy(Economy economy) {
+        this.economy = economy;
+    }
+
+    public void setGrille(Grille grille) {
+        this.grille = grille;
+    }
+
+    public void setMetropolis(Metropolis metropolis) {
+        this.metropolis = metropolis;
+    }
+
+    public void setPopulationManager(PopulationManager populationManager) {
+        this.populationManager = populationManager;
+    }
+
+    public void setSatisfactionManager(SatisfactionManager satisfactionManager) {
+        this.satisfactionManager = satisfactionManager;
+    }
+
+    public void setServiceManager(ServiceManager serviceManager) {
+        this.serviceManager = serviceManager;
+    }
+
+    public void setTaxManager(TaxManager taxManager) {
+        this.taxManager = taxManager;
+    }
+
+    public void setUtilityManager(UtilityManager utilityManager) {
+        this.utilityManager = utilityManager;
+    }
+
+    public void setBuildingManager(BuildingManager buildingManager) {
+        this.buildingManager = buildingManager;
+    }
+
+    
+    public boolean isBuildingOption() {
+        return buildingOption;
+    }
+
+    public Building getBatimentSelectionne() {
+        return batimentSelectionne;
+    }
+
+    public List<Citizen> getPopulation() {
+        return population;
+    }
+    public void setPopulation(List<Citizen> population) {
+        this.population = population;
+    }
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+    }
+
+    public Time getGameTime() {
+        return gameTime;
+    }
+
+    public EventManager getEventManager() {
+        return eventManager;
+    }
+
+    public ResourceManager getResourceManager() {
+        return resourceManager;
+    }
+
+    
+    
 }

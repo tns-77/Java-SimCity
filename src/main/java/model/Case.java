@@ -1,6 +1,7 @@
 package main.java.model;
 
 import main.java.model.Building.*;
+import main.java.model.Building.Building;
 
 /**
  * Représente une case dans le jeu. Une case peut être de différents types :
@@ -35,6 +36,8 @@ public class Case {
      * occupée).
      */
     private boolean electricityCable;
+
+    private NaturalDisasterEvent naturalDisaster;
 
     public Case(CaseType caseType) {
         this.caseType = caseType;
@@ -71,6 +74,22 @@ public class Case {
 
     public boolean isElectricityCable() {
         return electricityCable;
+    }
+
+    public boolean hasNaturalDisaster() {
+        return naturalDisaster != null;
+    }
+
+    public NaturalDisasterEvent getNaturalDisaster() {
+        return naturalDisaster;
+    }
+
+    public void setNaturalDisaster(NaturalDisasterEvent event) {
+        this.naturalDisaster = event;
+    }
+
+    public void clearNaturalDisaster() {
+        this.naturalDisaster = null;
     }
 
     /**
