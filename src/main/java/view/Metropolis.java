@@ -46,6 +46,8 @@ public class Metropolis extends JFrame {
 
     private BuildingInfoPanel buildingInfoPanel;
 
+    private JButton roadButton;
+
     public Metropolis() {
         camera = new Camera(0, 0);
         layeredPane = new JLayeredPane();
@@ -81,10 +83,16 @@ public class Metropolis extends JFrame {
         placeBuildingButton.setBounds(50, 50, 200, 50); 
         placeBuildingButton.setFocusable(false);
         
-        placeBuildingButton.addActionListener(e -> openBuildingSelector());   
+        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});   
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
         placeBuildingButton.setVisible(false);
+
+        roadButton = new JButton();
+        roadButton.setFocusable(false);
+        roadButton.setBounds(50, 150, 50, 50);
+        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
+        layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
         
         setVisible(true);
 
@@ -347,7 +355,9 @@ private JTextArea createNonFocusableTextArea(String text) {
     }
 
     
-
+    public JButton getRoadButton() {
+        return roadButton;
+    }
 
     
 

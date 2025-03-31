@@ -114,16 +114,22 @@ public class Render {
                     g2.drawImage(buildingImage, gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);     
 
             }
+            if (metropolis.getGrilleManager().isPlacingRoad()) {
+                int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
+                int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;   
+                g2.drawImage(BuildingType.SCHOOL.getImage(), gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);
+            }
 
             if (metropolis.getGrilleManager().isBuildingOption()) {
                 drawBuildingOption(g2);
             }
             metropolis.getPlaceBuildingButton().setVisible(true);
-
+            metropolis.getRoadButton().setVisible(true);
         }
         else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
             metropolis.getPlaceBuildingButton().setVisible(false);
+            metropolis.getRoadButton().setVisible(false);
         }
         else if (GameStates.gameState == GameStates.OPTION) {
         

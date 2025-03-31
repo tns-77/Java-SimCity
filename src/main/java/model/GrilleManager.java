@@ -63,6 +63,8 @@ public class GrilleManager {
     private boolean buildingOption;
     private Building batimentSelectionne;
 
+    private boolean placingRoad;
+
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -405,6 +407,12 @@ public class GrilleManager {
         return resourceManager;
     }
 
-    
+    public boolean isPlacingRoad() {
+        return placingRoad;
+    }
+
+    public void setPlacingRoad(boolean placingRoad) {
+        this.placingRoad = placingRoad;
+    }
     
 }
