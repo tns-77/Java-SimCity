@@ -3,7 +3,9 @@ package main.java.model;
 
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Random;
 
 import main.java.model.Building.*;
@@ -57,6 +59,29 @@ public class Grille {
                 }
             }
 
+        }
+    }
+
+    public void expandForestBFS() {
+        Random random = new Random() ;
+        Queue<int[]> queue = new LinkedList<>();
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                if (grid[i][j].getCaseType() == CaseType.TREE) {
+                    queue.offer(new int[]{i, j});
+                }
+            }
+        }
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        int expansions = random.nextInt(5) + 1;
+        while (expansions-- > 0 && !queue.isEmpty()) {
+            int[] cell = queue.poll();
+            for (int[] dir : directions) {
+                int ni = cell[0] + dir[0], nj = cell[1] + dir[1];
+                if (ni >= 0 && ni < height && nj >= 0 && nj < width && grid[ni][nj].getCaseType() == CaseType.CLEARED) {
+                    grid[ni][nj].setCaseType(CaseType.TREE);
+                }
+            }
         }
     }
 
