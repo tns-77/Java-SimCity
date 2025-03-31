@@ -14,6 +14,7 @@ public abstract class ResidentialBuilding extends Building {
     private int address;              // Identifiant de l'adresse du bâtiment
     private List<Citizen> residents;  // Liste des citoyens résidant dans le bâtiment
     private int maxResidents;         // Nombre maximum de résidents pouvant vivre dans le bâtiment
+    public static int adress = 1 ; 
 
     /**
      * Constructeur de la classe ResidentialBuilding.
@@ -24,25 +25,24 @@ public abstract class ResidentialBuilding extends Building {
      * @param address L'adresse du bâtiment (identifiant unique).
      * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
      */
-    public ResidentialBuilding(int xpos, int ypos, int address, int maxResidents) {
+    public ResidentialBuilding(int xpos, int ypos ,  int maxResidents) {
         super(xpos, ypos);
-        this.address = address;
         this.happinessLevel = 0.5; // Satisfaction par défaut
         this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
         this.maxResidents = maxResidents; // Capacité maximale de résidents
+        setAccesWater(false);          
+        setAccesElectricity(false);
+        adress ++ ; 
+        setMaxLevel(3);
+
+
     }
 
     /*
      * Améliore le bâtiment résidentiel.
      * Augmente sa capacité en permettant d'accueillir plus de résidents et met à jour leur bonheur.
->>>>>>> Implémentation_Population_Resource_Building
      */
-    @Override
-    public void levelUp() {
-        setLevel(getLevel() + 1);
-        maxResidents += 2; // Augmente la capacité maximale de résidents  dans le batiments de  2 personnes
-        System.out.println("Le bâtiment résidentiel a été amélioré au niveau " + getLevel() + " !");
-    }
+    public abstract void levelUp() ; 
 
     // Getters et setters
 

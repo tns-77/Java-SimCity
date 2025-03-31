@@ -1,0 +1,44 @@
+package main.java.model.Building;
+
+/**
+ * Représente un bâtiment de type mairie dans le jeu.
+ * Ce bâtiment fournit un service de gouvernance et peut être amélioré en niveau.
+ */
+public class Mayor extends ServiceBuilding {
+    
+    /**
+     * Constructeur de la classe Mayor.
+     * 
+     * @param xpos La position en x du bâtiment.
+     * @param ypos La position en y du bâtiment.
+     */
+    public Mayor(int xpos, int ypos) {
+        super(xpos, ypos);
+        setServiceQuality(0.5); 
+        setCostBuilding(100000);            
+        setCostMaintainingBuilding(5000);   
+        setPolution(30);
+    }
+
+    /**
+     * Fournit le service de la mairie.
+     * Actuellement, cette méthode ne contient aucune implémentation.
+     */
+    public void provideService() {}
+
+    /**
+     * Améliore le niveau de la mairie si le niveau maximum n'est pas atteint.
+     * L'amélioration réduit la pollution, augmente la santé, la qualité du service
+     * et la couverture de la mairie.
+     */
+    @Override
+    public void levelUp() {
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+            this.setPolution(getPolution() - 5);
+            setHealth(getHealth() + 10);
+            setServiceQuality(getServiceQuality() * 1.1);
+            setcoverage(getCoverage() + 4);
+        }
+    }
+}
