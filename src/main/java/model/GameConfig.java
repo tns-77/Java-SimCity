@@ -35,6 +35,7 @@ public class GameConfig {
         structureSizes.put(BuildingType.AIRPORT,7);
         structureSizes.put(BuildingType.BUS, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
+        structureSizes.put(BuildingType.ROAD, 1);
 
         // Définition des coûts de construction des bâtiments
         tileCost.put(BuildingType.FACTORY_MANUFACTURING, 150);
@@ -48,5 +49,6 @@ public class GameConfig {
         tileCost.put(BuildingType.AIRPORT, 1200);
         tileCost.put(BuildingType.BUS, 100);
         tileCost.put(BuildingType.SUBWAY, 100);
+        tileCost.put(BuildingType.ROAD, 10);
     }
 }

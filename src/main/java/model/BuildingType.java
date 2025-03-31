@@ -75,5 +75,6 @@ public enum BuildingType {
     WATER_TOWER,
     AIRPORT,
     BUS,
-    SUBWAY;
+    SUBWAY,
+    ROAD;
 }
