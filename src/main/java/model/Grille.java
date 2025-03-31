@@ -4,6 +4,7 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import main.java.model.Building.*;
 
@@ -27,12 +28,36 @@ public class Grille {
             }
         }
         batiments = new ArrayList<Building>() ;
-
+        initializeForests(10,3);
     }
 
     public void addBatiment (Building batiment)
     {
         batiments.add(batiment) ;
+    }
+
+    public void initializeForests(int numberOfForests,int maxRadius)
+    {
+        Random random = new Random () ;
+        for (int i = 0 ; i < numberOfForests ; i++)
+        {
+            int centerX = random.nextInt(width) ;
+            int centerY =  random.nextInt(height) ;
+            int radius = random.nextInt(maxRadius) + 1 ;
+            for (int dx = -radius ; dx <= radius ; dx++ )
+            {
+                for (int dy = -radius ; dy <= radius ; dy++)
+                {
+                    int x = centerX + dx ;
+                    int y = centerY + dy ;
+                    if (x >= 0 && x < width && y >= 0 && y < height && grid[x][y].getCaseType() == CaseType.CLEARED)
+                    {
+                        grid[x][y].setCaseType(CaseType.TREE);;
+                    }
+                }
+            }
+
+        }
     }
 
     public List<Building> getBatiments ()
