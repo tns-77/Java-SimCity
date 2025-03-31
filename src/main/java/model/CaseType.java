@@ -19,10 +19,13 @@ public enum CaseType {
      */
     CLEARED("../asset/images/empty.jpeg"),
 
+    TREE("../asset/V1/forest.png") ,
+
     /**
      * La case est occupée par une construction (bâtiment).
      */
     OCCUPIED("../asset/images/empty.jpeg");
+
 
     // Chemin de l'image associée à chaque type de case
     private String imagePath;

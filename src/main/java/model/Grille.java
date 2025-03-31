@@ -3,7 +3,10 @@ package main.java.model;
 
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
+import java.util.Random;
 
 import main.java.model.Building.*;
 
@@ -27,12 +30,59 @@ public class Grille {
             }
         }
         batiments = new ArrayList<Building>() ;
-
+        initializeForests(10,3);
     }
 
     public void addBatiment (Building batiment)
     {
         batiments.add(batiment) ;
+    }
+
+    public void initializeForests(int numberOfForests,int maxRadius)
+    {
+        Random random = new Random () ;
+        for (int i = 0 ; i < numberOfForests ; i++)
+        {
+            int centerX = random.nextInt(width) ;
+            int centerY =  random.nextInt(height) ;
+            int radius = random.nextInt(maxRadius) + 1 ;
+            for (int dx = -radius ; dx <= radius ; dx++ )
+            {
+                for (int dy = -radius ; dy <= radius ; dy++)
+                {
+                    int x = centerX + dx ;
+                    int y = centerY + dy ;
+                    if (x >= 0 && x < width && y >= 0 && y < height && grid[x][y].getCaseType() == CaseType.CLEARED)
+                    {
+                        grid[x][y].setCaseType(CaseType.TREE);;
+                    }
+                }
+            }
+
+        }
+    }
+
+    public void expandForestBFS() {
+        Random random = new Random() ;
+        Queue<int[]> queue = new LinkedList<>();
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                if (grid[i][j].getCaseType() == CaseType.TREE) {
+                    queue.offer(new int[]{i, j});
+                }
+            }
+        }
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        int expansions = random.nextInt(5) + 1;
+        while (expansions-- > 0 && !queue.isEmpty()) {
+            int[] cell = queue.poll();
+            for (int[] dir : directions) {
+                int ni = cell[0] + dir[0], nj = cell[1] + dir[1];
+                if (ni >= 0 && ni < height && nj >= 0 && nj < width && grid[ni][nj].getCaseType() == CaseType.CLEARED) {
+                    grid[ni][nj].setCaseType(CaseType.TREE);
+                }
+            }
+        }
     }
 
     public List<Building> getBatiments ()
@@ -74,7 +124,7 @@ public class Grille {
     public boolean isPlacementValid(int x, int y, int size) {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                if (x + i >= grid.length || y + j >= grid[0].length || grid[x + i][y + j].getCaseType() == CaseType.OCCUPIED) {
+                if (x + i >= grid.length || y + j >= grid[0].length || grid[x + i][y + j].getCaseType() == CaseType.OCCUPIED || grid[x + i][y + j].getCaseType() == CaseType.TREE) {
                     return false; 
                 }
             }
