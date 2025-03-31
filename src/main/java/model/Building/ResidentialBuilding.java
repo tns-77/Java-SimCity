@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.model.Citizen;
 
-/**
+/**o
  * Classe abstraite représentant un bâtiment résidentiel.
  * Un bâtiment résidentiel peut accueillir des citoyens, dont le bonheur est influencé par divers facteurs.
  */
@@ -65,7 +65,7 @@ public abstract class ResidentialBuilding extends Building {
         this.happinessLevel = happinessLevel;
     }
 
-
+    
     /**
      * Retourne l'adresse du bâtiment.
      *

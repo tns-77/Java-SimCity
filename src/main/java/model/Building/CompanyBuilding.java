@@ -1,5 +1,10 @@
 package main.java.model.Building;
 
+import java.util.List;
+
+import main.java.model.BuildingDiagnostic;
+import main.java.model.BuildingType;
+
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
  * <p>
@@ -42,6 +47,8 @@ public class CompanyBuilding extends Building {
     public void operate() {
         System.out.println("L'entreprise fonctionne.");
     }
+
+    
     
     /**
      * Calcule le profit de l'entreprise.
@@ -125,4 +132,6 @@ public class CompanyBuilding extends Building {
         return "CompanyBuilding," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
             getHumanCapacity() + "," + getRevenue() + "," + getOperationalCost() + "," + isAccesElectricity() + "," + isAccesWater() + "," + getPollutionLevel();
     }
+
+    
 }

@@ -32,7 +32,7 @@ public class ZoneSelectionController extends MouseAdapter {
         this.startTileY = -1;
         this.currentTileX = -1;
         this.currentTileY = -1;
-        System.out.println("🎯 Zone selection mode ON: " + zoneType);
+       
     }
 
     public void deactivate() {
@@ -46,35 +46,36 @@ public class ZoneSelectionController extends MouseAdapter {
     }
 
     @Override
-    public void mousePressed(MouseEvent e) {
-        if (!isActive) return;
+public void mousePressed(MouseEvent e) {
+    if (!isActive) return;
 
-        int tileSize = metropolis.getGrilleManager().TILE_SIZE;
-        int worldX = e.getX() + metropolis.getCamera().getX();
-        int worldY = e.getY() + metropolis.getCamera().getY();
-        int tileX = worldX / tileSize;
-        int tileY = worldY / tileSize;
+    int tileSize = metropolis.getGrilleManager().TILE_SIZE;
+    int worldX = e.getX() + metropolis.getCamera().getX();
+    int worldY = e.getY() + metropolis.getCamera().getY();
+    int tileX = worldX / tileSize;
+    int tileY = worldY / tileSize;
 
-        if (startTileX == -1 && startTileY == -1) {
-            startTileX = tileX;
-            startTileY = tileY;
-            System.out.println("🟡 Premier coin : " + tileX + "," + tileY);
-        } else {
-            int minX = Math.min(startTileX, tileX);
-            int minY = Math.min(startTileY, tileY);
-            int width = Math.abs(tileX - startTileX) + 1;
-            int height = Math.abs(tileY - startTileY) + 1;
+    if (startTileX == -1 && startTileY == -1) {
+        startTileX = tileX;
+        startTileY = tileY;
+    } else {
+        int minX = Math.min(startTileX, tileX);
+        int minY = Math.min(startTileY, tileY);
+        int width = Math.abs(tileX - startTileX) + 1;
+        int height = Math.abs(tileY - startTileY) + 1;
 
-            metropolis.getGrilleManager().ajouterZone(
-                new ZoneStatistique(minX, minY, width, height, zoneType)
-            );
+        ZoneStatistique nouvelleZone = new ZoneStatistique(minX, minY, width, height, zoneType);
+        int tailleAvant = metropolis.getGrilleManager().getZones().size();
+        metropolis.getGrilleManager().ajouterZone(nouvelleZone);
+        int tailleApres = metropolis.getGrilleManager().getZones().size();
 
-            System.out.println("✅ Zone créée : " + zoneType + " [" + minX + "," + minY + "] " + width + "x" + height);
-
+        if (tailleAvant != tailleApres) {
             deactivate();
             metropolis.getScreen().repaint();
         }
     }
+}
+
 
     public void updateMousePosition(int screenX, int screenY) {
         if (!isActive) return;
@@ -97,7 +98,7 @@ public class ZoneSelectionController extends MouseAdapter {
         int width = Math.abs(currentTileX - startTileX) + 1;
         int height = Math.abs(currentTileY - startTileY) + 1;
     
-        // 🎨 Choix de la couleur selon le type de zone
+        //  Choix de la couleur selon le type de zone
         Color zoneColor = getZoneColor(zoneType);
         g.setColor(new Color(zoneColor.getRed(), zoneColor.getGreen(), zoneColor.getBlue(), 100)); // couleur semi-transparente
     

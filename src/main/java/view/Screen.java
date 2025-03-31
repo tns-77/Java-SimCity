@@ -135,7 +135,6 @@ public class Screen extends JPanel {
         metropolis.getRender().render(g);
         updateBuildingInfoPosition();
     
-        // 🔥 Dessin de la sélection de zone si active
         metropolis.getZoneSelectionController().render(g);
     }
     

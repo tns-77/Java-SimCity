@@ -51,6 +51,8 @@ public abstract class EntertainmentBuilding extends Building {
         return productionRate;
     }
 
+    
+
     /**
      * Définit le taux de production de ressources du bâtiment.
      *
@@ -59,4 +61,8 @@ public abstract class EntertainmentBuilding extends Building {
     public void setProductionRate(double  productionRate) {
         this.productionRate = productionRate;
     }
+
+   
+
+
 }

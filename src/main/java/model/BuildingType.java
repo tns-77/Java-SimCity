@@ -1,7 +1,7 @@
 package main.java.model;
 
 /**
- * Enumération représentant tous les batiments dans le jeu.
+ * Enumération représentant tous les batiments dans le jeu. Il y a au total 32 batiments
  */
 public enum BuildingType {
 
@@ -116,7 +116,7 @@ public enum BuildingType {
     /**
     *Magasin
      */
-    Store,
+    STORE,
     /**
      *AEROPORT
     */

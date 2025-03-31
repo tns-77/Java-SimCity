@@ -11,6 +11,7 @@ public abstract class ServiceBuilding extends Building {
      * Niveau de qualité du service fourni par le bâtiment (valeur entre 0.0 et 1.0).
      */
     private double serviceQuality;
+    private ServiceType ServiceType;
 
 
     /**
@@ -26,13 +27,6 @@ public abstract class ServiceBuilding extends Building {
         setMaxLevel(2);
     }
 
-    /**
-     * Fournit le service aux citoyens de la ville.
-     * Chaque type de bâtiment implémente cette méthode en fonction de son rôle spécifique.
-     */
-    public abstract void provideService();
-
- 
 
     /**
      * Améliore le niveau du bâtiment de service.
@@ -59,6 +53,14 @@ public abstract class ServiceBuilding extends Building {
      */
     public void setServiceQuality(double serviceQuality) {
         this.serviceQuality = serviceQuality;
+    }
+
+    public ServiceType getServiceType() {
+        return ServiceType;
+    }
+
+    public void setServiceType(ServiceType ServiceType) {
+        this.ServiceType = ServiceType;
     }
 
 

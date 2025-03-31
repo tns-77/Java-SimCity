@@ -7,6 +7,7 @@ package main.java.model.Building;
 public abstract class FactoryBuilding extends Building {
     
     private double efficiency;  // L'efficacité de la production
+    private  FactoryBuilding type;
     
 
     /**
@@ -24,6 +25,9 @@ public abstract class FactoryBuilding extends Building {
         setMaxLevel(2);
 
     }
+
+
+
 
     /**
      * Retourne l'efficacité de la production de l'usine.
@@ -50,6 +54,9 @@ public abstract class FactoryBuilding extends Building {
     public void setEfficiency(double efficiency) { 
         this.efficiency = efficiency; 
     }
+    
+
+    
 
     
 

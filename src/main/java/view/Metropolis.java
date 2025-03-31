@@ -61,7 +61,6 @@ public class Metropolis extends JFrame {
         
         render = new Render(this);
     
-        // 🔥 Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu

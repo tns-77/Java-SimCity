@@ -1,5 +1,8 @@
 package main.java.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Représente une grille de cases dans le jeu. Chaque case de la grille peut
  * avoir un type spécifique (sauvage, nettoyée, occupée par un bâtiment, etc.).
@@ -124,6 +127,21 @@ public class Grille {
      */
     public void setBuildingTypeCase(int x, int y, BuildingType type) {
         grid[x][y].setBuildingType(type);
+    }
+
+     public List<Case> getCasesInSquare(int centerX, int centerY, int radius) {
+        List<Case> cases = new ArrayList<>();
+        int minX = Math.max(0, centerX - radius);
+        int maxX = Math.min(width - 1, centerX + radius);
+        int minY = Math.max(0, centerY - radius);
+        int maxY = Math.min(height - 1, centerY + radius);
+
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                cases.add(grid[y][x]);
+            }
+        }
+        return cases;
     }
 
     /**

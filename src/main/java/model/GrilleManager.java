@@ -237,16 +237,46 @@ public class GrilleManager {
         if (metropolis != null) {
             metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
         }
+
+        mettreAJourZones();
+        appliquerInfluences();
     }
 
-
-    public void ajouterZone(ZoneStatistique zone) {
-        zones.add(zone);
+    public void mettreAJourZones() {
+        List<ServiceBuilding> services = new ArrayList<>();
+        for (Building b : buildings) {
+            if (b instanceof ServiceBuilding service) {
+                services.add(service);
+            }
+        }
+    
+        for (ZoneStatistique zone : zones) {
+            zone.mettreAJourBatiments(buildings); // on met à jour les buildings dans la zone
+            zone.mettreAJourStatistiques(services); // on met à jour les stats avec les services
+        }
     }
+    
+    public void ajouterZone(ZoneStatistique nouvelleZone) {
+        for (ZoneStatistique zoneExistante : zones) {
+            if (zoneExistante.chevauche(nouvelleZone)) {
+                System.out.println(" Chevauchement détecté : zone non ajoutée.");
+                return;
+            }
+        }
+        zones.add(nouvelleZone);
+        System.out.println(" Nouvelle zone ajoutée.");
+    }
+    
     public List<ZoneStatistique> getZones() {
         return zones;
     }
-        
+    public void appliquerInfluences() {
+        for (Building b : buildings) {
+            if (b != null) {
+                b.applyEffects(grille); // Chaque bâtiment gère ses propres effets
+            }
+        }
+    }
 
     /**
      * @return L'instance de la grille du jeu.

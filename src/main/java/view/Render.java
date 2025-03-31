@@ -160,7 +160,6 @@ public class Render {
                     g2d.fillRect(x, y, width, height);
                 }
             
-                // 🔲 Contour plus épais
                 Stroke oldStroke = g2d.getStroke();
                 g2d.setStroke(new BasicStroke(2.5f));
                 g2d.setColor(zoneColor);
