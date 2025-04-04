@@ -6,6 +6,9 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 
 import javax.swing.ImageIcon;
+import java.util.Timer;
+import java.util.TimerTask;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -381,6 +384,17 @@ private JTextArea createNonFocusableTextArea(String text) {
         Metropolis metropolis = new Metropolis();
         metropolis.screen.initInputs(); 
         metropolis.startGame();
+
+        /*     Pour tester l'expansion des forêts
+        Timer timer = new Timer();
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                metropolis.getGrilleManager().getGrille().expandForestBFS(); 
+            }
+        };
+        timer.scheduleAtFixedRate(task, 0, 1000);
+        */
     }
 
 
