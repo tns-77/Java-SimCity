@@ -5,8 +5,7 @@ import java.awt.Font;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 
-
-
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -21,6 +20,7 @@ import main.java.model.Building.CompanyBuilding;
 
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.PublicTransport;
 import main.java.model.Building.House;
 
 
@@ -47,6 +47,10 @@ public class Metropolis extends JFrame {
     private BuildingInfoPanel buildingInfoPanel;
 
     private JButton roadButton;
+
+    private ActionButton actionButton;
+
+    private PublicTransport publicTransport;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -91,6 +95,7 @@ public class Metropolis extends JFrame {
         roadButton = new JButton();
         roadButton.setFocusable(false);
         roadButton.setBounds(50, 150, 50, 50);
+        roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
         layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
         
@@ -130,6 +135,17 @@ public class Metropolis extends JFrame {
          // Actions
          toggleTimerButton.addActionListener(e -> toggleTimer());
          advanceTimeButton.addActionListener(e -> advanceTime(5)); // Avance de 5s
+
+
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getCompanyPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getTransportPanel().setVisible(false);
+
+        publicTransport = new PublicTransport(this);
 
         setVisible(true);
     }

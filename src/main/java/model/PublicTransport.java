@@ -5,17 +5,19 @@ import java.util.ArrayList;
 import main.java.model.Building.Airport;
 import main.java.model.Building.Bus;
 import main.java.model.Building.Subway;
+import main.java.model.Building.Transport;
 import main.java.view.Metropolis;
 
 public class PublicTransport {
 
-    private Metropolis metropolis;
+    private static Metropolis metropolis;
+    private static Transport transport;
 
     public PublicTransport(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
 
-    private boolean isAccessible(int x, int y, int x2, int y2, BuildingType buildingType, int side, int step) {
+    private static boolean isAccessible(int x, int y, int x2, int y2, BuildingType buildingType, int side, int step) {
         if (step > metropolis.getGrilleManager().getGrille().getWidth() * metropolis.getGrilleManager().getGrille().getHeight()) {
             return false;
         }
@@ -67,42 +69,50 @@ public class PublicTransport {
         return false;
     }
 
-    private boolean isRoadOrBuildingType(int x, int y, BuildingType buildingType) {
+    private static boolean isRoadOrBuildingType(int x, int y, BuildingType buildingType) {
         return metropolis.getGrilleManager().getGrille().getWidth() > x && x >= 0 &&
                 metropolis.getGrilleManager().getGrille().getHeight() > y && y >= 0 &&
                 // ROAD ?
                 metropolis.getGrilleManager().getGrille().getCase(x, y).getBuildingType() == buildingType;
     }
     
-    public void linkAirport(Airport a, Airport b) {
+    public static void linkAirport(Airport a, Airport b) {
         a.addDestination(b);
         b.addDestination(a);
     }
 
-    public void unlinkAirport(Airport a, Airport b) {
+    public static void unlinkAirport(Airport a, Airport b) {
         a.removeDestination(b);
         b.removeDestination(a);
     }
 
-    public void linkBus(Bus a, Bus b) {
+    public static void linkBus(Bus a, Bus b) {
         if (isAccessible(a.getXpos(), a.getYpos(), b.getXpos(), b.getYpos(), BuildingType.BUS, 0, 0)) {
             a.addDestination(b);
             b.addDestination(a);
         }
     }
 
-    public void unlinkBus(Bus a, Bus b) {
+    public static void unlinkBus(Bus a, Bus b) {
         a.removeDestination(b);
         b.removeDestination(a);
     }
 
-    public void linkSubway(Subway a, Subway b) {
+    public static void linkSubway(Subway a, Subway b) {
         a.addDestination(b);
         b.addDestination(a);
     }
 
-    public void unlinkSubway(Subway a, Subway b) {
+    public static void unlinkSubway(Subway a, Subway b) {
         a.removeDestination(b);
         b.removeDestination(a);
+    }
+
+    public static void setTransport(Transport transport) {
+        PublicTransport.transport = transport;
+    }
+
+    public static Transport getTransport() {
+        return transport;
     }
 }

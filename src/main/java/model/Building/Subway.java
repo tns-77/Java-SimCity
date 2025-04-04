@@ -2,7 +2,7 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 
-public class Subway extends CompanyBuilding {
+public class Subway extends Transport {
 
     private ArrayList<Subway> destinations = new ArrayList<>();
 

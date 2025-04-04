@@ -7,12 +7,14 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Desktop.Action;
 
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
 
 import main.java.model.Building.Building;
+import main.java.model.Building.Road;
 import main.java.model.GameConfig;
 
 import main.java.model.NaturalDisasterEvent;
@@ -67,7 +69,11 @@ public class Render {
                     {
                         g2.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
                     }
-    
+                    
+                    if (metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType() == BuildingType.ROAD) {
+                        Image roadImage = ((Road)metropolis.getGrilleManager().getGrille().getCase(i, j).getBuilding()).getImage();
+                        g2.drawImage(roadImage, i * tileSize, j * tileSize, tileSize, tileSize,null);
+                    }
                 }
             }
 
@@ -104,7 +110,16 @@ public class Render {
             }
 
             
-
+            if (metropolis.getGrilleManager().isCableView()) {
+                for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
+                    for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
+                        if (metropolis.getGrilleManager().getGrille().getCase(i, j).isElectricityCable()) {
+                            g2.setColor(Color.green);
+                            g2.fillRect(i * tileSize, j * tileSize, tileSize, tileSize);
+                        }
+                    }
+                }
+            }
 
             
             if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
@@ -117,14 +132,15 @@ public class Render {
             if (metropolis.getGrilleManager().isPlacingRoad()) {
                 int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
                 int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;   
-                g2.drawImage(BuildingType.SCHOOL.getImage(), gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);
+                g2.drawImage(BuildingType.ROAD.getImage(), gridX * tileSize, gridY * tileSize, tileSize, tileSize,null);
             }
 
-            if (metropolis.getGrilleManager().isBuildingOption()) {
-                drawBuildingOption(g2);
-            }
             metropolis.getPlaceBuildingButton().setVisible(true);
             metropolis.getRoadButton().setVisible(true);
+
+            if (ActionButton.isShown()) {
+                ActionButton.update();
+            }
         }
         else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
@@ -135,21 +151,5 @@ public class Render {
         
         }
     }
-
-
-    private void drawBuildingOption(Graphics2D g) {
-        int x = metropolis.getGrilleManager().getBatimentSelectionne().getXpos();
-        int y = metropolis.getGrilleManager().getBatimentSelectionne().getYpos();
-        g.setColor(Color.lightGray);
-        g.fillRect(x - 12 - 45 - 5, y - 65, 125, 35);
-        g.setColor(Color.BLUE);
-        g.fillRect(x - 12 - 45, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 30, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 60, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 90, y - 60, 25, 25);
-        
-    }
-
-
 
 }
