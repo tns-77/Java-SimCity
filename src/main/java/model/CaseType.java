@@ -2,6 +2,7 @@ package main.java.model;
 
 import javax.swing.ImageIcon;
 import java.awt.Image;
+import java.io.File;
 
 
 /**
@@ -12,19 +13,19 @@ public enum CaseType {
     /**
      * La case est sauvage, c'est-à-dire qu'elle n'a pas été nettoyée et est prête à être transformée.
      */
-    WILD("../asset/V1/EMPTY.png"),
+    WILD("asset/V1/EMPTY.png"),
 
     /**
      * La case est nettoyée et prête pour être construite.
      */
-    CLEARED("../asset/V1/EMPTY.png"),
+    CLEARED("asset/V1/EMPTY.png"),
 
-    TREE("../asset/V1/forest.png") ,
+    TREE("asset/V1/forest.png") ,
 
     /**
      * La case est occupée par une construction (bâtiment).
      */
-    OCCUPIED("../asset/images/empty.jpeg");
+    OCCUPIED("asset/images/empty.jpeg");
 
 
     // Chemin de l'image associée à chaque type de case
@@ -39,9 +40,27 @@ public enum CaseType {
      * @param imagePath Le chemin de l'image à charger.
      */
     CaseType(String imagePath) {
-        this.imagePath = imagePath;
-        ImageIcon imageIcon = new ImageIcon(imagePath);
-        this.image = imageIcon.getImage();
+        this.imagePath = findValidPath(imagePath);
+        if (this.imagePath != null)
+        {
+            ImageIcon imageIcon = new ImageIcon(this.imagePath);
+            this.image = imageIcon.getImage();
+        }
+        
+    }
+
+    private String findValidPath(String path)
+    {
+        for (String pre : Constants.PATH_PREFIXES)
+        {
+            String fullPath = pre+path ;
+            File file = new File (fullPath) ;
+            if (file.exists())
+            {
+                return fullPath ;
+            }
+        }   
+        return null ;
     }
 
     /**
