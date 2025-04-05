@@ -36,6 +36,7 @@ public class Metropolis extends JFrame {
     private StatGeneralView statView;
 
     private JButton placeBuildingButton ;
+    private JButton destroyBuildingButton ;
     private GridController gridController ;
 
     private JButton toggleTimerButton; // Bouton unique pour arrêter/relancer le timer
@@ -79,12 +80,18 @@ public class Metropolis extends JFrame {
         placeBuildingButton = new JButton("Placer un bâtiment");
         placeBuildingButton.setFocusable(false);
         placeBuildingButton.setBounds(50, 50, 200, 50); 
-        placeBuildingButton.setFocusable(false);
         
         placeBuildingButton.addActionListener(e -> openBuildingSelector());   
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
         placeBuildingButton.setVisible(false);
+
+        destroyBuildingButton = new JButton("Détruire un bâtiment");
+        destroyBuildingButton.setFocusable(false);
+        destroyBuildingButton.setBounds(50,110,200,50);
+        
+        layeredPane.add(destroyBuildingButton,JLayeredPane.PALETTE_LAYER);
+        //destroyBuildingButton.setVisible(false);
         
         setVisible(true);
 
