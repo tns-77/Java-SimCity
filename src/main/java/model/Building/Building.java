@@ -138,16 +138,15 @@ public abstract class Building {
         double radiusSquared = coverage * coverage;
     
         for (Case targetCase : casesInSquare) {
-            Building targetBuilding = targetCase.getBuilding();
-            if (targetBuilding == null) continue;
-    
-            int dx = targetBuilding.getXpos() - xpos;
-            int dy = targetBuilding.getYpos() - ypos;
-    
+            int dx = targetCase.getX() - xpos;
+            int dy = targetCase.getY() - ypos;
+        
             if (dx * dx + dy * dy <= radiusSquared) {
+                Building targetBuilding = targetCase.getBuilding(); // peut être null
                 applyEffect(targetCase, targetBuilding, dx, dy);
             }
         }
+        
     }
     
     private void applyEffect(Case targetCase, Building targetBuilding, int dx, int dy) {
@@ -157,22 +156,30 @@ public abstract class Building {
     
         switch (this.BuildingType) {
     
-            // ======== INDUSTRIE =========
-            case FACTORY_MANUFACTURING:
+            //  INDUSTRIE 
+            case FACTORY_MANUFACTURING, FACTORY_PROCESSING:
                 targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(25 * distanceFactor)));
-                if (targetType == BuildingType.WATER_TOWER)
-                    affectServiceBuilding(targetBuilding, -15 * distanceFactor);
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
     
             case FACTORY_CHEMICAL:
                 targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(50 * distanceFactor)));
-                if (targetType == BuildingType.WATER_TOWER)
-                    affectServiceBuilding(targetBuilding, -40 * distanceFactor);
                 affectResidentialBuilding(targetBuilding, -20 * distanceFactor, -0.15 * distanceFactor);
+                if (targetType == BuildingType.WATER_TOWER)
+                    affectServiceBuilding(targetBuilding, -30 * distanceFactor);
                 break;
     
-            // ======== SERVICES =========
+            case POWER_PLANT:
+                targetCase.setElectricityCable(true);
+                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(15 * distanceFactor)));
+                affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
+                break;
+    
+            case WINDTURBINE, WATER_TOWER:
+                affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.05 * distanceFactor);
+                break;
+    
+            //  SERVICES PUBLICS 
             case POLICE:
                 targetCase.setCriminalite(boundInt(targetCase.getCriminalite() - (int)(35 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 0, 0.1 * distanceFactor);
@@ -184,69 +191,62 @@ public abstract class Building {
     
             case FIRE_STATION:
                 if (targetBuilding instanceof ResidentialBuilding residential) {
-                    //residential.setFireRisk(boundInt(residential.getFireRisk() - (int)(60 * distanceFactor)));
+                    // residential.setFireRisk(boundInt(residential.getFireRisk() - (int)(60 * distanceFactor)));
                 }
-                break;
-    
-            case POWER_PLANT:
-                targetCase.setElectricityCable(true);
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(15 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
-                break;
-    
-            // ======== LOISIRS / CULTURE =========
-            case MALL:
-                affectResidentialBuilding(targetBuilding, 0, 0.3 * distanceFactor);
-                affectCompanyBuilding(targetBuilding, 0.2 * distanceFactor);
-                break;
-    
-            case STORE:
-                affectResidentialBuilding(targetBuilding, 0, 0.15 * distanceFactor);
-                break;
-    
-            case CINEMA:
-                affectResidentialBuilding(targetBuilding, 0, 0.25 * distanceFactor);
-                targetCase.setCriminalite(boundInt(targetCase.getCriminalite() + (int)(5 * distanceFactor)));
-                break;
-    
-            case STADIUM:
-                affectResidentialBuilding(targetBuilding, 0, 0.4 * distanceFactor);
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(20 * distanceFactor)));
-                break;
-    
-            case GARDEN:
-                targetCase.setPolution(boundInt(targetCase.getPolution() - (int)(15 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
-                break;
-    
-            // ======== ÉDUCATION =========
-            case SCHOOL:
-                affectResidentialBuilding(targetBuilding, 0, 0.1 * distanceFactor);
-                break;
-    
-            case UNIVERSITY:
-                affectResidentialBuilding(targetBuilding, 0, 0.2 * distanceFactor);
-                break;
-    
-            // ======== AUTRES =========
-            case BANK:
-                affectCompanyBuilding(targetBuilding, 0.25 * distanceFactor);
-                break;
-    
-            case AIRPORT:
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(40 * distanceFactor)));
-                if (targetType == BuildingType.HOTEL)
-                    affectCompanyBuilding(targetBuilding, 0.5 * distanceFactor);
-                affectResidentialBuilding(targetBuilding, -10 * distanceFactor, -0.3 * distanceFactor);
-                break;
-    
-            case WATER_TOWER:
-                affectResidentialBuilding(targetBuilding, 10 * distanceFactor, 0.05 * distanceFactor);
                 break;
     
             case PRISON:
                 targetCase.setCriminalite(boundInt(targetCase.getCriminalite() - (int)(50 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 0, -0.25 * distanceFactor);
+                break;
+    
+            case PREFECTURE, MAYOR, LIBRARY, POST:
+                affectResidentialBuilding(targetBuilding, 10 * distanceFactor, 0.1 * distanceFactor);
+                break;
+    
+            case UNIVERSITY, SCHOOL:
+                affectResidentialBuilding(targetBuilding, 0, 0.2 * distanceFactor);
+                break;
+    
+            case GRAVEYARD:
+                affectResidentialBuilding(targetBuilding, 0, -0.15 * distanceFactor);
+                break;
+    
+            //  CULTURE / LOISIRS 
+            case GARDEN:
+                targetCase.setPolution(boundInt(targetCase.getPolution() - (int)(15 * distanceFactor)));
+                affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
+                break;
+    
+            case CINEMA, MESEUM:
+                affectResidentialBuilding(targetBuilding, 0, 0.25 * distanceFactor);
+                break;
+    
+            case STADIUM:
+                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(20 * distanceFactor)));
+                affectResidentialBuilding(targetBuilding, 0, 0.4 * distanceFactor);
+                break;
+    
+            //  COMMERCES
+            case STORE:
+                affectResidentialBuilding(targetBuilding, 0, 0.15 * distanceFactor);
+                break;
+    
+            case MALL:
+                affectResidentialBuilding(targetBuilding, 0, 0.3 * distanceFactor);
+                affectCompanyBuilding(targetBuilding, 0.2 * distanceFactor);
+                break;
+    
+            //  AUTRES 
+            case AIRPORT:
+                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(40 * distanceFactor)));
+                affectResidentialBuilding(targetBuilding, -10 * distanceFactor, -0.3 * distanceFactor);
+                if (targetType == BuildingType.HOTEL)
+                    affectCompanyBuilding(targetBuilding, 0.5 * distanceFactor);
+                break;
+    
+            case BANK:
+                affectCompanyBuilding(targetBuilding, 0.25 * distanceFactor);
                 break;
     
             default:
@@ -255,10 +255,11 @@ public abstract class Building {
     }
     
     
+    
     private void affectResidentialBuilding(Building building, double healthEffect, double happinessEffect) {
         if (building instanceof ResidentialBuilding residential) {
             if (healthEffect != 0) {
-                residential.setHealth(boundInt(residential.getHealth() + (int)healthEffect));
+                residential.setHealth(boundInt(residential.getHealth() + (int) healthEffect));
             }
             if (happinessEffect != 0) {
                 residential.setHappinessLevel(boundDouble(residential.getHappinessLevel() + happinessEffect));
@@ -285,6 +286,7 @@ public abstract class Building {
     private double boundDouble(double value) {
         return Math.max(0, Math.min(1, value));
     }
+    
     
     
 

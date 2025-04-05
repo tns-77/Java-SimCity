@@ -36,13 +36,17 @@ public class Case {
     private NaturalDisasterEvent naturalDisaster;
     private int polution;
     private int criminalite;
+    private int x, y; // ← AJOUT
 
-    public Case(CaseType caseType) {
+
+    public Case(CaseType caseType,int x, int y) {
         this.caseType = caseType;
         this.buildingType = null;  // Par défaut, aucune construction sur la case
         this.building = null;      // Aucun bâtiment associé
         this.polution=0;
         this.criminalite=0;
+        this.x=x;
+        this.y=y;
 
     }
 
@@ -156,5 +160,21 @@ public class Case {
 
     public void setCriminalite(int criminalite) {
         this.criminalite = criminalite;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
 }
