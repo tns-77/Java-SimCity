@@ -9,6 +9,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Stroke;
 import java.awt.image.BufferedImage;
+import main.java.model.Building.Building;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
@@ -171,7 +172,22 @@ public class Render {
             if (metropolis.getGrilleManager().isBuildingOption()) {
                 drawBuildingOption(g2);
             }
+
+            
         }
+Building selected = metropolis.getGrilleManager().getSelectedBuilding();
+if (selected != null) {
+    Graphics2D g2d = (Graphics2D) g;
+    int tileSize = GrilleManager.TILE_SIZE;
+    int radius = selected.getCoverage(); 
+
+    int centerX = selected.getXpos() * tileSize + tileSize / 2;
+    int centerY = selected.getYpos() * tileSize + tileSize / 2;
+
+    g2d.setColor(new Color(255, 0, 0, 60));
+    g2d.fillOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
+}
+
         else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
         }

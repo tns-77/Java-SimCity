@@ -105,6 +105,14 @@ public class GrilleManager {
     }
 
 
+
+public void setSelectedBuilding(Building building) {
+    this.selectedBuilding = building;
+}
+
+
+
+
     /**
      * Gère le clic de la souris sur la grille et change le type de la case
      * cliquée.
@@ -243,18 +251,12 @@ public class GrilleManager {
     }
 
     public void mettreAJourZones() {
-        List<ServiceBuilding> services = new ArrayList<>();
-        for (Building b : buildings) {
-            if (b instanceof ServiceBuilding service) {
-                services.add(service);
-            }
-        }
-    
         for (ZoneStatistique zone : zones) {
-            zone.mettreAJourBatiments(buildings); // on met à jour les buildings dans la zone
-            zone.mettreAJourStatistiques(services); // on met à jour les stats avec les services
+            zone.mettreAJourBatiments(buildings);  // On met à jour la liste des bâtiments de la zone
+            zone.mettreAJourStatistiques(grille);  // On utilise la grille pour calculer les stats par case
         }
     }
+    
     
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {

@@ -3,6 +3,7 @@ package main.java.model;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.Building.Building;
+import main.java.model.Building.ResidentialBuilding;
 
 public class ZoneStatistique {
     private int x, y, width, height;
@@ -38,42 +39,35 @@ private int populationTotale;
             buildingsDansZone.add(b);
         }
     }
-    /*
-     * public void mettreAJourStatistiques(List<ServiceBuilding> services) {
-    double sommeBonheur = 0;
-    double sommePollution = 0;
-    double sommeCriminalite = 0;
-    int totalPopulation = 0;
+    public void mettreAJourStatistiques(Grille grille) {
+        double sommePollution = 0;
+        double sommeCriminalite = 0;
+        double sommeSatisfaction = 0;
+        int nbCases = 0;
+        int totalPopulation = 0;
 
-    for (Building b : buildingsDansZone) {
-        if (b instanceof ResidentialBuilding res) {
-            BuildingDiagnostic diag = res.diagnose(services);
-            int pop = diag.getPopulation();
-            totalPopulation += pop;
-
-            sommeBonheur += diag.getBonheur() * pop;
-            sommePollution += diag.getPollution() * pop;
-            sommeCriminalite += diag.getCriminalite() * pop;
+        for (int i = x; i < x + width; i++) {
+            for (int j = y; j < y + height; j++) {
+                Case c = grille.getCase(i, j);
+                if (c != null) {
+                    sommePollution += c.getPolution();
+                    sommeCriminalite += c.getCriminalite();
+                    if (c.getBuilding() instanceof ResidentialBuilding res) {
+                        sommeSatisfaction += res.getHappinessLevel() * res.getResidents().size();
+                        totalPopulation += res.getResidents().size();
+                    }
+                    nbCases++;
+                }
+            }
         }
-    }
 
-    this.populationTotale = totalPopulation;
-
-    if (totalPopulation > 0) {
-        this.tauxSatisfaction = sommeBonheur / totalPopulation;
-        this.tauxPollution = sommePollution / totalPopulation;
-        this.tauxCriminalite = sommeCriminalite / totalPopulation;
-    } else {
-        this.tauxSatisfaction = 0;
-        this.tauxPollution = 0;
-        this.tauxCriminalite = 0;
+        tauxPollution = nbCases > 0 ? sommePollution / nbCases : 0;
+        tauxCriminalite = nbCases > 0 ? sommeCriminalite / nbCases : 0;
+        tauxSatisfaction = totalPopulation > 0 ? sommeSatisfaction / totalPopulation : 0;
+        populationTotale = totalPopulation;
     }
-}
-     * 
-     * 
-     * 
-     * 
-     */
+   
+
    
 
 public void mettreAJourBatiments(List<Building> tousLesBatiments) {

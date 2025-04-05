@@ -66,24 +66,37 @@ public void mouseClicked(MouseEvent e) {
 
         if (e.getButton() == MouseEvent.BUTTON1) {
             metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-        } else if (e.getButton() == MouseEvent.BUTTON3) {
             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+            for (Building b : buildings) {
+                int bx = b.getXpos() * GrilleManager.TILE_SIZE;
+                int by = b.getYpos() * GrilleManager.TILE_SIZE;
+                int size = GrilleManager.TILE_SIZE;
 
+                if (worldX >= bx && worldX < bx + size && worldY >= by && worldY < by + size) {
+                    metropolis.getGrilleManager().setSelectedBuilding(b);
+                    return;
+                }
+            }
+            metropolis.getGrilleManager().setSelectedBuilding(null);
+        }
+
+        else if (e.getButton() == MouseEvent.BUTTON3) {
+            List<Building> buildings = metropolis.getGrilleManager().getBuildings();
             for (Building b : buildings) {
                 if (isInBuilding(worldX, worldY, b)) {
                     metropolis.getScreen().showBuildingInfo(b);
                     return;
                 }
             }
-
             metropolis.getScreen().hideBuildingInfo();
         }
-    } else {
-        if (e.getButton() == MouseEvent.BUTTON1) {
-            metropolis.getMenu().mouseClicked(e.getX(), e.getY());
-        }
+
+    } else if (e.getButton() == MouseEvent.BUTTON1) {
+        metropolis.getMenu().mouseClicked(e.getX(), e.getY());
     }
 }
+
+
 
 
     private boolean isInBuilding(int x, int y, Building building) {
