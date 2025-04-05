@@ -12,12 +12,12 @@ public enum CaseType {
     /**
      * La case est sauvage, c'est-à-dire qu'elle n'a pas été nettoyée et est prête à être transformée.
      */
-    WILD("../asset/images/empty.jpeg"),
+    WILD("../asset/V1/EMPTY.png"),
 
     /**
      * La case est nettoyée et prête pour être construite.
      */
-    CLEARED("../asset/images/empty.jpeg"),
+    CLEARED("../asset/V1/EMPTY.png"),
 
     TREE("../asset/V1/forest.png") ,
 

@@ -46,11 +46,11 @@ public enum BuildingType {
     /**
      * La prison.
      */
-    PRISON("../asset/V1/residential.png"),
+    PRISON("../asset/V1/PRISON_1.png"),
     /**
      * La poste.
      */
-    POST("../asset/V1/EMPTY.png"),
+    POST("../asset/V1/POST_1.png"),
     /**
      * Bibliothèque.
      */
