@@ -6,6 +6,7 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.GrilleManager;
+import main.java.model.ZoneStatistique;
 import main.java.view.GameStates;
 import main.java.view.Metropolis;
 
@@ -59,29 +60,52 @@ public void mouseDragged(MouseEvent e) {
 
 @Override
 public void mouseClicked(MouseEvent e) {
-    if (GameStates.gameState == GameStates.GAME) {
+    int tileSize = GrilleManager.TILE_SIZE;
+    int worldX = e.getX() + metropolis.getCamera().getX();
+    int worldY = e.getY() + metropolis.getCamera().getY();
 
-        int worldX = e.getX() + metropolis.getCamera().getX();
-        int worldY = e.getY() + metropolis.getCamera().getY();
+    if (GameStates.gameState == GameStates.GAME) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
 
         if (e.getButton() == MouseEvent.BUTTON1) {
+            // === Gestion clic gauche ===
             metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-            List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-            for (Building b : buildings) {
-                int bx = b.getXpos() * GrilleManager.TILE_SIZE;
-                int by = b.getYpos() * GrilleManager.TILE_SIZE;
-                int size = GrilleManager.TILE_SIZE;
 
-                if (worldX >= bx && worldX < bx + size && worldY >= by && worldY < by + size) {
+            boolean buildingSelected = false;
+            for (Building b : buildings) {
+                int bx = b.getXpos() * tileSize;
+                int by = b.getYpos() * tileSize;
+                if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
                     metropolis.getGrilleManager().setSelectedBuilding(b);
-                    return;
+                    buildingSelected = true;
+                    break;
                 }
             }
-            metropolis.getGrilleManager().setSelectedBuilding(null);
-        }
 
-        else if (e.getButton() == MouseEvent.BUTTON3) {
-            List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+            if (!buildingSelected) {
+                metropolis.getGrilleManager().setSelectedBuilding(null);
+            }
+
+            // === Gestion du bouton "i" des zones ===
+            boolean zoneInfoClicked = false;
+            for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+                int infoX = zone.getX() * tileSize + zone.getWidth() * tileSize - 20;
+                int infoY = zone.getY() * tileSize + 5;
+                if (worldX >= infoX && worldX <= infoX + 15 &&
+                    worldY >= infoY && worldY <= infoY + 15) {
+                    metropolis.getScreen().setHoveredZone(zone);
+                    metropolis.getScreen().setShowZoneInfo(true);
+                    zoneInfoClicked = true;
+                    break;
+                }
+            }
+
+            if (!zoneInfoClicked) {
+                metropolis.getScreen().setShowZoneInfo(false);
+            }
+
+        } else if (e.getButton() == MouseEvent.BUTTON3) {
+            // === Gestion clic droit ===
             for (Building b : buildings) {
                 if (isInBuilding(worldX, worldY, b)) {
                     metropolis.getScreen().showBuildingInfo(b);
@@ -95,6 +119,7 @@ public void mouseClicked(MouseEvent e) {
         metropolis.getMenu().mouseClicked(e.getX(), e.getY());
     }
 }
+
 
 
 

@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
 import main.java.model.Building.Building;
+import main.java.model.ZoneStatistique;
 
 public class Screen extends JPanel {
 	
@@ -20,6 +21,9 @@ public class Screen extends JPanel {
     private boolean isSelectingZone = false;
     private String selectedZoneType = null;
     private int startX, startY, endX, endY;
+    private ZoneStatistique hoveredZone = null;
+    private boolean showZoneInfo = false;
+
 
 
     public Screen(Metropolis metropolis) {
@@ -146,4 +150,21 @@ public class Screen extends JPanel {
     public int getHeight() {
         return size.height;
     }
+
+    public void setHoveredZone(ZoneStatistique zone) {
+        this.hoveredZone = zone;
+    }
+    
+    public void setShowZoneInfo(boolean show) {
+        this.showZoneInfo = show;
+    }
+
+    public boolean isShowZoneInfo() {
+        return showZoneInfo;
+    }
+
+    public ZoneStatistique getHoveredZone() {
+        return hoveredZone;
+    }
+    
 }

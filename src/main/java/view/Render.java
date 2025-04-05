@@ -159,7 +159,17 @@ public class Render {
                 if (isHovered) {
                     g2d.setColor(new Color(zoneColor.getRed(), zoneColor.getGreen(), zoneColor.getBlue(), 40));
                     g2d.fillRect(x, y, width, height);
+                
+                    // Nouveau : bouton info en haut à droite de la zone
+                    g2d.setColor(Color.WHITE);
+                    g2d.fillOval(x + width - 20, y + 5, 15, 15);
+                    g2d.setColor(Color.BLACK);
+                    g2d.drawString("i", x + width - 16, y + 17);
+                
+                    // On stocke la zone survolée pour plus tard
+                    metropolis.getScreen().setHoveredZone(zone);
                 }
+                
             
                 Stroke oldStroke = g2d.getStroke();
                 g2d.setStroke(new BasicStroke(2.5f));
@@ -167,6 +177,24 @@ public class Render {
                 g2d.drawRect(x, y, width, height);
                 g2d.setStroke(oldStroke);
             }
+            // Affichage de la fenêtre d'information de la zone si activée
+if (metropolis.getScreen().isShowZoneInfo() && metropolis.getScreen().getHoveredZone() != null) {
+    ZoneStatistique z = metropolis.getScreen().getHoveredZone();
+    int infoX = z.getX() * tileSize;
+    int infoY = z.getY() * tileSize - 70;
+
+    g2.setColor(new Color(255, 255, 255, 230));
+    g2.fillRoundRect(infoX, infoY, 200, 100, 10, 10);
+    g2.setColor(Color.BLACK);
+    g2.drawRoundRect(infoX, infoY, 200, 100, 10, 10);
+
+    g2.drawString("Zone : " + z.getType(), infoX + 10, infoY + 20);
+    g2.drawString("Pollution : " + String.format("%.1f", z.getTauxPollution()), infoX + 10, infoY + 35);
+    g2.drawString("Criminalité : " + String.format("%.1f", z.getTauxCriminalite()), infoX + 10, infoY + 50);
+    g2.drawString("Satisfaction : " + String.format("%.1f", z.getTauxSatisfaction()), infoX + 10, infoY + 65);
+    g2.drawString("Densité : " + String.format("%.2f", z.getDensite()), infoX + 10, infoY + 80);
+}
+
             
 
             if (metropolis.getGrilleManager().isBuildingOption()) {

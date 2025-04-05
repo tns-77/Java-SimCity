@@ -13,6 +13,7 @@ private double tauxPollution;
 private double tauxCriminalite;
 private double tauxSatisfaction;
 private int populationTotale;
+private int densite;
 
 
     public ZoneStatistique(int x, int y, int width, int height, String type) {
@@ -65,6 +66,7 @@ private int populationTotale;
         tauxCriminalite = nbCases > 0 ? sommeCriminalite / nbCases : 0;
         tauxSatisfaction = totalPopulation > 0 ? sommeSatisfaction / totalPopulation : 0;
         populationTotale = totalPopulation;
+        densite=populationTotale/nbCases;
     }
    
 
@@ -102,6 +104,9 @@ public double getTauxSatisfaction() {
 
 public int getPopulationTotale() {
     return populationTotale;
+}
+public double getDensite(){
+    return this.densite;
 }
 
     

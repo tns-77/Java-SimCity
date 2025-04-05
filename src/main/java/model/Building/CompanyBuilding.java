@@ -1,10 +1,5 @@
 package main.java.model.Building;
 
-import java.util.List;
-
-import main.java.model.BuildingDiagnostic;
-import main.java.model.BuildingType;
-
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
  * <p>
