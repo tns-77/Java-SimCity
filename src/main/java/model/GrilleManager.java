@@ -63,6 +63,8 @@ public class GrilleManager {
     private boolean buildingOption;
     private Building batimentSelectionne;
 
+    private boolean placingRoad;
+
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -120,37 +122,9 @@ public class GrilleManager {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
         if (isInsideGrid(xWOffset, yWOffset)) {
-            if (!buildingOption) {
-                int xGrid = xWOffset / TILE_SIZE;
-                int yGrid = yWOffset / TILE_SIZE;
-                if (!cableView) {
-                    grille.setTypeCase(xGrid, yGrid, currentType);
-                }
-                else {
-                    grille.setElectricityCable(xGrid, yGrid);
-                }
-            }
-            else {
-                if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("1");
-                    // buildingManager.fireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 30, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("2");
-                    // buildingManager.hireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 60, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("3");
-                    // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
-                }
-                else if (isInsideRect(batimentSelectionne.getXpos() - 12 - 45 + 90, batimentSelectionne.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("4");
-                    // buildingManager.addResidents(selectedBuilding, citizen);
-                }
-                else {
-                    buildingOption = false;
-                }
-            }
+            int xGrid = xWOffset / TILE_SIZE;
+            int yGrid = yWOffset / TILE_SIZE;
+            grille.setElectricityCable(xGrid, yGrid);
         }
     }
 
@@ -405,6 +379,12 @@ public class GrilleManager {
         return resourceManager;
     }
 
-    
+    public boolean isPlacingRoad() {
+        return placingRoad;
+    }
+
+    public void setPlacingRoad(boolean placingRoad) {
+        this.placingRoad = placingRoad;
+    }
     
 }

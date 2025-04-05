@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+
+import javax.swing.ImageIcon;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -21,6 +23,7 @@ import main.java.model.Building.CompanyBuilding;
 
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.PublicTransport;
 import main.java.model.Building.House;
 
 
@@ -45,6 +48,12 @@ public class Metropolis extends JFrame {
     private Menu menu;
 
     private BuildingInfoPanel buildingInfoPanel;
+
+    private JButton roadButton;
+
+    private ActionButton actionButton;
+
+    private PublicTransport publicTransport;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -81,10 +90,17 @@ public class Metropolis extends JFrame {
         placeBuildingButton.setBounds(50, 50, 200, 50); 
         placeBuildingButton.setFocusable(false);
         
-        placeBuildingButton.addActionListener(e -> openBuildingSelector());   
+        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});   
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
         placeBuildingButton.setVisible(false);
+
+        roadButton = new JButton();
+        roadButton.setFocusable(false);
+        roadButton.setBounds(50, 150, 50, 50);
+        roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
+        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
+        layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
         
         setVisible(true);
 
@@ -122,6 +138,17 @@ public class Metropolis extends JFrame {
          // Actions
          toggleTimerButton.addActionListener(e -> toggleTimer());
          advanceTimeButton.addActionListener(e -> advanceTime(5)); // Avance de 5s
+
+
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getCompanyPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getTransportPanel().setVisible(false);
+
+        publicTransport = new PublicTransport(this);
 
         setVisible(true);
     }
@@ -347,7 +374,9 @@ private JTextArea createNonFocusableTextArea(String text) {
     }
 
     
-
+    public JButton getRoadButton() {
+        return roadButton;
+    }
 
     
 

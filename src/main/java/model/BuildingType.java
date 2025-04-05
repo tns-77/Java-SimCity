@@ -80,7 +80,11 @@ public enum BuildingType {
     /**
      * Chateau d'eau
      */
-    WATER_TOWER("../asset/V1/WATER_TOWER_1.png");
+    WATER_TOWER("../asset/V1/WATER_TOWER_1.png"),
+    AIRPORT(""),
+    BUS(""),
+    SUBWAY(""),
+    ROAD("../asset/V1/ROAD_0.png");
 
 
     private String imagePath;

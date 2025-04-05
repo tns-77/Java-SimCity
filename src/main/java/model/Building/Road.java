@@ -1,0 +1,78 @@
+package main.java.model.Building;
+
+import java.awt.Image;
+
+import javax.swing.ImageIcon;
+
+import main.java.model.BuildingType;
+
+public class Road extends Building {
+
+    public static final int UP = 1;
+    public static final int RIGHT = 10;
+    public static final int DOWN = 100;
+    public static final int LEFT = 1000;
+
+    private static final Image[] ROAD = initArrayImage();
+
+    private int direction;
+
+    private Image image = initImage(0);
+
+    public Road (int x, int y) {
+        super(x, y, BuildingType.ROAD);
+        setCostBuilding(10);
+        setCostMaintainingBuilding(5);
+    }
+
+    private static Image[] initArrayImage() {
+        Image[] road = new Image[16];
+        for (int i = 0; i < road.length; i++) {
+            road[i] = initImage(i);
+        }
+        return road;
+    }
+
+    private static Image initImage(int i) {
+        String pathString = "2025-vr1-b-metropolis/asset/V1/ROAD_" + i + ".png";
+        ImageIcon imageIcon = new ImageIcon(pathString);
+        return imageIcon.getImage();
+    }
+
+    private void updateImage() {
+        int c = 0;
+        int powerTwo = 1;
+        int directionTmp = this.direction;
+        while (directionTmp != 0) {
+            c += (directionTmp % 10) * powerTwo;
+            powerTwo *= 2;
+            directionTmp /= 10;
+        }
+        image = c < 16 ? ROAD[c] : ROAD[0];
+    }
+
+    public Image getImage() {
+        return image;
+    }
+
+    @Override
+    public void levelUp() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'levelUp'");
+    }
+
+    public int getDirection() {
+        return direction;
+    }
+
+    public void addDirection(int direction) {
+        this.direction += direction;
+        updateImage();
+    }
+
+    public void removeDirection(int direction) {
+        this.direction -= direction;
+        updateImage();
+    }
+    
+}
