@@ -46,6 +46,7 @@ public class Metropolis extends JFrame {
     private Menu menu;
 
     private BuildingInfoPanel buildingInfoPanel;
+    private boolean destructionMode ;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -56,7 +57,7 @@ public class Metropolis extends JFrame {
 
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         initTestBuilding();
-        
+        destructionMode = false ;
     }
 
     private void initWindow() {
@@ -89,6 +90,10 @@ public class Metropolis extends JFrame {
         destroyBuildingButton = new JButton("Détruire un bâtiment");
         destroyBuildingButton.setFocusable(false);
         destroyBuildingButton.setBounds(50,110,200,50);
+
+        destroyBuildingButton.addActionListener(e -> {
+            destructionMode = true ;
+        });
         
         layeredPane.add(destroyBuildingButton,JLayeredPane.PALETTE_LAYER);
         //destroyBuildingButton.setVisible(false);
@@ -353,6 +358,15 @@ private JTextArea createNonFocusableTextArea(String text) {
         return placeBuildingButton;
     }
 
+    public boolean isDestructionMode ()
+    {
+        return destructionMode ;
+    }
+
+    public void setDestructionMode (Boolean destructionMode)
+    {
+        this.destructionMode = destructionMode ;
+    }
     
 
 

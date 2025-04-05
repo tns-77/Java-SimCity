@@ -72,6 +72,18 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             int worldY = e.getY() + metropolis.getCamera().getY();
 
             if (e.getButton() == MouseEvent.BUTTON1) {
+                if (metropolis.isDestructionMode())
+                {
+                    int tileSize = GrilleManager.TILE_SIZE;
+                    int gridX = worldX / tileSize;
+                    int gridY = worldY / tileSize;
+                    Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding() ;
+                    if (metropolis.getGridController().isSuppressionValid(gridX, gridY))
+                    {
+                        metropolis.getGridController().supprimerBatiment(b);
+                        metropolis.setDestructionMode(false);
+                    }
+                }
                 if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                     int tileSize = GrilleManager.TILE_SIZE;
                     int gridX = worldX / tileSize;
