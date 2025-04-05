@@ -13,11 +13,11 @@ public enum BuildingType {
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING("../asset/V1/EMPTY.png"),
+    FACTORY_MANUFACTURING("../asset/V1/FACTORY_MANUFACTURING_1.png"),     //image à modifier
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING("../asset/V1/EMPTY.png"),
+    FACTORY_PROCESSING("../asset/V1/FACTORY_PROCESSING_1.png"),       //image à modifier 
     /**
      * Usine chimique.
      */
@@ -29,7 +29,7 @@ public enum BuildingType {
     /**
      * HLM.
      */
-    SOCIALHOUSING("../asset/V1/residential.png"),
+    SOCIALHOUSING("../asset/V1/SOCIALHOUSING_1.png"),
     /**
      * Pavillon.
      */
