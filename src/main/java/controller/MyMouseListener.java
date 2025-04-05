@@ -12,7 +12,9 @@ import main.java.view.GameStates;
 
 import java.util.List;
 import main.java.model.Building.Building;
+import main.java.model.Building.*;
 import main.java.model.GrilleManager;
+import main.java.model.BuildingType;
 
 import main.java.view.Metropolis;
 
@@ -78,12 +80,66 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     //System.out.println(gridY);
                     //System.out.println(grilleManager.getGrille().getHeight());
                     //System.out.println(grilleManager.getGrille().getWidth());
+
+                    /* 
                     House b = new House(gridX, gridY) ;   //A modifier 
                     if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
                     {
                         metropolis.getGridController().placerBatiment(b, gridX, gridY);
                         metropolis.getGrilleManager().getGrille().addBatiment(b);
                     }
+                    */
+                    switch (metropolis.getGrilleManager().getSelectedBuilding()) {
+                        case BuildingType.HOUSE:
+                            House b = new House(gridX, gridY) ;   //A modifier 
+                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(b, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(b);
+                            }
+                            break;
+                            //A modifier apres l'ajout d'autres batiments
+                        case BuildingType.FACTORY_MANUFACTURING :
+                            ProcessingFactory f = new ProcessingFactory(gridX, gridY, null) ;
+                            if (metropolis.getGridController().isPlacementValid(f, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(f, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(f);
+                            }
+                            break;
+                        case BuildingType.FACTORY_CHEMICAL :
+                            ProcessingFactory factory = new ProcessingFactory(gridX, gridY, null) ;
+                            if (metropolis.getGridController().isPlacementValid(factory, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(factory, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(factory);
+                            }
+                            break;
+                        case BuildingType.FACTORY_ELECTRONICS :
+                            ProcessingFactory factory2 = new ProcessingFactory(gridX, gridY, null) ;
+                            if (metropolis.getGridController().isPlacementValid(factory2, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(factory2, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(factory2);
+                            }
+                            break;
+                        case BuildingType.FACTORY_PROCESSING :
+                            ProcessingFactory factory3 = new ProcessingFactory(gridX, gridY, null) ;
+                            if (metropolis.getGridController().isPlacementValid(factory3, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(factory3, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(factory3);
+                            }
+                            break;
+                        default:
+                            House b2 = new House(gridX, gridY) ;   //A modifier 
+                            if (metropolis.getGridController().isPlacementValid(b2, gridX, gridY))
+                            {
+                                metropolis.getGridController().placerBatiment(b2, gridX, gridY);
+                                metropolis.getGrilleManager().getGrille().addBatiment(b2);
+                            }
+                            break;
+                        }
                     metropolis.getGrilleManager().setSelectedBuilding(null);
                 }
             }
