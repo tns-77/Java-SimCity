@@ -22,6 +22,7 @@ public class GridController {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
         if (!(grille.isPlacementValid(x, y,size)))
         {
+            System.out.println(false);
             return false ;
         }
         //Règle 1 : on peut pas placer une maison à coté d'une usine
@@ -35,11 +36,15 @@ public class GridController {
                     if ((voisin.getBuilding().getBuildingType() == BuildingType.FACTORY_CHEMICAL && b.getBuildingType() == BuildingType.HOUSE) ||
                         (voisin.getBuilding().getBuildingType() == BuildingType.HOUSE && b.getBuildingType() == BuildingType.FACTORY_CHEMICAL))
                     {
+                        System.out.println(false);
+
                         return false ;
                     }
                 }
             }
         }
+        System.out.println(true);
+
         return true ;
     } 
 
@@ -47,8 +52,13 @@ public class GridController {
     {
         if (isPlacementValid(b, x, y) && economy.canAfford(b.getCostBuilding()))
         {
+            System.out.println();
             grille.placerBatiment(b, x, y);
+            System.out.println("le batiment est placé");
+
             economy.spend(b.getCostBuilding());
+            System.out.println("le batiment est paté");
+
         }
     }
 

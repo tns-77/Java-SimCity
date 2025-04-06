@@ -1,14 +1,10 @@
 package main.java.view;
 
 
-import javax.swing.*;
-
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-
+import javax.swing.*;
 import main.java.model.BuildingType;
 
 
@@ -34,6 +30,7 @@ public class BuildingSelectorDialog extends JDialog {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     metropolis.getGrilleManager().setCurrentBuildingType(type);
+                    System.out.println(type);
                     metropolis.getGrilleManager().setSelectedBuilding(type);
                     dispose();
                 }
