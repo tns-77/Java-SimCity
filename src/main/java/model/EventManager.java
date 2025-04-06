@@ -25,6 +25,15 @@ public class EventManager {
         this.eventController = eventController;
     }
 
+    public void triggerSeasonalEvent(Event event) {
+        event.trigger();
+        activeEvents.add(event);
+        eventController.showEventDescription(
+            event.getName(), 
+            event.getDescription() // Marqueur visuel
+        );
+    }
+
     // Déclencher un événement aléatoire
     public void triggerRandomEvent() {
         Event event;

@@ -1,133 +1,160 @@
 package main.java.model;
 
+import java.awt.Image;
+import javax.swing.ImageIcon;
+
 /**
  * Enumération représentant tous les batiments dans le jeu. Il y a au total 32 batiments
  */
+
 public enum BuildingType {
 
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING,
+    FACTORY_MANUFACTURING("asset/V1/EMPTY.png"),
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING,
+    FACTORY_PROCESSING("asset/V1/EMPTY.png"),
     /**
      * Usine chimique.
      */
-    FACTORY_CHEMICAL,
+    FACTORY_CHEMICAL("asset/V1/FACTORY_CHEMICAL_1.png"),
     /**
      * Usine électronique.
      */
-    FACTORY_ELECTRONICS,
+    FACTORY_ELECTRONICS("asset/V1/FACTORY_ELECTRONICS_1.png"),
     /**
      * HLM.
      */
-    SOCIALHOUSING,
+    SOCIALHOUSING("asset/V1/residential.png"),
      /**
      * Batiment d'habitations.
      */
-    HOUSEBUILDING,
+    HOUSEBUILDING("asset/V1/residential.png"),
     /**
      * Pavillon.
      */
-    HOUSE,
+    HOUSE("asset/V1/HOUSE_1.png"),
     /**
      * MAirie.
-     */
-    MAYOR,
+     * 
+    */
+    MAYOR("asset/V1/MAYOR_1.png"),
     /**
      * Police.
      */
-    POLICE,
+    POLICE("asset/V1/POLICE_1.png"),
     /**
      * La prison.
      */
-    PRISON,
+    PRISON("asset/V1/residential.png"),
     /**
      * La poste.
      */
-    POST,
+    POST("asset/V1/EMPTY.png"),
     /**
      * Bibliothèque.
      */
-    LIBRARY,
+    LIBRARY("asset/V1/LIBRARY_1.png"),
     /**
      * Pompier.
      */
-    FIRE_STATION,
+    FIRE_STATION("asset/V1/FIRE_STATION_1.png"),
     /**
      * hopital.
      */
-    HOSPITAL,
+    HOSPITAL("asset/V1/HOSPITAL_1.png"),
     /**
      * Ecole.
-     */
-    SCHOOL,
+     * 
+    */
+    SCHOOL("asset/V1/SCHOOL_1.png"),
+
     /**
      * Centre commercial
      */
-    MALL,
+    MALL("asset/V1/MALL_1.png"),
     /**
      * Central éléctrique
      */
-    POWER_PLANT,
+    POWER_PLANT("asset/V1/POWER_PLANT_1.png"),
     /**
      * Chateau d'eau
      */
-    WATER_TOWER,
-    /*
-     * éolienne
-     */
-    WINDTURBINE,
+
+
+    WATER_TOWER("asset/V1/WATER_TOWER_1.png"),
+
+
+    WINDTURBINE("asset/V1/WATER_TOWER_1.png"),
     /*
     * banque
      */
-    BANK,
+    BANK("asset/V1/residential.png"),
     /*
     * Cimetière
      */
-    GRAVEYARD,
+    GRAVEYARD("asset/V1/residential.png"),
     /*
      * Université
      */
-    UNIVERSITY,
+    UNIVERSITY("asset/V1/residential.png"),
     /*
      * Prefecture
      */
-    PREFECTURE,
+    PREFECTURE("asset/V1/residential.png"),
     /**
     *Musée
     */
-    MESEUM,
+    MESEUM("asset/V1/residential.png"),
     /**
      *Cinéma
      */
-    CINEMA,
+    CINEMA("asset/V1/residential.png"),
     /**
      * Stade
      */
-    STADIUM,
+    STADIUM("asset/V1/residential.png"),
     /**
      * Jardin
      */
-    GARDEN,
+    GARDEN("asset/V1/residential.png"),
     /**
     *Magasin
      */
-    STORE,
+    STORE("asset/V1/residential.png"),
     /**
      *AEROPORT
     */
-    AIRPORT,
+    AIRPORT("asset/V1/residential.png"),
     /**
      * Restaurant
      */
-    RESTAURANT,
+    RESTAURANT("asset/V1/residential.png"),
     /**
      * Hotel
      */
-    HOTEL;
+    HOTEL("asset/V1/residential.png");
+
+
+    private String imagePath;
+    private Image image;
+
+    BuildingType(String imagePath) {
+        this.imagePath = imagePath;
+        ImageIcon imageIcon = new ImageIcon(imagePath);
+        this.image = imageIcon.getImage();
+    }
+
+
+    public String getImagePath() {
+        return this.imagePath;
+    }
+
+    public Image getImage() {
+        return this.image;
+    }
 
 }

@@ -6,28 +6,26 @@ import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.view.Metropolis;
 
-/**
- * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
- * la souris et la gestion des différentes fonctionnalités liées à l'économie,
- * la population et les services.
- */
 public class GrilleManager {
 
-    /**
-     * Largeur totale du monde en pixels.
-     */
     public static final int WORLD_WIDTH = 2000;
-    /**
-     * Hauteur totale du monde en pixels.
-     */
     public static final int WORLD_HEIGHT = 2000;
-    /**
-     * Taille d'une case en pixels.
-     */
     public static final int TILE_SIZE = 30;
 
     private CaseType currentType = CaseType.CLEARED;
+    private BuildingType currentBuildingType = BuildingType.HOUSE;
+    private BuildingType selectedBuilding= null;
+
     private Metropolis metropolis;
+    private Grille grille;
+    private boolean cableView;
+    private boolean buildingOption;
+
+    private Building batimentSelectionne;
+
+    private List<Citizen> population;
+    private List<Building> buildings;
+    private List<ZoneStatistique> zones = new ArrayList<>();
 
     private Economy economy;
     private PopulationManager populationManager;
@@ -40,29 +38,13 @@ public class GrilleManager {
     private BuildingManager buildingManager;
     private ResourceManager resourceManager;
     private EventController eventController;
-
-    private Grille grille;
-    private boolean cableView;
+    private SeasonManager seasonManager;
     private Time gameTime;
-     private List<Citizen> population;
-    private List<Building> buildings;
-    private List<ZoneStatistique> zones = new ArrayList<>();
 
-    
-
-
-    private boolean buildingOption;
-    private Building selectedBuilding;
-
-    /**
-     * Constructeur de GrilleManager. Initialise la grille ainsi que les
-     * différents gestionnaires du jeu.
-     *
-     * @param metropolis L'instance principale du jeu.
-     */
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
-        grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+        this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+
         economy = new Economy(100001);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
@@ -74,336 +56,232 @@ public class GrilleManager {
         resourceManager = new ResourceManager(1000000);
         eventController = new EventController(metropolis);
         eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
-        buildings=new ArrayList<>();
+        seasonManager = new SeasonManager(this);
+        buildings = new ArrayList<>();
 
         gameTime = new Time(10);
-
-        gameTime.addCycleAction(eventManager::triggerRandomEvent); // Déclencher un événement aléatoire
-
-        
+        seasonManager.startSeasonCycle();
     }
-    
+
     public void startTimeCycles() {
-        gameTime.startTimeCycles(); // Démarrer le cycle de temps
-        
+        gameTime.startTimeCycles();
     }
 
     public void stopTimeCycles() {
-        gameTime.stopTimeCycles(); // Démarrer le cycle de temps
+        gameTime.stopTimeCycles();
     }
+
     public void showOption(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
-            int xGrid = xWOffset / TILE_SIZE;
-            int yGrid = yWOffset / TILE_SIZE;
+        int xW = x + metropolis.getCamera().getX();
+        int yW = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xW, yW)) {
+            int xGrid = xW / TILE_SIZE;
+            int yGrid = yW / TILE_SIZE;
             if (grille.getCase(xGrid, yGrid).getCaseType() == CaseType.OCCUPIED) {
-                selectedBuilding = grille.getCase(xGrid, yGrid).getBuilding();
+                batimentSelectionne = grille.getCase(xGrid, yGrid).getBuilding();
                 buildingOption = true;
             }
         }
     }
 
-
-
-public void setSelectedBuilding(Building building) {
-    this.selectedBuilding = building;
-}
-
-
-
-
-    /**
-     * Gère le clic de la souris sur la grille et change le type de la case
-     * cliquée.
-     *
-     * @param x Coordonnée X de la souris en pixels.
-     * @param y Coordonnée Y de la souris en pixels.
-     */
     public void mouseClicked(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
+        int xW = x + metropolis.getCamera().getX();
+        int yW = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xW, yW)) {
+            int xGrid = xW / TILE_SIZE;
+            int yGrid = yW / TILE_SIZE;
             if (!buildingOption) {
-                int xGrid = xWOffset / TILE_SIZE;
-                int yGrid = yWOffset / TILE_SIZE;
                 if (!cableView) {
                     grille.setTypeCase(xGrid, yGrid, currentType);
-                }
-                else {
+                } else {
                     grille.setElectricityCable(xGrid, yGrid);
                 }
-            }
-            else {
-                if (isInsideRect(selectedBuilding.getXpos() - 12 - 45, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("1");
-                    // buildingManager.fireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 30, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("2");
-                    // buildingManager.hireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 60, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("3");
-                    // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 90, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("4");
-                    // buildingManager.addResidents(selectedBuilding, citizen);
-                }
-                else {
+            } else {
+                if (isInsideRect(batimentSelectionne.getXpos() - 57, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 1
+                } else if (isInsideRect(batimentSelectionne.getXpos() - 27, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 2
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 3, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 3
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 33, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 4
+                } else {
                     buildingOption = false;
                 }
             }
         }
     }
 
-    private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
-        return x < x2 && y < y2 && x + width > x2 && y + height > y2;
-    }
-
-
-    /**
-     * Affiche le type de la case située aux coordonnées spécifiées.
-     *
-     * @param x Coordonnée X de la souris en pixels.
-     * @param y Coordonnée Y de la souris en pixels.
-     */
-    public void getCaseType(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
-            int xGrid = xWOffset / TILE_SIZE;
-            int yGrid = yWOffset / TILE_SIZE;
-            if (!cableView) {
-                System.out.println(grille.getCase(xGrid, yGrid).getCaseType());
-            } else {
-                System.out.println(isElectricityCableConnected(xGrid, yGrid, 0));
-            }
-        }
-    }
-
-    private boolean isElectricityCableConnected(int x, int y, int step) {
-        if (isNotElectricityCable(x, y, step)) {
-            return false;
-        } else if (grille.getCase(x, y).getBuildingType() == BuildingType.POWER_PLANT) {
-            return true;
-        }
-        return isElectricityCableConnected(x + 1, y, step + 1)
-                || isElectricityCableConnected(x, y + 1, step + 1)
-                || isElectricityCableConnected(x - 1, y, step + 1)
-                || isElectricityCableConnected(x, y - 1, step + 1);
-    }
-
-    private boolean isNotElectricityCable(int x, int y, int step) {
-        return step > 8
-                || x < 0 || y < 0 || x >= grille.getWidth() || y >= grille.getHeight()
-                || !grille.getCase(x, y).isElectricityCable();
-    }
-
-    /**
-     * Change le type de la case en passant au type suivant dans l'énumération
-     * CaseType.
-     */
-    public void changeType() {
-        CaseType[] t = CaseType.values();
-        for (int i = 0; i < t.length; i++) {
-            if (currentType == t[i]) {
-                if (i < t.length - 1) {
-                    currentType = t[i + 1];
-                } else {
-                    currentType = t[0];
-                }
-                System.out.println("Current type is : " + currentType);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Vérifie si les coordonnées données sont à l'intérieur de la grille.
-     *
-     * @param x Coordonnée X en pixels.
-     * @param y Coordonnée Y en pixels.
-     * @return true si les coordonnées sont valides, false sinon.
-     */
-    private boolean isInsideGrid(int x, int y) {
-        return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
-    }
-
     public void refreshGrid() {
-        // Parcourir toutes les cases de la grille et les mettre à jour
         for (int x = 0; x < grille.getWidth(); x++) {
             for (int y = 0; y < grille.getHeight(); y++) {
                 Case currentCase = grille.getCase(x, y);
-                // Mettre à jour l'affichage de la case (par exemple, changer la couleur ou le texte)
-                // Vous pouvez utiliser un système de rendu ou de notification pour cela
             }
         }
-    
-        // Notifier l'interface graphique que la grille a été mise à jour
-        if (metropolis != null) {
-            metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
-        }
-
+        if (metropolis != null) metropolis.getScreen().repaint();
         mettreAJourZones();
         appliquerInfluences();
     }
 
     public void mettreAJourZones() {
         for (ZoneStatistique zone : zones) {
-            zone.mettreAJourBatiments(buildings);  // On met à jour la liste des bâtiments de la zone
-            zone.mettreAJourStatistiques(grille);  // On utilise la grille pour calculer les stats par case
+            zone.mettreAJourBatiments(buildings);
+            zone.mettreAJourStatistiques(grille);
         }
     }
-    
-    
+
+    public void appliquerInfluences() {
+        for (Building b : buildings) {
+            if (b != null) b.applyEffects(grille);
+        }
+    }
+
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {
             if (zoneExistante.chevauche(nouvelleZone)) {
-                System.out.println(" Chevauchement détecté : zone non ajoutée.");
+                System.out.println("Chevauchement détecté : zone non ajoutée.");
                 return;
             }
         }
         zones.add(nouvelleZone);
-        System.out.println(" Nouvelle zone ajoutée.");
+        System.out.println("Nouvelle zone ajoutée.");
     }
-    
-    public List<ZoneStatistique> getZones() {
-        return zones;
+
+    private boolean isInsideGrid(int x, int y) {
+        return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
     }
-    public void appliquerInfluences() {
-        for (Building b : buildings) {
-            if (b != null) {
-                b.applyEffects(grille); // Chaque bâtiment gère ses propres effets
+
+    private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
+        return x < x2 && y < y2 && x + width > x2 && y + height > y2;
+    }
+
+    private boolean isElectricityCableConnected(int x, int y, int step) {
+        if (step > 8 || x < 0 || y < 0 || x >= grille.getWidth() || y >= grille.getHeight()
+                || !grille.getCase(x, y).isElectricityCable()) {
+            return false;
+        }
+        if (grille.getCase(x, y).getBuildingType() == BuildingType.POWER_PLANT) return true;
+        return isElectricityCableConnected(x + 1, y, step + 1)
+                || isElectricityCableConnected(x - 1, y, step + 1)
+                || isElectricityCableConnected(x, y + 1, step + 1)
+                || isElectricityCableConnected(x, y - 1, step + 1);
+    }
+
+    public void changeType() {
+        CaseType[] values = CaseType.values();
+        for (int i = 0; i < values.length; i++) {
+            if (currentType == values[i]) {
+                currentType = values[(i + 1) % values.length];
+                System.out.println("Current type is : " + currentType);
+                return;
             }
         }
     }
 
-    /**
-     * @return L'instance de la grille du jeu.
-     */
-    public Grille getGrille() {
-        return grille;
-    }
+    // === GETTERS/SETTERS ===
+    public Grille getGrille() { return grille; }
+    public Economy getEconomy() { return economy; }
+    public PopulationManager getPopulationManager() { return populationManager; }
+    public SatisfactionManager getSatisfactionManager() { return satisfactionManager; }
+    public ServiceManager getServiceManager() { return serviceManager; }
+    public TaxManager getTaxManager() { return taxManager; }
+    public UtilityManager getUtilityManager() { return utilityManager; }
+    public DemolishManager getDemolishManager() { return demolishManager; }
+    public BuildingManager getBuildingManager() { return buildingManager; }
+    public EventManager getEventManager() { return eventManager; }
+    public ResourceManager getResourceManager() { return resourceManager; }
+    public Time getGameTime() { return gameTime; }
+    public SeasonManager getSeasonManager() { return seasonManager; }
+    public boolean isCableView() { return cableView; }
+    public void setCableView() { this.cableView = !cableView; }
+    public boolean isBuildingOption() { return buildingOption; }
+    public Building getBatimentSelectionne() { return batimentSelectionne; }
+    public void getBatimentSelectionne(Building building) { this.batimentSelectionne = building; }
+    public BuildingType getCurrentBuildingType() { return currentBuildingType; }
+    public void setCurrentBuildingType(BuildingType type) { this.currentBuildingType = type; }
+    public BuildingType getSelectedBuilding()
+    {
+        return this.selectedBuilding ;
+    }    public void setSelectedBuilding(BuildingType b)
+    {
+        this.selectedBuilding = b ;
+    }    public List<Building> getBuildings() { return buildings; }
+    public void setBuildings(List<Building> buildings) { this.buildings = buildings; }
+    public List<ZoneStatistique> getZones() { return zones; }
+    public List<Citizen> getPopulation() { return population; }
+    public void setPopulation(List<Citizen> population) { this.population = population; }
 
-    public boolean isCableView() {
-        return cableView;
-    }
-
-    public void setCableView() {
-        this.cableView = !cableView;
-    }
-
-    /**
-     * @return L'instance du gestionnaire de l'économie.
-     */
-    public Economy getEconomy() {
-        return economy;
-    }
-
-    /**
-     * @return L'instance du gestionnaire de la population.
-     */
-    public PopulationManager getPopulationManager() {
-        return populationManager;
-    }
-
-    /**
-     * @return L'instance du gestionnaire de satisfaction.
-     */
-    public SatisfactionManager getSatisfactionManager() {
-        return satisfactionManager;
-    }
-
-    /**
-     * @return L'instance du gestionnaire des services.
-     */
-    public ServiceManager getServiceManager() {
-        return serviceManager;
-    }
-
-    /**
-     * @return L'instance du gestionnaire des impôts.
-     */
-    public TaxManager getTaxManager() {
-        return taxManager;
-    }
-
-    /**
-     * @return L'instance du gestionnaire des services publics.
-     */
-    public UtilityManager getUtilityManager() {
-        return utilityManager;
-    }
-
-    /**
-     * @return L'instance du gestionnaire de démolition.
-     */
-    public DemolishManager getDemolishManager() {
-        return demolishManager;
-    }
-
-    public BuildingManager getBuildingManager() {
-        return buildingManager;
-    }
 
     public void setEconomy(Economy economy) {
         this.economy = economy;
     }
-
+    
     public void setGrille(Grille grille) {
         this.grille = grille;
     }
-
+    
     public void setMetropolis(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
-
+    
     public void setPopulationManager(PopulationManager populationManager) {
         this.populationManager = populationManager;
     }
-
+    
     public void setSatisfactionManager(SatisfactionManager satisfactionManager) {
         this.satisfactionManager = satisfactionManager;
     }
-
+    
     public void setServiceManager(ServiceManager serviceManager) {
         this.serviceManager = serviceManager;
     }
-
+    
     public void setTaxManager(TaxManager taxManager) {
         this.taxManager = taxManager;
     }
-
+    
     public void setUtilityManager(UtilityManager utilityManager) {
         this.utilityManager = utilityManager;
     }
-
+    
     public void setBuildingManager(BuildingManager buildingManager) {
         this.buildingManager = buildingManager;
     }
+    
+    public void setResourceManager(ResourceManager resourceManager) {
+        this.resourceManager = resourceManager;
+    }
+    
+    public void setEventManager(EventManager eventManager) {
+        this.eventManager = eventManager;
+    }
+    
+    public void setEventController(EventController eventController) {
+        this.eventController = eventController;
+    }
+    
+    public void setSeasonManager(SeasonManager seasonManager) {
+        this.seasonManager = seasonManager;
+    }
+    
+    public void setGameTime(Time gameTime) {
+        this.gameTime = gameTime;
+    }
+    
+    public void setCableView(boolean cableView) {
+        this.cableView = cableView;
+    }
+    
 
     
-    public boolean isBuildingOption() {
-        return buildingOption;
+    public void setZones(List<ZoneStatistique> zones) {
+        this.zones = zones;
     }
+    
+    public void setBuildingOption(boolean buildingOption) {
+        this.buildingOption = buildingOption;
+    }
+    
 
-    public Building getSelectedBuilding() {
-        return selectedBuilding;
-    }
-
-    public List<Citizen> getPopulation() {
-        return population;
-    }
-    public void setPopulation(List<Citizen> population) {
-        this.population = population;
-    }
-    public List<Building> getBuildings() {
-        return buildings;
-    }
-    public void setBuildings(List<Building> buildings) {
-        this.buildings = buildings;
-    }
-
+    
 }

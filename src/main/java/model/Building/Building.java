@@ -7,16 +7,6 @@ import main.java.model.Case;
 import main.java.model.Citizen;
 import main.java.model.Grille;
 
-/**
- * Classe abstraite représentant un bâtiment dans le jeu.
- * <p>
- * Cette classe contient les informations de base sur un bâtiment, telles que sa position,
- * ses dimensions, son état de santé, sa capacité humaine, son niveau d'évolution, et son accès
- * aux ressources comme l'eau et l'électricité. Chaque type spécifique de bâtiment devra hériter
- * de cette classe et définir son propre comportement, notamment en matière d'évolution via la méthode
- * abstraite {@link #levelUp()}.
- * </p>
- */
 public abstract class Building {
 
     private BuildingType BuildingType;
@@ -75,21 +65,16 @@ public abstract class Building {
     /**
      * Liste des employés du bâtiment.
      */
+
     private List<Citizen> employees; 
     /**
      * Le taux de pollution du batiment.
      */
     private double polution ; 
+    private BuildingType buildingType ;
 
 
-    /**
-     * Constructeur de la classe Building. Initialise les valeurs par défaut pour la position,
-     * le niveau, l'accès aux ressources et la santé du bâtiment.
-     *
-     * @param xpos La position X du bâtiment sur la carte.
-     * @param ypos La position Y du bâtiment sur la carte.
-     */
-    public Building(int xpos, int ypos) {
+    public Building(int xpos, int ypos , BuildingType buildingType) {
         this.xpos = xpos;
         this.ypos = ypos;
         this.level = 1;
@@ -101,6 +86,7 @@ public abstract class Building {
         this.polution = 50 ; 
         this.coverage = 50 ; 
 
+        this.buildingType = buildingType ;
     }
 
     /**

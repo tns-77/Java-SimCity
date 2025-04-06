@@ -177,4 +177,8 @@ public class Case {
     public void setY(int y) {
         this.y = y;
     }
+    public boolean isOccupied ()
+    {
+        return this.caseType == CaseType.OCCUPIED ;
+    }
 }
