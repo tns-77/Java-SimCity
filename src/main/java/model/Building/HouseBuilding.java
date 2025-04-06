@@ -1,4 +1,6 @@
-package main.java.model.Building; 
+package main.java.model.Building;
+
+import main.java.model.BuildingType;
 
 /**
  * Classe représentant un batiment d'habitation.
@@ -21,6 +23,8 @@ public class HouseBuilding extends ResidentialBuilding {
         setCostBuilding(7000);           // Coût de construction réduit
         setCostMaintainingBuilding(500); // Coût de maintenance plus faible
         setPolution(40);
+                setBuildingType(BuildingType.HOUSEBUILDING);
+
 
     }
 

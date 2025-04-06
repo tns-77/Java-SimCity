@@ -6,7 +6,6 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.House;
-import main.java.model.BuildingType;
 import main.java.model.GrilleManager;
 import main.java.model.ZoneStatistique;
 import main.java.view.GameStates;
@@ -70,10 +69,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     int gridX = worldX / tileSize;
                     int gridY = worldY / tileSize;
                     House b = new House(gridX, gridY);
-                    b.setBuildingType(BuildingType.HOUSE);
                     if (metropolis.getGridController().isPlacementValid(b, gridX, gridY)) {
                         metropolis.getGridController().placerBatiment(b, gridX, gridY);
-                        metropolis.getGrilleManager().getGrille().addBatiment(b);
+                        metropolis.getGrilleManager().addBuilding(b);
                     }
                     metropolis.getGrilleManager().setSelectedBuilding(null);
                 } else {

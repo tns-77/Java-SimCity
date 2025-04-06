@@ -1,16 +1,10 @@
 package main.java.model;
 
 import java.util.ArrayList;
-import java.util.List;
-
-
-
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.Random;
-
 import main.java.model.Building.*;
 
 
@@ -19,7 +13,6 @@ public class Grille {
     private Case[][] grid;
     private int width;
     private int height;
-    private List<Building> batiments ;
 
     public Grille(int width, int height) {
         this.height = height;
@@ -32,14 +25,11 @@ public class Grille {
                 grid[i][j] = new Case(CaseType.CLEARED,i,j);
             }
         }
-        batiments = new ArrayList<Building>() ;
+        
         initializeForests(10,3);
     }
 
-    public void addBatiment (Building batiment)
-    {
-        batiments.add(batiment) ;
-    }
+
 
     public void initializeForests(int numberOfForests,int maxRadius)
     {
@@ -88,10 +78,7 @@ public class Grille {
         }
     }
 
-    public List<Building> getBatiments ()
-    {
-        return this.batiments ;
-    }
+
 
     public int countSpecificTileType(CaseType type) {
         int count = 0;

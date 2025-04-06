@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une banque dans le jeu.
  * Ce bâtiment fournit des services financiers et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class Bank extends ServiceBuilding {
         setCostBuilding(400000);            
         setCostMaintainingBuilding(15000);   
         setPolution(40);
+        setBuildingType(BuildingType.BANK);
     }
 
     /**

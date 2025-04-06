@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 public class Cinema extends EntertainmentBuilding {
     
     public Cinema(int xpos, int ypos ) {
@@ -8,6 +10,8 @@ public class Cinema extends EntertainmentBuilding {
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
+        setBuildingType(BuildingType.CINEMA);
+
     }
 
     public void produce(){

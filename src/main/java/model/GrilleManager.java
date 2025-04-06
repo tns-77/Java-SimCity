@@ -122,6 +122,9 @@ public class GrilleManager {
         mettreAJourZones();
         appliquerInfluences();
     }
+    public void addBuilding(Building b){
+        this.buildings.add(b);
+    }
 
     public void mettreAJourZones() {
         for (ZoneStatistique zone : zones) {
@@ -199,13 +202,9 @@ public class GrilleManager {
     public void getBatimentSelectionne(Building building) { this.batimentSelectionne = building; }
     public BuildingType getCurrentBuildingType() { return currentBuildingType; }
     public void setCurrentBuildingType(BuildingType type) { this.currentBuildingType = type; }
-    public BuildingType getSelectedBuilding()
-    {
-        return this.selectedBuilding ;
-    }    public void setSelectedBuilding(BuildingType b)
-    {
-        this.selectedBuilding = b ;
-    }    public List<Building> getBuildings() { return buildings; }
+    public BuildingType getSelectedBuilding(){return this.selectedBuilding;}    
+    public void setSelectedBuilding(BuildingType b){this.selectedBuilding = b;}    
+    public List<Building> getBuildings() { return buildings; }
     public void setBuildings(List<Building> buildings) { this.buildings = buildings; }
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }

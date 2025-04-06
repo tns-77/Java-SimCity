@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Sous-classe représentant une usine de traitement dans le jeu.
  * Une usine de traitement transforme des matières premières en un produit intermédiaire ou final.
@@ -21,6 +23,8 @@ public class ElectricalFactory extends FactoryBuilding {
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
+        setBuildingType(BuildingType.FACTORY_ELECTRONICS);
+
     }
 
 

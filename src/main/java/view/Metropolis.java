@@ -134,6 +134,7 @@ public class Metropolis extends JFrame {
         testBuilding2.setAccesElectricity(true);
         testBuilding2.setAccesWater(false);
 
+
         grilleManager.getBuildings().add(testBuilding);
         grilleManager.getBuildings().add(testBuilding2);
     }
