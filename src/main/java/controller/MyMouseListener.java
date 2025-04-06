@@ -6,6 +6,7 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.House;
+import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.ZoneStatistique;
 import main.java.view.GameStates;
@@ -148,14 +149,19 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     }
 
     private boolean isInBuilding(int x, int y, Building building) {
-        int buildingX = building.getXpos() * GrilleManager.TILE_SIZE;
-        int buildingY = building.getYpos() * GrilleManager.TILE_SIZE;
-        
-        return x >= buildingX - 50 && 
-               x <= buildingX + 50 && 
-               y >= buildingY - 50 && 
-               y <= buildingY + 50;
-    }
+    int tileSize = GrilleManager.TILE_SIZE;
+    int sizeMultiplier = GameConfig.structureSizes.getOrDefault(building.getBuildingType(), 1);
+    int buildingSize = sizeMultiplier * tileSize;
+
+    int buildingX = building.getXpos() * tileSize;
+    int buildingY = building.getYpos() * tileSize;
+
+    return x >= buildingX &&
+           x <= buildingX + buildingSize &&
+           y >= buildingY &&
+           y <= buildingY + buildingSize;
+}
+
 
     @Override public void mouseEntered(MouseEvent e) {}
     @Override public void mouseExited(MouseEvent e) {}
