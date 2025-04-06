@@ -1,18 +1,16 @@
 package main.java.model;
 
-import main.java.model.Building.*;
-import main.java.model.Building.Building;
-
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
 import javax.imageio.ImageIO;
+import main.java.model.Building.*;
 
 public class NaturalDisasterEvent extends Event {
     private int damageIntensity;
@@ -67,7 +65,7 @@ public class NaturalDisasterEvent extends Event {
             eventScheduler.schedule(() -> {
                 eventScheduler.shutdown();
                 isActive = false;
-                System.out.println("Fin de l'événement : " + name);
+                //System.out.println("Fin de l'événement : " + name);
             }, duration, TimeUnit.SECONDS);
 
         } else if (isGlobalDamage) {
@@ -107,7 +105,7 @@ public class NaturalDisasterEvent extends Event {
             eventScheduler.schedule(() -> {
                 eventScheduler.shutdown();
                 isActive = false;
-                System.out.println("Fin de l'événement : " + name);
+                //System.out.println("Fin de l'événement : " + name);
             }, duration, TimeUnit.SECONDS);
         }
     }
@@ -131,11 +129,11 @@ public class NaturalDisasterEvent extends Event {
             for (int i = 1; i <= 4; i++) { // Supposons 4 images pour l'animation
                 BufferedImage img = ImageIO.read(new File("asset/Disasters/" + "tornado_" + i + ".png"));
                 images.add(img);
-                System.out.println("Image " + i + " chargée avec succès."); // Log pour vérifier le chargement
+                //System.out.println("Image " + i + " chargée avec succès."); // Log pour vérifier le chargement
             }
         } catch (IOException e) {
             e.printStackTrace();
-            System.err.println("Erreur lors du chargement des images : " + e.getMessage());
+            //System.err.println("Erreur lors du chargement des images : " + e.getMessage());
         }
     }
 
@@ -148,7 +146,7 @@ public class NaturalDisasterEvent extends Event {
         if (animationCounter >= animationSpeed) {
             currentFrame = (currentFrame + 1) % images.size(); // Passer à la frame suivante
             animationCounter = 0;
-            System.out.println("Frame actuelle : " + currentFrame); // Log pour vérifier la mise à jour
+            //System.out.println("Frame actuelle : " + currentFrame); // Log pour vérifier la mise à jour
         }
     }
 

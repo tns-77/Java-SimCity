@@ -1,6 +1,5 @@
 package main.java.model;
 
-import main.java.model.Building.*;
 import main.java.model.Building.Building;
 
 /**
@@ -13,20 +12,17 @@ public class Case {
      * Type de la case, défini par l'énumération {@link CaseType}.
      */
     private CaseType caseType;
-
     /**
      * Type de bâtiment occupé par la case, défini par l'énumération
      * {@link BuildingType}. Il est nul si la case n'est pas occupée par un
      * bâtiment.
      */
     private BuildingType buildingType;
-
     /**
      * Représente le bâtiment concret sur la case, si la case est occupée par un
      * bâtiment. Il est nul si la case est sauvage ou nettoyée.
      */
     private Building building;
-
     /**
      * Constructeur de la classe {@link Case}. Initialise une case avec un type
      * de case spécifique. Par défaut, le type de bâtiment et le bâtiment sont
@@ -38,11 +34,19 @@ public class Case {
     private boolean electricityCable;
 
     private NaturalDisasterEvent naturalDisaster;
+    private int polution;
+    private int criminalite;
+    private int x, y; // ← AJOUT
 
-    public Case(CaseType caseType) {
+
+    public Case(CaseType caseType,int x, int y) {
         this.caseType = caseType;
         this.buildingType = null;  // Par défaut, aucune construction sur la case
         this.building = null;      // Aucun bâtiment associé
+        this.polution=0;
+        this.criminalite=0;
+        this.x=x;
+        this.y=y;
 
     }
 
@@ -140,6 +144,38 @@ public class Case {
      */
     public void setBuilding(Building building) {
         this.building = building;
+    }
+
+    public int getPolution() {
+        return polution;
+    }
+
+    public void setPolution(int polution) {
+        this.polution = polution;
+    }
+
+    public int getCriminalite() {
+        return criminalite;
+    }
+
+    public void setCriminalite(int criminalite) {
+        this.criminalite = criminalite;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
     }
     public boolean isOccupied ()
     {

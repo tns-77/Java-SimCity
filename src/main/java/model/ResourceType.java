@@ -6,6 +6,5 @@ package main.java.model;
 public enum ResourceType {
     WATER, 
     ELECTRICITY, 
-    FOOD, 
-    FUEL
+    
 }

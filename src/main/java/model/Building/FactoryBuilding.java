@@ -4,13 +4,13 @@ import main.java.model.BuildingType;
 
 /**
  * Classe abstraite représentant un bâtiment d'usine dans le jeu.
- * Un bâtiment d'usine produit des ressources ou des produits spécifiques, et ses caractéristiques peuvent être modifiées par des améliorations.
- * Cette classe hérite de la classe `CompanyBuilding` et inclut des méthodes pour simuler un cycle de production, calculer l'impact environnemental et la rentabilité, et gérer l'efficacité de la production.
+ * Elle engloble les usines , les batiments qui gère les ressources : Eau , electrécité ainsi que les chatêaux d'aux et les éoliennes
  */
 public abstract class FactoryBuilding extends Building {
     
-    private FactoryType factoryType;  // Le type d'usine (par exemple, usine de fabrication, centrale électrique, etc.)
     private double efficiency;  // L'efficacité de la production
+    private  FactoryBuilding type;
+    
 
     /**
      * Constructeur de la classe FactoryBuilding.
@@ -22,18 +22,14 @@ public abstract class FactoryBuilding extends Building {
     public FactoryBuilding(int xpos, int ypos) {
         super(xpos, ypos,BuildingType.FACTORY_MANUFACTURING);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
+        setAccesWater(false);          
+        setAccesElectricity(false);
+        setMaxLevel(2);
+
     }
 
-    /**
-     * Méthode abstraite qui définit la production spécifique de l'usine.
-     * Chaque type d'usine implémente cette méthode pour produire un produit spécifique.
-     */
-    public abstract void produce(); 
 
 
-    
-
-    // Getters et setters
 
     /**
      * Retourne l'efficacité de la production de l'usine.
@@ -44,6 +40,14 @@ public abstract class FactoryBuilding extends Building {
         return efficiency; 
     }
 
+     /**
+     * RMéthode qui gère le fonctionnement de l'usine : 
+     * l'usine fourni des revenues à la ville est impacte les batiments situés dans sa zone , et pollue
+     * 
+     */
+    public abstract  void produce(); 
+    // produit très peu de recettes selon le facteur efficency 
+
     /**
      * Définit l'efficacité de la production de l'usine.
      * 
@@ -52,10 +56,11 @@ public abstract class FactoryBuilding extends Building {
     public void setEfficiency(double efficiency) { 
         this.efficiency = efficiency; 
     }
+    
 
-    public void setFactoryType(FactoryType factoryType) {
-        this.factoryType = factoryType;
-    }
+    
+
+    
 
 }
 

@@ -1,11 +1,12 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe représentant une maison individuelle.
  * Gère les résidents et les améliorations.
  */
 public class House extends ResidentialBuilding {
-
 
 
     /**
@@ -17,10 +18,23 @@ public class House extends ResidentialBuilding {
      */
     public House(int xpos, int ypos) {
 
-        super(xpos, ypos, 0, 5); // 0 pour l'adresse (à modifier si nécessaire), 5 résidents max
-        setCostBuilding(10_000);            // Coût de construction
+        super(xpos, ypos,0,5); 
+        setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);    // Coût de maintenance
+        setPolution(30);
+        setBuildingType(BuildingType.HOUSE);
+
+        
     }
 
+    @Override
+    public void levelUp(){
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+             this.setMaxResidents(this.getMaxResidents() +1);  
+            this.setPolution(getPolution()-3);
+            setHealth(getHealth()+10);
+        }
+    }
 
 }

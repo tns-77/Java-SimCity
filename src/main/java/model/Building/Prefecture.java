@@ -1,0 +1,41 @@
+package main.java.model.Building;
+
+/**
+ * Représente une préfecture dans le jeu.
+ * Ce bâtiment fournit des services administratifs et peut être amélioré en niveau.
+ */
+public class Prefecture extends ServiceBuilding {
+    
+    /**
+     * Constructeur de la classe Prefecture.
+     * 
+     * @param xpos La position en x de la préfecture.
+     * @param ypos La position en y de la préfecture.
+     */
+    public Prefecture(int xpos, int ypos) {
+        super(xpos, ypos);
+        setServiceQuality(0.5); 
+        setCostBuilding(150000);            
+        setCostMaintainingBuilding(10000);   
+        setPolution(30);
+    }
+
+    /**
+     * Fournit le service de la préfecture.
+     * Actuellement, cette méthode ne contient aucune implémentation.
+     */
+    public void provideService() {}
+
+    /**
+     * Améliore le niveau de la préfecture si le niveau maximum n'est pas atteint.
+     * L'amélioration réduit la pollution, augmente la santé et améliore la qualité du service.
+     */
+    @Override
+    public void levelUp() {
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+            setHealth(getHealth() + 10);
+            setServiceQuality(getServiceQuality() * 1.1);
+        }
+    }
+}
