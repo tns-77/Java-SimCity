@@ -21,7 +21,6 @@ public class GrilleManager {
     private boolean cableView;
     private boolean buildingOption;
 
-    private Building batimentSelectionne;
 
     private List<Citizen> population;
     private List<Building> buildings;
@@ -40,7 +39,17 @@ public class GrilleManager {
     private EventController eventController;
     private SeasonManager seasonManager;
     private Time gameTime;
+    private boolean placingRoad;
 
+    private Building batimentSelectionne;
+
+
+    /**
+     * Constructeur de GrilleManager. Initialise la grille ainsi que les
+     * différents gestionnaires du jeu.
+     *
+     * @param metropolis L'instance principale du jeu.
+     */
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
@@ -84,6 +93,7 @@ public class GrilleManager {
         }
     }
 
+
     public void mouseClicked(int x, int y) {
         int xW = x + metropolis.getCamera().getX();
         int yW = y + metropolis.getCamera().getY();
@@ -109,6 +119,15 @@ public class GrilleManager {
                     buildingOption = false;
                 }
             }
+        }
+    }
+    public void setCable(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            int xGrid = xWOffset / TILE_SIZE;
+            int yGrid = yWOffset / TILE_SIZE;
+            grille.setElectricityCable(xGrid, yGrid);
         }
     }
 
@@ -280,7 +299,13 @@ public class GrilleManager {
     public void setBuildingOption(boolean buildingOption) {
         this.buildingOption = buildingOption;
     }
-    
 
+    public boolean isPlacingRoad() {
+        return placingRoad;
+    }
+
+    public void setPlacingRoad(boolean placingRoad) {
+        this.placingRoad = placingRoad;
+    }
     
 }

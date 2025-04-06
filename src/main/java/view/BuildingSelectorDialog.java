@@ -22,19 +22,20 @@ public class BuildingSelectorDialog extends JDialog {
         gridPanel.setLayout(new GridLayout(0, 3, 10, 10)); 
         
         for (BuildingType type : BuildingType.values()) {
-            ImageIcon icon = new ImageIcon(type.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH));
-            JButton button = new JButton(icon);
-            button.setFocusable(false);
-            gridPanel.add(button);
-            button.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    metropolis.getGrilleManager().setCurrentBuildingType(type);
-                    System.out.println(type);
-                    metropolis.getGrilleManager().setSelectedBuilding(type);
-                    dispose();
-                }
-            });
+            if (type != BuildingType.ROAD) {
+                ImageIcon icon = new ImageIcon(type.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH));
+                JButton button = new JButton(icon);
+                button.setFocusable(false);
+                gridPanel.add(button);
+                button.addActionListener(new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        metropolis.getGrilleManager().setCurrentBuildingType(type);
+                        metropolis.getGrilleManager().setSelectedBuilding(type);
+                        dispose();
+                    }
+                });
+            }
         }
 
         JScrollPane scrollPane = new JScrollPane(gridPanel);

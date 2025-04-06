@@ -2,6 +2,11 @@ package main.java.view;
 
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+
+import javax.swing.ImageIcon;
+import java.util.Timer;
+import java.util.TimerTask;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -10,8 +15,13 @@ import main.java.GameEngine;
 import main.java.controller.GridController;
 import main.java.controller.ZoneSelectionController;
 import main.java.model.Building.CompanyBuilding;
+import main.java.model.BuildingType;
 import main.java.model.Camera;
 import main.java.model.GrilleManager;
+import main.java.model.PublicTransport;
+import main.java.model.Building.House;
+
+
 
 public class Metropolis extends JFrame {
 
@@ -31,11 +41,16 @@ public class Metropolis extends JFrame {
     private JButton toggleTimerButton;
     private JButton advanceTimeButton;
     private boolean isTimerRunning = false;
+    private GridController gridController ;
 
     private Menu menu;
     private BuildingInfoPanel buildingInfoPanel;
 
-    private GridController gridController;
+    private JButton roadButton;
+
+    private ActionButton actionButton;
+
+    private PublicTransport publicTransport;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -80,13 +95,33 @@ public class Metropolis extends JFrame {
         // === Bouton placement bâtiment ===
         placeBuildingButton = new JButton("Placer un bâtiment");
         placeBuildingButton.setFocusable(false);
-        placeBuildingButton.setBounds(50, 50, 200, 50);
-        placeBuildingButton.setVisible(false);
+        placeBuildingButton.setBounds(50, 50, 200, 50); 
+        placeBuildingButton.setFocusable(false);
+        
         placeBuildingButton.addActionListener(e -> openBuildingSelector());
+        
+        
+        
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
+        placeBuildingButton.setVisible(false);
 
-        // === Boutons de temps ===
-        toggleTimerButton = new JButton("Arrêter le Timer");
+        roadButton = new JButton();
+        roadButton.setFocusable(false);
+        roadButton.setBounds(50, 150, 50, 50);
+        roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
+        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
+        layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
+        
+        setVisible(true);
+
+    
+        //  Initialisation du panneau d'infos des bâtiments
+        buildingInfoPanel = new BuildingInfoPanel();
+        buildingInfoPanel.setVisible(false);
+        layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
+
+        // Création du bouton unique pour arrêter/relancer le timer
+        toggleTimerButton = new JButton("Arrêter le Timer"); // Texte initial
         advanceTimeButton = new JButton("+ 1 jour");
 
         int buttonWidth = 150;
@@ -106,6 +141,28 @@ public class Metropolis extends JFrame {
 
         layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
         layeredPane.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
+
+
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getCompanyPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getTransportPanel().setVisible(false);
+
+        publicTransport = new PublicTransport(this);
+
+
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getCompanyPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), JLayeredPane.PALETTE_LAYER);
+        ActionButton.getTransportPanel().setVisible(false);
+
+        publicTransport = new PublicTransport(this);
 
         setVisible(true);
     }
@@ -237,6 +294,9 @@ public class Metropolis extends JFrame {
     public void setGridController(GridController gridController) { this.gridController = gridController; }
     public JButton getPlaceBuildingButton() { return placeBuildingButton; }
     public ZoneSelectionController getZoneSelectionController() { return zoneSelectionController; }
+    public JButton getRoadButton() {
+        return roadButton;
+    }
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();

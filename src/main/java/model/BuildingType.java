@@ -136,7 +136,10 @@ public enum BuildingType {
     /**
      * Hotel
      */
-    HOTEL("asset/V1/residential.png");
+    HOTEL("asset/V1/residential.png"),
+    BUS(""),
+    SUBWAY(""),
+    ROAD("../asset/V1/ROAD_0.png");
 
 
     private String imagePath;

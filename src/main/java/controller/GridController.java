@@ -62,6 +62,36 @@ public class GridController {
         }
     }
 
+    public void placerRoute(int x, int y) {
+        Road r = new Road(x, y);
+        placerBatiment(r, x, y);
+
+        if (x > 0) {
+            if (grille.getCase(x - 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x - 1, y).getBuilding()).addDirection(Road.RIGHT);
+                r.addDirection(Road.LEFT);
+            }
+        }
+        if (x < grille.getWidth() - 1) {
+            if (grille.getCase(x + 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x + 1, y).getBuilding()).addDirection(Road.LEFT);
+                r.addDirection(Road.RIGHT);
+            }
+        }
+        if (y > 0) {
+            if (grille.getCase(x, y - 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y - 1).getBuilding()).addDirection(Road.DOWN);
+                r.addDirection(Road.UP);
+            }
+        }
+        if (y < grille.getHeight() - 1) {
+            if (grille.getCase(x, y + 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y + 1).getBuilding()).addDirection(Road.UP);
+                r.addDirection(Road.DOWN);
+            }
+        }
+    }
+
     public boolean isSuppressionValid(int x , int y)
     {
         return grille.isSuppressionValid(x, y) ;
