@@ -1,9 +1,7 @@
 package main.java.model.Building;
 
 import java.awt.Image;
-
 import javax.swing.ImageIcon;
-
 import main.java.model.BuildingType;
 
 public class Road extends Building {
@@ -23,6 +21,8 @@ public class Road extends Building {
         super(x, y, BuildingType.ROAD);
         setCostBuilding(10);
         setCostMaintainingBuilding(5);
+        setBuildingType(BuildingType.ROAD);
+
     }
 
     private static Image[] initArrayImage() {
@@ -34,7 +34,7 @@ public class Road extends Building {
     }
 
     private static Image initImage(int i) {
-        String pathString = "2025-vr1-b-metropolis/asset/V1/ROAD_" + i + ".png";
+        String pathString = "asset/V1/ROAD_" + i + ".png";
         ImageIcon imageIcon = new ImageIcon(pathString);
         return imageIcon.getImage();
     }

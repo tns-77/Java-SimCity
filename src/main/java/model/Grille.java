@@ -115,7 +115,12 @@ public class Grille {
 
 
     public boolean isPlacementValid(Building b, int x, int y, int size) {
-        if (!isCaseLibre(x, y, size)) return false;
+        if (!isCaseLibre(x, y, size)){
+            return false;
+        } 
+        if(b.getBuildingType()==BuildingType.ROAD){
+            return true;
+        }
         if (!estZoneCompatible(b, x, y, size)) {
             System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
             return false;
