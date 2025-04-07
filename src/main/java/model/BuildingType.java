@@ -3,6 +3,8 @@ package main.java.model;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 
+import main.java.view.Metropolis;
+
 /**
  * Enumération représentant tous les batiments dans le jeu. Il y a au total 32 batiments
  */
@@ -12,11 +14,11 @@ public enum BuildingType {
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING("asset/V1/EMPTY.png"),
+    FACTORY_MANUFACTURING("asset/V1/HOTEL_1.png"),
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING("asset/V1/EMPTY.png"),
+    FACTORY_PROCESSING("asset/V1/HOTEL_1.png"),
     /**
      * Usine chimique.
      */
@@ -28,20 +30,20 @@ public enum BuildingType {
     /**
      * HLM.
      */
-    SOCIALHOUSING("asset/V1/residential.png"),
+    SOCIALHOUSING("asset/V1/HOTEL_1.png"),
      /**
      * Batiment d'habitations.
      */
-    HOUSEBUILDING("asset/V1/residential.png"),
+    HOUSEBUILDING("asset/V1/HOTEL_1.png"),
     /**
      * Pavillon.
      */
-    HOUSE("asset/V1/HOUSE_1.png"),
+    HOUSE("asset/V1/HOTEL_1.png"),
     /**
      * MAirie.
      * 
     */
-    MAYOR("asset/V1/MAYOR_1.png"),
+    MAYOR("asset/V1/HOTEL_1.png"),
     /**
      * Police.
      */
@@ -49,11 +51,11 @@ public enum BuildingType {
     /**
      * La prison.
      */
-    PRISON("asset/V1/residential.png"),
+    PRISON("asset/V1/HOTEL_1.png"),
     /**
      * La poste.
      */
-    POST("asset/V1/EMPTY.png"),
+    POST("asset/V1/HOTEL_1.png"),
     /**
      * Bibliothèque.
      */
@@ -92,64 +94,70 @@ public enum BuildingType {
     /*
     * banque
      */
-    BANK("asset/V1/residential.png"),
+    BANK("asset/V1/HOTEL_1.png"),
     /*
     * Cimetière
      */
-    GRAVEYARD("asset/V1/residential.png"),
+    GRAVEYARD("asset/V1/HOTEL_1.png"),
     /*
      * Université
      */
-    UNIVERSITY("asset/V1/residential.png"),
+    UNIVERSITY("asset/V1/HOTEL_1.png"),
     /*
      * Prefecture
      */
-    PREFECTURE("asset/V1/residential.png"),
+    PREFECTURE("asset/V1/HOTEL_1.png"),
     /**
     *Musée
     */
-    MESEUM("asset/V1/residential.png"),
+    MESEUM("asset/V1/HOTEL_1.png"),
     /**
      *Cinéma
      */
-    CINEMA("asset/V1/residential.png"),
+    CINEMA("asset/V1/HOTEL_1.png"),
     /**
      * Stade
      */
-    STADIUM("asset/V1/residential.png"),
+    STADIUM("asset/V1/HOTEL_1.png"),
     /**
      * Jardin
      */
-    GARDEN("asset/V1/residential.png"),
+    GARDEN("asset/V1/HOTEL_1.png"),
     /**
     *Magasin
      */
-    STORE("asset/V1/residential.png"),
+    STORE("asset/V1/HOTEL_1.png"),
     /**
      *AEROPORT
     */
-    AIRPORT("asset/V1/residential.png"),
+    AIRPORT("asset/V1/HOTEL_1.png"),
     /**
      * Restaurant
      */
-    RESTAURANT("asset/V1/residential.png"),
+    RESTAURANT("asset/V1/HOTEL_1.png"),
     /**
      * Hotel
      */
-    HOTEL("asset/V1/residential.png"),
-    BUS(""),
-    SUBWAY(""),
+    HOTEL("asset/V1/HOTEL_1.png"),
+    BUS("asset/V1/HOTEL_1.png"),
+    SUBWAY("asset/V1/HOTEL_1.png"),
     ROAD("asset/V1/ROAD_0.png");
 
 
     private String imagePath;
     private Image image;
 
+
+
     BuildingType(String imagePath) {
-        this.imagePath = imagePath;
-        ImageIcon imageIcon = new ImageIcon(imagePath);
-        this.image = imageIcon.getImage();
+        this.imagePath = Metropolis.findValidPath(imagePath);
+        if (this.imagePath != null)
+        {
+            ImageIcon imageIcon = new ImageIcon(this.imagePath);
+            this.image = imageIcon.getImage();
+        }
     }
+
 
 
     public String getImagePath() {

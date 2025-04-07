@@ -97,11 +97,11 @@ public class GridController {
     {
         return grille.isSuppressionValid(x, y) ;
     }
-    public void supprimerBatiment(int x , int y )
+    public void supprimerBatiment(Building b)
     {
-        if (isSuppressionValid(x, y))
+        if (isSuppressionValid(b.getXpos(), b.getYpos()))
         {
-            grille.supprimerBatiment(x, y);
+            grille.supprimerBatiment(b);
         }
     }
     

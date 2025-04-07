@@ -14,12 +14,14 @@ public class Grille {
     private int width;
     private int height;
     List<ZoneStatistique> zone;
+    private List<Building> batiments;
 
     public Grille(int width, int height,List<ZoneStatistique> zone) {
         this.height = height;
         this.width = width;
         this.grid = new Case[height][width];
-        
+
+        batiments = new ArrayList<>();
 
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
@@ -82,6 +84,10 @@ public class Grille {
     }
 
 
+    public void addBuilding(Building b)
+    {
+        this.batiments.add(b) ;
+    }
 
     public int countSpecificTileType(CaseType type) {
         int count = 0;
@@ -193,6 +199,7 @@ public class Grille {
                         selectedCase.setBuilding(b);
                         selectedCase.setCaseType(CaseType.OCCUPIED);
                         selectedCase.setBuildingType(b.getBuildingType());
+
                     }
                 }
             }
@@ -209,14 +216,26 @@ public class Grille {
     }
 
 
-    public void supprimerBatiment(int x, int y) {
-        if (isSuppressionValid(x, y)) {
-        Case selectedCase = grid[x][y] ;
-        selectedCase.setBuilding(null);
-        selectedCase.setCaseType(CaseType.CLEARED);
-        selectedCase.setBuildingType(null);
+    public void supprimerBatiment(Building b) {
+        if (isSuppressionValid(b.getXpos(), b.getYpos())) {
+            int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(),1) ;
+            for (int i = 0 ; i < size ; i++)
+            {
+                for (int j = 0 ; j < size ; j++)
+                {
+                    if (b.getXpos() + i < width && b.getYpos() + j < height) 
+                    {
+                        Case selectedCase = grid[b.getXpos()+i][b.getYpos()+j] ;
+                        selectedCase.setBuilding(null);
+                        selectedCase.setCaseType(CaseType.CLEARED);
+                        selectedCase.setBuildingType(null);
+                    }
+                }
+            }
+            batiments.remove(b) ;
         }
     }
+
 
 
     public int getWidth() {
@@ -271,4 +290,13 @@ public class Grille {
         }
         return sb.toString();
     }
+
+    public List<Building> getBatiments() {
+        return batiments;
+    }
+    
+    public void setBatiments(List<Building> batiments) {
+        this.batiments = batiments;
+    }
+
 }
