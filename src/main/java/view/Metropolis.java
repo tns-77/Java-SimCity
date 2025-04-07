@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.io.File;
 
 import javax.swing.ImageIcon;
 import java.util.Timer;
@@ -17,6 +18,7 @@ import main.java.controller.ZoneSelectionController;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.BuildingType;
 import main.java.model.Camera;
+import main.java.model.Constants;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
 import main.java.model.Building.House;
@@ -263,6 +265,21 @@ public class Metropolis extends JFrame {
         layeredPane.revalidate();
         layeredPane.repaint();
     }
+
+    public static String findValidPath(String path)
+    {
+        for (String pre : Constants.PATH_PREFIXES)
+        {
+            String fullPath = pre+path ;
+            File file = new File(fullPath);
+            if (file.exists())
+            {
+                return fullPath ;
+            }
+        }
+        return null ;
+    }
+
 
     public void togglestatView() {
         statView.setVisible(!statView.isVisible());
