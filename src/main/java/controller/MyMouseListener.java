@@ -33,11 +33,12 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     @Override
     public void mousePressed(MouseEvent e) {
         if (GameStates.gameState == GameStates.GAME) {  
+            if (!metropolis.getGrilleManager().isPlacingRoad()) {
                 // comportement normal : clic bâtiment, drag, etc.
                 lastX = e.getX();
                 lastY = e.getY();
                 press = true;
-                
+            }
             
         }
     }

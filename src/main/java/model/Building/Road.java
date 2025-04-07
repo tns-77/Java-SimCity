@@ -34,7 +34,7 @@ public class Road extends Building {
     }
 
     private static Image initImage(int i) {
-        String pathString = "2025-vr1-b-metropolis/asset/V1/ROAD_" + i + ".png";
+        String pathString = "../asset/V1/ROAD_" + i + ".png";
         ImageIcon imageIcon = new ImageIcon(pathString);
         return imageIcon.getImage();
     }

@@ -9,7 +9,6 @@ import main.java.model.Grille;
 
 public abstract class Building {
 
-    private BuildingType BuildingType;
     /**
      * Zone d'effet du batiment 
     */
@@ -140,7 +139,7 @@ public abstract class Building {
         double distanceFactor = Math.max(0, Math.min(1, 1 - (distance / coverage)));
         BuildingType targetType = targetCase.getBuildingType();
     
-        switch (this.BuildingType) {
+        switch (this.buildingType) {
     
             //  INDUSTRIE 
             case FACTORY_MANUFACTURING, FACTORY_PROCESSING:
@@ -560,11 +559,11 @@ public abstract class Building {
 
 
     public BuildingType getBuildingType() {
-        return BuildingType;
+        return buildingType;
     }
 
-    public void setBuildingType(BuildingType BuildingType) {
-        this.BuildingType = BuildingType;
+    public void setBuildingType(BuildingType buildingType) {
+        this.buildingType = buildingType;
     }
 
 }

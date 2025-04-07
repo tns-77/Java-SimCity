@@ -136,6 +136,7 @@ public class Grille {
                         selectedCase.setBuilding(b);
                         selectedCase.setCaseType(CaseType.OCCUPIED);
                         selectedCase.setBuildingType(b.getBuildingType());
+
                     }
                 }
             }

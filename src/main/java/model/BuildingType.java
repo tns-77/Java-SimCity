@@ -12,40 +12,40 @@ public enum BuildingType {
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING("asset/V1/EMPTY.png"),
+    FACTORY_MANUFACTURING("../asset/V1/HOTEL_1.png"),
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING("asset/V1/EMPTY.png"),
+    FACTORY_PROCESSING("../asset/V1/HOTEL_1.png"),
     /**
      * Usine chimique.
      */
-    FACTORY_CHEMICAL("asset/V1/FACTORY_CHEMICAL_1.png"),
+    FACTORY_CHEMICAL("../asset/V1/FACTORY_CHEMICAL_1.png"),
     /**
      * Usine électronique.
      */
-    FACTORY_ELECTRONICS("asset/V1/FACTORY_ELECTRONICS_1.png"),
+    FACTORY_ELECTRONICS("../asset/V1/FACTORY_ELECTRONICS_1.png"),
     /**
      * HLM.
      */
-    SOCIALHOUSING("asset/V1/residential.png"),
+    SOCIALHOUSING("../asset/V1/residential.png"),
      /**
      * Batiment d'habitations.
      */
-    HOUSEBUILDING("asset/V1/residential.png"),
+    HOUSEBUILDING("../asset/V1/residential.png"),
     /**
      * Pavillon.
      */
-    HOUSE("asset/V1/HOUSE_1.png"),
+    HOUSE("../asset/V1/HOUSE_1.png"),
     /**
      * MAirie.
      * 
     */
-    MAYOR("asset/V1/MAYOR_1.png"),
+    MAYOR("../asset/V1/MAYOR_1.png"),
     /**
      * Police.
      */
-    POLICE("asset/V1/POLICE_1.png"),
+    POLICE("../asset/V1/POLICE_1.png"),
     /**
      * La prison.
      */

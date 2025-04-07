@@ -153,17 +153,6 @@ public class Metropolis extends JFrame {
 
         publicTransport = new PublicTransport(this);
 
-
-        actionButton = new ActionButton(this);
-        layeredPane.add(ActionButton.getCompanyPanel(), JLayeredPane.PALETTE_LAYER);
-        ActionButton.getCompanyPanel().setVisible(false);
-        layeredPane.add(ActionButton.getResidentialPanel(), JLayeredPane.PALETTE_LAYER);
-        ActionButton.getResidentialPanel().setVisible(false);
-        layeredPane.add(ActionButton.getTransportPanel(), JLayeredPane.PALETTE_LAYER);
-        ActionButton.getTransportPanel().setVisible(false);
-
-        publicTransport = new PublicTransport(this);
-
         setVisible(true);
     }
 
