@@ -12,19 +12,19 @@ public enum CaseType {
     /**
      * La case est sauvage, c'est-à-dire qu'elle n'a pas été nettoyée et est prête à être transformée.
      */
-    WILD("../asset/images/empty.jpeg"),
+    WILD("asset/images/empty.jpeg"),
 
     /**
      * La case est nettoyée et prête pour être construite.
      */
-    CLEARED("../asset/images/empty.jpeg"),
+    CLEARED("asset/images/empty.jpeg"),
 
-    TREE("../asset/V1/forest.png") ,
+    TREE("asset/V1/forest.png") ,
 
     /**
      * La case est occupée par une construction (bâtiment).
      */
-    OCCUPIED("../asset/images/empty.jpeg");
+    OCCUPIED("asset/images/empty.jpeg");
 
 
     // Chemin de l'image associée à chaque type de case

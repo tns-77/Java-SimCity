@@ -4,11 +4,7 @@ import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.Image;
 import java.io.File;
-
 import javax.swing.ImageIcon;
-import java.util.Timer;
-import java.util.TimerTask;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -22,7 +18,6 @@ import main.java.model.Camera;
 import main.java.model.Constants;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
-import main.java.model.Building.House;
 
 
 
@@ -117,7 +112,7 @@ public class Metropolis extends JFrame {
 
         destroyBuildingButton = new JButton();
         destroyBuildingButton.setFocusable(false);
-        ImageIcon icon2 = new ImageIcon("../asset/V1/demolish.png");
+        ImageIcon icon2 = new ImageIcon("asset/V1/demolish.png");
         Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
         destroyBuildingButton.setBounds(120,50,50,50);
