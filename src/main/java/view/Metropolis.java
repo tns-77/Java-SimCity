@@ -107,7 +107,7 @@ public class Metropolis extends JFrame {
         Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
         
-        placeBuildingButton.addActionListener(e -> openBuildingSelector());
+        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});
         
         
         
