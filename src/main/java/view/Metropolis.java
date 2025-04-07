@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Image;
 import java.io.File;
 
 import javax.swing.ImageIcon;
@@ -40,6 +41,7 @@ public class Metropolis extends JFrame {
     private ZoneSelectionController zoneSelectionController;
 
     private JButton placeBuildingButton;
+    private JButton destroyBuildingButton ;
     private JButton toggleTimerButton;
     private JButton advanceTimeButton;
     private boolean isTimerRunning = false;
@@ -95,10 +97,12 @@ public class Metropolis extends JFrame {
         screen.addMouseListener(zoneSelectionController);
 
         // === Bouton placement bâtiment ===
-        placeBuildingButton = new JButton("Placer un bâtiment");
+        placeBuildingButton = new JButton();
         placeBuildingButton.setFocusable(false);
-        placeBuildingButton.setBounds(50, 50, 200, 50); 
-        placeBuildingButton.setFocusable(false);
+        placeBuildingButton.setBounds(50, 50, 50, 50); 
+        ImageIcon icon1 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
         
         placeBuildingButton.addActionListener(e -> openBuildingSelector());
         
@@ -107,9 +111,20 @@ public class Metropolis extends JFrame {
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
         placeBuildingButton.setVisible(false);
 
+
+        destroyBuildingButton = new JButton();
+        destroyBuildingButton.setFocusable(false);
+        ImageIcon icon2 = new ImageIcon("../asset/V1/demolish.png");
+        Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
+        destroyBuildingButton.setBounds(120,50,50,50);
+
+        layeredPane.add(destroyBuildingButton, JLayeredPane.PALETTE_LAYER);
+
+
         roadButton = new JButton();
         roadButton.setFocusable(false);
-        roadButton.setBounds(50, 150, 50, 50);
+        roadButton.setBounds(50, 120, 50, 50);
         roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
         layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
