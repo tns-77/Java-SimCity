@@ -56,6 +56,8 @@ public class Metropolis extends JFrame {
 
     private PublicTransport publicTransport;
 
+    private boolean destructionMode ;
+
     public Metropolis() {
         camera = new Camera(0, 0);
         layeredPane = new JLayeredPane();
@@ -64,6 +66,7 @@ public class Metropolis extends JFrame {
         initStatView();
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         initTestBuilding();
+        destructionMode = false ;
     }
 
     private void initWindow() {
@@ -118,6 +121,9 @@ public class Metropolis extends JFrame {
         Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
         destroyBuildingButton.setBounds(120,50,50,50);
+        destroyBuildingButton.addActionListener(e ->{
+            destructionMode = true ;
+        });
 
         layeredPane.add(destroyBuildingButton, JLayeredPane.PALETTE_LAYER);
 
@@ -210,6 +216,17 @@ public class Metropolis extends JFrame {
 
     private void openBuildingSelector() {
         new BuildingSelectorDialog(this);
+    }
+
+
+    public boolean isDestructionMode ()
+    {
+        return destructionMode ;
+    }
+
+    public void setDestructionMode (Boolean destructionMode)
+    {
+        this.destructionMode = destructionMode ;
     }
 
     private void toggleTimer() {

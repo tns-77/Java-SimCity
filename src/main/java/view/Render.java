@@ -66,7 +66,7 @@ public class Render {
                 }
             }
 
-            for (Building bat : metropolis.getGrilleManager().getBuildings()) {
+            for (Building bat : metropolis.getGrilleManager().getGrille().getBatiments()) {
                 Image buildingImage = bat.getBuildingType().getImage();
                 int sizeMultiplier = GameConfig.structureSizes.getOrDefault(bat.getBuildingType(), 1);
                 int buildingSize = sizeMultiplier * tileSize;

@@ -81,6 +81,10 @@ public class Grille {
     }
 
 
+    public void addBuilding(Building b)
+    {
+        this.batiments.add(b) ;
+    }
 
     public int countSpecificTileType(CaseType type) {
         int count = 0;
