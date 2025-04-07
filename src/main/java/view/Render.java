@@ -51,7 +51,7 @@ public class Render {
                             if (img != null) {
                                 g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
                                 event.updateAnimation();
-                                System.out.println("Image dessinée à (" + i + ", " + j + ")");
+                                //System.out.println("Image dessinée à (" + i + ", " + j + ")");
                             } else {
                                 System.err.println("Image non chargée pour l'événement naturel.");
                             }
@@ -76,12 +76,40 @@ public class Render {
                 }
             }
 
+            
+
             if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
-                Image buildingImage = metropolis.getGrilleManager().getSelectedBuilding().getImage();
+                BuildingType bat = metropolis.getGrilleManager().getCurrentBuildingType();
+                Image img = metropolis.getGrilleManager().getCurrentBuildingType().getImage();
                 int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
                 int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;
-                g2.drawImage(buildingImage, gridX * tileSize, gridY * tileSize, tileSize, tileSize, null);
+                
+                int drawX = gridX * tileSize;
+                int drawY = gridY * tileSize;
+            
+                g2.drawImage(img, drawX, drawY,   tileSize, tileSize, null);
+            
+                Color borderColor = Color.RED; // par défaut : hors zone
+            
+                for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+                    System.out.println("SURVOL : gridX = " + gridX + ", gridY = " + gridY);
+
+                    if (zone.contient(gridX, gridY)) {
+                        if (zone.isCompatibleWith(bat)) {
+                            borderColor = Color.BLUE;
+                        } else {
+                            borderColor = Color.ORANGE;
+                        }
+                        break;
+                    }
+                }
+            
+                g2.setColor(borderColor);
+                g2.setStroke(new BasicStroke(3));
+                g2.drawRect(drawX, drawY, tileSize , tileSize );
             }
+            
+            
 
             if (metropolis.getGrilleManager().isPlacingRoad()) {
                 int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;

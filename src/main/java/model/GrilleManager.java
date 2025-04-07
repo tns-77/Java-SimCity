@@ -52,7 +52,9 @@ public class GrilleManager {
      */
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
-        this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+        buildings = new ArrayList<>();
+
+        this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE,zones);
 
         economy = new Economy(100001);
         populationManager = new PopulationManager();
