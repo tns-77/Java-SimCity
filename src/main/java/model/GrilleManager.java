@@ -53,6 +53,7 @@ public class GrilleManager {
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE);
+        grille.setBatiments(buildings);
 
         economy = new Economy(100001);
         populationManager = new PopulationManager();
