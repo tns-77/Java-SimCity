@@ -98,10 +98,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
-                            //System.out.println(gridX);
-                            //System.out.println(gridY);
-                            //System.out.println(grilleManager.getGrille().getHeight());
-                            //System.out.println(grilleManager.getGrille().getWidth());
                             House b = new House(gridX, gridY) ;   //A modifier 
                             if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
                             {
