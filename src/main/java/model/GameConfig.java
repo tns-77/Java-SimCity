@@ -21,6 +21,8 @@ public class GameConfig {
      */
     public static final Map<BuildingType, Integer> tileCost = new HashMap<>();
 
+    public static final Map<BuildingType , Integer> buildingDestructionCost = new HashMap<>();
+
     // Initialisation des tailles et coûts des bâtiments
     static {
         // Définition des tailles des bâtiments en nombre de cases
@@ -50,5 +52,20 @@ public class GameConfig {
         tileCost.put(BuildingType.BUS, 100);
         tileCost.put(BuildingType.SUBWAY, 100);
         tileCost.put(BuildingType.ROAD, 10);
+
+        buildingDestructionCost.put(BuildingType.FACTORY_MANUFACTURING, 10);
+        buildingDestructionCost.put(BuildingType.FACTORY_PROCESSING, 10);
+        buildingDestructionCost.put(BuildingType.POLICE, 20);
+        buildingDestructionCost.put(BuildingType.FIRE_STATION, 10);
+        buildingDestructionCost.put(BuildingType.HOSPITAL, 10);
+        buildingDestructionCost.put(BuildingType.SCHOOL, 10);
+        buildingDestructionCost.put(BuildingType.HOUSE, 5);
+        buildingDestructionCost.put(BuildingType.MAYOR, 10);
+        buildingDestructionCost.put(BuildingType.AIRPORT, 12);
+        buildingDestructionCost.put(BuildingType.BUS, 10);
+        buildingDestructionCost.put(BuildingType.SUBWAY, 10);
+        buildingDestructionCost.put(BuildingType.ROAD, 10);
+
+
     }
 }
