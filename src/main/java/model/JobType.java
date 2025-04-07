@@ -1,7 +1,7 @@
 package main.java.model;
 
-import javax.swing.ImageIcon;
 import java.awt.Image;
+import javax.swing.ImageIcon;
 
 /**
  * Énumération représentant les différents métiers que peuvent exercer les citoyens.
@@ -9,10 +9,10 @@ import java.awt.Image;
  */
 
 public enum JobType {
-    UNEMPLOYED("assets/jobs/unemployed.png"),
-    GENERAL_WORKER("assets/jobs/general_worker.png"),
-    ENGINEER("assets/jobs/engineer.png"),
-    POLICEMAN("assets/jobs/policeman.png");
+    UNEMPLOYED(""),
+    GENERAL_WORKER(""),
+    ENGINEER(""),
+    EMPLOYEE("");
 
     private String imagePath;
     private Image image;
@@ -39,3 +39,82 @@ public enum JobType {
         return this.image;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

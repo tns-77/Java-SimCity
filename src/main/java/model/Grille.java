@@ -1,13 +1,10 @@
 package main.java.model;
 
-
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.Random;
-
 import main.java.model.Building.*;
 
 
@@ -16,7 +13,6 @@ public class Grille {
     private Case[][] grid;
     private int width;
     private int height;
-    private List<Building> batiments ;
 
     public Grille(int width, int height) {
         this.height = height;
@@ -26,17 +22,14 @@ public class Grille {
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Case(CaseType.CLEARED);
+                grid[i][j] = new Case(CaseType.CLEARED,i,j);
             }
         }
-        batiments = new ArrayList<Building>() ;
+        
         initializeForests(10,3);
     }
 
-    public void addBatiment (Building batiment)
-    {
-        batiments.add(batiment) ;
-    }
+
 
     public void initializeForests(int numberOfForests,int maxRadius)
     {
@@ -85,10 +78,7 @@ public class Grille {
         }
     }
 
-    public List<Building> getBatiments ()
-    {
-        return this.batiments ;
-    }
+
 
     public int countSpecificTileType(CaseType type) {
         int count = 0;
@@ -146,6 +136,7 @@ public class Grille {
                         selectedCase.setBuilding(b);
                         selectedCase.setCaseType(CaseType.OCCUPIED);
                         selectedCase.setBuildingType(b.getBuildingType());
+
                     }
                 }
             }
@@ -193,6 +184,21 @@ public class Grille {
 
     public void setBuildingTypeCase(int x, int y, BuildingType type) {
         grid[x][y].setBuildingType(type);
+    }
+
+     public List<Case> getCasesInSquare(int centerX, int centerY, int radius) {
+        List<Case> cases = new ArrayList<>();
+        int minX = Math.max(0, centerX - radius);
+        int maxX = Math.min(width - 1, centerX + radius);
+        int minY = Math.max(0, centerY - radius);
+        int maxY = Math.min(height - 1, centerY + radius);
+
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                cases.add(grid[y][x]);
+            }
+        }
+        return cases;
     }
 
     public void setTypeCase(int x, int y, CaseType type) {

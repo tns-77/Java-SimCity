@@ -70,7 +70,6 @@ public class BuildingInfoPanel extends JPanel {
 
         if (showGeneral) {
             info.append("📍 Position: (").append(currentBuilding.getXpos()).append(", ").append(currentBuilding.getYpos()).append(")\n");
-            info.append("🔹 Taille: ").append(currentBuilding.getWidth()).append(" x ").append(currentBuilding.getHeight()).append("\n");
             info.append("📶 Niveau: ").append(currentBuilding.getLevel()).append("\n");
             info.append("❤ Santé: ").append(currentBuilding.getHealth()).append("%\n");
             info.append("👥 Employés: ").append(currentBuilding.getEmployees().size()).append("/").append(currentBuilding.getHumanCapacity()).append("\n");
@@ -88,20 +87,11 @@ public class BuildingInfoPanel extends JPanel {
                 info.append("\n🏠 [Bâtiment Résidentiel]\n");
                 info.append("😊 Bonheur: ").append(String.format("%.2f", rb.getHappinessLevel() * 100)).append("%\n");
                 info.append("👨‍👩‍👧‍👦 Résidents: ").append(rb.getResidents().size()).append("/").append(rb.getMaxResidents()).append("\n");
-            } else if (currentBuilding instanceof ResourceBuilding rb) {
-                info.append("\n🏭 [Usine]\n");
-                info.append("🔄 Ressource: ").append(rb.getResourceType() != null ? rb.getResourceType().toString() : "N/A").append("\n");
-                info.append("⚙️ Production: ").append(rb.getProductionRate()).append(" unités/cycle\n");
-            } else if (currentBuilding instanceof ServiceBuilding sb) {
-                info.append("\n🏢 [Service Public]\n");
-                info.append("🏆 Service: ").append(sb.getServiceType() != null ? sb.getServiceType().toString() : "N/A").append("\n");
-                info.append("📈 Qualité: ").append(String.format("%.2f", sb.getServiceQuality() * 100)).append("%\n");
-                info.append("📡 Couverture: ").append(sb.getCoverageArea()).append(" blocs\n");
             }
         }
 
         detailsArea.setText(info.toString());
-        detailsArea.setCaretPosition(0); // 🔥 S'assure que le texte commence en haut
+        detailsArea.setCaretPosition(0); //  S'assure que le texte commence en haut
         detailsArea.revalidate();
         detailsArea.repaint();
     }

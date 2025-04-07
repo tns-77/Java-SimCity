@@ -1,8 +1,8 @@
 package main.java.view;
 
-import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
 
 public class EventDescriptionDialog extends JDialog {
     public EventDescriptionDialog(JFrame parent, String title, String description) {
@@ -12,7 +12,7 @@ public class EventDescriptionDialog extends JDialog {
         this.setUndecorated(true);
 
 
-        setSize(400, 300);
+        setSize(100, 100);
         setLocationRelativeTo(parent); // Centrer par rapport à la fenêtre principale
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 
@@ -21,7 +21,7 @@ public class EventDescriptionDialog extends JDialog {
         add(panel);
 
         // Fermer automatiquement après 5 secondes
-        Timer timer = new Timer(2000, new ActionListener() {
+        Timer timer = new Timer(1000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dispose(); // Fermer la boîte de dialogue

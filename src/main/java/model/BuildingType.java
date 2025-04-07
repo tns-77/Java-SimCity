@@ -1,11 +1,10 @@
 package main.java.model;
 
 import java.awt.Image;
-
 import javax.swing.ImageIcon;
 
 /**
- * Enumération représentant tous les batiments dans le jeu.
+ * Enumération représentant tous les batiments dans le jeu. Il y a au total 32 batiments
  */
 
 public enum BuildingType {
@@ -13,11 +12,11 @@ public enum BuildingType {
     /**
      * Usine de production manufacturière.
      */
-    FACTORY_MANUFACTURING("asset/V1/EMPTY.png"),
+    FACTORY_MANUFACTURING("../asset/V1/HOTEL_1.png"),
     /**
      * Usine de traitement des matières premières.
      */
-    FACTORY_PROCESSING("asset/V1/EMPTY.png"),
+    FACTORY_PROCESSING("../asset/V1/HOTEL_1.png"),
     /**
      * Usine chimique.
      */
@@ -29,7 +28,11 @@ public enum BuildingType {
     /**
      * HLM.
      */
-    SOCIALHOUSING("asset/V1/residential.png"),
+    SOCIALHOUSING("../asset/V1/residential.png"),
+     /**
+     * Batiment d'habitations.
+     */
+    HOUSEBUILDING("../asset/V1/residential.png"),
     /**
      * Pavillon.
      */
@@ -80,7 +83,63 @@ public enum BuildingType {
     /**
      * Chateau d'eau
      */
-    WATER_TOWER("asset/V1/WATER_TOWER_1.png");
+
+
+    WATER_TOWER("asset/V1/WATER_TOWER_1.png"),
+
+
+    WINDTURBINE("asset/V1/WATER_TOWER_1.png"),
+    /*
+    * banque
+     */
+    BANK("asset/V1/residential.png"),
+    /*
+    * Cimetière
+     */
+    GRAVEYARD("asset/V1/residential.png"),
+    /*
+     * Université
+     */
+    UNIVERSITY("asset/V1/residential.png"),
+    /*
+     * Prefecture
+     */
+    PREFECTURE("asset/V1/residential.png"),
+    /**
+    *Musée
+    */
+    MESEUM("asset/V1/residential.png"),
+    /**
+     *Cinéma
+     */
+    CINEMA("asset/V1/residential.png"),
+    /**
+     * Stade
+     */
+    STADIUM("asset/V1/residential.png"),
+    /**
+     * Jardin
+     */
+    GARDEN("asset/V1/residential.png"),
+    /**
+    *Magasin
+     */
+    STORE("asset/V1/residential.png"),
+    /**
+     *AEROPORT
+    */
+    AIRPORT("asset/V1/residential.png"),
+    /**
+     * Restaurant
+     */
+    RESTAURANT("asset/V1/residential.png"),
+    /**
+     * Hotel
+     */
+    HOTEL("asset/V1/residential.png"),
+    BUS(""),
+    SUBWAY(""),
+    ROAD("../asset/V1/ROAD_0.png");
 
 
     private String imagePath;

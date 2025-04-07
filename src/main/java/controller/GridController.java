@@ -22,6 +22,7 @@ public class GridController {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
         if (!(grille.isPlacementValid(x, y,size)))
         {
+            System.out.println(false);
             return false ;
         }
         //Règle 1 : on peut pas placer une maison à coté d'une usine
@@ -35,11 +36,15 @@ public class GridController {
                     if ((voisin.getBuilding().getBuildingType() == BuildingType.FACTORY_CHEMICAL && b.getBuildingType() == BuildingType.HOUSE) ||
                         (voisin.getBuilding().getBuildingType() == BuildingType.HOUSE && b.getBuildingType() == BuildingType.FACTORY_CHEMICAL))
                     {
+                        System.out.println(false);
+
                         return false ;
                     }
                 }
             }
         }
+        System.out.println(true);
+
         return true ;
     } 
 
@@ -47,8 +52,43 @@ public class GridController {
     {
         if (isPlacementValid(b, x, y) && economy.canAfford(b.getCostBuilding()))
         {
+            System.out.println();
             grille.placerBatiment(b, x, y);
+            System.out.println("le batiment est placé");
+
             economy.spend(b.getCostBuilding());
+            System.out.println("le batiment est paté");
+
+        }
+    }
+
+    public void placerRoute(int x, int y) {
+        Road r = new Road(x, y);
+        placerBatiment(r, x, y);
+
+        if (x > 0) {
+            if (grille.getCase(x - 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x - 1, y).getBuilding()).addDirection(Road.RIGHT);
+                r.addDirection(Road.LEFT);
+            }
+        }
+        if (x < grille.getWidth() - 1) {
+            if (grille.getCase(x + 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x + 1, y).getBuilding()).addDirection(Road.LEFT);
+                r.addDirection(Road.RIGHT);
+            }
+        }
+        if (y > 0) {
+            if (grille.getCase(x, y - 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y - 1).getBuilding()).addDirection(Road.DOWN);
+                r.addDirection(Road.UP);
+            }
+        }
+        if (y < grille.getHeight() - 1) {
+            if (grille.getCase(x, y + 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y + 1).getBuilding()).addDirection(Road.UP);
+                r.addDirection(Road.DOWN);
+            }
         }
     }
 
