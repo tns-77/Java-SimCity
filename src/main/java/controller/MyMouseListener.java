@@ -136,7 +136,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         else {
                             // Gestion sélection de bâtiment existant
-                            metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+                            if (metropolis.getGrilleManager().isCableView()) {
+                                metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+                            }
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
 
                             boolean buildingSelected = false;
