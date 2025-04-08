@@ -95,18 +95,30 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             if (!metropolis.getGrilleManager().isCableView()) {
                 if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
+
+                        if (metropolis.isDestructionMode())
+                        {
+                            int gridX = worldX / tileSize;
+                            int gridY = worldY / tileSize;
+                            Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding() ;
+                            if (metropolis.getGridController().isSuppressionValid(gridX, gridY))
+                            {
+                                metropolis.getGridController().supprimerBatiment(b);
+                                metropolis.setDestructionMode(false);
+                                metropolis.getGrilleManager().getBuildings().remove(b) ;
+                            }
+                        }
+        
+
                         if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
-                            //System.out.println(gridX);
-                            //System.out.println(gridY);
-                            //System.out.println(grilleManager.getGrille().getHeight());
-                            //System.out.println(grilleManager.getGrille().getWidth());
                             House b = new House(gridX, gridY) ;   //A modifier 
                             if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
                             {
                                 metropolis.getGridController().placerBatiment(b, gridX, gridY);
                                 metropolis.getGrilleManager().addBuilding(b);
+                                metropolis.getGrilleManager().getGrille().addBuilding(b);
                             }
                             metropolis.getGrilleManager().setSelectedBuilding(null);
                         }
@@ -115,6 +127,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
                             Road r = new Road(gridX, gridY);
+                            System.out.println(r.getBuildingType());
                             if (metropolis.getGridController().isPlacementValid(r, gridX, gridY))
                             {
                                 metropolis.getGridController().placerRoute(gridX, gridY);

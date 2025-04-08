@@ -32,7 +32,9 @@ private int densite;
     public boolean contient(Building b) {
     int bx = b.getXpos();
     int by = b.getYpos();
-    return bx >= x && bx < x + width && by >= y && by < y + height;
+
+    return   bx >= x && bx < x + width && by >= y && by < y + height;
+    
     }
 
     public void ajouterBuilding(Building b) {
@@ -40,6 +42,12 @@ private int densite;
             buildingsDansZone.add(b);
         }
     }
+
+    public boolean contient(int x, int y) {
+        return x >= this.x && x < this.x + this.width &&
+               y >= this.y && y < this.y + this.height;
+    }
+    
     public void mettreAJourStatistiques(Grille grille) {
         double sommePollution = 0;
         double sommeCriminalite = 0;
@@ -80,6 +88,25 @@ public void mettreAJourBatiments(List<Building> tousLesBatiments) {
         }
     }
 }
+
+/**
+ * Vérifie si un bâtiment est compatible avec le type de cette zone.
+ */
+public boolean isCompatibleWith(BuildingType type) {
+    String zoneType = this.type.toUpperCase();
+
+    return switch (zoneType) {
+        case "RESIDENTIEL" -> type == BuildingType.HOUSE || type == BuildingType.SOCIALHOUSING;
+        case "COMMERCIAL"  -> type == BuildingType.RESTAURANT;
+        case "INDUSTRIEL"  -> type == BuildingType.FACTORY_CHEMICAL || type == BuildingType.FACTORY_ELECTRONICS;
+        case "AFFAIRES"    -> type == BuildingType.PREFECTURE || type == BuildingType.BANK;
+        default            -> true;
+    };
+}
+
+
+
+
 
 public boolean chevauche(ZoneStatistique autre) {
     return this.x < autre.x + autre.width &&

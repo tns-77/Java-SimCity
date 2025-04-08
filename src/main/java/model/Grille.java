@@ -13,11 +13,15 @@ public class Grille {
     private Case[][] grid;
     private int width;
     private int height;
+    List<ZoneStatistique> zone;
+    private List<Building> batiments;
 
-    public Grille(int width, int height) {
+    public Grille(int width, int height,List<ZoneStatistique> zone) {
         this.height = height;
         this.width = width;
         this.grid = new Case[height][width];
+
+        batiments = new ArrayList<>();
 
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
@@ -25,6 +29,7 @@ public class Grille {
                 grid[i][j] = new Case(CaseType.CLEARED,i,j);
             }
         }
+        this.zone=zone;
         
         initializeForests(10,3);
     }
@@ -79,6 +84,10 @@ public class Grille {
     }
 
 
+    public void addBuilding(Building b)
+    {
+        this.batiments.add(b) ;
+    }
 
     public int countSpecificTileType(CaseType type) {
         int count = 0;
@@ -111,16 +120,70 @@ public class Grille {
 
 
 
-    public boolean isPlacementValid(int x, int y, int size) {
+    public boolean isPlacementValid(Building b, int x, int y, int size) {
+        if (!isCaseLibre(x, y, size)){
+            return false;
+        } 
+        if(b.getBuildingType()==BuildingType.ROAD){
+            return true;
+        }
+        if (!estZoneCompatible(b, x, y, size)) {
+            System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
+            return false;
+        }
+        return !estAdjacentIncompatible(b, x, y);
+    }
+    
+    private boolean isCaseLibre(int x, int y, int size) {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                if (x + i >= grid.length || y + j >= grid[0].length || grid[x + i][y + j].getCaseType() == CaseType.OCCUPIED || grid[x + i][y + j].getCaseType() == CaseType.TREE) {
-                    return false; 
-                }
+                if (x + i >= grid.length || y + j >= grid[0].length) return false;
+                Case c = grid[x + i][y + j];
+                if (c.getCaseType() == CaseType.OCCUPIED || c.getCaseType() == CaseType.TREE) return false;
             }
         }
         return true;
     }
+    
+    private boolean estAdjacentIncompatible(Building b, int x, int y) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                Case voisin = getCase(dx + x, dy + y);
+                if (voisin != null && voisin.getBuilding() != null) {
+                    BuildingType voisinType = voisin.getBuilding().getBuildingType();
+                    if ((voisinType == BuildingType.FACTORY_CHEMICAL && b.getBuildingType() == BuildingType.HOUSE) ||
+                        (voisinType == BuildingType.HOUSE && b.getBuildingType() == BuildingType.FACTORY_CHEMICAL)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    
+    private boolean estZoneCompatible(Building b, int x, int y, int size) {
+        for (ZoneStatistique z : zone) {
+            boolean toutEstDansLaZone = true;
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (!z.containsTile(x + i, y + j)) {
+                        toutEstDansLaZone = false;
+                        break;
+                    }
+                }
+            }
+    
+            if (toutEstDansLaZone) {
+                return true;
+            }
+        }
+    
+        return false;
+    }
+    
+    
+    
+    
     
 
  
@@ -128,7 +191,7 @@ public class Grille {
     public void placerBatiment(Building b, int x, int y) {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
     
-        if (isPlacementValid(x, y, size)) {
+        if (isPlacementValid(b,x, y, size)) {
             for (int i = 0; i < size; i++) {
                 for (int j = 0; j < size; j++) {
                     if (x + i < grid.length && y + j < grid[0].length) { 
@@ -153,14 +216,26 @@ public class Grille {
     }
 
 
-    public void supprimerBatiment(int x, int y) {
-        if (isSuppressionValid(x, y)) {
-        Case selectedCase = grid[x][y] ;
-        selectedCase.setBuilding(null);
-        selectedCase.setCaseType(CaseType.CLEARED);
-        selectedCase.setBuildingType(null);
+    public void supprimerBatiment(Building b) {
+        if (isSuppressionValid(b.getXpos(), b.getYpos())) {
+            int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(),1) ;
+            for (int i = 0 ; i < size ; i++)
+            {
+                for (int j = 0 ; j < size ; j++)
+                {
+                    if (b.getXpos() + i < width && b.getYpos() + j < height) 
+                    {
+                        Case selectedCase = grid[b.getXpos()+i][b.getYpos()+j] ;
+                        selectedCase.setBuilding(null);
+                        selectedCase.setCaseType(CaseType.CLEARED);
+                        selectedCase.setBuildingType(null);
+                    }
+                }
+            }
+            batiments.remove(b) ;
         }
     }
+
 
 
     public int getWidth() {
@@ -215,4 +290,13 @@ public class Grille {
         }
         return sb.toString();
     }
+
+    public List<Building> getBatiments() {
+        return batiments;
+    }
+    
+    public void setBatiments(List<Building> batiments) {
+        this.batiments = batiments;
+    }
+
 }

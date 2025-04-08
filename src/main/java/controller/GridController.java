@@ -20,7 +20,8 @@ public class GridController {
     public boolean isPlacementValid (Building b , int x , int y)
     {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
-        if (!(grille.isPlacementValid(x, y,size)))
+        
+        if (!(grille.isPlacementValid(b,x, y,size)))
         {
             System.out.println(false);
             return false ;
@@ -96,11 +97,11 @@ public class GridController {
     {
         return grille.isSuppressionValid(x, y) ;
     }
-    public void supprimerBatiment(int x , int y )
+    public void supprimerBatiment(Building b)
     {
-        if (isSuppressionValid(x, y))
+        if (isSuppressionValid(b.getXpos(), b.getYpos()))
         {
-            grille.supprimerBatiment(x, y);
+            grille.supprimerBatiment(b);
         }
     }
     

@@ -3,25 +3,18 @@ package main.java.model;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * La classe GameConfig définit la configuration des bâtiments dans le jeu,
- * notamment leurs tailles et leurs coûts de construction.
- */
+
 public class GameConfig {
 
-    /**
-     * Un dictionnaire associant chaque type de bâtiment à sa taille en nombre
-     * de cases.
-     */
+
     public static final Map<BuildingType, Integer> structureSizes = new HashMap<>();
 
-    /**
-     * Un dictionnaire associant chaque type de bâtiment à son coût de
-     * construction.
-     */
     public static final Map<BuildingType, Integer> tileCost = new HashMap<>();
 
+    public static final Map<BuildingType , Integer> buildingConstructionCost = new HashMap<>();
+
     public static final Map<BuildingType , Integer> buildingDestructionCost = new HashMap<>();
+
 
     // Initialisation des tailles et coûts des bâtiments
     static {
@@ -52,6 +45,19 @@ public class GameConfig {
         tileCost.put(BuildingType.BUS, 100);
         tileCost.put(BuildingType.SUBWAY, 100);
         tileCost.put(BuildingType.ROAD, 10);
+
+        buildingConstructionCost.put(BuildingType.FACTORY_MANUFACTURING, 10);
+        buildingConstructionCost.put(BuildingType.FACTORY_PROCESSING, 10);
+        buildingConstructionCost.put(BuildingType.POLICE, 20);
+        buildingConstructionCost.put(BuildingType.FIRE_STATION, 10);
+        buildingConstructionCost.put(BuildingType.HOSPITAL, 10);
+        buildingConstructionCost.put(BuildingType.SCHOOL, 10);
+        buildingConstructionCost.put(BuildingType.HOUSE, 5);
+        buildingConstructionCost.put(BuildingType.MAYOR, 10);
+        buildingConstructionCost.put(BuildingType.AIRPORT, 12);
+        buildingConstructionCost.put(BuildingType.BUS, 10);
+        buildingConstructionCost.put(BuildingType.SUBWAY, 10);
+        buildingConstructionCost.put(BuildingType.ROAD, 10);
 
         buildingDestructionCost.put(BuildingType.FACTORY_MANUFACTURING, 10);
         buildingDestructionCost.put(BuildingType.FACTORY_PROCESSING, 10);

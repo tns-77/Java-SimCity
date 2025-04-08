@@ -2,11 +2,9 @@ package main.java.view;
 
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
-
+import java.awt.Image;
+import java.io.File;
 import javax.swing.ImageIcon;
-import java.util.Timer;
-import java.util.TimerTask;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
@@ -17,9 +15,9 @@ import main.java.controller.ZoneSelectionController;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.BuildingType;
 import main.java.model.Camera;
+import main.java.model.Constants;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
-import main.java.model.Building.House;
 
 
 
@@ -38,6 +36,7 @@ public class Metropolis extends JFrame {
     private ZoneSelectionController zoneSelectionController;
 
     private JButton placeBuildingButton;
+    private JButton destroyBuildingButton ;
     private JButton toggleTimerButton;
     private JButton advanceTimeButton;
     private boolean isTimerRunning = false;
@@ -52,6 +51,8 @@ public class Metropolis extends JFrame {
 
     private PublicTransport publicTransport;
 
+    private boolean destructionMode ;
+
     public Metropolis() {
         camera = new Camera(0, 0);
         layeredPane = new JLayeredPane();
@@ -60,6 +61,7 @@ public class Metropolis extends JFrame {
         initStatView();
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         initTestBuilding();
+        destructionMode = false ;
     }
 
     private void initWindow() {
@@ -93,21 +95,37 @@ public class Metropolis extends JFrame {
         screen.addMouseListener(zoneSelectionController);
 
         // === Bouton placement bâtiment ===
-        placeBuildingButton = new JButton("Placer un bâtiment");
+        placeBuildingButton = new JButton();
         placeBuildingButton.setFocusable(false);
-        placeBuildingButton.setBounds(50, 50, 200, 50); 
-        placeBuildingButton.setFocusable(false);
+        placeBuildingButton.setBounds(50, 50, 50, 50); 
+        ImageIcon icon1 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
         
-        placeBuildingButton.addActionListener(e -> openBuildingSelector());
+        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});
         
         
         
         layeredPane.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
         placeBuildingButton.setVisible(false);
 
+
+        destroyBuildingButton = new JButton();
+        destroyBuildingButton.setFocusable(false);
+        ImageIcon icon2 = new ImageIcon("asset/V1/demolish.png");
+        Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
+        destroyBuildingButton.setBounds(120,50,50,50);
+        destroyBuildingButton.addActionListener(e ->{
+            destructionMode = true ;
+        });
+
+        layeredPane.add(destroyBuildingButton, JLayeredPane.PALETTE_LAYER);
+
+
         roadButton = new JButton();
         roadButton.setFocusable(false);
-        roadButton.setBounds(50, 150, 50, 50);
+        roadButton.setBounds(50, 120, 50, 50);
         roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
         layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
@@ -195,6 +213,17 @@ public class Metropolis extends JFrame {
         new BuildingSelectorDialog(this);
     }
 
+
+    public boolean isDestructionMode ()
+    {
+        return destructionMode ;
+    }
+
+    public void setDestructionMode (Boolean destructionMode)
+    {
+        this.destructionMode = destructionMode ;
+    }
+
     private void toggleTimer() {
         if (isTimerRunning) {
             grilleManager.stopTimeCycles();
@@ -263,6 +292,21 @@ public class Metropolis extends JFrame {
         layeredPane.revalidate();
         layeredPane.repaint();
     }
+
+    public static String findValidPath(String path)
+    {
+        for (String pre : Constants.PATH_PREFIXES)
+        {
+            String fullPath = pre+path ;
+            File file = new File(fullPath);
+            if (file.exists())
+            {
+                return fullPath ;
+            }
+        }
+        return null ;
+    }
+
 
     public void togglestatView() {
         statView.setVisible(!statView.isVisible());
