@@ -1,7 +1,6 @@
 package main.java.model;
 
 import main.java.model.Building.*;
-import main.java.model.Building.Building;
 
 import java.util.List;
 import java.util.Random;
@@ -25,13 +24,15 @@ public class NaturalDisasterEvent extends Event {
     private boolean isGlobalDamage;
     protected List<BufferedImage> animationFrames; // Liste des images pour l'animation
     private int currentFrame = 0; // Frame actuelle de l'animation
-    private int animationSpeed = 5; // Vitesse de l'animation (en frames)
+    private int animationSpeed = 3; // Vitesse de l'animation (en frames)
     private int animationCounter = 0;
     private int[] currentPos = new int[2]; // Position actuelle [x,y]
     private List<int[]> path = new ArrayList<>();
     private int pathIndex = 0;
     private int animationFrame = 0;
     private int frameCounter = 0;
+    private final int TORNADO_WIDTH = 2;  // Largeur en cases
+    private final int TORNADO_HEIGHT = 3; // Hauteur en cases
 
     public NaturalDisasterEvent(String name, int duration, Grille grille, int damageIntensity, SatisfactionManager satisfactionManager, BuildingManager buildingManager, GrilleManager grilleManager, Boolean isPonctualDamage, Boolean isGlobalDamage) {
         super(name,duration,false,grille);
@@ -95,47 +96,46 @@ public class NaturalDisasterEvent extends Event {
     private void triggerGlobalEvent() {
         generatePath();
         isActive = true;
-
-        // Animation toutes les 500ms (déplacement case par case)
+        
+        final long startTime = System.currentTimeMillis();
+        
         ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
         executor.scheduleAtFixedRate(() -> {
-            // 1. Nettoyer ancienne position
-            clearPreviousPosition();
+            // 1. Calculer la progression basée sur le temps écoulé
+            float progress = (System.currentTimeMillis() - startTime) / (duration * 1000f);
+            progress = Math.min(progress, 1.0f);
             
-            // 2. Avancer d'une case
-            if (pathIndex < path.size()) {
-                currentPos = path.get(pathIndex++);
-                affectCurrentPosition();
-            } else {
+            // 2. Déterminer la position actuelle
+            int newIndex = (int)(progress * (path.size()-1));
+            if (newIndex != pathIndex) {
+                clearZone(currentPos);
+                pathIndex = newIndex;
+                currentPos = path.get(pathIndex);
+                affectZone();
+            }
+            
+            // 3. Mettre à jour l'animation
+            updateAnimation();
+            
+            // 4. Terminer si nécessaire
+            if (progress >= 1.0f) {
                 executor.shutdown();
-                isActive = false;
+                resolve();
             }
-            
-            // 3. Animer le sprite
-            frameCounter = (frameCounter + 1) % 3; // Change frame toutes les 3 itérations
-            if (frameCounter == 0) {
-                animationFrame = (animationFrame + 1) % 4; // 4 frames d'animation
-            }
-            
-        }, 0, 500, TimeUnit.MILLISECONDS);
+        }, 0, 16, TimeUnit.MILLISECONDS); // ~60 FPS
     }
 
-    public void updateAnimation() {
-        // 1. Mettre à jour le compteur d'animation
+    private void updateAnimation() {
+        // Mettre à jour le compteur d'animation
         animationCounter++;
         
-        // 2. Changer de frame si nécessaire
+        // Changer de frame si nécessaire
         if (animationCounter >= animationSpeed) {
             currentFrame = (currentFrame + 1) % animationFrames.size();
             animationCounter = 0;
-            System.out.println("Animation: frame " + currentFrame); // Debug
-        }
-        
-        // 3. Mettre à jour la position (si événement global)
-        if (isGlobalDamage && !path.isEmpty()) {
-            updatePosition();
         }
     }
+
 
     private void updatePosition() {
         // Avancer d'une case toutes les X updates
@@ -151,40 +151,78 @@ public class NaturalDisasterEvent extends Event {
         }
     }
 
+
     private void generatePath() {
         Random rand = new Random();
-        // Point de départ aléatoire sur un bord
-        currentPos[0] = rand.nextInt(grille.getWidth());
-        currentPos[1] = rand.nextBoolean() ? 0 : grille.getHeight()-1;
-        path.add(new int[]{currentPos[0], currentPos[1]});
+        path.clear();
+
+        // Calcul du nombre d'étapes en fonction de la durée
+        int steps = duration * 5; // 5 déplacements par seconde (avec intervalle de 200ms)
         
-        // Générer un chemin de "duration" cases
-        for (int i = 1; i < duration; i++) {
-            // Déplacement aléatoire (mais avec tendance à traverser la map)
-            currentPos[0] += rand.nextInt(3) - 1; // -1, 0 ou +1
-            currentPos[1] += rand.nextBoolean() ? 1 : -1;
+        // Point de départ aléatoire sur un bord
+        if (rand.nextBoolean()) { // Bord vertical
+            currentPos[0] = rand.nextBoolean() ? 0 : grille.getWidth() - TORNADO_WIDTH;
+            currentPos[1] = rand.nextInt(grille.getHeight() - TORNADO_HEIGHT);
+        } else { // Bord horizontal
+            currentPos[0] = rand.nextInt(grille.getWidth() - TORNADO_WIDTH);
+            currentPos[1] = rand.nextBoolean() ? 0 : grille.getHeight() - TORNADO_HEIGHT;
+        }
+        
+        // Générer un chemin vers le bord opposé
+        int targetX = grille.getWidth() - currentPos[0] - TORNADO_WIDTH;
+        int targetY = grille.getHeight() - currentPos[1] - TORNADO_HEIGHT;
+        
+        for (int i = 0; i <= steps; i++) {
+            float ratio = (float)i/steps;
+            int x = currentPos[0] + (int)(targetX * ratio) + rand.nextInt(3)-1;
+            int y = currentPos[1] + (int)(targetY * ratio) + rand.nextInt(3)-1;
             
-            // Garder dans les limites
-            currentPos[0] = Math.max(0, Math.min(grille.getWidth()-1, currentPos[0]));
-            currentPos[1] = Math.max(0, Math.min(grille.getHeight()-1, currentPos[1]));
+            // Limites
+            x = Math.max(0, Math.min(grille.getWidth() - TORNADO_WIDTH, x));
+            y = Math.max(0, Math.min(grille.getHeight() - TORNADO_HEIGHT, y));
             
-            path.add(new int[]{currentPos[0], currentPos[1]});
+            path.add(new int[]{x, y});
+        }
+
+        // Ajuster le nombre de points dans le chemin
+        while (path.size() < steps) {
+            path.add(path.get(path.size()-1)); // Dernière position
+        }
+        while (path.size() > steps) {
+            path.remove(path.size()-1);
         }
     }
 
-    private void affectCurrentPosition() {
-        // Appliquer effets sur la case actuelle
-        grille.getCase(currentPos[0], currentPos[1]).setNaturalDisaster(this);
-        Building b = grille.getCase(currentPos[0], currentPos[1]).getBuilding();
-        if (b != null) {
-            buildingManager.takeDamage(b, damageIntensity);
+
+    private void affectZone() {
+        for (int dx = 0; dx < TORNADO_WIDTH; dx++) {
+            for (int dy = 0; dy < TORNADO_HEIGHT; dy++) {
+                int x = currentPos[0] + dx;
+                int y = currentPos[1] + dy;
+                
+                // Vérification renforcée des limites
+                if (x >= 0 && x < grille.getWidth() && 
+                    y >= 0 && y < grille.getHeight()) {
+                    
+                    grille.getCase(x, y).setNaturalDisaster(this);
+                    Building b = grille.getCase(x, y).getBuilding();
+                    if (b != null) {
+                        buildingManager.takeDamage(b, damageIntensity / (TORNADO_WIDTH * TORNADO_HEIGHT));
+                    }
+                }
+            }
         }
     }
 
-    private void clearPreviousPosition() {
-        if (pathIndex > 0) {
-            int[] prev = path.get(pathIndex-1);
-            grille.getCase(prev[0], prev[1]).clearNaturalDisaster();
+    private void clearZone(int[] centerPos) {
+        for (int dx = 0; dx < TORNADO_WIDTH; dx++) {
+            for (int dy = 0; dy < TORNADO_HEIGHT; dy++) {
+                int x = centerPos[0] + dx;
+                int y = centerPos[1] + dy;
+                if (isValidPosition(x, y)) {
+                    grille.getCase(x, y).clearNaturalDisaster();
+                }
+            }
         }
     }
 
@@ -222,6 +260,26 @@ public class NaturalDisasterEvent extends Event {
         }
         
         return frames;
+    }
+
+    public int getTornadoWidth() {
+        return TORNADO_WIDTH;
+    }
+    
+    public int getTornadoHeight() {
+        return TORNADO_HEIGHT;
+    }
+
+    private boolean isValidPosition(int x, int y) {
+        return x >= 0 
+               && x < grille.getWidth() 
+               && y >= 0 
+               && y < grille.getHeight();
+    }
+    
+    public boolean isInZone(int x, int y) {
+        return x >= currentPos[0] && x < currentPos[0] + TORNADO_WIDTH &&
+               y >= currentPos[1] && y < currentPos[1] + TORNADO_HEIGHT;
     }
 
     public BufferedImage getCurrentFrame() {

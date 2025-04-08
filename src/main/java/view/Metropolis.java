@@ -1,14 +1,28 @@
 package main.java.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
+
 import main.java.GameEngine;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.Camera;
@@ -23,9 +37,14 @@ public class Metropolis extends JFrame {
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
-    private JButton toggleTimerButton; // Bouton unique pour arrêter/relancer le timer
+    private JButton toggleTimerButton;
     private JButton advanceTimeButton;
+    private ImageIcon playIcon;
+    private ImageIcon pauseIcon;
+    private ImageIcon forwardIcon;
     private boolean isTimerRunning = false; // État du timer
+    private static final int BUTTON_SIZE = 100; // Taille carrée des boutons
+    private static final int ICON_SIZE = 100;  // Taille des icônes
 
     private Menu menu;
 
@@ -64,38 +83,104 @@ public class Metropolis extends JFrame {
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
 
-        // Création du bouton unique pour arrêter/relancer le timer
-        toggleTimerButton = new JButton("Arrêter le Timer"); // Texte initial
-        advanceTimeButton = new JButton("+ 1 jour");
+        // 1. Chargement robuste des images
+        loadIcons();
 
-         // Configuration des dimensions
-         int buttonWidth = 150;
-         int buttonHeight = 30;
-         int gap = 20; // Espace entre les boutons
-         int totalWidth = 2 * buttonWidth + gap;
-         
-         // Positionnement centré
-         int x = (getWidth() - totalWidth) / 2;
-         int y = getHeight() - buttonHeight - 20;
- 
-         toggleTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
-         advanceTimeButton.setBounds(x + buttonWidth + gap, y, buttonWidth, buttonHeight);
- 
-         // Masquage initial
-         toggleTimerButton.setVisible(false);
-         advanceTimeButton.setVisible(false);
- 
-         // Ajout au layeredPane
-         layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
-         layeredPane.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
- 
-         // Actions
-         toggleTimerButton.addActionListener(e -> toggleTimer());
-         advanceTimeButton.addActionListener(e -> advanceTime(5)); // Avance de 5s
+        // 2. Création des boutons (identique à votre version originale)
+        toggleTimerButton = createButton(pauseIcon, "Arrêter");
+        advanceTimeButton = createButton(forwardIcon, "+1 jour");
+
+        // 3. Positionnement (identique à votre version)
+        positionTimerButtons();
+
+        // Masquage initial (comme dans votre version)
+        toggleTimerButton.setVisible(false);
+        advanceTimeButton.setVisible(false);
+
+        // Actions (garder les mêmes)
+        toggleTimerButton.addActionListener(e -> toggleTimer());
+        advanceTimeButton.addActionListener(e -> advanceTime(5));
 
         setVisible(true);
     }
     
+    private void loadIcons() {
+        try {
+            // Chemin relatif depuis la racine du projet
+            String basePath = "asset/";
+            pauseIcon = loadScaledIcon(basePath + "Arrêter.png");
+            playIcon = loadScaledIcon(basePath + "Relancer.png");
+            forwardIcon = loadScaledIcon(basePath + "Avancer.png");
+        } catch (Exception e) {
+            System.err.println("Erreur chargement icônes: " + e.getMessage());
+        }
+    }
+
+    private ImageIcon loadScaledIcon(String path) {
+        try {
+            BufferedImage originalImage = ImageIO.read(new File(path));
+            if (originalImage == null) return null;
+            
+            // Redimensionnement de haute qualité
+            BufferedImage scaledImage = new BufferedImage(ICON_SIZE, ICON_SIZE, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g2d = scaledImage.createGraphics();
+            g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g2d.drawImage(originalImage, 0, 0, ICON_SIZE, ICON_SIZE, null);
+            g2d.dispose();
+            
+            return new ImageIcon(scaledImage);
+        } catch (IOException e) {
+            System.err.println("Erreur chargement icône: " + e.getMessage());
+            return null;
+        }
+    }
+    
+
+    private JButton createButton(ImageIcon icon, String text) {
+        JButton button = new JButton();
+        
+        // Style minimal
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(false);
+        button.setFocusPainted(false);
+        button.setOpaque(false);
+        
+        // Taille fixe
+        button.setPreferredSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
+        
+        if (icon != null) {
+            // Redimensionnement simple
+            Image img = icon.getImage();
+            Image scaledImg = img.getScaledInstance(ICON_SIZE, ICON_SIZE, Image.SCALE_SMOOTH);
+            button.setIcon(new ImageIcon(scaledImg));
+        } else {
+            button.setText(text);
+            button.setFont(new Font("Arial", Font.BOLD, 14));
+        }
+        
+        return button;
+    }
+
+    private void positionTimerButtons() {
+        int marginRight = 30;
+        int spacing = 25;
+        int x = getWidth() - BUTTON_SIZE - marginRight;
+        int y = (getHeight() - (2 * BUTTON_SIZE + spacing)) / 2;
+        
+        toggleTimerButton.setBounds(x, y, BUTTON_SIZE, BUTTON_SIZE);
+        advanceTimeButton.setBounds(x, y + BUTTON_SIZE + spacing, BUTTON_SIZE, BUTTON_SIZE);
+        
+        // Réorganisation des couches
+        layeredPane.remove(toggleTimerButton);
+        layeredPane.remove(advanceTimeButton);
+        layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
+        layeredPane.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
+        
+        // Force la mise à jour
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    }
+
     
     /**
      * Crée le panneau de statistiques semi-transparent :
@@ -176,29 +261,35 @@ private JTextArea createNonFocusableTextArea(String text) {
     private void toggleTimer() {
         if (isTimerRunning) {
             grilleManager.stopTimeCycles();
-            toggleTimerButton.setText("Relancer le Timer");
-            advanceTimeButton.setVisible(false); // Masquer le bouton +5s quand le timer s'arrête
+            // Changement vers Relancer
+            if (playIcon != null) {
+                toggleTimerButton.setIcon(playIcon);
+            } else {
+                toggleTimerButton.setText("Relancer");
+            }
+            advanceTimeButton.setVisible(false);
         } else {
             grilleManager.startTimeCycles();
-            toggleTimerButton.setText("Arrêter le Timer");
-            advanceTimeButton.setVisible(true); // Afficher le bouton +5s quand le timer démarre
+            // Changement vers Arrêter
+            if (pauseIcon != null) {
+                toggleTimerButton.setIcon(pauseIcon);
+            } else {
+                toggleTimerButton.setText("Arrêter");
+            }
+            advanceTimeButton.setVisible(true);
         }
         isTimerRunning = !isTimerRunning;
-        repositionButtons(); // Recentrer les boutons
     }
 
     private void repositionButtons() {
-        int buttonWidth = 150;
-        int buttonHeight = 30;
-        int gap = 20;
-        int totalWidth = isTimerRunning ? (2 * buttonWidth + gap) : buttonWidth;
-        
-        int x = (getWidth() - totalWidth) / 2;
-        int y = getHeight() - buttonHeight - 20;
-
-        toggleTimerButton.setBounds(x, y, buttonWidth, buttonHeight);
+        int buttonSize = 100;
+        int gap = 10;
+        int x = 20; // 20px du bord gauche
+        int y = getHeight() / 2 - (2 * buttonSize + gap) / 2; // Centré verticalement
+    
+        toggleTimerButton.setBounds(x, y, buttonSize, buttonSize);
         if (isTimerRunning) {
-            advanceTimeButton.setBounds(x + buttonWidth + gap, y, buttonWidth, buttonHeight);
+            advanceTimeButton.setBounds(x, y + buttonSize + gap, buttonSize, buttonSize);
         }
     }
 

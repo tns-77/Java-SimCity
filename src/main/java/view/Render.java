@@ -112,13 +112,15 @@ public class Render {
                     // Dessin des événements naturels
                     if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
                         NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
-                        if (event.isActive()) { // Vérifier si l'événement est actif
-                            // Dessiner seulement si c'est la position actuelle
-                            if (i == event.getCurrentX() && j == event.getCurrentY()) {
+                        if (event.isActive()) {
+                            // Dessiner seulement si la case fait partie de la zone actuelle
+                            if (event.isInZone(i, j)) {
                                 g.drawImage(event.getCurrentFrame(), 
-                                        i * tileSize, 
-                                        j * tileSize, 
-                                        tileSize, tileSize, null);
+                                    event.getCurrentX() * tileSize, 
+                                    event.getCurrentY() * tileSize, 
+                                    tileSize * event.getTornadoWidth(), 
+                                    tileSize * event.getTornadoHeight(), 
+                                    null);
                             }
                         }
                     }
