@@ -2,7 +2,6 @@ package main.java.model;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
-
 import main.java.view.Metropolis;
 
 /**

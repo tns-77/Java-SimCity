@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import main.java.model.BuildingType;
+import main.java.view.Metropolis;
 
 public class Road extends Building {
 
@@ -34,9 +35,12 @@ public class Road extends Building {
     }
 
     private static Image initImage(int i) {
-        String pathString = "asset/V1/ROAD_" + i + ".png";
-        ImageIcon imageIcon = new ImageIcon(pathString);
-        return imageIcon.getImage();
+        String pathString = Metropolis.findValidPath("asset/V1/ROAD_" + i + ".png");
+        if (pathString != null){
+            ImageIcon imageIcon = new ImageIcon(pathString);
+            return imageIcon.getImage();
+        }
+        return null ;
     }
 
     private void updateImage() {
