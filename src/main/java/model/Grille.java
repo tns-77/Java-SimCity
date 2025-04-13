@@ -190,7 +190,6 @@ public class Grille {
 
     public void placerBatiment(Building b, int x, int y) {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
-    
         if (isPlacementValid(b,x, y, size)) {
             for (int i = 0; i < size; i++) {
                 for (int j = 0; j < size; j++) {

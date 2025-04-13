@@ -16,6 +16,7 @@ public class Citizen {
     // Ajout des variables pour gérer le logement
     private boolean isHomeless;   // Si le citoyen est sans abri
     private int address;          // L'ID du bâtiment où le citoyen réside (0 si sans abri)
+    private double revenu;
 
     /**
      * Constructeur de la classe Citizen.
@@ -36,6 +37,8 @@ public class Citizen {
         this.health = health;
         this.isHomeless = isHomeless;
         this.address = address;
+        this.revenu = job.generateSalaire();
+
     }
 
     /**
@@ -158,6 +161,9 @@ public class Citizen {
         this.job = job;
     }
 
+
+    
+
     /**
      * Retourne une représentation textuelle du citoyen.
      * @return Chaîne de caractères représentant le citoyen.
@@ -173,6 +179,14 @@ public class Citizen {
                 ", isHomeless=" + isHomeless +
                 ", address=" + address +
                 '}';
+    }
+
+    public double getRevenu() {
+        return revenu;
+    }
+
+    public void setRevenu(double revenu) {
+        this.revenu = revenu;
     }
 }
 

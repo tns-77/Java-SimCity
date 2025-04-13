@@ -34,8 +34,8 @@ public class Case {
     private boolean electricityCable;
 
     private NaturalDisasterEvent naturalDisaster;
-    private int polution;
-    private int criminalite;
+    private double polution;
+    private double criminalite;
     private int x, y; // ← AJOUT
 
 
@@ -47,6 +47,8 @@ public class Case {
         this.criminalite=0;
         this.x=x;
         this.y=y;
+        this.polution=0;
+        this.criminalite=0;
 
     }
 
@@ -146,19 +148,19 @@ public class Case {
         this.building = building;
     }
 
-    public int getPolution() {
+    public double getPolution() {
         return polution;
     }
 
-    public void setPolution(int polution) {
+    public void setPolution(double polution) {
         this.polution = polution;
     }
 
-    public int getCriminalite() {
+    public double getCriminalite() {
         return criminalite;
     }
 
-    public void setCriminalite(int criminalite) {
+    public void setCriminalite(double criminalite) {
         this.criminalite = criminalite;
     }
 

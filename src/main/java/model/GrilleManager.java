@@ -97,6 +97,7 @@ public class GrilleManager {
 
 
     public void mouseClicked(int x, int y) {
+        mettreAJourZones();
         int xW = x + metropolis.getCamera().getX();
         int yW = y + metropolis.getCamera().getY();
         if (isInsideGrid(xW, yW)) {
@@ -140,7 +141,7 @@ public class GrilleManager {
             }
         }
         if (metropolis != null) metropolis.getScreen().repaint();
-        mettreAJourZones();
+        
         appliquerInfluences();
     }
     public void addBuilding(Building b){
@@ -149,10 +150,12 @@ public class GrilleManager {
 
     public void mettreAJourZones() {
         for (ZoneStatistique zone : zones) {
+            System.out.println("on");
             zone.mettreAJourBatiments(buildings);
-            zone.mettreAJourStatistiques(grille);
+            zone.mettreAJourStatistiquesComplete(grille);
         }
     }
+    
 
     public void appliquerInfluences() {
         for (Building b : buildings) {

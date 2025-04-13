@@ -23,6 +23,17 @@ public enum JobType {
         this.image = imageIcon.getImage();
     }
 
+
+    public double generateSalaire() {
+        return switch (this) {
+            case ENGINEER -> Math.random() * 15000 + 45000;       // 45k à 60k €
+            case EMPLOYEE -> Math.random() * 10000 + 30000;       // 30k à 40k €
+            case GENERAL_WORKER -> Math.random() * 8000 + 22000;  // 22k à 30k €
+            case UNEMPLOYED -> 0;
+        };
+    }
+    
+
     /**
      * Retourne le chemin de l'image associée au métier.
      * @return Chemin de l'image.
