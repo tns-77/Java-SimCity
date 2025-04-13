@@ -103,12 +103,27 @@ public class GrilleManager {
         if (isInsideGrid(xW, yW)) {
             int xGrid = xW / TILE_SIZE;
             int yGrid = yW / TILE_SIZE;
-            if (!cableView) {
-                grille.setTypeCase(xGrid, yGrid, currentType);
+            if (!buildingOption) {
+                if (!cableView) {
+                    grille.setTypeCase(xGrid, yGrid, currentType);
+                } else {
+                    grille.setElectricityCable(xGrid, yGrid);
+                }
             } else {
-                grille.setElectricityCable(xGrid, yGrid);
+                if (isInsideRect(batimentSelectionne.getXpos() - 57, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 1
+                } else if (isInsideRect(batimentSelectionne.getXpos() - 27, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 2
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 3, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 3
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 33, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 4
+                } else {
+                    buildingOption = false;
+                }
             }
         }
+    
     }
     public void setCable(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
