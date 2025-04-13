@@ -112,7 +112,7 @@ public class Metropolis extends JFrame {
 
         destroyBuildingButton = new JButton();
         destroyBuildingButton.setFocusable(false);
-        ImageIcon icon2 = new ImageIcon("asset/V1/demolish.png");
+        ImageIcon icon2 = new ImageIcon(Metropolis.findValidPath("asset/V1/demolish.png"));
         Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
         destroyBuildingButton.setBounds(120,50,50,50);

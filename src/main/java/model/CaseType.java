@@ -2,6 +2,7 @@ package main.java.model;
 
 import java.awt.Image;
 import javax.swing.ImageIcon;
+import main.java.view.Metropolis;
 
 
 /**
@@ -39,9 +40,12 @@ public enum CaseType {
      * @param imagePath Le chemin de l'image à charger.
      */
     CaseType(String imagePath) {
-        this.imagePath = imagePath;
-        ImageIcon imageIcon = new ImageIcon(imagePath);
-        this.image = imageIcon.getImage();
+        this.imagePath = Metropolis.findValidPath(imagePath);
+        if (this.imagePath != null)
+        {
+            ImageIcon imageIcon = new ImageIcon(this.imagePath);
+            this.image = imageIcon.getImage();
+        }
     }
 
     /**
