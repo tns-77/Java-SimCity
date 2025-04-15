@@ -9,6 +9,7 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
@@ -143,7 +144,10 @@ public class ActionButton {
         button4.setFocusable(false);
         companyPanel.add(button4);
         button4.addActionListener(e -> {
-            System.out.println("company : 4");
+            // System.out.println("company : 4");
+            for (Citizen c : ((CompanyBuilding)selectedBuilding).getEmployees()) {
+                System.out.println(c.getId());
+            }
         });
         
     }

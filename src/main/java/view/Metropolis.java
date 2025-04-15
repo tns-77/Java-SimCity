@@ -46,7 +46,8 @@ public class Metropolis extends JFrame {
     private BuildingInfoPanel buildingInfoPanel;
 
     private JButton roadButton;
-
+    private JButton citizenManagerButton;
+    private JButton addCitizenButton;
     private ActionButton actionButton;
 
     private PublicTransport publicTransport;
@@ -132,6 +133,28 @@ public class Metropolis extends JFrame {
         
         setVisible(true);
 
+        addCitizenButton = new JButton();
+        addCitizenButton.setFocusable(false);
+        addCitizenButton.setBounds(getWidth() - 100 - 50, 120, 50, 50); 
+        ImageIcon icon4 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage4 = icon4.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        addCitizenButton.setIcon(new ImageIcon(scaledImage4));
+        
+        addCitizenButton.addActionListener(e -> grilleManager.addCitizen());
+        layeredPane.add(addCitizenButton, JLayeredPane.PALETTE_LAYER);
+        addCitizenButton.setVisible(false);
+
+        citizenManagerButton = new JButton();
+        citizenManagerButton.setFocusable(false);
+        citizenManagerButton.setBounds(getWidth() - 100 - 50, 50, 50, 50); 
+        ImageIcon icon3 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage3 = icon3.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        citizenManagerButton.setIcon(new ImageIcon(scaledImage3));
+        
+        citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
+        layeredPane.add(citizenManagerButton, JLayeredPane.PALETTE_LAYER);
+        citizenManagerButton.setVisible(false);
+
     
         //  Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
@@ -213,6 +236,10 @@ public class Metropolis extends JFrame {
         new BuildingSelectorDialog(this);
     }
 
+    public void openCitizenManagerDialog() {
+        new CitizenManagerDialog(this);
+    }
+
 
     public boolean isDestructionMode ()
     {
@@ -222,6 +249,14 @@ public class Metropolis extends JFrame {
     public void setDestructionMode (Boolean destructionMode)
     {
         this.destructionMode = destructionMode ;
+    }
+
+    public JButton getCitizenManagerButton() {
+        return citizenManagerButton;
+    }
+
+    public JButton getAddCitizenButton() {
+        return addCitizenButton;
     }
 
     private void toggleTimer() {
