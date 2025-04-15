@@ -6,7 +6,9 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.Airport;
 import main.java.model.Building.Building;
+import main.java.model.Building.BuildingManager;
 import main.java.model.Building.Bus;
+import main.java.model.Building.CompanyBuilding;
 import main.java.model.Building.House;
 import main.java.model.Building.Road;
 import main.java.model.Building.Subway;
@@ -96,7 +98,17 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                 if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
-                        if (metropolis.isDestructionMode())
+                        if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
+                            for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
+                                    BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
+                                    break;
+                                }
+                            }
+                            metropolis.getGrilleManager().setSelectedCitizen(null);
+                        }
+
+                        else if (metropolis.isDestructionMode())
                         {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
@@ -110,7 +122,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         }
         
 
-                        if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                        else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
                             House b = new House(gridX, gridY) ;   //A modifier 

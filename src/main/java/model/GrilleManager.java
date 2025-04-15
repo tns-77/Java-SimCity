@@ -15,6 +15,7 @@ public class GrilleManager {
     private CaseType currentType = CaseType.CLEARED;
     private BuildingType currentBuildingType = BuildingType.HOUSE;
     private BuildingType selectedBuilding= null;
+    private Citizen selectedCitizen = null;
 
     private Metropolis metropolis;
     private Grille grille;
@@ -53,6 +54,7 @@ public class GrilleManager {
     public GrilleManager(Metropolis metropolis) {
         this.metropolis = metropolis;
         buildings = new ArrayList<>();
+        population = new ArrayList<>();
 
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE,zones);
 
@@ -206,6 +208,10 @@ public class GrilleManager {
         }
     }
 
+    public void addCitizen() {
+        population.add(new Citizen(JobType.UNEMPLOYED));
+    }
+
     // === GETTERS/SETTERS ===
     public Grille getGrille() { return grille; }
     public Economy getEconomy() { return economy; }
@@ -296,7 +302,13 @@ public class GrilleManager {
         this.cableView = cableView;
     }
     
+    public Citizen getSelectedCitizen() {
+        return selectedCitizen;
+    }
 
+    public void setSelectedCitizen(Citizen selectedCitizen) {
+        this.selectedCitizen = selectedCitizen;
+    }
     
     public void setZones(List<ZoneStatistique> zones) {
         this.zones = zones;
