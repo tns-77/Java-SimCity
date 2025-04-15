@@ -6,7 +6,9 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.Airport;
 import main.java.model.Building.Building;
+import main.java.model.Building.BuildingManager;
 import main.java.model.Building.Bus;
+import main.java.model.Building.CompanyBuilding;
 import main.java.model.Building.House;
 import main.java.model.Building.Road;
 import main.java.model.Building.Subway;
@@ -96,7 +98,17 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                 if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
-                        if (metropolis.isDestructionMode())
+                        if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
+                            for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
+                                    BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
+                                    break;
+                                }
+                            }
+                            metropolis.getGrilleManager().setSelectedCitizen(null);
+                        }
+
+                        else if (metropolis.isDestructionMode())
                         {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
@@ -110,7 +122,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         }
         
 
-                        if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                        else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
                             House b = new House(gridX, gridY) ;   //A modifier 
@@ -136,9 +148,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         else {
                             // Gestion sélection de bâtiment existant
-                            if (metropolis.getGrilleManager().isCableView()) {
                                 metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-                            }
+                            
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
 
                             boolean buildingSelected = false;
@@ -146,7 +157,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 int bx = b.getXpos() * tileSize;
                                 int by = b.getYpos() * tileSize;
                                 if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
-                                    metropolis.getGrilleManager().setSelectedBuilding(null);
+                                    metropolis.getGrilleManager().setBatimentSelectionne(b);
                                     buildingSelected = true;
                                     break;
                                 }
@@ -158,8 +169,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         }
 
                            // Gestion du bouton "i" des zones
-                boolean zoneInfoClicked = false;
-                for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+                    boolean zoneInfoClicked = false;
+                 for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
                     int infoX = zone.getX() * tileSize + zone.getWidth() * tileSize - 20;
                     int infoY = zone.getY() * tileSize + 5;
                     if (worldX >= infoX && worldX <= infoX + 15 &&
@@ -168,11 +179,11 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         metropolis.getScreen().setShowZoneInfo(true);
                         zoneInfoClicked = true;
                         break;
+                     }
                     }
-                }
-                if (!zoneInfoClicked) {
-                    metropolis.getScreen().setShowZoneInfo(false);
-                }
+                        if (!zoneInfoClicked) {
+                            metropolis.getScreen().setShowZoneInfo(false);
+                        }
 
                         
                     }

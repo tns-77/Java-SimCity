@@ -102,10 +102,11 @@ public void mousePressed(MouseEvent e) {
         Color zoneColor = getZoneColor(zoneType);
         g.setColor(new Color(zoneColor.getRed(), zoneColor.getGreen(), zoneColor.getBlue(), 100)); // couleur semi-transparente
     
-        g.fillRect(minX * tileSize - metropolis.getCamera().getX(),
-                   minY * tileSize - metropolis.getCamera().getY(),
-                   width * tileSize,
-                   height * tileSize);
+        g.fillRect(minX * tileSize,
+           minY * tileSize,
+           width * tileSize,
+           height * tileSize);
+
     }
 
     private Color getZoneColor(String type) {

@@ -55,10 +55,8 @@ public class GridController {
         {
             System.out.println();
             grille.placerBatiment(b, x, y);
-            System.out.println("le batiment est placé");
 
             economy.spend(b.getCostBuilding());
-            System.out.println("le batiment est paté");
 
         }
     }

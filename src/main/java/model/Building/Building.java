@@ -143,12 +143,12 @@ public abstract class Building {
     
             //  INDUSTRIE 
             case FACTORY_MANUFACTURING, FACTORY_PROCESSING:
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(25 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() + (25 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
     
             case FACTORY_CHEMICAL:
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(50 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() + (int)(50 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -20 * distanceFactor, -0.15 * distanceFactor);
                 if (targetType == BuildingType.WATER_TOWER)
                     affectServiceBuilding(targetBuilding, -30 * distanceFactor);
@@ -156,7 +156,7 @@ public abstract class Building {
     
             case POWER_PLANT:
                 targetCase.setElectricityCable(true);
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(15 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() + (int)(15 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
     
@@ -166,7 +166,7 @@ public abstract class Building {
     
             //  SERVICES PUBLICS 
             case POLICE:
-                targetCase.setCriminalite(boundInt(targetCase.getCriminalite() - (int)(35 * distanceFactor)));
+                targetCase.setCriminalite((targetCase.getCriminalite() - (int)(35 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 0, 0.1 * distanceFactor);
                 break;
     
@@ -181,7 +181,7 @@ public abstract class Building {
                 break;
     
             case PRISON:
-                targetCase.setCriminalite(boundInt(targetCase.getCriminalite() - (int)(50 * distanceFactor)));
+                targetCase.setCriminalite((targetCase.getCriminalite() - (int)(50 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 0, -0.25 * distanceFactor);
                 break;
     
@@ -199,7 +199,7 @@ public abstract class Building {
     
             //  CULTURE / LOISIRS 
             case GARDEN:
-                targetCase.setPolution(boundInt(targetCase.getPolution() - (int)(15 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() - (int)(15 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
                 break;
     
@@ -208,7 +208,7 @@ public abstract class Building {
                 break;
     
             case STADIUM:
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(20 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() + (int)(20 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, 0, 0.4 * distanceFactor);
                 break;
     
@@ -224,7 +224,7 @@ public abstract class Building {
     
             //  AUTRES 
             case AIRPORT:
-                targetCase.setPolution(boundInt(targetCase.getPolution() + (int)(40 * distanceFactor)));
+                targetCase.setPolution((targetCase.getPolution() + (int)(40 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -10 * distanceFactor, -0.3 * distanceFactor);
                 if (targetType == BuildingType.HOTEL)
                     affectCompanyBuilding(targetBuilding, 0.5 * distanceFactor);

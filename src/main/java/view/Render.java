@@ -92,7 +92,6 @@ public class Render {
                 Color borderColor = Color.RED; // par défaut : hors zone
             
                 for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
-                    System.out.println("SURVOL : gridX = " + gridX + ", gridY = " + gridY);
 
                     if (zone.contient(gridX, gridY)) {
                         if (zone.isCompatibleWith(bat)) {
@@ -159,20 +158,46 @@ public class Render {
 
             if (metropolis.getScreen().isShowZoneInfo() && metropolis.getScreen().getHoveredZone() != null) {
                 ZoneStatistique z = metropolis.getScreen().getHoveredZone();
+                
+                // Position du panneau d'infos (calculée à partir de la position de la zone et du TILE_SIZE)
                 int infoX = z.getX() * tileSize;
-                int infoY = z.getY() * tileSize - 70;
-
+                int infoY = z.getY() * tileSize - 90; // Ajustement vertical pour que le panneau apparaisse au-dessus
+                int panelWidth = 220;  // Une largeur suffisante pour afficher tout le texte
+                int panelHeight = 180; // Hauteur ajustée pour contenir tous les indicateurs
+            
+                // Dessin du fond du panneau avec une opacité légère
                 g2.setColor(new Color(255, 255, 255, 230));
-                g2.fillRoundRect(infoX, infoY, 200, 100, 10, 10);
+                g2.fillRoundRect(infoX, infoY, panelWidth, panelHeight, 10, 10);
                 g2.setColor(Color.BLACK);
-                g2.drawRoundRect(infoX, infoY, 200, 100, 10, 10);
-
-                g2.drawString("Zone : " + z.getType(), infoX + 10, infoY + 20);
-                g2.drawString("Pollution : " + String.format("%.1f", z.getTauxPollution()), infoX + 10, infoY + 35);
-                g2.drawString("Criminalité : " + String.format("%.1f", z.getTauxCriminalite()), infoX + 10, infoY + 50);
-                g2.drawString("Satisfaction : " + String.format("%.1f", z.getTauxSatisfaction()), infoX + 10, infoY + 65);
-                g2.drawString("Densité : " + String.format("%.2f", z.getDensite()), infoX + 10, infoY + 80);
+                g2.drawRoundRect(infoX, infoY, panelWidth, panelHeight, 10, 10);
+            
+                // Début de l'affichage des indicateurs avec un espacement vertical dynamique
+                int lineY = infoY + 20;
+                int lineHeight = 15; // espacement entre chaque ligne
+            
+                g2.drawString("Zone : " + z.getType(), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Pollution : " + String.format("%.1f", z.getTauxPollution()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Criminalite : " + String.format("%.1f", z.getTauxCriminalite()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Satisfaction : " + String.format("%.1f", z.getTauxSatisfaction()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Densite : " + String.format("%.2f", (double) z.getDensite()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("PIB : " + String.format("%.0f", z.getPib()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Dynamisme : " + String.format("%.2f", z.getIndiceDynamismeEconomique()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Bien-etre : " + String.format("%.2f", z.getIndiceBienEtre()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Impact eco : " + String.format("%.2f", z.getIndiceImpactEcologique()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Connectivite : " + String.format("%.2f", z.getIndiceConnectivite()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Securite : " + String.format("%.2f", z.getIndiceSecurite()), infoX + 10, lineY);
             }
+            
 
             if (metropolis.getGrilleManager().isBuildingOption()) {
                 drawBuildingOption(g2);
@@ -189,6 +214,8 @@ public class Render {
 
             metropolis.getPlaceBuildingButton().setVisible(true);
             metropolis.getRoadButton().setVisible(true);
+            metropolis.getCitizenManagerButton().setVisible(true);
+            metropolis.getAddCitizenButton().setVisible(true);
 
             if (ActionButton.isShown()) {
                 ActionButton.update();
@@ -198,6 +225,8 @@ public class Render {
             metropolis.getMenu().render(g);
             metropolis.getPlaceBuildingButton().setVisible(false);
             metropolis.getRoadButton().setVisible(false);
+            metropolis.getCitizenManagerButton().setVisible(false);
+            metropolis.getAddCitizenButton().setVisible(false);
         } else if (GameStates.gameState == GameStates.OPTION) {
             // TODO: render options screen if needed
         }

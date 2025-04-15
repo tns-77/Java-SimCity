@@ -2,7 +2,6 @@ package main.java.controller;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-
 import main.java.GameState;
 import main.java.SaveManager;
 import main.java.view.Metropolis;
@@ -28,6 +27,7 @@ public class KeyboardListener implements KeyListener {
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
                 break;
+            
             case 'd': // Sauvegarder l'état du jeu
                 GameState gameState = new GameState(
                     metropolis.getGrilleManager().getGrille(),
@@ -72,13 +72,27 @@ public class KeyboardListener implements KeyListener {
         }
     }
 
-    @Override
-    public void keyPressed(KeyEvent e) {
-
+            @Override
+        public void keyPressed(KeyEvent e) {
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                // Réinitialisation générale de l’interface
+                metropolis.getGrilleManager().setSelectedBuilding(null); // Pour placement
+                metropolis.getGrilleManager().setBatimentSelectionne(null); // Pour rayon
+                metropolis.getScreen().setShowZoneInfo(false); // Panneau zone
+                metropolis.getScreen().setHoveredZone(null);   // Zone survolée
+                metropolis.getScreen().hideBuildingInfo();     // Panneau stats bâtiment
+            
+                if (metropolis.getZoneSelectionController().isActive()) {
+                    metropolis.getZoneSelectionController().deactivate();
+                }
+            
+                metropolis.repaint();
+            }
+            
         }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
+            @Override
+            public void keyReleased(KeyEvent e) {
 
-    }
+            }
 }
