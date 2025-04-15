@@ -29,11 +29,13 @@ import main.java.model.Camera;
 import main.java.model.GrilleManager;
 
 public class Metropolis extends JFrame {
-    private JLayeredPane layeredPane;
+    private JPanel layeredPane;
     private Screen screen;
     private GameEngine gameEngine;
     private Render render;
     private JPanel statMenu;
+    private JLayeredPane rightPanel;
+    private JPanel leftPanel;
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
@@ -52,7 +54,9 @@ public class Metropolis extends JFrame {
 
     public Metropolis() {
         camera = new Camera(0, 0);
-        layeredPane = new JLayeredPane();
+        layeredPane = new JPanel(new BorderLayout());
+        rightPanel = new JLayeredPane();
+        leftPanel = new JPanel();
         initGame();
         initWindow();
         initStatView();
@@ -63,16 +67,21 @@ public class Metropolis extends JFrame {
     private void initWindow() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setContentPane(layeredPane);
     
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         setUndecorated(true);
         setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight());
+        
+        leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
+        leftPanel.setBackground(Color.WHITE);
+        leftPanel.setOpaque(true);
+
+        add(layeredPane);
     
         screen = new Screen(this);
         screen.setOpaque(true);
         screen.setBounds(0, 0, getWidth(), getHeight());
-        layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
+        layeredPane.add(screen, BorderLayout.CENTER);
 
         menu = new Menu(this);
         
@@ -81,7 +90,7 @@ public class Metropolis extends JFrame {
         // 🔥 Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
-        layeredPane.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER); // Ajout dans une couche au-dessus du jeu
+        layeredPane.add(buildingInfoPanel, BorderLayout.CENTER); // Ajout dans une couche au-dessus du jeu
 
         // 1. Chargement robuste des images
         loadIcons();
@@ -102,6 +111,15 @@ public class Metropolis extends JFrame {
         advanceTimeButton.addActionListener(e -> advanceTime(5));
 
         setVisible(true);
+    }
+
+    public void initWindow2() {
+        layeredPane.remove(screen);
+        layeredPane.remove(buildingInfoPanel);
+        rightPanel.add(screen, JLayeredPane.DEFAULT_LAYER);
+        rightPanel.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER);
+        layeredPane.add(leftPanel, BorderLayout.WEST);
+        layeredPane.add(rightPanel, BorderLayout.CENTER);
     }
     
     private void loadIcons() {
@@ -171,14 +189,14 @@ public class Metropolis extends JFrame {
         advanceTimeButton.setBounds(x, y + BUTTON_SIZE + spacing, BUTTON_SIZE, BUTTON_SIZE);
         
         // Réorganisation des couches
-        layeredPane.remove(toggleTimerButton);
-        layeredPane.remove(advanceTimeButton);
-        layeredPane.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
-        layeredPane.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
+        leftPanel.remove(toggleTimerButton);
+        leftPanel.remove(advanceTimeButton);
+        leftPanel.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
+        leftPanel.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
         
         // Force la mise à jour
-        layeredPane.revalidate();
-        layeredPane.repaint();
+        leftPanel.revalidate();
+        leftPanel.repaint();
     }
 
     
@@ -192,7 +210,7 @@ public class Metropolis extends JFrame {
         statView = new StatGeneralView(grilleManager);
         statView.setBounds(100, 100, 400, 500); // Positionnement personnalisable
         statView.setVisible(false);
-        layeredPane.add(statView, JLayeredPane.PALETTE_LAYER);
+        rightPanel.add(statView, JLayeredPane.PALETTE_LAYER);
     }
 
     private void initTestBuilding() {
@@ -246,8 +264,8 @@ private JTextArea createNonFocusableTextArea(String text) {
     public void togglestatView() {
         statView.setVisible(!statView.isVisible());
         screen.requestFocusInWindow(); // Force le focus sur le Screen
-        layeredPane.revalidate();
-        layeredPane.repaint();
+        rightPanel.revalidate();
+        rightPanel.repaint();
     }
 
     private void initGame() {
@@ -306,15 +324,15 @@ private JTextArea createNonFocusableTextArea(String text) {
             advanceTimeButton.setVisible(true);
         }
         repositionButtons();
-        layeredPane.revalidate();
-        layeredPane.repaint();
+        leftPanel.revalidate();
+        leftPanel.repaint();
     }
 
     public void hideTimerButtons() {
         toggleTimerButton.setVisible(false);
         advanceTimeButton.setVisible(false);
-        layeredPane.revalidate();
-        layeredPane.repaint();
+        leftPanel.revalidate();
+        leftPanel.repaint();
     }
 
     public void setTimerRunning(boolean running) {
@@ -380,8 +398,8 @@ private JTextArea createNonFocusableTextArea(String text) {
         }
     
         // Rafraîchir l'interface graphique
-        layeredPane.revalidate();
-        layeredPane.repaint();
+        rightPanel.revalidate();
+        rightPanel.repaint();
     }
     
     public Menu getMenu() {

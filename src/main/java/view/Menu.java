@@ -5,7 +5,9 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-public class Menu {
+import javax.swing.JPanel;
+
+public class Menu extends JPanel{
 
     private Metropolis metropolis;
     
@@ -22,6 +24,7 @@ public class Menu {
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
+            metropolis.initWindow2();
             GameStates.gameState = GameStates.GAME; // Changer l'état du jeu
             metropolis.showTimerButtons(); // Afficher le bouton du timer
             // Forcer l'état "en cours" au démarrage
