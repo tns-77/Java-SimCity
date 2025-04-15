@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -100,6 +101,22 @@ public class BuildingManager {
         } else {
             System.out.println("Pas assez d'employés dans le bâtiment pour le rôle " + requiredJob);
         }
+    }
+
+    public static void hireStaff(Building b, Citizen c) {
+        b.addEmployee(c);
+        c.setJob(JobType.EMPLOYEE);
+    }
+
+    public static void fireStaff(ArrayList<Building> bList, Citizen c) {
+        for (Building b : bList) {
+            fireStaffFromBuilding(b, c);
+        }
+        c.setJob(JobType.UNEMPLOYED);
+    }
+
+    private static void fireStaffFromBuilding(Building b, Citizen c) {
+        b.getEmployees().remove(c);
     }
 
     /**

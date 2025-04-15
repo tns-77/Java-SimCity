@@ -189,6 +189,8 @@ public class Render {
 
             metropolis.getPlaceBuildingButton().setVisible(true);
             metropolis.getRoadButton().setVisible(true);
+            metropolis.getCitizenManagerButton().setVisible(true);
+            metropolis.getAddCitizenButton().setVisible(true);
 
             if (ActionButton.isShown()) {
                 ActionButton.update();
@@ -198,6 +200,8 @@ public class Render {
             metropolis.getMenu().render(g);
             metropolis.getPlaceBuildingButton().setVisible(false);
             metropolis.getRoadButton().setVisible(false);
+            metropolis.getCitizenManagerButton().setVisible(false);
+            metropolis.getAddCitizenButton().setVisible(false);
         } else if (GameStates.gameState == GameStates.OPTION) {
             // TODO: render options screen if needed
         }
