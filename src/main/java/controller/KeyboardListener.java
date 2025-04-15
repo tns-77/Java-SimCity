@@ -74,7 +74,20 @@ public class KeyboardListener implements KeyListener {
 
             @Override
         public void keyPressed(KeyEvent e) {
-            i
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                // Réinitialisation générale de l’interface
+                metropolis.getGrilleManager().setSelectedBuilding(null); // Pour placement
+                metropolis.getGrilleManager().setBatimentSelectionne(null); // Pour rayon
+                metropolis.getScreen().setShowZoneInfo(false); // Panneau zone
+                metropolis.getScreen().setHoveredZone(null);   // Zone survolée
+                metropolis.getScreen().hideBuildingInfo();     // Panneau stats bâtiment
+            
+                if (metropolis.getZoneSelectionController().isActive()) {
+                    metropolis.getZoneSelectionController().deactivate();
+                }
+            
+                metropolis.repaint();
+            }
             
         }
 
