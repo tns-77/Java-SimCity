@@ -40,7 +40,6 @@ public class GrilleManager {
     private SeasonManager seasonManager;
     private Time gameTime;
     private boolean placingRoad;
-
     private Building batimentSelectionne;
 
 
@@ -71,7 +70,13 @@ public class GrilleManager {
         buildings = new ArrayList<>();
 
         gameTime = new Time(10);
+        gameTime.addCycleAction(() -> {
+            mettreAJourZones();
+            appliquerInfluences();
+        });
+        
         seasonManager.startSeasonCycle();
+        
     }
 
     public void startTimeCycles() {
@@ -97,7 +102,6 @@ public class GrilleManager {
 
 
     public void mouseClicked(int x, int y) {
-        mettreAJourZones();
         int xW = x + metropolis.getCamera().getX();
         int yW = y + metropolis.getCamera().getY();
         if (isInsideGrid(xW, yW)) {
@@ -143,7 +147,6 @@ public class GrilleManager {
         }
         if (metropolis != null) metropolis.getScreen().repaint();
         
-        appliquerInfluences();
     }
     public void addBuilding(Building b){
         this.buildings.add(b);
@@ -224,7 +227,7 @@ public class GrilleManager {
     public void setCableView() { this.cableView = !cableView; }
     public boolean isBuildingOption() { return buildingOption; }
     public Building getBatimentSelectionne() { return batimentSelectionne; }
-    public void getBatimentSelectionne(Building building) { this.batimentSelectionne = building; }
+    public void setBatimentSelectionne(Building building) { this.batimentSelectionne = building; }
     public BuildingType getCurrentBuildingType() { return currentBuildingType; }
     public void setCurrentBuildingType(BuildingType type) { this.currentBuildingType = type; }
     public BuildingType getSelectedBuilding(){return this.selectedBuilding;}    
