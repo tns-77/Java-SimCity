@@ -10,6 +10,8 @@ import main.java.model.BuildingType;
 import main.java.model.CaseType;
 import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
+import main.java.model.Building.Building;
+
 import java.awt.image.BufferedImage;
 
 /**
@@ -140,15 +142,16 @@ public class Render {
 
 
     private void drawBuildingOption(Graphics2D g) {
-        int x = metropolis.getGrilleManager().getSelectedBuilding().getXpos();
-        int y = metropolis.getGrilleManager().getSelectedBuilding().getYpos();
+        Building selected = metropolis.getGrilleManager().getBatimentSelectionne();
+        int x = selected.getXpos();
+        int y = selected.getYpos();
         g.setColor(Color.lightGray);
-        g.fillRect(x - 12 - 45 - 5, y - 65, 125, 35);
+        g.fillRect(x - 62, y - 65, 125, 35);
         g.setColor(Color.BLUE);
-        g.fillRect(x - 12 - 45, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 30, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 60, y - 60, 25, 25);
-        g.fillRect(x - 12 - 45 + 90, y - 60, 25, 25);
-        // System.out.println("asd");
+        g.fillRect(x - 57, y - 60, 25, 25);
+        g.fillRect(x - 27, y - 60, 25, 25);
+        g.fillRect(x + 3, y - 60, 25, 25);
+        g.fillRect(x + 33, y - 60, 25, 25);
     }
+
 }

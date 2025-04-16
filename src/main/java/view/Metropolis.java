@@ -24,11 +24,17 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
+import javax.swing.plaf.metal.MetalBorders.PaletteBorder;
 
 import main.java.GameEngine;
+import main.java.controller.GridController;
+import main.java.controller.ZoneSelectionController;
 import main.java.model.Building.CompanyBuilding;
+import main.java.model.BuildingType;
 import main.java.model.Camera;
+import main.java.model.Constants;
 import main.java.model.GrilleManager;
+import main.java.model.PublicTransport;
 
 public class Metropolis extends JFrame {
     private JPanel layeredPane;
@@ -50,6 +56,19 @@ public class Metropolis extends JFrame {
     private boolean isTimerRunning = false; // État du timer
     private static final int BUTTON_SIZE = 100; // Taille carrée des boutons
     private static final int ICON_SIZE = 100;  // Taille des icônes
+    private ZoneSelectionPanel zoneSelectionPanel;
+    private ZoneSelectionController zoneSelectionController;
+    private JButton placeBuildingButton;
+    private JButton destroyBuildingButton ;
+    private GridController gridController ;
+    private JButton roadButton;
+    private JButton citizenManagerButton;
+    private JButton addCitizenButton;
+    private ActionButton actionButton;
+
+    private PublicTransport publicTransport;
+
+    private boolean destructionMode ;
 
     private Menu menu;
 
@@ -64,8 +83,9 @@ public class Metropolis extends JFrame {
         initGame();
         initWindow();
         initStatView();
+        this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         initTestBuilding();
-        
+        destructionMode = false ;        
     }
 
     private void initWindow() {
@@ -96,6 +116,75 @@ public class Metropolis extends JFrame {
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, BorderLayout.CENTER); // Ajout dans une couche au-dessus du jeu
 
+        // === Panneau sélection de zone ===
+        zoneSelectionPanel = new ZoneSelectionPanel(this);
+        zoneSelectionPanel.setBounds(0, getHeight() - 120, getWidth(), 50);
+        layeredPane.add(zoneSelectionPanel, BorderLayout.CENTER);
+
+        zoneSelectionController = new ZoneSelectionController(this);
+        screen.addMouseListener(zoneSelectionController);
+
+        // === Bouton placement bâtiment ===
+        placeBuildingButton = new JButton();
+        placeBuildingButton.setFocusable(false);
+        placeBuildingButton.setBounds(50, 50, 50, 50); 
+        ImageIcon icon1 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
+        
+        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});
+        
+        
+        
+        layeredPane.add(placeBuildingButton, BorderLayout.CENTER);
+        placeBuildingButton.setVisible(false);
+
+
+        destroyBuildingButton = new JButton();
+        destroyBuildingButton.setFocusable(false);
+        ImageIcon icon2 = new ImageIcon(Metropolis.findValidPath("asset/V1/demolish.png"));
+        Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
+        destroyBuildingButton.setBounds(120,50,50,50);
+        destroyBuildingButton.addActionListener(e ->{
+            destructionMode = true ;
+        });
+
+        layeredPane.add(destroyBuildingButton, BorderLayout.CENTER);
+
+
+        roadButton = new JButton();
+        roadButton.setFocusable(false);
+        roadButton.setBounds(50, 120, 50, 50);
+        roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
+        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
+        layeredPane.add(roadButton, BorderLayout.CENTER);
+        
+        setVisible(true);
+
+        addCitizenButton = new JButton();
+        addCitizenButton.setFocusable(false);
+        addCitizenButton.setBounds(getWidth() - 100 - 50, 120, 50, 50); 
+        ImageIcon icon4 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage4 = icon4.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        addCitizenButton.setIcon(new ImageIcon(scaledImage4));
+        
+        addCitizenButton.addActionListener(e -> grilleManager.addCitizen());
+        layeredPane.add(addCitizenButton, BorderLayout.CENTER);
+        addCitizenButton.setVisible(false);
+
+        citizenManagerButton = new JButton();
+        citizenManagerButton.setFocusable(false);
+        citizenManagerButton.setBounds(getWidth() - 100 - 50, 50, 50, 50); 
+        ImageIcon icon3 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        Image scaledImage3 = icon3.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+        citizenManagerButton.setIcon(new ImageIcon(scaledImage3));
+        
+        citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
+        layeredPane.add(citizenManagerButton, BorderLayout.CENTER);
+        citizenManagerButton.setVisible(false);
+
+
         // 1. Chargement robuste des images
         loadIcons();
 
@@ -114,14 +203,26 @@ public class Metropolis extends JFrame {
         toggleTimerButton.addActionListener(e -> toggleTimer());
         advanceTimeButton.addActionListener(e -> advanceTime(5));
 
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getCompanyPanel(), BorderLayout.CENTER);
+        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), BorderLayout.CENTER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), BorderLayout.CENTER);
+        ActionButton.getTransportPanel().setVisible(false);
+
+        publicTransport = new PublicTransport(this);
+
         setVisible(true);
     }
 
     public void initWindow2() {
         layeredPane.remove(screen);
         layeredPane.remove(buildingInfoPanel);
+        layeredPane.remove(zoneSelectionPanel);
         rightPanel.add(screen, JLayeredPane.DEFAULT_LAYER);
         rightPanel.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER);
+        rightPanel.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER);
         layeredPane.add(leftPanel, BorderLayout.WEST);
         layeredPane.add(rightPanel, BorderLayout.CENTER);
     }
@@ -454,6 +555,30 @@ private JTextArea createNonFocusableTextArea(String text) {
     public JLayeredPane getRightPanel() {
         return rightPanel;
     }
+
+    public static String findValidPath(String path)
+    {
+        for (String pre : Constants.PATH_PREFIXES)
+        {
+            String fullPath = pre+path ;
+            File file = new File(fullPath);
+            if (file.exists())
+            {
+                return fullPath ;
+            }
+        }
+        return null ;
+    }
+
+    private void openBuildingSelector() {
+        new BuildingSelectorDialog(this);
+    }
+
+    public void openCitizenManagerDialog() {
+        new CitizenManagerDialog(this);
+    }
+
+    public ZoneSelectionController getZoneSelectionController() { return zoneSelectionController; }
 
     public static void main(String[] args) {
         Metropolis metropolis = new Metropolis();

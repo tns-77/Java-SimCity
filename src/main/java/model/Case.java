@@ -39,6 +39,9 @@ public class Case {
 
     private NaturalDisasterEvent naturalDisaster;
 
+    private double polution;
+    private double criminalite;
+
     public Case(CaseType caseType) {
         this.caseType = caseType;
         this.buildingType = null;  // Par défaut, aucune construction sur la case
@@ -140,5 +143,18 @@ public class Case {
      */
     public void setBuilding(Building building) {
         this.building = building;
+    }
+
+    public boolean isOccupied ()
+    {
+        return this.caseType == CaseType.OCCUPIED ;
+    }
+
+    public double getPolution() {
+        return polution;
+    }
+
+    public double getCriminalite() {
+        return criminalite;
     }
 }

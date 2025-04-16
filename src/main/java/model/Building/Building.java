@@ -103,6 +103,8 @@ public abstract class Building {
 
     private int cyclesSinceLastPayout = 0;
 
+    protected BuildingType buildingType;
+
 
     /**
      * Constructeur de la classe Building. Initialise les valeurs par défaut pour la position,
@@ -111,7 +113,7 @@ public abstract class Building {
      * @param xpos La position X du bâtiment sur la carte.
      * @param ypos La position Y du bâtiment sur la carte.
      */
-    public Building(int xpos, int ypos) {
+    public Building(int xpos, int ypos , BuildingType buildingType) {
         this.xpos = xpos;
         this.ypos = ypos;
         this.level = 1;
@@ -122,7 +124,10 @@ public abstract class Building {
         this.employees = new ArrayList<>();
         this.polution = 50 ; 
         this.coverage = 50 ; 
+
+        this.buildingType = buildingType ;
     }
+
 
     /**
      * Constructeur permettant de spécifier les dimensions et les coûts du bâtiment.
@@ -461,5 +466,8 @@ private void transferRevenue() {
         grilleManager.getEconomy().earn(amountToTransfer);
         accumulatedRevenue -= amountToTransfer;
     }
+}
+public BuildingType getBuildingType() {
+    return buildingType;
 }
 }

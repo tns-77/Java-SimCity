@@ -1,5 +1,10 @@
 package main.java.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import main.java.model.Building.Building;
+
 /**
  * Représente une grille de cases dans le jeu. Chaque case de la grille peut
  * avoir un type spécifique (sauvage, nettoyée, occupée par un bâtiment, etc.).
@@ -21,6 +26,10 @@ public class Grille {
      * La hauteur de la grille, c'est-à-dire le nombre de lignes.
      */
     private int height;
+
+    List<ZoneStatistique> zone;
+
+    private List<Building> batiments;
 
     /**
      * Constructeur de la classe {@link Grille}. Initialise une grille avec un
@@ -147,5 +156,117 @@ public class Grille {
             }
         }
         return sb.toString();
+    }
+
+    private boolean isCaseLibre(int x, int y, int size) {
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (x + i >= grid.length || y + j >= grid[0].length) return false;
+                Case c = grid[x + i][y + j];
+                if (c.getCaseType() == CaseType.OCCUPIED || c.getCaseType() == CaseType.TREE) return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean estZoneCompatible(Building b, int x, int y, int size) {
+        for (ZoneStatistique z : zone) {
+            boolean toutEstDansLaZone = true;
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (!z.containsTile(x + i, y + j)) {
+                        toutEstDansLaZone = false;
+                        break;
+                    }
+                }
+            }
+    
+            if (toutEstDansLaZone) {
+                return true;
+            }
+        }
+    
+        return false;
+    }
+
+    private boolean estAdjacentIncompatible(Building b, int x, int y) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                Case voisin = getCase(dx + x, dy + y);
+                if (voisin != null && voisin.getBuilding() != null) {
+                    BuildingType voisinType = voisin.getBuilding().getBuildingType();
+                    if ((voisinType == BuildingType.FACTORY_CHEMICAL && b.getBuildingType() == BuildingType.HOUSE) ||
+                        (voisinType == BuildingType.HOUSE && b.getBuildingType() == BuildingType.FACTORY_CHEMICAL)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+
+    public boolean isPlacementValid(Building b, int x, int y, int size) {
+        if (!isCaseLibre(x, y, size)){
+            return false;
+        } 
+        if(b.getBuildingType()==BuildingType.ROAD){
+            return true;
+        }
+        if (!estZoneCompatible(b, x, y, size)) {
+            System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
+            return false;
+        }
+        return !estAdjacentIncompatible(b, x, y);
+    }
+
+    public void placerBatiment(Building b, int x, int y) {
+        int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
+        if (isPlacementValid(b,x, y, size)) {
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (x + i < grid.length && y + j < grid[0].length) { 
+                        Case selectedCase = grid[x + i][y + j];
+                        selectedCase.setBuilding(b);
+                        selectedCase.setCaseType(CaseType.OCCUPIED);
+                        selectedCase.setBuildingType(b.getBuildingType());
+
+                    }
+                }
+            }
+        }
+    }
+
+    public boolean isSuppressionValid(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return false; 
+        }
+        Case selectedCase = grid[x][y] ;
+        return selectedCase.isOccupied(); 
+    }
+
+
+    public void supprimerBatiment(Building b) {
+        if (isSuppressionValid(b.getXpos(), b.getYpos())) {
+            int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(),1) ;
+            for (int i = 0 ; i < size ; i++)
+            {
+                for (int j = 0 ; j < size ; j++)
+                {
+                    if (b.getXpos() + i < width && b.getYpos() + j < height) 
+                    {
+                        Case selectedCase = grid[b.getXpos()+i][b.getYpos()+j] ;
+                        selectedCase.setBuilding(null);
+                        selectedCase.setCaseType(CaseType.CLEARED);
+                        selectedCase.setBuildingType(null);
+                    }
+                }
+            }
+            batiments.remove(b) ;
+        }
+    }
+
+    public List<Building> getBatiments() {
+        return batiments;
     }
 }

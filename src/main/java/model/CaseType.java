@@ -1,7 +1,9 @@
 package main.java.model;
 
-import javax.swing.ImageIcon;
 import java.awt.Image;
+import javax.swing.ImageIcon;
+import main.java.view.Metropolis;
+
 
 /**
  * Enum représentant les différents types de cases dans le jeu.
@@ -11,17 +13,20 @@ public enum CaseType {
     /**
      * La case est sauvage, c'est-à-dire qu'elle n'a pas été nettoyée et est prête à être transformée.
      */
-    WILD("path/to/wild_image.png"),
+    WILD("asset/images/empty.jpeg"),
 
     /**
      * La case est nettoyée et prête pour être construite.
      */
-    CLEARED("path/to/cleared_image.png"),
+    CLEARED("asset/images/empty.jpeg"),
+
+    TREE("asset/V1/forest.png") ,
 
     /**
      * La case est occupée par une construction (bâtiment).
      */
-    OCCUPIED("path/to/occupied_image.png");
+    OCCUPIED("asset/images/empty.jpeg");
+
 
     // Chemin de l'image associée à chaque type de case
     private String imagePath;
@@ -35,9 +40,12 @@ public enum CaseType {
      * @param imagePath Le chemin de l'image à charger.
      */
     CaseType(String imagePath) {
-        this.imagePath = imagePath;
-        ImageIcon imageIcon = new ImageIcon(imagePath);
-        this.image = imageIcon.getImage();
+        this.imagePath = Metropolis.findValidPath(imagePath);
+        if (this.imagePath != null)
+        {
+            ImageIcon imageIcon = new ImageIcon(this.imagePath);
+            this.image = imageIcon.getImage();
+        }
     }
 
     /**
@@ -57,4 +65,5 @@ public enum CaseType {
     public Image getImage() {
         return this.image;
     }
+    
 }

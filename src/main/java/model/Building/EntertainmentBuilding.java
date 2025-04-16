@@ -20,7 +20,7 @@ public abstract class EntertainmentBuilding extends Building {
      * @param productionRate  Le taux de production des revenues.
      */
     public EntertainmentBuilding(int xpos, int ypos) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.STADIUM);
         setAccesWater(false);          // Par défaut, pas besoin d'eau
         setAccesElectricity(false);    // Par défaut, pas besoin d'électricité
         setMaxLevel(3);

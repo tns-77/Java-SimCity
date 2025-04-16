@@ -16,6 +16,7 @@ public class Citizen {
     // Ajout des variables pour gérer le logement
     private boolean isHomeless;   // Si le citoyen est sans abri
     private int address;          // L'ID du bâtiment où le citoyen réside (0 si sans abri)
+    private double revenu;
 
     /**
      * Constructeur de la classe Citizen.
@@ -173,6 +174,10 @@ public class Citizen {
                 ", isHomeless=" + isHomeless +
                 ", address=" + address +
                 '}';
+    }
+
+    public double getRevenu() {
+        return revenu;
     }
 }
 

@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe abstraite représentant un bâtiment d'usine dans le jeu.
  * Un bâtiment d'usine produit des ressources ou des produits spécifiques, et ses caractéristiques peuvent être modifiées par des améliorations.
@@ -17,7 +19,7 @@ public abstract class FactoryBuilding extends Building {
      * @param ypos La position en Y du bâtiment sur la carte.
      */
     public FactoryBuilding(int xpos, int ypos) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.FACTORY_MANUFACTURING);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
         setAccesWater(false);          
         setAccesElectricity(false);

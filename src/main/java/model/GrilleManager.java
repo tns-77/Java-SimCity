@@ -1,7 +1,5 @@
 package main.java.model;
 
-import main.java.model.Building.Building;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +9,6 @@ import java.util.List;
 
 import main.java.controller.EventController;
 import main.java.model.Building.*;
-import main.java.model.Building.Building;
 
 /**
  * Gère la grille du jeu, y compris l'affichage des cases, les interactions de
@@ -58,7 +55,12 @@ public class GrilleManager {
 
 
     private boolean buildingOption;
-    private Building selectedBuilding;
+    private BuildingType selectedBuilding= null;
+    private List<ZoneStatistique> zones = new ArrayList<>();
+    private boolean placingRoad;
+    private BuildingType currentBuildingType = BuildingType.HOUSE;
+    private Citizen selectedCitizen = null;
+    private Building batimentSelectionne;
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -117,19 +119,19 @@ public class GrilleManager {
     public void stopTimeCycles() {
         gameTime.stopTimeCycles(); // Démarrer le cycle de temps
     }
+
     public void showOption(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
-            int xGrid = xWOffset / TILE_SIZE;
-            int yGrid = yWOffset / TILE_SIZE;
+        int xW = x + metropolis.getCamera().getX();
+        int yW = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xW, yW)) {
+            int xGrid = xW / TILE_SIZE;
+            int yGrid = yW / TILE_SIZE;
             if (grille.getCase(xGrid, yGrid).getCaseType() == CaseType.OCCUPIED) {
-                selectedBuilding = grille.getCase(xGrid, yGrid).getBuilding();
+                batimentSelectionne = grille.getCase(xGrid, yGrid).getBuilding();
                 buildingOption = true;
             }
         }
     }
-
 
     /**
      * Gère le clic de la souris sur la grille et change le type de la case
@@ -139,41 +141,32 @@ public class GrilleManager {
      * @param y Coordonnée Y de la souris en pixels.
      */
     public void mouseClicked(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
+        int xW = x + metropolis.getCamera().getX();
+        int yW = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xW, yW)) {
+            int xGrid = xW / TILE_SIZE;
+            int yGrid = yW / TILE_SIZE;
             if (!buildingOption) {
-                int xGrid = xWOffset / TILE_SIZE;
-                int yGrid = yWOffset / TILE_SIZE;
                 if (!cableView) {
                     grille.setTypeCase(xGrid, yGrid, currentType);
-                }
-                else {
+                } else {
                     grille.setElectricityCable(xGrid, yGrid);
                 }
-            }
-            else {
-                if (isInsideRect(selectedBuilding.getXpos() - 12 - 45, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("1");
-                    // buildingManager.fireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 30, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("2");
-                    // buildingManager.hireStaff(citizens, selectedBuilding, 1);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 60, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("3");
-                    // buildingManager.removeResidents(selectedBuilding, citizens, citizen);
-                }
-                else if (isInsideRect(selectedBuilding.getXpos() - 12 - 45 + 90, selectedBuilding.getYpos() - 60, 25, 25, xWOffset, yWOffset)) {
-                    // System.out.println("4");
-                    // buildingManager.addResidents(selectedBuilding, citizen);
-                }
-                else {
+            } else {
+                if (isInsideRect(batimentSelectionne.getXpos() - 57, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 1
+                } else if (isInsideRect(batimentSelectionne.getXpos() - 27, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 2
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 3, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 3
+                } else if (isInsideRect(batimentSelectionne.getXpos() + 33, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
+                    // action bouton 4
+                } else {
                     buildingOption = false;
                 }
             }
         }
+    
     }
 
     private boolean isInsideRect(int x, int y, int width, int height, int x2, int y2) {
@@ -264,6 +257,18 @@ public class GrilleManager {
             metropolis.getScreen().repaint(); // Rafraîchir l'affichage de l'écran
         }
     }
+
+    public void ajouterZone(ZoneStatistique nouvelleZone) {
+        for (ZoneStatistique zoneExistante : zones) {
+            if (zoneExistante.chevauche(nouvelleZone)) {
+                System.out.println("Chevauchement détecté : zone non ajoutée.");
+                return;
+            }
+        }
+        zones.add(nouvelleZone);
+        System.out.println("Nouvelle zone ajoutée.");
+    }
+
 
     /**
      * @return L'instance de la grille du jeu.
@@ -378,9 +383,7 @@ public class GrilleManager {
         return buildingOption;
     }
 
-    public Building getSelectedBuilding() {
-        return selectedBuilding;
-    }
+    public BuildingType getSelectedBuilding(){return this.selectedBuilding;}
 
     public List<Citizen> getPopulation() {
         return population;
@@ -406,7 +409,28 @@ public class GrilleManager {
     public ResourceManager getResourceManager() {
         return resourceManager;
     }
+    
+    public List<ZoneStatistique> getZones() { return zones; }
 
-    
-    
+    public boolean isPlacingRoad() {
+        return placingRoad;
+    }
+
+    public void setPlacingRoad(boolean placingRoad) {
+        this.placingRoad = placingRoad;
+    }
+
+    public void addCitizen() {
+        population.add(new Citizen(JobType.UNEMPLOYED));
+    }
+
+    public void setCurrentBuildingType(BuildingType type) { this.currentBuildingType = type; }
+
+    public void setSelectedBuilding(BuildingType b){this.selectedBuilding = b;} 
+
+    public void setSelectedCitizen(Citizen selectedCitizen) {
+        this.selectedCitizen = selectedCitizen;
+    }
+
+    public Building getBatimentSelectionne() { return batimentSelectionne; }
 }

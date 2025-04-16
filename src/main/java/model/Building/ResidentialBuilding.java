@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
 import main.java.model.Citizen;
 import java.util.List;
 import java.util.ArrayList;
@@ -26,7 +27,7 @@ public abstract class ResidentialBuilding extends Building {
      * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
      */
     public ResidentialBuilding(int xpos, int ypos ,  int maxResidents) {
-        super(xpos, ypos);
+        super(xpos, ypos,BuildingType.HOUSE);
         this.happinessLevel = 0.5; // Satisfaction par défaut
         this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
         this.maxResidents = maxResidents; // Capacité maximale de résidents
