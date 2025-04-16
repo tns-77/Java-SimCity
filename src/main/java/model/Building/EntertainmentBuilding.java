@@ -1,7 +1,6 @@
 package main.java.model.Building;
 
 import main.java.model.*;
-
 /**
  * Classe abstraite représentant un bâtiment d'entertainment ou de loisir
  * Ces batiments génère des revenues minimes mais augmente considérablement les taux de satistafactions

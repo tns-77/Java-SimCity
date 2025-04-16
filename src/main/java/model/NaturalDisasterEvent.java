@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import javax.imageio.ImageIO;
+import main.java.model.Building.*;
 
 public class NaturalDisasterEvent extends Event {
     private int damageIntensity;

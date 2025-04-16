@@ -1,14 +1,13 @@
 package main.java;
 
-import java.io.FileWriter;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.*;
 import main.java.model.Building.*;
-import main.java.model.Building.Building;
 
 public class SaveManager {
 
@@ -134,9 +133,10 @@ public class SaveManager {
         String[] dimensions = dimensionsLine.split(",");
         int width = Integer.parseInt(dimensions[0]);
         int height = Integer.parseInt(dimensions[1]);
+        List<ZoneStatistique> zone=new ArrayList<>();
 
         // Créer une nouvelle grille avec les dimensions lues
-        Grille grille = new Grille(width, height);
+        Grille grille = new Grille(width, height,zone);
 
         // Lire les lignes suivantes pour remplir la grille
         for (int x = 0; x < height; x++) {

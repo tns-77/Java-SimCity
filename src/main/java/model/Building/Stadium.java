@@ -1,21 +1,17 @@
 package main.java.model.Building;
 
-import main.java.model.*;
-
 public class Stadium extends EntertainmentBuilding {
     
-    public Stadium(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
-        super(xpos, ypos);
-        setGrilleManager(grilleManager);
-        setGameTime(gameTime); 
+    public Stadium(int xpos, int ypos ) {
+        super(xpos, ypos); 
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
-        setupRevenue(35000);
     }
 
-    public void produce() {
+    public void produce(){
+        // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }
 
     @Override

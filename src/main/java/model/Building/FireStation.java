@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une caserne de pompiers dans le jeu.
  * Ce bâtiment fournit un service de lutte contre les incendies et peut être amélioré en niveau.
@@ -18,6 +20,8 @@ public class FireStation extends ServiceBuilding {
         setCostBuilding(120000);            
         setCostMaintainingBuilding(5000);   
         setPolution(30);
+        setBuildingType(BuildingType.FIRE_STATION);
+
     }
 
     /**

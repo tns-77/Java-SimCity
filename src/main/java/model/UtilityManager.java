@@ -15,7 +15,7 @@ public class UtilityManager {
     private int utilityCoverage;    // La moyenne des deux précédents
 
     // Coût de maintenance par unité
-    private int waterMaintenanceCostPerUnit;       // Coût d'entretien d'un château d'eau
+    private int waterMaintenanceCostPerUnit ;      // Coût d'entretien d'un château d'eau
     private int electricityMaintenanceCostPerUnit;    // Coût d'entretien d'une centrale électrique
 
     // Coût total des services

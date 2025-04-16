@@ -1,63 +1,94 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
+import java.util.Random;
+import main.java.model.Building.*;
 
-import main.java.model.Building.Building;
 
-/**
- * Représente une grille de cases dans le jeu. Chaque case de la grille peut
- * avoir un type spécifique (sauvage, nettoyée, occupée par un bâtiment, etc.).
- * La grille est une matrice de type {@link Case}.
- */
 public class Grille {
 
-    /**
-     * La matrice représentant la grille de cases.
-     */
     private Case[][] grid;
-
-    /**
-     * La largeur de la grille, c'est-à-dire le nombre de colonnes.
-     */
     private int width;
-
-    /**
-     * La hauteur de la grille, c'est-à-dire le nombre de lignes.
-     */
     private int height;
-
     List<ZoneStatistique> zone;
-
     private List<Building> batiments;
 
-    /**
-     * Constructeur de la classe {@link Grille}. Initialise une grille avec un
-     * nombre spécifié de lignes et de colonnes. Chaque case est initialisée
-     * avec le type {@link CaseType#WILD}.
-     *
-     * @param width La largeur de la grille (nombre de colonnes).
-     * @param height La hauteur de la grille (nombre de lignes).
-     */
-    public Grille(int width, int height) {
+    public Grille(int width, int height,List<ZoneStatistique> zone) {
         this.height = height;
         this.width = width;
         this.grid = new Case[height][width];
 
+        batiments = new ArrayList<>();
+
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Case(CaseType.CLEARED);
+                grid[i][j] = new Case(CaseType.CLEARED,i,j);
+            }
+        }
+        this.zone=zone;
+        
+        initializeForests(10,3);
+    }
+
+
+
+    public void initializeForests(int numberOfForests,int maxRadius)
+    {
+        Random random = new Random () ;
+        for (int i = 0 ; i < numberOfForests ; i++)
+        {
+            int centerX = random.nextInt(width) ;
+            int centerY =  random.nextInt(height) ;
+            int radius = random.nextInt(maxRadius) + 1 ;
+            for (int dx = -radius ; dx <= radius ; dx++ )
+            {
+                for (int dy = -radius ; dy <= radius ; dy++)
+                {
+                    int x = centerX + dx ;
+                    int y = centerY + dy ;
+                    if (x >= 0 && x < width && y >= 0 && y < height && grid[x][y].getCaseType() == CaseType.CLEARED)
+                    {
+                        grid[x][y].setCaseType(CaseType.TREE);;
+                    }
+                }
+            }
+
+        }
+    }
+
+    public void expandForestBFS() {
+        Random random = new Random() ;
+        Queue<int[]> queue = new LinkedList<>();
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                if (grid[i][j].getCaseType() == CaseType.TREE) {
+                    queue.offer(new int[]{i, j});
+                }
+            }
+        }
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        int expansions = random.nextInt(5) + 1;
+        while (expansions-- > 0 && !queue.isEmpty()) {
+            int[] cell = queue.poll();
+            for (int[] dir : directions) {
+                int ni = cell[0] + dir[0], nj = cell[1] + dir[1];
+                if (ni >= 0 && ni < height && nj >= 0 && nj < width && grid[ni][nj].getCaseType() == CaseType.CLEARED) {
+                    grid[ni][nj].setCaseType(CaseType.TREE);
+                }
             }
         }
     }
 
-    /**
-     * Compte le nombre de cases dans la grille ayant un type spécifique.
-     *
-     * @param type Le type de case à rechercher.
-     * @return Le nombre de cases du type spécifié.
-     */
+
+    public void addBuilding(Building b)
+    {
+        this.batiments.add(b) ;
+    }
+
     public int countSpecificTileType(CaseType type) {
         int count = 0;
         for (int i = 0; i < this.height; i++) {
@@ -74,14 +105,7 @@ public class Grille {
         grid[x][y].setElectricityCable(!getCase(x, y).isElectricityCable());
 
     }
-
-    /**
-     * Compte le nombre de cases dans la grille ayant un type de batiment
-     * spécifique.
-     *
-     * @param type Le type de case à rechercher.
-     * @return Le nombre de cases du type spécifié.
-     */
+    
     public int countSpecificTileBuildingType(BuildingType type) {
         int count = 0;
         for (int i = 0; i < this.height; i++) {
@@ -94,55 +118,44 @@ public class Grille {
         return count;
     }
 
-    /**
-     * Récupère la largeur de la grille.
-     *
-     * @return La largeur de la grille (nombre de colonnes).
-     */
     public int getWidth() {
         return this.width;
     }
 
-    /**
-     * Récupère la hauteur de la grille.
-     *
-     * @return La hauteur de la grille (nombre de lignes).
-     */
+
     public int getHeight() {
         return this.height;
     }
 
-    /**
-     * Récupère la case située à la position spécifiée (x, y).
-     *
-     * @param x La position en x (colonne) de la case à récupérer.
-     * @param y La position en y (ligne) de la case à récupérer.
-     * @return La case à la position (x, y).
-     */
+
     public Case getCase(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height)
+        {   
+            return null ;
+        }
         return grid[x][y];
     }
 
-    /**
-     * Définit le type de batiment d'une case située à la position spécifiée (x,
-     * y).
-     *
-     * @param x La position en x (colonne) de la case à modifier.
-     * @param y La position en y (ligne) de la case à modifier.
-     * @param type Le nouveau type de la case.
-     */
+
     public void setBuildingTypeCase(int x, int y, BuildingType type) {
         grid[x][y].setBuildingType(type);
     }
 
-    /**
-     * Définit le type de batiment d'une case située à la position spécifiée (x,
-     * y).
-     *
-     * @param x La position en x (colonne) de la case à modifier.
-     * @param y La position en y (ligne) de la case à modifier.
-     * @param type Le nouveau type de la case.
-     */
+     public List<Case> getCasesInSquare(int centerX, int centerY, int radius) {
+        List<Case> cases = new ArrayList<>();
+        int minX = Math.max(0, centerX - radius);
+        int maxX = Math.min(width - 1, centerX + radius);
+        int minY = Math.max(0, centerY - radius);
+        int maxY = Math.min(height - 1, centerY + radius);
+
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                cases.add(grid[y][x]);
+            }
+        }
+        return cases;
+    }
+
     public void setTypeCase(int x, int y, CaseType type) {
         grid[x][y].setCaseType(type);
     }
@@ -269,4 +282,9 @@ public class Grille {
     public List<Building> getBatiments() {
         return batiments;
     }
+    
+    public void setBatiments(List<Building> batiments) {
+        this.batiments = batiments;
+    }
+
 }

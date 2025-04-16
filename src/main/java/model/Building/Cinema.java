@@ -1,21 +1,21 @@
 package main.java.model.Building;
 
-import main.java.model.*;
+import main.java.model.BuildingType;
 
 public class Cinema extends EntertainmentBuilding {
     
-    public Cinema(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
-        super(xpos, ypos);
-        setGrilleManager(grilleManager);
-        setGameTime(gameTime); 
+    public Cinema(int xpos, int ypos ) {
+        super(xpos, ypos); 
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
-        setupRevenue(19950);
+        setBuildingType(BuildingType.CINEMA);
+
     }
 
-    public void produce() {
+    public void produce(){
+        // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }
 
     @Override

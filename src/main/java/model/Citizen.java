@@ -37,6 +37,8 @@ public class Citizen {
         this.health = health;
         this.isHomeless = isHomeless;
         this.address = address;
+        this.revenu = job.generateSalaire();
+
     }
 
     /**
@@ -159,6 +161,9 @@ public class Citizen {
         this.job = job;
     }
 
+
+    
+
     /**
      * Retourne une représentation textuelle du citoyen.
      * @return Chaîne de caractères représentant le citoyen.
@@ -178,6 +183,10 @@ public class Citizen {
 
     public double getRevenu() {
         return revenu;
+    }
+
+    public void setRevenu(double revenu) {
+        this.revenu = revenu;
     }
 }
 

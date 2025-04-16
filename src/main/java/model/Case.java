@@ -1,6 +1,5 @@
 package main.java.model;
 
-import main.java.model.Building.*;
 import main.java.model.Building.Building;
 
 /**
@@ -13,20 +12,17 @@ public class Case {
      * Type de la case, défini par l'énumération {@link CaseType}.
      */
     private CaseType caseType;
-
     /**
      * Type de bâtiment occupé par la case, défini par l'énumération
      * {@link BuildingType}. Il est nul si la case n'est pas occupée par un
      * bâtiment.
      */
     private BuildingType buildingType;
-
     /**
      * Représente le bâtiment concret sur la case, si la case est occupée par un
      * bâtiment. Il est nul si la case est sauvage ou nettoyée.
      */
     private Building building;
-
     /**
      * Constructeur de la classe {@link Case}. Initialise une case avec un type
      * de case spécifique. Par défaut, le type de bâtiment et le bâtiment sont
@@ -38,14 +34,21 @@ public class Case {
     private boolean electricityCable;
 
     private NaturalDisasterEvent naturalDisaster;
-
     private double polution;
     private double criminalite;
+    private int x, y; // ← AJOUT
 
-    public Case(CaseType caseType) {
+
+    public Case(CaseType caseType,int x, int y) {
         this.caseType = caseType;
         this.buildingType = null;  // Par défaut, aucune construction sur la case
         this.building = null;      // Aucun bâtiment associé
+        this.polution=0;
+        this.criminalite=0;
+        this.x=x;
+        this.y=y;
+        this.polution=0;
+        this.criminalite=0;
 
     }
 
@@ -145,16 +148,39 @@ public class Case {
         this.building = building;
     }
 
-    public boolean isOccupied ()
-    {
-        return this.caseType == CaseType.OCCUPIED ;
-    }
-
     public double getPolution() {
         return polution;
     }
 
+    public void setPolution(double polution) {
+        this.polution = polution;
+    }
+
     public double getCriminalite() {
         return criminalite;
+    }
+
+    public void setCriminalite(double criminalite) {
+        this.criminalite = criminalite;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+    public boolean isOccupied ()
+    {
+        return this.caseType == CaseType.OCCUPIED ;
     }
 }

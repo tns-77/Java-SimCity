@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe représentant une maison individuelle.
  * Gère les résidents et les améliorations.
@@ -14,10 +16,13 @@ public class House extends ResidentialBuilding {
      * @param ypos Position Y de la maison.
      */
     public House(int xpos, int ypos) {
-        super(xpos, ypos,5); 
+
+        super(xpos, ypos,0,5); 
         setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);    // Coût de maintenance
         setPolution(30);
+        setcoverage(100);
+        setBuildingType(BuildingType.HOUSE);
     }
 
     @Override

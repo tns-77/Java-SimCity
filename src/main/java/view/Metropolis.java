@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
@@ -15,6 +16,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -61,6 +64,10 @@ public class Metropolis extends JFrame {
     private JButton placeBuildingButton;
     private JButton destroyBuildingButton ;
     private GridController gridController ;
+
+    private Menu menu;
+    private BuildingInfoPanel buildingInfoPanel;
+
     private JButton roadButton;
     private JButton citizenManagerButton;
     private JButton addCitizenButton;
@@ -69,10 +76,6 @@ public class Metropolis extends JFrame {
     private PublicTransport publicTransport;
 
     private boolean destructionMode ;
-
-    private Menu menu;
-
-    private BuildingInfoPanel buildingInfoPanel;
 
     public Metropolis() {
         camera = new Camera(0, 0);
@@ -99,6 +102,7 @@ public class Metropolis extends JFrame {
         leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
         leftPanel.setBackground(Color.WHITE);
         leftPanel.setOpaque(true);
+        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
 
         add(layeredPane);
     
@@ -107,11 +111,10 @@ public class Metropolis extends JFrame {
         screen.setBounds(0, 0, getWidth(), getHeight());
         layeredPane.add(screen, BorderLayout.CENTER);
 
-        menu = new Menu(this);
-        
         render = new Render(this);
-    
-        // 🔥 Initialisation du panneau d'infos des bâtiments
+        menu = new Menu(this);
+
+        //  Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, BorderLayout.CENTER); // Ajout dans une couche au-dessus du jeu
@@ -267,18 +270,22 @@ public class Metropolis extends JFrame {
     }
 
     private void positionTimerButtons() {
-        int marginRight = 30;
-        int spacing = 25;
-        int x = getWidth() - BUTTON_SIZE - marginRight;
-        int y = (getHeight() - (2 * BUTTON_SIZE + spacing)) / 2;
         
-        toggleTimerButton.setBounds(x, y, BUTTON_SIZE, BUTTON_SIZE);
-        advanceTimeButton.setBounds(x, y + BUTTON_SIZE + spacing, BUTTON_SIZE, BUTTON_SIZE);
-        placeBuildingButton.setBounds(x, y + BUTTON_SIZE*2 + spacing*2, 50, 50);
-        destroyBuildingButton.setBounds(x,y + BUTTON_SIZE*2 + spacing*3+50,50,50);
-        roadButton.setBounds(x, y + BUTTON_SIZE*2 + spacing*4+50*2, 50, 50);
-        addCitizenButton.setBounds(x, y + BUTTON_SIZE*2 + spacing*5+50*3, 50, 50);
-        citizenManagerButton.setBounds(x, y + BUTTON_SIZE*2 + spacing*6+50*4, 50, 50);
+        toggleTimerButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
+        advanceTimeButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
+        placeBuildingButton.setSize(50, 50);
+        destroyBuildingButton.setSize(50,50);
+        roadButton.setSize(50, 50);
+        addCitizenButton.setSize(50, 50);
+        citizenManagerButton.setSize(50, 50);
+
+        toggleTimerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        advanceTimeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        placeBuildingButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        destroyBuildingButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        roadButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        addCitizenButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        citizenManagerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         
         // Réorganisation des couches
         leftPanel.remove(toggleTimerButton);
@@ -288,13 +295,21 @@ public class Metropolis extends JFrame {
         leftPanel.remove(roadButton);
         leftPanel.remove(addCitizenButton);
         leftPanel.remove(citizenManagerButton);
-        leftPanel.add(toggleTimerButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(advanceTimeButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(placeBuildingButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(destroyBuildingButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(roadButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(addCitizenButton, JLayeredPane.PALETTE_LAYER);
-        leftPanel.add(citizenManagerButton, JLayeredPane.PALETTE_LAYER);
+        leftPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        leftPanel.add(toggleTimerButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(advanceTimeButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(placeBuildingButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(destroyBuildingButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(roadButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(addCitizenButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(citizenManagerButton);
+        leftPanel.add(Box.createVerticalGlue());
         
         // Force la mise à jour
         leftPanel.revalidate();
@@ -302,20 +317,15 @@ public class Metropolis extends JFrame {
     }
 
     private void repositionButtons() {
-        int buttonSize = 100;
-        int gap = 10;
-        int x = 20; // 20px du bord gauche
-        int y = getHeight() / 2 - (2 * buttonSize + gap) / 2; // Centré verticalement
-    
-        toggleTimerButton.setBounds(x, y, buttonSize, buttonSize);
+        toggleTimerButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
         if (isTimerRunning) {
-            advanceTimeButton.setBounds(x, y + buttonSize + gap, buttonSize, buttonSize);
+            advanceTimeButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
         }
-        placeBuildingButton.setBounds(x, y + buttonSize*2 + gap*2, 50, 50);
-        destroyBuildingButton.setBounds(x, y + buttonSize*2 + gap*3 + 50, 50, 50);
-        roadButton.setBounds(x, y + buttonSize*2 + gap*4 + 50*2, 50, 50);
-        addCitizenButton.setBounds(x, y + buttonSize*2 + gap*5 + 50*3, 50, 50);
-        citizenManagerButton.setBounds(x, y + buttonSize*2 + gap*6 + 50*4, 50, 50);
+        placeBuildingButton.setSize(50, 50);
+        destroyBuildingButton.setSize(50,50);
+        roadButton.setSize(50, 50);
+        addCitizenButton.setSize(50, 50);
+        citizenManagerButton.setSize(50, 50);
     }
     
     /**
@@ -326,37 +336,30 @@ public class Metropolis extends JFrame {
      */
     private void initStatView() {
         statView = new StatGeneralView(grilleManager);
-        statView.setBounds(100, 100, 400, 500); // Positionnement personnalisable
+        statView.setBounds(100, 100, 400, 500);
         statView.setVisible(false);
         rightPanel.add(statView, JLayeredPane.PALETTE_LAYER);
     }
 
     private void initTestBuilding() {
-    // Création d'un CompanyBuilding de test
-    CompanyBuilding testBuilding = new CompanyBuilding(5, 5); // Position grille (5,5)
-    
-    // Configuration des propriétés
-    testBuilding.setCostBuilding(5000);
-    testBuilding.setHumanCapacity(50);
-    testBuilding.setRevenue(2000);
-    testBuilding.setOperationalCost(800);
-    testBuilding.setAccesElectricity(true);
-    testBuilding.setAccesWater(true);
+        CompanyBuilding testBuilding = new CompanyBuilding(5, 5);
+        testBuilding.setCostBuilding(5000);
+        testBuilding.setHumanCapacity(50);
+        testBuilding.setRevenue(2000);
+        testBuilding.setOperationalCost(800);
+        testBuilding.setAccesElectricity(true);
+        testBuilding.setAccesWater(true);
 
-    CompanyBuilding testBuilding2= new CompanyBuilding(20, 20); // Position grille (5,5)
-    
-    // Configuration des propriétés
-    testBuilding2.setCostBuilding(2000);
-    testBuilding2.setHumanCapacity(10);
-    testBuilding2.setRevenue(500);
-    testBuilding2.setOperationalCost(100);
-    testBuilding2.setAccesElectricity(true);
-    testBuilding2.setAccesWater(false);
+        CompanyBuilding testBuilding2 = new CompanyBuilding(20, 20);
+        testBuilding2.setCostBuilding(2000);
+        testBuilding2.setHumanCapacity(10);
+        testBuilding2.setRevenue(500);
+        testBuilding2.setOperationalCost(100);
+        testBuilding2.setAccesElectricity(true);
+        testBuilding2.setAccesWater(false);
 
-    // Ajout direct à la liste
-    grilleManager.getBuildings().add(testBuilding);
-    grilleManager.getBuildings().add(testBuilding2);
-
+        grilleManager.getBuildings().add(testBuilding);
+        grilleManager.getBuildings().add(testBuilding2);
 }
 
     //sera utilisé à l'avenir
@@ -384,16 +387,34 @@ private JTextArea createNonFocusableTextArea(String text) {
         screen.requestFocusInWindow(); // Force le focus sur le Screen
         rightPanel.revalidate();
         rightPanel.repaint();
+        
     }
 
     private void initGame() {
         grilleManager = new GrilleManager(this);
         gameEngine = new GameEngine(this);
+        
     }
 
-    /**
-     * Méthode pour basculer l'état du timer (arrêter/relancer).
-     */
+
+    public boolean isDestructionMode ()
+    {
+        return destructionMode ;
+    }
+
+    public void setDestructionMode (Boolean destructionMode)
+    {
+        this.destructionMode = destructionMode ;
+    }
+
+    public JButton getCitizenManagerButton() {
+        return citizenManagerButton;
+    }
+
+    public JButton getAddCitizenButton() {
+        return addCitizenButton;
+    }
+
     private void toggleTimer() {
         if (isTimerRunning) {
             grilleManager.stopTimeCycles();
@@ -417,14 +438,13 @@ private JTextArea createNonFocusableTextArea(String text) {
         isTimerRunning = !isTimerRunning;
     }
 
-    
-
     private void advanceTime(int seconds) {
         // Implémentez la logique pour avancer le temps
         System.out.println("Avance le temps de " + seconds + " secondes");
         // Exemple : déclencher manuellement les actions du timer
         grilleManager.getGameTime().executeCycleActions2();
     }
+
 
     public void showTimerButtons() {
         toggleTimerButton.setVisible(true);
@@ -450,14 +470,16 @@ private JTextArea createNonFocusableTextArea(String text) {
 
     public void setTimerRunning(boolean running) {
         this.isTimerRunning = running;
-        if (running) {
-            toggleTimerButton.setText("Arrêter le Timer");
-            advanceTimeButton.setVisible(true);
-        } else {
-            toggleTimerButton.setText("Relancer le Timer");
-            advanceTimeButton.setVisible(false);
-        }
+        advanceTimeButton.setVisible(running);
         repositionButtons();
+    }
+
+    // Getters
+    public GridController getGridController() { return gridController; }
+    public void setGridController(GridController gridController) { this.gridController = gridController; }
+    public JButton getPlaceBuildingButton() { return placeBuildingButton; }
+    public JButton getRoadButton() {
+        return roadButton;
     }
 
     public void startGame() {
@@ -465,7 +487,7 @@ private JTextArea createNonFocusableTextArea(String text) {
     }
 
     public void startGame2() {
-        grilleManager.startTimeCycles(); // Démarrer le cycle de temps
+        grilleManager.startTimeCycles();
     }
 
     public void stopGame() {

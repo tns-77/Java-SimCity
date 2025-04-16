@@ -1,11 +1,11 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+import java.util.List;
 import main.java.model.BuildingType;
 import main.java.model.Citizen;
-import java.util.List;
-import java.util.ArrayList;
 
-/**
+/**o
  * Classe abstraite représentant un bâtiment résidentiel.
  * Un bâtiment résidentiel peut accueillir des citoyens, dont le bonheur est influencé par divers facteurs.
  */
@@ -26,8 +26,9 @@ public abstract class ResidentialBuilding extends Building {
      * @param address L'adresse du bâtiment (identifiant unique).
      * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
      */
-    public ResidentialBuilding(int xpos, int ypos ,  int maxResidents) {
+    public ResidentialBuilding(int xpos, int ypos, int address, int maxResidents) {
         super(xpos, ypos,BuildingType.HOUSE);
+        this.address = address;
         this.happinessLevel = 0.5; // Satisfaction par défaut
         this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
         this.maxResidents = maxResidents; // Capacité maximale de résidents
@@ -66,7 +67,7 @@ public abstract class ResidentialBuilding extends Building {
         this.happinessLevel = happinessLevel;
     }
 
-
+    
     /**
      * Retourne l'adresse du bâtiment.
      *

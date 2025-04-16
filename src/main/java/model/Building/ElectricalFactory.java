@@ -16,24 +16,19 @@ public class ElectricalFactory extends FactoryBuilding {
      * @param xpos La position en X du bâtiment sur la carte.
      * @param ypos La position en Y du bâtiment sur la carte.
      */
-    public ElectricalFactory(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
+    public ElectricalFactory(int xpos, int ypos) {
         super(xpos, ypos);
         this.setEfficiency(0.5); 
-        setGrilleManager(grilleManager);
-        setGameTime(gameTime);
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
-        setupRevenue(70000);
+        setBuildingType(BuildingType.FACTORY_ELECTRONICS);
+
     }
 
 
-    public void produce() {
-        // Génère 20000€ tous les 2 jours
-        if (gameTime.getCycleCount() % 2 == 0) {
-            grilleManager.getEconomy().earn(20000);
-            System.out.println("Usine électrique a généré 20000€");
-        }
+    public void produce(){
+        // le travail de l'usine, génère un peu d'argent 
     }
 
     /**

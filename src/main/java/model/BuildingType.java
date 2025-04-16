@@ -154,8 +154,6 @@ public enum BuildingType {
         }
     }
 
-
-
     public String getImagePath() {
         return this.imagePath;
     }

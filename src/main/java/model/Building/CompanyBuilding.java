@@ -32,6 +32,8 @@ public class CompanyBuilding extends Building {
         super(xpos, ypos,BuildingType.FACTORY_PROCESSING);
         this.revenue = 0.0;
         this.operationalCost = 0.0;
+        setBuildingType(BuildingType.FACTORY_CHEMICAL);
+
     }
     
     /**
@@ -44,6 +46,8 @@ public class CompanyBuilding extends Building {
     public void operate() {
         System.out.println("L'entreprise fonctionne.");
     }
+
+    
     
     /**
      * Calcule le profit de l'entreprise.
@@ -127,4 +131,6 @@ public class CompanyBuilding extends Building {
         return "CompanyBuilding," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
             getHumanCapacity() + "," + getRevenue() + "," + getOperationalCost() + "," + isAccesElectricity() + "," + isAccesWater() + "," + getPollutionLevel();
     }
+
+    
 }

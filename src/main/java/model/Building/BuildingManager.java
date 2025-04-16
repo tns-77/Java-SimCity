@@ -102,9 +102,10 @@ public class BuildingManager {
             System.out.println("Pas assez d'employés dans le bâtiment pour le rôle " + requiredJob);
         }
     }
-
-    private static void fireStaffFromBuilding(Building b, Citizen c) {
-        b.getEmployees().remove(c);
+    
+    public static void hireStaff(Building b, Citizen c) {
+        b.addEmployee(c);
+        c.setJob(JobType.EMPLOYEE);
     }
 
     public static void fireStaff(ArrayList<Building> bList, Citizen c) {
@@ -112,6 +113,10 @@ public class BuildingManager {
             fireStaffFromBuilding(b, c);
         }
         c.setJob(JobType.UNEMPLOYED);
+    }
+
+    private static void fireStaffFromBuilding(Building b, Citizen c) {
+        b.getEmployees().remove(c);
     }
 
     /**

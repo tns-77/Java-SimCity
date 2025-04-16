@@ -1,6 +1,6 @@
 package main.java.model.Building;
 
-import main.java.model.*;
+import main.java.model.BuildingType;
 
 /**
  * Représente une banque dans le jeu.
@@ -14,23 +14,20 @@ public class Bank extends ServiceBuilding {
      * @param xpos La position en x de la banque.
      * @param ypos La position en y de la banque.
      */
-    public Bank(int xpos, int ypos, GrilleManager grilleManager, Time gameTime) {
+    public Bank(int xpos, int ypos) {
         super(xpos, ypos);
-        setGrilleManager(grilleManager);
-        setGameTime(gameTime);
         setServiceQuality(0.5); 
         setCostBuilding(400000);            
         setCostMaintainingBuilding(15000);   
         setPolution(40);
-        setupRevenue(299950);
+        setBuildingType(BuildingType.BANK);
     }
 
     /**
      * Fournit le service de la banque.
      * Actuellement, cette méthode ne contient aucune implémentation.
      */
-    public void provideService() {
-    }
+    public void provideService() {}
 
     /**
      * Améliore le niveau de la banque si le niveau maximum n'est pas atteint.

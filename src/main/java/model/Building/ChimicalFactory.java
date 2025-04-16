@@ -16,20 +16,19 @@ public class ChimicalFactory extends FactoryBuilding {
      * @param ypos La position en Y du bâtiment sur la carte.
      * @param intermediateProduct Le produit intermédiaire fabriqué par l'usine.
      */
-    public ChimicalFactory(int xpos, int ypos, double polution, GrilleManager grilleManager, Time gameTime) {
+    public ChimicalFactory(int xpos, int ypos, double polution) {
         super(xpos, ypos);
         this.setPolution(polution);
         this.setEfficiency(0.5); 
-        setGrilleManager(grilleManager);
-        setGameTime(gameTime);
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
-        setupRevenue(63000);
+        setBuildingType(BuildingType.FACTORY_CHEMICAL);
+
     }
 
 
-    public void produce() {
+    public void produce(){
     }
 
     /**
