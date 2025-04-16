@@ -146,12 +146,9 @@ public enum BuildingType {
     private String imagePath;
     private Image image;
 
-
-
     BuildingType(String imagePath) {
         this.imagePath = Metropolis.findValidPath(imagePath);
-        if (this.imagePath != null)
-        {
+        if (this.imagePath != null) {
             ImageIcon imageIcon = new ImageIcon(this.imagePath);
             this.image = imageIcon.getImage();
         }
