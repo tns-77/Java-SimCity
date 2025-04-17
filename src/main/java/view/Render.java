@@ -81,7 +81,7 @@ public class Render {
 
             if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                 BuildingType bat = metropolis.getGrilleManager().getCurrentBuildingType();
-                Image img = metropolis.getGrilleManager().getCurrentBuildingType().getImage();
+                Image img = bat.getImage();
                 int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
                 int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;
                 

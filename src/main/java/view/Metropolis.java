@@ -48,6 +48,7 @@ public class Metropolis extends JFrame {
     private JLayeredPane rightPanel;
     private JPanel leftPanel;
     private JPanel event;
+    private JPanel problem;
     private GrilleManager grilleManager;
     private Camera camera;
     private StatGeneralView statView;
@@ -83,6 +84,7 @@ public class Metropolis extends JFrame {
         rightPanel = new JLayeredPane();
         leftPanel = new JPanel();
         event = new JPanel();
+        problem = new JPanel();
         initGame();
         initWindow();
         initStatView();
@@ -426,7 +428,7 @@ private JTextArea createNonFocusableTextArea(String text) {
             }
             advanceTimeButton.setVisible(false);
         } else {
-            grilleManager.startTimeCycles();
+            grilleManager.startTimeCycles2();
             // Changement vers Arrêter
             if (pauseIcon != null) {
                 toggleTimerButton.setIcon(pauseIcon);
@@ -492,10 +494,11 @@ private JTextArea createNonFocusableTextArea(String text) {
 
     public void stopGame() {
         gameEngine.stop();
-        grilleManager.stopTimeCycles();
+        grilleManager.stopTimeCycles2();
     }
 
     public void afficherEvent (String titre, String description) {
+        rightPanel.remove(problem);
         event.removeAll();
         event.setLayout(new BorderLayout());
         event.setBackground(new Color(240, 240, 240));
@@ -532,6 +535,47 @@ private JTextArea createNonFocusableTextArea(String text) {
 
     public void effacerEvent() {
         rightPanel.remove(event);
+        rightPanel.revalidate();
+        rightPanel.repaint();
+    } 
+
+    public void afficherProblem (String description) {
+        problem.removeAll();
+        problem.setLayout(new BorderLayout());
+        problem.setBackground(new Color(240, 240, 240));
+        problem.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        problem.setSize(400,200);
+
+        int x = (getWidth() - 400) / 2;
+        int y = (getHeight() - 200) / 2;
+        problem.setBounds(x,y,400,200);
+        problem.setOpaque(true);
+
+        
+        // Titre de l'événement
+        JLabel titleLabel = new JLabel("Aïe aïe aïe...", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        problem.add(titleLabel, BorderLayout.NORTH);
+
+        // Description de l'événement
+        JTextArea descriptionArea = new JTextArea(description);
+        descriptionArea.setEditable(false);
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        descriptionArea.setFont(new Font("Arial", Font.PLAIN, 14));
+        descriptionArea.setBackground(new Color(240, 240, 240));
+        problem.add(new JScrollPane(descriptionArea), BorderLayout.CENTER);
+        
+        rightPanel.add(event,JLayeredPane.POPUP_LAYER);
+        rightPanel.moveToFront(problem);
+        problem.setVisible(true);
+
+        rightPanel.revalidate();
+        rightPanel.repaint();
+    }
+
+    public void effacerProblem() {
+        rightPanel.remove(problem);
         rightPanel.revalidate();
         rightPanel.repaint();
     } 

@@ -2,6 +2,9 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.Timer;
+
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.view.Metropolis;
@@ -40,6 +43,7 @@ public class GrilleManager {
     private EventController eventController;
     private SeasonManager seasonManager;
     private Time gameTime;
+    private Time gameTime2;
     private boolean placingRoad;
     private Building batimentSelectionne;
 
@@ -71,6 +75,7 @@ public class GrilleManager {
         buildings = new ArrayList<>();
 
         gameTime = new Time(10);
+        gameTime2 = new Time(1);
 
         // Enregistrer l'action de production pour tous les bâtiments
         gameTime.addCycleAction(() -> {
@@ -87,10 +92,38 @@ public class GrilleManager {
             appliquerInfluences();
         });
 
+        gameTime2.addCycleAction(() -> {
+            String problem = statisticsnotwell();
+            if(problem!="") {
+                System.out.println("A");
+                metropolis.afficherProblem(problem);
+
+                Timer timer = new Timer(5000, e -> {
+                    metropolis.effacerProblem();
+                    System.out.println("B");
+                    ((Timer)e.getSource()).stop(); // Arrêter le timer
+                });
+
+                timer.setRepeats(false); // Important: ne pas répéter
+                timer.start();
+            }
+        });
+
         seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent        
     }
 
     public void startTimeCycles() {
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.updateDailyRevenue();
+            }
+        });
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        gameTime2.startTimeCycles();
+    }
+
+    public void startTimeCycles2() {
         gameTime.addCycleAction(() -> {
             // 1. Mise à jour quotidienne (1 cycle = 1 jour)
             for (Building building : buildings) {
@@ -103,6 +136,11 @@ public class GrilleManager {
 
     public void stopTimeCycles() {
         gameTime.stopTimeCycles();
+    }
+
+    public void stopTimeCycles2() {
+        gameTime.stopTimeCycles();
+        gameTime2.stopTimeCycles();
     }
 
     public void showOption(int x, int y) {
@@ -343,4 +381,7 @@ public class GrilleManager {
         this.placingRoad = placingRoad;
     }
     
+    public String statisticsnotwell() {
+        return "";
+    }
 }
