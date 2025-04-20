@@ -1,8 +1,17 @@
 package main.java.model;
 
+import java.awt.Point;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.List;
+
 public class RoadGraph {
 
     Grille grille ;
+    private List<Point> cyclePath = new ArrayList<>();
+    
     public RoadGraph(Grille grille)
     {
         this.grille = grille ;
@@ -18,7 +27,8 @@ public class RoadGraph {
             {
                 if (!visited[i][j] && isRoad(i, j)) 
                 {
-                    if (dfsCycle(i, j, -1, -1, visited)) 
+                    Deque<Point> path = new ArrayDeque<>();
+                    if (dfsCycle(i, j, -1, -1, visited,path)) 
                     {
                         return true;
                     }
@@ -28,28 +38,44 @@ public class RoadGraph {
         return false;
     }
     
-    private boolean dfsCycle(int x, int y, int fromX, int fromY, boolean[][] visited) 
+    private boolean dfsCycle(int x, int y, int fromX, int fromY, boolean[][] visited, Deque<Point> path) 
     {
         visited[x][y] = true;
+        path.push(new Point(x, y));
+
         int[][] dirs = {{0,1},{1,0},{0,-1},{-1,0}};
-        for (int[] dir : dirs) 
-        {
+        for (int[] dir : dirs) {
             int nx = x + dir[0], ny = y + dir[1];
             if (nx < 0 || ny < 0 || nx >= grille.getHeight() || ny >= grille.getWidth() || !isRoad(nx, ny)) continue;
             if (!visited[nx][ny]) 
             {
-                if (dfsCycle(nx, ny, x, y, visited)) return true;
+                if (dfsCycle(nx, ny, x, y, visited,path)) return true;
             } 
             else if (nx != fromX || ny != fromY) 
             {
+                cyclePath = extractCycle(path, new Point(nx, ny));
                 return true;
             }
         }
+        path.pop();
         return false;
+    }
+
+    private List<Point> extractCycle(Deque<Point> path, Point start) {
+        List<Point> cycle = new ArrayList<>();
+        for (Point p : path) {
+            cycle.add(p);
+            if (p.equals(start)) break;
+        }
+        Collections.reverse(cycle);
+        return cycle;
     }
     
     private boolean isRoad(int x, int y) {
         return grille.getCase(x, y).getBuildingType() == BuildingType.ROAD;
+    }
+    public List<Point> getCyclePath() {
+        return cyclePath;
     }
     
 }

@@ -9,7 +9,10 @@ import main.java.model.CaseType;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
+import main.java.model.RoadGraph;
 import main.java.model.ZoneStatistique;
+
+import java.util.List;
 
 public class Render {
 
@@ -230,6 +233,17 @@ public class Render {
         } else if (GameStates.gameState == GameStates.OPTION) {
             // TODO: render options screen if needed
         }
+
+        RoadGraph graph = new RoadGraph(metropolis.getGrilleManager().getGrille());
+
+        if (graph.hasCycle()) {
+            System.out.println("Cycle trouvé");
+            List<Point> cycle = graph.getCyclePath();
+            for (Point p : cycle) {
+                System.out.println("(" + p.x + ", " + p.y + ")");
+            }
+        }
+
     }
 
     private void drawBuildingOption(Graphics2D g) {
