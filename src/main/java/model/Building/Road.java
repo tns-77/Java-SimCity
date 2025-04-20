@@ -5,6 +5,7 @@ import javax.swing.ImageIcon;
 import main.java.model.BuildingType;
 import main.java.view.Metropolis;
 
+
 public class Road extends Building {
 
     public static final int UP = 1;

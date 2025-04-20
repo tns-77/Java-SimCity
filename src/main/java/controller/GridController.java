@@ -53,9 +53,7 @@ public class GridController {
     {
         if (isPlacementValid(b, x, y) && economy.canAfford(b.getCostBuilding()))
         {
-            System.out.println();
             grille.placerBatiment(b, x, y);
-
             economy.spend(b.getCostBuilding());
 
         }
