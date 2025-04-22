@@ -52,6 +52,8 @@ public class Metropolis extends JFrame {
 
     private PublicTransport publicTransport;
 
+    public Sound sound = new Sound() ;
+
     private boolean destructionMode ;
 
     public Metropolis() {
@@ -364,6 +366,19 @@ public class Metropolis extends JFrame {
     public ZoneSelectionController getZoneSelectionController() { return zoneSelectionController; }
     public JButton getRoadButton() {
         return roadButton;
+    }
+
+    public void playMusic(int i){
+        sound.setFile(i);
+        sound.play();
+        sound.loop();
+    }
+    public void stopMusic(){
+        sound.stop();
+    }
+    public void playSoundEffect(int i){
+        sound.setFile(i);
+        sound.play();
     }
 
     public static void main(String[] args) {
