@@ -378,7 +378,7 @@ public class Metropolis extends JFrame {
         music.stop();
     }
     public void playSoundEffect(int i){
-        soudEffect.setFile(i);
+        soundEffect.setFile(i);
         soundEffect.play();
     }
 
