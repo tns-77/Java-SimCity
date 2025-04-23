@@ -67,7 +67,7 @@ public class Metropolis extends JFrame {
 
     private void initWindow() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setResizable(false);
+        setResizable(true);
         setContentPane(layeredPane);
 
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
@@ -76,7 +76,7 @@ public class Metropolis extends JFrame {
 
         screen = new Screen(this);
         screen.setOpaque(true);
-        screen.setBounds(0, 0, getWidth(), getHeight());
+        screen.setSize((int)(getWidth() * 0.8), (int)(getHeight() * 0.8));
         layeredPane.add(screen, JLayeredPane.DEFAULT_LAYER);
 
         render = new Render(this);
@@ -89,7 +89,7 @@ public class Metropolis extends JFrame {
 
         // === Panneau sélection de zone ===
         zoneSelectionPanel = new ZoneSelectionPanel(this);
-        zoneSelectionPanel.setBounds(0, getHeight() - 120, getWidth(), 50);
+        zoneSelectionPanel.setBounds(0, (int)(getHeight()*0.5) ,(int) (getWidth()*0.5), 50);
         layeredPane.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER);
 
         zoneSelectionController = new ZoneSelectionController(this);
@@ -362,6 +362,7 @@ public class Metropolis extends JFrame {
     public void setGridController(GridController gridController) { this.gridController = gridController; }
     public JButton getPlaceBuildingButton() { return placeBuildingButton; }
     public ZoneSelectionController getZoneSelectionController() { return zoneSelectionController; }
+    public ZoneSelectionPanel getZoneSelectionPanel() { return zoneSelectionPanel; }
     public JButton getRoadButton() {
         return roadButton;
     }
