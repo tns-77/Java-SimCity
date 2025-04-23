@@ -1,0 +1,102 @@
+package main.java.model.ElectricGraph;
+
+import java.util.HashMap;
+import java.util.Map;
+import main.java.model.*;
+import main.java.model.Building.*;
+
+
+public class ElectricGraphBuilder {
+
+    private int nodeId = 0;
+
+    public ElectricNetworkGraph buildFromGrille(GrilleManager grille) {
+        ElectricNetworkGraph graph = new ElectricNetworkGraph();
+        Map<Building, ElectricNode> nodeMap = new HashMap<>();
+        Map<ZoneStatistique, ElectricNode> zoneNodeMap = new HashMap<>();
+
+
+        // 1. Ajoute les ElectricPole
+        for (Building b : grille.getBuildings()) {
+            if (b instanceof ElectricPole pole) {
+                ElectricNode node = new ElectricNode(nodeId++, pole.getXpos(), pole.getYpos(), false, false, 0);
+                nodeMap.put(pole, node);
+                graph.addNode(node);
+            }
+        }
+
+        // 2. Ajoute les sources (centrales)
+        for (Building b : grille.getBuildings()) {
+            if (b instanceof PowerPlant plant) {
+                ElectricNode node = new ElectricNode(nodeId++, plant.getXpos(), plant.getYpos(), true, false, plant.getEnergyOutput());
+                nodeMap.put(plant, node);
+                graph.addNode(node);
+
+                                // Déplacements dans les 4 directions : haut, bas, gauche, droite
+                int[] dx = {0,  0, 1, -1};
+                int[] dy = {1, -1, 0,  0};
+
+                // Exemple : autour d'une centrale (PowerPlant plant)
+                for (int d = 0; d < 4; d++) {
+                    int nx = plant.getXpos() + dx[d];
+                    int ny = plant.getYpos() + dy[d];
+
+                    
+                        Case c = grille.getGrille().getCase(nx, ny);
+                        if (c.getBuilding() instanceof ElectricPole adjPole) {
+                            ElectricNode poleNode = nodeMap.get(adjPole);
+                            if (poleNode != null) {
+                                graph.addEdge(node, poleNode, 1); // liaison centrale → poteau
+                            }
+                        }
+                    
+                }
+
+            }
+        }
+
+        // 3. Ajoute les zones comme puits
+        for (ZoneStatistique zone : grille.getZones()) {
+            ElectricNode node = new ElectricNode(nodeId++, zone.getX(), zone.getY(), false, true, zone.getTotalDemand());
+            zoneNodeMap.put(zone, node);
+            graph.addNode(node);    
+
+            // Connexion à un poteau adjacent (haut, bas, gauche, droite)
+            int[] dx = {0,  0, 1, -1};
+            int[] dy = {1, -1, 0,  0};
+
+            for (int d = 0; d < 4; d++) {
+                int nx = zone.getX() + dx[d];
+                int ny = zone.getY() + dy[d];
+
+               
+                    Case c = grille.getGrille().getCase(nx, ny);
+                    if (c.getBuilding() instanceof ElectricPole adjPole) {
+                        ElectricNode poleNode = nodeMap.get(adjPole);
+                        if (poleNode != null) {
+                            graph.addEdge(poleNode, node, 1); // liaison poteau → puits
+                        }
+                    }
+                
+            }
+
+        }
+
+        // connexions entre poteaux déjà définies dans le jeu
+        for (Building b : grille.getBuildings()) {
+            if (b instanceof ElectricPole pole1) {
+                ElectricNode node1 = nodeMap.get(pole1);
+                for (ElectricPole pole2 : pole1.getConnectedPoles()) {
+                    ElectricNode node2 = nodeMap.get(pole2);
+                    if (node1 != null && node2 != null && node1.getId() < node2.getId()) {
+                        double weight = Math.abs(pole1.getXpos() - pole2.getXpos()) + Math.abs(pole1.getYpos() - pole2.getYpos());
+                        graph.addEdge(node1, node2, weight);
+                    }
+                }
+            }
+        }
+
+        return graph;
+    }
+}
+

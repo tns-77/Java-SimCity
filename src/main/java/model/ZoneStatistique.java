@@ -265,7 +265,7 @@ public class ZoneStatistique {
             double distanceSquared = dx * dx + dy * dy;
     
             if (distanceSquared <= radius * radius) {
-                total += b.getEmployees().size();  // C'est ta vraie population ici
+                total += b.getEmployees().size();  // C'est la vraie population ici
             }
         }
     
