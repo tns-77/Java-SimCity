@@ -237,7 +237,7 @@ public class Metropolis extends JFrame {
     }
 
     public void openCitizenManagerDialog() {
-        new CitizenManagerDialog(this);
+        new CitizenManagerDialog(this) ;
     }
 
 
