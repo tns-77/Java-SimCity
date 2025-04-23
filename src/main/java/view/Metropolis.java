@@ -135,7 +135,7 @@ public class Metropolis extends JFrame {
 
         addCitizenButton = new JButton();
         addCitizenButton.setFocusable(false);
-        addCitizenButton.setBounds(getWidth() - 100 - 50, 120, 50, 50); 
+        addCitizenButton.setBounds(0, (int)(getHeight()*0.1) ,(int) (getWidth()*0.5), 10); 
         ImageIcon icon4 = new ImageIcon(BuildingType.HOUSE.getImagePath());
         Image scaledImage4 = icon4.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         addCitizenButton.setIcon(new ImageIcon(scaledImage4));

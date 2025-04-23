@@ -218,7 +218,7 @@ public class Render {
             metropolis.getRoadButton().setVisible(true);
             metropolis.getCitizenManagerButton().setVisible(true);
             metropolis.getAddCitizenButton().setVisible(true);
-
+            metropolis.getZoneSelectionPanel().setVisible(true);
             if (ActionButton.isShown()) {
                 ActionButton.update();
             }
