@@ -31,7 +31,6 @@ public class Case {
      * @param caseType Le type de la case (par exemple, sauvage, nettoyée,
      * occupée).
      */
-    private boolean electricityCable;
 
     private NaturalDisasterEvent naturalDisaster;
     private double polution;
@@ -74,14 +73,7 @@ public class Case {
         return caseType;
     }
 
-    public void setElectricityCable(boolean electricityCable) {
-        this.electricityCable = electricityCable;
-    }
-
-    public boolean isElectricityCable() {
-        return electricityCable;
-    }
-
+   
     public boolean hasNaturalDisaster() {
         return naturalDisaster != null;
     }

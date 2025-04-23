@@ -25,6 +25,9 @@ public class ZoneStatistique {
     // Liste des bâtiments présents dans la zone (mise à jour par ajouterBuilding ou mettreAJourBatiments)
     private List<Building> buildingsDansZone = new ArrayList<>();
 
+    //alimentation en éléctricté
+    private boolean alimentee = false;
+
     // Statistiques
     private double tauxPollution;
     private double tauxCriminalite;
@@ -385,4 +388,14 @@ public class ZoneStatistique {
     public void setIndiceDivertissement(double indiceDivertissement) {
         this.indiceDivertissement = indiceDivertissement;
     }
+
+
+        public boolean isAlimentee() {
+            return alimentee;
+        }
+
+        public void setAlimentee(boolean alimentee) {
+            this.alimentee = alimentee;
+        }
+
 }

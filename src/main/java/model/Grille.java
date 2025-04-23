@@ -106,10 +106,7 @@ public class Grille {
         return count;
     }
 
-    public void setElectricityCable(int x, int y) {
-        grid[x][y].setElectricityCable(!getCase(x, y).isElectricityCable());
 
-    }
     
     public int countSpecificTileBuildingType(BuildingType type) {
         int count = 0;

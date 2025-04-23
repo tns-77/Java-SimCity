@@ -32,7 +32,7 @@ public class ElectricGraphBuilder {
                 nodeMap.put(plant, node);
                 graph.addNode(node);
 
-                                // Déplacements dans les 4 directions : haut, bas, gauche, droite
+                    // Déplacements dans les 4 directions : haut, bas, gauche, droite
                 int[] dx = {0,  0, 1, -1};
                 int[] dy = {1, -1, 0,  0};
 

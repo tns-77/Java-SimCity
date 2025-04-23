@@ -102,7 +102,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             int worldY = e.getY() + metropolis.getCamera().getY();
             int tileSize = GrilleManager.TILE_SIZE;
 
-            if (!metropolis.getGrilleManager().isCableView()) {
+            
                 if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
@@ -281,10 +281,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                     PublicTransport.setTransport(null);
                 }
-            }
-            else {
-                metropolis.getGrilleManager().setCable(e.getX(), e.getY());
-            }
+            
         }
         else {
             if (e.getButton() == MouseEvent.BUTTON1) {

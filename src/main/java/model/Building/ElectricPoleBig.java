@@ -71,7 +71,6 @@ public class ElectricPoleBig extends Building {
     // 4. Pose les câbles
     for (Case c : chemin) {
         if (c.getCaseType() != CaseType.OCCUPIED) {
-            c.setElectricityCable(true);
             c.setCaseType(CaseType.CLEARED); // visuel propre
         } else {
             System.out.println("❌ Connexion bloquée : une case est occupée.");

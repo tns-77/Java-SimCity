@@ -155,7 +155,6 @@ public abstract class Building {
                 break;
     
             case POWER_PLANT:
-                targetCase.setElectricityCable(true);
                 targetCase.setPolution((targetCase.getPolution() + (int)(15 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
