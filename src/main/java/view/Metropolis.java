@@ -52,7 +52,8 @@ public class Metropolis extends JFrame {
 
     private PublicTransport publicTransport;
 
-    public Sound sound = new Sound() ;
+    public Sound music = new Sound() ;
+    public Sound soundEffect = new Sound() ;
 
     private boolean destructionMode ;
 
@@ -369,16 +370,16 @@ public class Metropolis extends JFrame {
     }
 
     public void playMusic(int i){
-        sound.setFile(i);
-        sound.play();
-        sound.loop();
+        music.setFile(i);
+        music.play();
+        music.loop();
     }
     public void stopMusic(){
-        sound.stop();
+        music.stop();
     }
     public void playSoundEffect(int i){
-        sound.setFile(i);
-        sound.play();
+        soudEffect.setFile(i);
+        soundEffect.play();
     }
 
     public static void main(String[] args) {
