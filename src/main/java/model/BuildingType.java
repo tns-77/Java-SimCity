@@ -140,7 +140,10 @@ public enum BuildingType {
     HOTEL("asset/V1/HOTEL_1.png"),
     BUS("asset/V1/HOTEL_1.png"),
     SUBWAY("asset/V1/HOTEL_1.png"),
+    ELECTRIC_POLEBIG("asset/V1/ElectricPole.png"),
+    ELECTRIC_POLE("asset/V1/ElectricPoleSmall.png"),
     ROAD("asset/V1/ROAD_0.png");
+  
 
 
     private String imagePath;

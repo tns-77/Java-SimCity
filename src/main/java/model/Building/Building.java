@@ -566,5 +566,16 @@ public abstract class Building {
         this.buildingType = buildingType;
     }
 
+    public int getElectricityDemand() {
+        return 0; // Par défaut, pas consommateur
+    }
+    
+    
+    
+    public int getEnergyOutput() {
+        return 0; // Par défaut, pas producteur
+    }
+    
+
 }
 

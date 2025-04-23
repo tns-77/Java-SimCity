@@ -302,6 +302,13 @@ public class ZoneStatistique {
     private double calculerImpactExtraction(int production, int capacity) {
         return (production / 100.0) * capacity;
     }
+    public int getTotalDemand() {
+        int total = 0;
+        for (Building b : buildingsDansZone) {
+            total += b.getElectricityDemand(); // Retourne 0 par défaut si non défini
+        }
+        return total;
+    }
     
 
 

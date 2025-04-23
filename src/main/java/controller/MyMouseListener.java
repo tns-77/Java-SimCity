@@ -9,9 +9,12 @@ import main.java.model.Building.Building;
 import main.java.model.Building.BuildingManager;
 import main.java.model.Building.Bus;
 import main.java.model.Building.CompanyBuilding;
+import main.java.model.Building.ElectricPole;
+import main.java.model.Building.ElectricPoleBig;
 import main.java.model.Building.House;
 import main.java.model.Building.Road;
 import main.java.model.Building.Subway;
+import main.java.model.BuildingType;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
@@ -27,6 +30,11 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     private boolean press = false;
     private int mouseX = -1;
     private int mouseY = -1;
+    private ElectricPole selectedPole = null;
+    private boolean isDrawingCable = false;
+    private ElectricPole cableStartPole = null;
+
+
 
     public MyMouseListener(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -123,17 +131,26 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
         
 
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
-                            int gridX = worldX / tileSize;
-                            int gridY = worldY / tileSize;
-                            House b = new House(gridX, gridY) ;   //A modifier 
-                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
-                            {
-                                metropolis.getGridController().placerBatiment(b, gridX, gridY);
-                                metropolis.getGrilleManager().addBuilding(b);
-                                metropolis.getGrilleManager().getGrille().addBuilding(b);
+                                int gridX = worldX / tileSize;
+                                int gridY = worldY / tileSize;
+                                BuildingType selectedType = metropolis.getGrilleManager().getSelectedBuilding();
+
+                                Building b = switch (selectedType) {
+                                    case ELECTRIC_POLE -> new ElectricPole(gridX, gridY);
+                                    case ELECTRIC_POLEBIG -> new ElectricPoleBig(gridX, gridY);
+                                    case HOUSE -> new House(gridX, gridY);
+                                    default -> null;
+                                };
+
+                                if (b != null && metropolis.getGridController().isPlacementValid(b, gridX, gridY)) {
+                                    metropolis.getGridController().placerBatiment(b, gridX, gridY);
+                                    metropolis.getGrilleManager().addBuilding(b);
+                                    metropolis.getGrilleManager().getGrille().addBuilding(b);
+                                }
+
+                                metropolis.getGrilleManager().setSelectedBuilding(null);
                             }
-                            metropolis.getGrilleManager().setSelectedBuilding(null);
-                        }
+
 
                         else if (metropolis.getGrilleManager().isPlacingRoad()) {
                             int gridX = worldX / tileSize;
@@ -151,6 +168,27 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
                             
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+                                // 🔌 Gestion connexion poteau à poteau
+                                for (Building b : buildings) {
+                                    if (b instanceof ElectricPole && isInBuilding2(worldX, worldY, b)) {
+                                        if (cableStartPole == null) {
+                                            cableStartPole = (ElectricPole) b;
+                                            isDrawingCable = true;
+                                            System.out.println("📌 Début du câble depuis le poteau (" + b.getXpos() + "," + b.getYpos() + ")");
+                                        } else {
+                                            boolean success = cableStartPole.connecterVers(b.getXpos(), b.getYpos(), metropolis.getGrilleManager().getGrille());
+                                            if (success) {
+                                                System.out.println("🔗 Câble connecté !");
+                                            } else {
+                                                System.out.println("❌ Connexion refusée.");
+                                            }
+                                            isDrawingCable = false;
+                                            cableStartPole = null;
+                                        }
+                                        
+                                        return; // Ne continue pas avec la sélection de bâtiment classique
+                                    }
+                                }
 
                             boolean buildingSelected = false;
                             for (Building b : buildings) {
@@ -254,7 +292,14 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             }
         }
     }
-
+    public boolean isDrawingCable() {
+        return isDrawingCable;
+    }
+    
+    public ElectricPole getCableStartPole() {
+        return cableStartPole;
+    }
+    
 
      private boolean isInBuilding2(int x, int y, Building b) {
         int bX = b.getXpos() * GrilleManager.TILE_SIZE;
@@ -286,13 +331,19 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     public int getMouseY() {
         return mouseY;
     }
+    public void setMouseX(int x) { this.mouseX = x; }
+    public void setMouseY(int y) { this.mouseY = y; }
+
 
     @Override public void mouseEntered(MouseEvent e) {}
     @Override public void mouseExited(MouseEvent e) {}
     @Override 
     public void mouseMoved(MouseEvent e) {
-        if (metropolis.getGrilleManager().getSelectedBuilding() != null || metropolis.getGrilleManager().isPlacingRoad()) {
-            mouseX = e.getX();
-            mouseY = e.getY();
-        }
+        if (metropolis.getGrilleManager().getSelectedBuilding() != null ||
+        metropolis.getGrilleManager().isPlacingRoad() ||
+        isDrawingCable) {
+        mouseX = e.getX();
+        mouseY = e.getY();
+    }
+    
     }}

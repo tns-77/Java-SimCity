@@ -2,7 +2,9 @@ package main.java.view;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.List;
 import main.java.model.Building.Building;
+import main.java.model.Building.ElectricPole;
 import main.java.model.Building.Road;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
@@ -11,8 +13,6 @@ import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
 import main.java.model.RoadGraph;
 import main.java.model.ZoneStatistique;
-
-import java.util.List;
 
 public class Render {
 
@@ -61,11 +61,6 @@ public class Render {
                         }
                     }
 
-                    if (metropolis.getGrilleManager().isCableView() &&
-                        metropolis.getGrilleManager().getGrille().getCase(i, j).isElectricityCable()) {
-                        g2.setColor(Color.GREEN);
-                        g2.fillRect(i * tileSize, j * tileSize, tileSize, tileSize);
-                    }
                 }
             }
 
@@ -214,6 +209,32 @@ public class Render {
                 g2.setColor(new Color(255, 0, 0, 60));
                 g2.fillOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
             }
+            if (metropolis.getScreen().getMyMouseListener().isDrawingCable() &&
+                metropolis.getScreen().getMyMouseListener().getCableStartPole() != null) {
+                int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
+                int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;
+
+                    int dx = Math.abs(gridX - metropolis.getScreen().getMyMouseListener().getCableStartPole().getXpos());
+                    int dy = Math.abs(gridY - metropolis.getScreen().getMyMouseListener().getCableStartPole().getYpos());
+                    
+                    if ((dx + dy) > ElectricPole.MAX_CABLE_LENGTH) {
+                        g2.setColor(new Color(255, 0, 0, 180)); // rouge si distance trop grande
+                    } else {
+                        g2.setColor(new Color(0, 0, 0, 180)); // noir sinon
+                    }
+                                    g2.setStroke(new BasicStroke(3));
+
+
+                int xStart = metropolis.getScreen().getMyMouseListener().getCableStartPole().getXpos() * tileSize + tileSize / 2;
+                int yStart = metropolis.getScreen().getMyMouseListener().getCableStartPole().getYpos() * tileSize + tileSize / 2;
+
+            
+                int xTarget = gridX * tileSize + tileSize / 2;
+                int yTarget = gridY * tileSize + tileSize / 2;
+
+                // Dessin de la ligne
+                g2.drawLine(xStart, yStart, xTarget, yTarget);
+            } 
 
             metropolis.getPlaceBuildingButton().setVisible(true);
             metropolis.getRoadButton().setVisible(true);
@@ -244,6 +265,10 @@ public class Render {
             }
         }
 
+
+        drawElectricConnections(g2, 30);
+
+
     }
 
     private void drawBuildingOption(Graphics2D g) {
@@ -258,4 +283,24 @@ public class Render {
         g.fillRect(x + 3, y - 60, 25, 25);
         g.fillRect(x + 33, y - 60, 25, 25);
     }
+
+    private void drawElectricConnections(Graphics2D g2, int tileSize) {
+        for (Building b : metropolis.getGrilleManager().getBuildings()) {
+            if (b instanceof ElectricPole p1) {
+                for (ElectricPole p2 : p1.getConnectedPoles()) {
+                    if (p1.getXpos() < p2.getXpos() || (p1.getXpos() == p2.getXpos() && p1.getYpos() < p2.getYpos())) {
+                        int x1 = p1.getXpos() * tileSize + tileSize / 2;
+                        int y1 = p1.getYpos() * tileSize + tileSize / 2;
+                        int x2 = p2.getXpos() * tileSize + tileSize / 2;
+                        int y2 = p2.getYpos() * tileSize + tileSize / 2;
+    
+                        g2.setColor(new Color(255, 255, 0, 60));
+                        g2.setStroke(new BasicStroke(3));
+                        g2.drawLine(x1, y1, x2, y2);
+                    }
+                }
+            }
+        }
+    }
+    
 }

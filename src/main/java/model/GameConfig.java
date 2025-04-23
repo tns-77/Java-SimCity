@@ -31,6 +31,9 @@ public class GameConfig {
         structureSizes.put(BuildingType.BUS, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
+        structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
+        structureSizes.put(BuildingType.ELECTRIC_POLEBIG, 2);
+
 
         // Définition des coûts de construction des bâtiments
         tileCost.put(BuildingType.FACTORY_MANUFACTURING, 150);

@@ -25,6 +25,13 @@ package main.java.model.Building;
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }
+        @Override
+        public int getEnergyOutput() {
+            return (int) getProductionValue();
+        }
+
+
+        
     
         @Override
     public void levelUp() {

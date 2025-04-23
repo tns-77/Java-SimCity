@@ -34,9 +34,6 @@ public abstract class FactoryBuilding extends Building {
     }
     
 
-
-
-
     /**
      * Retourne l'efficacité de la production de l'usine.
      * 

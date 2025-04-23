@@ -23,6 +23,7 @@ public class House extends ResidentialBuilding {
         setCostMaintainingBuilding(500);    // Coût de maintenance
         setPolution(30);
         setcoverage(100);
+        
         setBuildingType(BuildingType.HOUSE);
 
         
@@ -36,6 +37,9 @@ public class House extends ResidentialBuilding {
             this.setPolution(getPolution()-3);
             setHealth(getHealth()+10);
         }
+    }
+    public int getElectricityDemand() {
+        return 10000; // Par défaut, pas consommateur
     }
 
 }
