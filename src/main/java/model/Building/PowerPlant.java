@@ -1,5 +1,8 @@
 package main.java.model.Building;
-    /**
+
+import main.java.model.BuildingType;
+
+/**
      * Sous-classe représentant une station une centrale electrique  dans le jeu.
      * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
      */
@@ -19,6 +22,7 @@ package main.java.model.Building;
             setCostBuilding(150000);            // Coût de construction
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
+            setBuildingType(BuildingType.POWER_PLANT);
 
         }
     

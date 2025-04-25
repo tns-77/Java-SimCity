@@ -1,5 +1,8 @@
 package main.java.model.Building;
-    /**
+
+import main.java.model.BuildingType;
+
+/**
      * Sous-classe représentant une station une éolienne dans le jeu.
      * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
      */
@@ -19,7 +22,7 @@ package main.java.model.Building;
             setCostBuilding(15000);            // Coût de construction
             setCostMaintainingBuilding(1000);    // Coût de maintenance
             setPolution(40);
-
+            setBuildingType(BuildingType.WINDTURBINE);
         }
     
         public void produce(){
