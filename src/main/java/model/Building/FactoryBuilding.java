@@ -7,7 +7,6 @@ package main.java.model.Building;
 public abstract class FactoryBuilding extends Building {
     
     private double efficiency;  // L'efficacité de la production
-    private  FactoryBuilding type;
     
 
     /**

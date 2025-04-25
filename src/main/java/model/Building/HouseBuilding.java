@@ -19,11 +19,11 @@ public class HouseBuilding extends ResidentialBuilding {
      * @see ResidentialBuilding#ResidentialBuilding(int, int, int, int)
      */
     public HouseBuilding(int xpos, int ypos) {
-        super(xpos, ypos,0, 20);  // Capacité initiale : 20 résidents
+        super(xpos, ypos, 20);  // Capacité initiale : 20 résidents
         setCostBuilding(7000);           // Coût de construction réduit
         setCostMaintainingBuilding(500); // Coût de maintenance plus faible
         setPolution(40);
-                setBuildingType(BuildingType.HOUSEBUILDING);
+        setBuildingType(BuildingType.HOUSEBUILDING);
 
 
     }
