@@ -11,14 +11,6 @@ import main.java.view.Metropolis;
 public enum BuildingType {
 
     /**
-     * Usine de production manufacturière.
-     */
-    FACTORY_MANUFACTURING("asset/V1/HOTEL_1.png"),
-    /**
-     * Usine de traitement des matières premières.
-     */
-    FACTORY_PROCESSING("asset/V1/HOTEL_1.png"),
-    /**
      * Usine chimique.
      */
     FACTORY_CHEMICAL("asset/V1/FACTORY_CHEMICAL_1.png"),
@@ -29,20 +21,20 @@ public enum BuildingType {
     /**
      * HLM.
      */
-    SOCIALHOUSING("asset/V1/HOTEL_1.png"),
+    SOCIALHOUSING("asset/V1/SOCIALHOUSING_1.png"),
      /**
      * Batiment d'habitations.
      */
-    HOUSEBUILDING("asset/V1/HOTEL_1.png"),
+    HOUSEBUILDING("asset/V1/HOUSEBUILDING_1.png"),
     /**
      * Pavillon.
      */
-    HOUSE("asset/V1/HOTEL_1.png"),
+    HOUSE("asset/V1/HOUSE_1_1.png"),
     /**
      * MAirie.
      * 
     */
-    MAYOR("asset/V1/HOTEL_1.png"),
+    MAYOR("asset/V1/MAYOR_1.png"),
     /**
      * Police.
      */
@@ -50,11 +42,11 @@ public enum BuildingType {
     /**
      * La prison.
      */
-    PRISON("asset/V1/HOTEL_1.png"),
+    PRISON("asset/V1/PRISON_1.png"),
     /**
      * La poste.
      */
-    POST("asset/V1/HOTEL_1.png"),
+    POST("asset/V1/POST_1.png"),
     /**
      * Bibliothèque.
      */
@@ -84,60 +76,58 @@ public enum BuildingType {
     /**
      * Chateau d'eau
      */
-
-
     WATER_TOWER("asset/V1/WATER_TOWER_1.png"),
-
-
-    WINDTURBINE("asset/V1/WATER_TOWER_1.png"),
+    WINDTURBINE("asset/V1/WIND-TURBINE_1.png"),
     /*
     * banque
      */
-    BANK("asset/V1/HOTEL_1.png"),
+    BANK("asset/V1/BANK_1.png"),
     /*
     * Cimetière
      */
-    GRAVEYARD("asset/V1/HOTEL_1.png"),
+    GRAVEYARD("asset/V1/GRAVEYARD_1.png"),
     /*
      * Université
      */
-    UNIVERSITY("asset/V1/HOTEL_1.png"),
+    UNIVERSITY("asset/V1/UNIVERSITY_1.png"),
     /*
      * Prefecture
      */
-    PREFECTURE("asset/V1/HOTEL_1.png"),
+    PREFECTURE("asset/V1/PREFECTURE_1.png"),
     /**
     *Musée
     */
-    MESEUM("asset/V1/HOTEL_1.png"),
+    MUSEUM("asset/V1/MUSEUM_1.png"),
     /**
      *Cinéma
      */
-    CINEMA("asset/V1/HOTEL_1.png"),
+    CINEMA("asset/V1/CINEMA_1.png"),
     /**
      * Stade
      */
-    STADIUM("asset/V1/HOTEL_1.png"),
+    STADIUM("asset/V1/STADIUM_1.png"),
     /**
      * Jardin
      */
-    GARDEN("asset/V1/HOTEL_1.png"),
+    GARDEN("asset/V1/GARDEN_1.png"),
     /**
     *Magasin
      */
-    STORE("asset/V1/HOTEL_1.png"),
+    STORE("asset/V1/STORE_1.png"),
     /**
      *AEROPORT
     */
-    AIRPORT("asset/V1/HOTEL_1.png"),
+    AIRPORT("asset/V1/AIRPORT.png"),
     /**
      * Restaurant
      */
-    RESTAURANT("asset/V1/HOTEL_1.png"),
+    RESTAURANT("asset/V1/RESTAURANT_1.png"),
     /**
      * Hotel
      */
     HOTEL("asset/V1/HOTEL_1.png"),
+    WATER_TREATMENT("asset/V1/WATER_TREATMENT_1.png"),
+
     BUS("asset/V1/HOTEL_1.png"),
     SUBWAY("asset/V1/HOTEL_1.png"),
     ROAD("asset/V1/ROAD_0.png");
