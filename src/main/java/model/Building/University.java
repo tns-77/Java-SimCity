@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une université dans le jeu.
  * Ce bâtiment fournit des services éducatifs et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class University extends ServiceBuilding {
         setCostBuilding(300000);            
         setCostMaintainingBuilding(120000);   
         setPolution(50);
+        setBuildingType(BuildingType.UNIVERSITY);
     }
 
     /**

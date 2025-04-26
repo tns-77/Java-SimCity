@@ -126,6 +126,7 @@ public enum BuildingType {
      * Hotel
      */
     HOTEL("asset/V1/HOTEL_1.png"),
+    PARK("asset/V1/PARK_1.png"),
     WATER_TREATMENT("asset/V1/WATER_TREATMENT_1.png"),
 
     BUS("asset/V1/HOTEL_1.png"),

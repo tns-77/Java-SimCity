@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une école dans le jeu.
  * Ce bâtiment fournit un service éducatif et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class School extends ServiceBuilding {
         setCostBuilding(80000);            
         setCostMaintainingBuilding(4000);   
         setPolution(5);
+        setBuildingType(BuildingType.SCHOOL);
     }
 
     /**
