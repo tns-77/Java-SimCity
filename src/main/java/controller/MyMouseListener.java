@@ -4,14 +4,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.util.List;
-import main.java.model.Building.Airport;
-import main.java.model.Building.Building;
-import main.java.model.Building.BuildingManager;
-import main.java.model.Building.Bus;
-import main.java.model.Building.CompanyBuilding;
-import main.java.model.Building.House;
-import main.java.model.Building.Road;
-import main.java.model.Building.Subway;
+import main.java.model.Building.*;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
@@ -125,7 +118,24 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
-                            House b = new House(gridX, gridY) ;   //A modifier 
+                            Building b;
+                            switch (metropolis.getGrilleManager().getSelectedBuilding()) {
+                                case BANK:
+                                    b = new Bank(gridX, gridY);
+                                    break;
+                                case HOUSE:
+                                    b = new House(gridX, gridY);
+                                    break;
+                                case STORE:
+                                    b = new Store(gridX, gridY);
+                                    break;
+                                    case MALL:
+                                    b = new Mall(gridX, gridY);
+                                    break;
+                                    default:
+                                        throw new IllegalArgumentException("Type de bâtiment inconnu : " );
+                            }
+                            
                             if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
                             {
                                 metropolis.getGridController().placerBatiment(b, gridX, gridY);
