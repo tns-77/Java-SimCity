@@ -10,6 +10,7 @@ import main.java.model.Building.BuildingManager;
 import main.java.model.Building.Bus;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.Building.House;
+import main.java.model.Building.ResidentialBuilding;
 import main.java.model.Building.Road;
 import main.java.model.Building.Subway;
 import main.java.model.GameConfig;
@@ -99,13 +100,24 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
                         if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
-                            for (Building b : metropolis.getGrilleManager().getBuildings()) {
-                                if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
-                                    BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
-                                    break;
+                            if (metropolis.getGrilleManager().isJob()) {
+                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                    if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
+                                        BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
+                                        break;
+                                    }
+                                }
+                            }
+                            else {
+                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                    if (b instanceof ResidentialBuilding && isInBuilding2(worldX, worldY, b)) {
+                                        BuildingManager.addResidents((ResidentialBuilding) b, metropolis.getGrilleManager().getSelectedCitizen());
+                                        break;
+                                    }
                                 }
                             }
                             metropolis.getGrilleManager().setSelectedCitizen(null);
+                            metropolis.getGrilleManager().setJob(false);
                         }
 
                         else if (metropolis.isDestructionMode())

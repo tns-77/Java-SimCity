@@ -134,7 +134,7 @@ public class Metropolis extends JFrame {
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
         layeredPane.add(roadButton, JLayeredPane.PALETTE_LAYER);
         
-        setVisible(true);
+        // setVisible(true);
 
         addCitizenButton = new JButton();
         addCitizenButton.setFocusable(false);
