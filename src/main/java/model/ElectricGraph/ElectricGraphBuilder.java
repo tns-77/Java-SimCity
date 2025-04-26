@@ -55,32 +55,38 @@ public class ElectricGraphBuilder {
             }
         }
 
-        // 3. Ajoute les zones comme puits
+                // 3. Ajoute les zones comme puits
         for (ZoneStatistique zone : grille.getZones()) {
-            ElectricNode node = new ElectricNode(nodeId++, zone.getX(), zone.getY(), false, true, zone.getTotalDemand());
-            zoneNodeMap.put(zone, node);
-            graph.addNode(node);    
+            ElectricNode zoneNode = new ElectricNode(nodeId++, zone.getX(), zone.getY(), false, true, zone.getTotalDemand());
+            zoneNodeMap.put(zone, zoneNode);
+            graph.addNode(zoneNode);
 
-            // Connexion à un poteau adjacent (haut, bas, gauche, droite)
-            int[] dx = {0,  0, 1, -1};
-            int[] dy = {1, -1, 0,  0};
+            
+            for (Building b : grille.getBuildings()) {
+                if (b instanceof ElectricPole adjPole) {
+                    int poleX = adjPole.getXpos();
+                    int poleY = adjPole.getYpos();
+                    int zoneX = zone.getX();
+                    int zoneY = zone.getY();
+                    int zoneWidth = zone.getWidth();
+                    int zoneHeight = zone.getHeight();
 
-            for (int d = 0; d < 4; d++) {
-                int nx = zone.getX() + dx[d];
-                int ny = zone.getY() + dy[d];
+                    boolean estAdjacentOuDansZone = 
+                        poleX >= zoneX - 1 && poleX <= zoneX + zoneWidth &&
+                        poleY >= zoneY - 1 && poleY <= zoneY + zoneHeight;
 
-               
-                    Case c = grille.getGrille().getCase(nx, ny);
-                    if (c.getBuilding() instanceof ElectricPole adjPole) {
+                    if (estAdjacentOuDansZone) {
                         ElectricNode poleNode = nodeMap.get(adjPole);
                         if (poleNode != null) {
-                            graph.addEdge(poleNode, node, 1); // liaison poteau → puits
+                            System.out.println("Le puit est relié");
+                            graph.addEdge(poleNode, zoneNode, 1); // liaison poteau → puits
                         }
                     }
-                
+                    
+                }
             }
-
         }
+
 
         // connexions entre poteaux déjà définies dans le jeu
         for (Building b : grille.getBuildings()) {

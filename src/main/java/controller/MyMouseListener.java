@@ -12,6 +12,7 @@ import main.java.model.Building.CompanyBuilding;
 import main.java.model.Building.ElectricPole;
 import main.java.model.Building.ElectricPoleBig;
 import main.java.model.Building.House;
+import main.java.model.Building.PowerPlant;
 import main.java.model.Building.Road;
 import main.java.model.Building.Subway;
 import main.java.model.BuildingType;
@@ -138,6 +139,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 Building b = switch (selectedType) {
                                     case ELECTRIC_POLE -> new ElectricPole(gridX, gridY);
                                     case ELECTRIC_POLEBIG -> new ElectricPoleBig(gridX, gridY);
+                                    case POWER_PLANT->new PowerPlant(gridX, gridY);
                                     case HOUSE -> new House(gridX, gridY);
                                     default -> null;
                                 };

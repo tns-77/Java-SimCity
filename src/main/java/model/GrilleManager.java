@@ -2,8 +2,12 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import main.java.controller.EventController;
 import main.java.model.Building.*;
+import main.java.model.ElectricGraph.ElectricGraphBuilder;
+import main.java.model.ElectricGraph.ElectricNetworkGraph;
+import main.java.model.ElectricGraph.ElectricNode;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -41,6 +45,9 @@ public class GrilleManager {
     private Time gameTime;
     private boolean placingRoad;
     private Building batimentSelectionne;
+    private ElectricNetworkGraph electricGraph;
+    private boolean grapheElectricNeedsUpdate = true;
+
 
 
     /**
@@ -74,6 +81,7 @@ public class GrilleManager {
         gameTime.addCycleAction(() -> {
             mettreAJourZones();
             appliquerInfluences();
+            mettreAJourAlimentationElectrique();
         });
         
         seasonManager.startSeasonCycle();
@@ -137,12 +145,12 @@ public class GrilleManager {
         
     }
     public void addBuilding(Building b){
+        grapheElectricNeedsUpdate = true;
         this.buildings.add(b);
     }
 
     public void mettreAJourZones() {
         for (ZoneStatistique zone : zones) {
-            System.out.println("on");
             zone.mettreAJourBatiments(buildings);
             zone.mettreAJourStatistiquesComplete(grille);
         }
@@ -154,6 +162,41 @@ public class GrilleManager {
             if (b != null) b.applyEffects(grille);
         }
     }
+
+    public void mettreAJourAlimentationElectrique() {
+        rebuildElectricGraphIfNeeded();
+    
+        Set<ElectricNode> alimentees = electricGraph.getAlimentees();
+    
+        for (ZoneStatistique zone : zones) {
+            boolean found = false;
+            for (ElectricNode node : alimentees) {
+                if (node.isSink() && node.getX() == zone.getX() && node.getY() == zone.getY()) {
+                    zone.setAlimentee(true);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                zone.setAlimentee(false);
+            }
+        }
+    }
+    public void setGrapheElectricNeedsUpdate(boolean value) {
+        this.grapheElectricNeedsUpdate = value;
+    }
+    
+public void rebuildElectricGraphIfNeeded() {
+    if (grapheElectricNeedsUpdate) {
+        ElectricGraphBuilder builder = new ElectricGraphBuilder();
+        electricGraph = builder.buildFromGrille(this);
+        grapheElectricNeedsUpdate = false;
+    }
+}
+
+
+
+
 
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {

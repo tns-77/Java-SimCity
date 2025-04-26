@@ -126,7 +126,7 @@ public class Grille {
         if (!isCaseLibre(x, y, size)){
             return false;
         } 
-        if(b.getBuildingType()==BuildingType.ROAD){
+        if(b.getBuildingType()==BuildingType.ROAD||b.getBuildingType()==BuildingType.ELECTRIC_POLE){
             return true;
         }
         if (!estZoneCompatible(b, x, y, size)) {

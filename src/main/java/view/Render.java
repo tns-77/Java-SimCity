@@ -194,6 +194,9 @@ public class Render {
                 g2.drawString("Connectivite : " + String.format("%.2f", z.getIndiceConnectivite()), infoX + 10, lineY);
                 lineY += lineHeight;
                 g2.drawString("Securite : " + String.format("%.2f", z.getIndiceSecurite()), infoX + 10, lineY);
+                lineY += lineHeight;
+                g2.drawString("Relié au réseau électrique : " + (z.isAlimentee() ? "Oui" : "Non"), infoX + 10, lineY);
+
             }
             
 
