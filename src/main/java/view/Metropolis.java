@@ -99,7 +99,7 @@ public class Metropolis extends JFrame {
         placeBuildingButton = new JButton();
         placeBuildingButton.setFocusable(false);
         placeBuildingButton.setBounds(50, 50, 50, 50); 
-        ImageIcon icon1 = new ImageIcon(BuildingType.HOUSE.getImagePath());
+        ImageIcon icon1 = new ImageIcon(BuildingType.PRISON.getImagePath());
         Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
         placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
         
