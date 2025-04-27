@@ -370,6 +370,7 @@ public class Metropolis extends JFrame {
     public GridController getGridController() { return gridController; }
     public void setGridController(GridController gridController) { this.gridController = gridController; }
     public JButton getPlaceBuildingButton() { return placeBuildingButton; }
+    public JButton getDestroyBuildingButton() { return destroyBuildingButton; }
     public ZoneSelectionController getZoneSelectionController() { return zoneSelectionController; }
     public ZoneSelectionPanel getZoneSelectionPanel() { return zoneSelectionPanel; }
     public JButton getRoadButton() {

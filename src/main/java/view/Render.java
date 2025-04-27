@@ -29,6 +29,8 @@ public class Render {
             g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
+            metropolis.getDestroyBuildingButton().setVisible(true);
+
 
             int tileSize = GrilleManager.TILE_SIZE;
 
@@ -227,6 +229,7 @@ public class Render {
             metropolis.getMenu().render(g);
             metropolis.getPlaceBuildingButton().setVisible(false);
             metropolis.getRoadButton().setVisible(false);
+            metropolis.getDestroyBuildingButton().setVisible(false);
             metropolis.getZoneSelectionPanel().setVisible(false);
             metropolis.getCitizenManagerButton().setVisible(false);
             metropolis.getAddCitizenButton().setVisible(false);
