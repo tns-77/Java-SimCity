@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente un poste de police dans le jeu.
  * Ce bâtiment fournit un service de sécurité et peut être amélioré en niveau.
@@ -18,6 +20,8 @@ public class Police extends ServiceBuilding {
         setCostBuilding(200000);            
         setCostMaintainingBuilding(10000);   
         setPolution(30);
+        setBuildingType(BuildingType.POLICE);
+
     }
 
     /**

@@ -142,7 +142,7 @@ public abstract class Building {
         switch (this.buildingType) {
     
             //  INDUSTRIE 
-            case FACTORY_MANUFACTURING, FACTORY_PROCESSING:
+            case FACTORY_ELECTRONICS:
                 targetCase.setPolution((targetCase.getPolution() + (25 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
@@ -203,7 +203,7 @@ public abstract class Building {
                 affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
                 break;
     
-            case CINEMA, MESEUM:
+            case CINEMA, MUSEUM:
                 affectResidentialBuilding(targetBuilding, 0, 0.25 * distanceFactor);
                 break;
     

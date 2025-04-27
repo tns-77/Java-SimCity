@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.Road;
 import main.java.model.BuildingType;
@@ -11,8 +12,6 @@ import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
 import main.java.model.RoadGraph;
 import main.java.model.ZoneStatistique;
-
-import java.util.List;
 
 public class Render {
 
@@ -30,6 +29,8 @@ public class Render {
             g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
+            metropolis.getDestroyBuildingButton().setVisible(true);
+
 
             int tileSize = GrilleManager.TILE_SIZE;
 
@@ -219,7 +220,7 @@ public class Render {
             metropolis.getRoadButton().setVisible(true);
             metropolis.getCitizenManagerButton().setVisible(true);
             metropolis.getAddCitizenButton().setVisible(true);
-
+            metropolis.getZoneSelectionPanel().setVisible(true);
             if (ActionButton.isShown()) {
                 ActionButton.update();
             }
@@ -228,6 +229,8 @@ public class Render {
             metropolis.getMenu().render(g);
             metropolis.getPlaceBuildingButton().setVisible(false);
             metropolis.getRoadButton().setVisible(false);
+            metropolis.getDestroyBuildingButton().setVisible(false);
+            metropolis.getZoneSelectionPanel().setVisible(false);
             metropolis.getCitizenManagerButton().setVisible(false);
             metropolis.getAddCitizenButton().setVisible(false);
         } else if (GameStates.gameState == GameStates.OPTION) {
