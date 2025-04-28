@@ -14,7 +14,12 @@ public class ElectricGraphBuilder {
         ElectricNetworkGraph graph = new ElectricNetworkGraph();
         Map<Building, ElectricNode> nodeMap = new HashMap<>();
         Map<ZoneStatistique, ElectricNode> zoneNodeMap = new HashMap<>();
-
+         // création du Super-Source et du Super-Puit
+         ElectricNode superSource = new ElectricNode(nodeId++, -1, -1, true, false, 0);
+         ElectricNode superSink = new ElectricNode(nodeId++, -2, -2, false, true, 0);
+    
+         graph.addNode(superSource);
+        graph.addNode(superSink);
 
         // 1. Ajoute les ElectricPole
         for (Building b : grille.getBuildings()) {
@@ -31,35 +36,39 @@ public class ElectricGraphBuilder {
                 ElectricNode node = new ElectricNode(nodeId++, plant.getXpos(), plant.getYpos(), true, false, plant.getEnergyOutput());
                 nodeMap.put(plant, node);
                 graph.addNode(node);
-
-                    // Déplacements dans les 4 directions : haut, bas, gauche, droite
+            
+                // cconnexion aux poteaux adjacents
                 int[] dx = {0,  0, 1, -1};
                 int[] dy = {1, -1, 0,  0};
-
-                // Exemple : autour d'une centrale (PowerPlant plant)
+            
                 for (int d = 0; d < 4; d++) {
                     int nx = plant.getXpos() + dx[d];
                     int ny = plant.getYpos() + dy[d];
-
-                    
-                        Case c = grille.getGrille().getCase(nx, ny);
-                        if (c.getBuilding() instanceof ElectricPole adjPole) {
-                            ElectricNode poleNode = nodeMap.get(adjPole);
-                            if (poleNode != null) {
-                                graph.addEdge(node, poleNode, 1); // liaison centrale → poteau
-                            }
+            
+                    Case c = grille.getGrille().getCase(nx, ny);
+                    if (c.getBuilding() instanceof ElectricPole adjPole) {
+                        ElectricNode poleNode = nodeMap.get(adjPole);
+                        if (poleNode != null) {
+                            graph.addEdge(node, poleNode, 1); // centrale -> poteau
                         }
-                    
+                    }
                 }
-
+            
+                // connexion super-source -> centrale
+                graph.addEdge(superSource, node, plant.getProductionValue());
             }
+            
+            
+
         }
 
-                // 3. Ajoute les zones comme puits
+                // 3. ajoute les zones comme puits
         for (ZoneStatistique zone : grille.getZones()) {
             ElectricNode zoneNode = new ElectricNode(nodeId++, zone.getX(), zone.getY(), false, true, zone.getTotalDemand());
             zoneNodeMap.put(zone, zoneNode);
             graph.addNode(zoneNode);
+            graph.addEdge(zoneNode, superSink, zone.getTotalDemand());
+
 
             
             for (Building b : grille.getBuildings()) {
@@ -79,7 +88,7 @@ public class ElectricGraphBuilder {
                         ElectricNode poleNode = nodeMap.get(adjPole);
                         if (poleNode != null) {
                             System.out.println("Le puit est relié");
-                            graph.addEdge(poleNode, zoneNode, 1); // liaison poteau → puits
+                            graph.addEdge(poleNode, zoneNode, 1); // liaison poteau -> puits
                         }
                     }
                     
@@ -100,6 +109,9 @@ public class ElectricGraphBuilder {
                     }
                 }
             }
+
+            
+
         }
 
         return graph;

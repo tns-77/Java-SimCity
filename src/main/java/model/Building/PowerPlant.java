@@ -4,6 +4,7 @@ package main.java.model.Building;
      * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
      */
     public class PowerPlant extends FactoryBuilding {
+        int energyOutput;
         
     /**
          * Constructeur de la classe PowerPlant.
@@ -19,15 +20,16 @@ package main.java.model.Building;
             setCostBuilding(150000);            // Coût de construction
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
+            energyOutput=500;
 
         }
     
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }
-        @Override
-        public int getEnergyOutput() {
-            return (int) getProductionValue();
+        
+        public double getProductionValue() {
+            return energyOutput; //(watt)
         }
 
 

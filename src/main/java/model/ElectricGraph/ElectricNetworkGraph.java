@@ -16,7 +16,7 @@ public class ElectricNetworkGraph {
     }
 
     public void addEdge(ElectricNode from, ElectricNode to, double weight) {
-        edges.add(new ElectricEdge(from, to, weight));
+        edges.add(new ElectricEdge(from, to, weight,99999));
     }
 
      public Set<ElectricNode> getAlimentees() {

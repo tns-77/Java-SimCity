@@ -41,6 +41,8 @@ public class ZoneStatistique {
     private double indiceConnectivite;          // Indice de desserte/infrastructures (ex : réseau routier)
     private double indiceSecurite;              // Indice de sécurité (basé sur la criminalité)
     private double indiceDivertissement;
+    private double pourcentageAlimentation; // entre 0.0 et 1.0
+
 
 
     public ZoneStatistique(int x, int y, int width, int height, String type) {
