@@ -27,23 +27,30 @@ public class CitizenManagerDialog extends JDialog {
         
         for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
             JPanel citizenRow = new JPanel();
-            citizenRow.setLayout(new BorderLayout());
+            citizenRow.setLayout(new GridBagLayout());
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.gridy = 0;
 
             JPanel citizenInfo = new JPanel();
             citizenInfo.setLayout(new GridLayout(0, 1, 1, 1));
 
-            JLabel age = new JLabel(c.getAge() + "");
-            JLabel health = new JLabel(c.getHealth() + "");
-            JLabel hapiness = new JLabel(c.getHappiness() + "");
+            JLabel name = new JLabel(c.getLastName() + " " + c.getFirstName());
+            JLabel age = new JLabel("Age : " + c.getAge() + ", Health : " + c.getHealth());
+            JLabel healthAndHapiness = new JLabel("Happiness : " + c.getHappiness());
             JLabel job = new JLabel(c.getJob() + "");
-            JLabel id = new JLabel(c.getId() + "");
-            citizenInfo.add(age);
-            citizenInfo.add(health);
-            citizenInfo.add(hapiness);
-            citizenInfo.add(job);
-            citizenInfo.add(id);
+            JLabel homeless = new JLabel("Homeless : " + c.isHomeless());
 
-            citizenRow.add(citizenInfo, BorderLayout.CENTER);
+            citizenInfo.add(name);
+            citizenInfo.add(age);
+            citizenInfo.add(healthAndHapiness);
+            citizenInfo.add(job);
+            citizenInfo.add(homeless);
+
+            citizenInfo.setPreferredSize(new Dimension(200,citizenInfo.getPreferredSize().height));
+
+            gbc.gridx = 0;
+            gbc.insets = new Insets(0, 0, 0, 0);
+            citizenRow.add(citizenInfo, gbc);
 
 
             JPanel buttonPanel = new JPanel();
@@ -52,18 +59,19 @@ public class CitizenManagerDialog extends JDialog {
             JButton hireButton = new JButton("Hire");
             JButton fireButton = new JButton("Fire");
 
-            hireButton.setMinimumSize(new Dimension(60, 30));
-            fireButton.setMinimumSize(new Dimension(60, 30));
-            hireButton.setPreferredSize(new Dimension(60, 30));
-            fireButton.setPreferredSize(new Dimension(60, 30));
-            hireButton.setMaximumSize(new Dimension(60, 30));
-            fireButton.setMaximumSize(new Dimension(60, 30));
+            hireButton.setMinimumSize(new Dimension(67, 30));
+            fireButton.setMinimumSize(new Dimension(67, 30));
+            hireButton.setPreferredSize(new Dimension(67, 30));
+            fireButton.setPreferredSize(new Dimension(67, 30));
+            hireButton.setMaximumSize(new Dimension(67, 30));
+            fireButton.setMaximumSize(new Dimension(67, 30));
             
             hireButton.setFocusable(false);
             fireButton.setFocusable(false);
 
             hireButton.addActionListener(e -> {
                 metropolis.getGrilleManager().setSelectedCitizen(c);
+                metropolis.getGrilleManager().setJob(true);
                 dispose();
             });
             fireButton.addActionListener(e -> {
@@ -73,9 +81,7 @@ public class CitizenManagerDialog extends JDialog {
                 fireButton.setVisible(false);
             });
 
-            buttonPanel.add(Box.createVerticalStrut(10));
             buttonPanel.add(hireButton);
-            buttonPanel.add(Box.createVerticalStrut(10));
             buttonPanel.add(fireButton);
 
             if (c.getJob() != JobType.UNEMPLOYED) {
@@ -87,19 +93,67 @@ public class CitizenManagerDialog extends JDialog {
                 fireButton.setVisible(false);
             }
 
-            citizenRow.add(buttonPanel, BorderLayout.EAST);
+            gbc.gridx = 1;
+            gbc.insets = new Insets(0, 0, 0, 5);
+            citizenRow.add(buttonPanel, gbc);
+
+
+            JPanel homePanel = new JPanel();
+            homePanel.setLayout(new BoxLayout(homePanel, BoxLayout.Y_AXIS));
+
+            JButton settleButton = new JButton("Settle");
+            JButton evictButton = new JButton("Evict");
+
+            settleButton.setMinimumSize(new Dimension(67, 30));
+            evictButton.setMinimumSize(new Dimension(67, 30));
+            settleButton.setPreferredSize(new Dimension(67, 30));
+            evictButton.setPreferredSize(new Dimension(67, 30));
+            settleButton.setMaximumSize(new Dimension(67, 30));
+            evictButton.setMaximumSize(new Dimension(67, 30));
+            
+            settleButton.setFocusable(false);
+            evictButton.setFocusable(false);
+
+            settleButton.addActionListener(e -> {
+                metropolis.getGrilleManager().setSelectedCitizen(c);
+                metropolis.getGrilleManager().setJob(false);
+                dispose();
+            });
+            evictButton.addActionListener(e -> {
+                BuildingManager.removeResidents(c.getHome(), c);
+                homeless.setText("Homeless : " + c.isHomeless());
+                settleButton.setVisible(true);
+                evictButton.setVisible(false);
+            });
+
+            if (c.isHomeless() == true) {
+                settleButton.setVisible(true);
+                evictButton.setVisible(false);
+            }
+            else {
+                settleButton.setVisible(false);
+                evictButton.setVisible(true);
+            }
+
+            homePanel.add(settleButton);
+            homePanel.add(evictButton);
+
+            gbc.gridx = 2;
+            gbc.insets = new Insets(0, 0, 0, 0);
+            citizenRow.add(homePanel, gbc);
 
             gridPanel.add(citizenRow);
         }
 
         JScrollPane scrollPane = new JScrollPane(gridPanel);
         scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
         add(scrollPane, BorderLayout.CENTER);
 
         int rows = metropolis.getGrilleManager().getPopulation().size();
         int height = Math.min(600, 30 + (rows * 110));
         setSize(400, height);
+
+        setResizable(false);
 
         setLocationRelativeTo(metropolis);
         setVisible(true);
