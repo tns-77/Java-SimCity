@@ -51,13 +51,14 @@ public class Render {
                     if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
                         NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
                         if (event.isActive()) {
-                            BufferedImage img = event.getCurrentFrame();
-                            if (img != null) {
-                                g2.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
-                                event.updateAnimation();
-                                //System.out.println("Image dessinée à (" + i + ", " + j + ")");
-                            } else {
-                                System.err.println("Image non chargée pour l'événement naturel.");
+                            // Dessiner seulement si la case fait partie de la zone actuelle
+                            if (event.isInZone(i, j)) {
+                                g.drawImage(event.getCurrentFrame(), 
+                                    event.getCurrentX() * tileSize, 
+                                    event.getCurrentY() * tileSize, 
+                                    tileSize * event.getTornadoWidth(), 
+                                    tileSize * event.getTornadoHeight(), 
+                                    null);
                             }
                         }
                     }
@@ -84,7 +85,7 @@ public class Render {
 
             if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                 BuildingType bat = metropolis.getGrilleManager().getCurrentBuildingType();
-                Image img = metropolis.getGrilleManager().getCurrentBuildingType().getImage();
+                Image img = bat.getImage();
                 int gridX = (metropolis.getScreen().getMyMouseListener().getMouseX() + metropolis.getCamera().getX()) / tileSize;
                 int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;
                 
@@ -261,4 +262,5 @@ public class Render {
         g.fillRect(x + 3, y - 60, 25, 25);
         g.fillRect(x + 33, y - 60, 25, 25);
     }
+
 }

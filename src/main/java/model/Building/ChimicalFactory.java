@@ -1,13 +1,12 @@
 package main.java.model.Building;
 
-import main.java.model.BuildingType;
+import main.java.model.*;
 
 /**
  * Sous-classe représentant une usine de traitement dans le jeu.
  * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental.
  */
 public class ChimicalFactory extends FactoryBuilding {
-
 
     /**
      * Constructeur de la classe chimicalFactory.

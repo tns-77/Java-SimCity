@@ -102,7 +102,7 @@ public class BuildingManager {
             System.out.println("Pas assez d'employés dans le bâtiment pour le rôle " + requiredJob);
         }
     }
-
+    
     public static void hireStaff(Building b, Citizen c) {
         if (b.getHumanCapacity() > b.getEmployees().size()) {
             b.addEmployee(c);

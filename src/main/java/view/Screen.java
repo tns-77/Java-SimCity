@@ -18,6 +18,7 @@ public class Screen extends JPanel {
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private Building trackedBuilding;
+    private static final int UI_PANEL_WIDTH = 300; // Largeur panel boutons
 
     private boolean isSelectingZone = false;
     private String selectedZoneType = null;

@@ -13,7 +13,6 @@ public abstract class ServiceBuilding extends Building {
     private double serviceQuality;
     private ServiceType ServiceType;
 
-
     /**
      * Constructeur de la classe `ServiceBuilding`.
      * Initialise un bâtiment de service avec une qualité de service par défaut et sans zone de couverture définie.

@@ -1,7 +1,6 @@
 package main.java.model.Building;
 
-import main.java.model.BuildingType;
-
+import main.java.model.*;
 public class Garden extends EntertainmentBuilding {
     
     public Garden(int xpos, int ypos ) {

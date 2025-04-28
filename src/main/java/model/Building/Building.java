@@ -2,10 +2,8 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-import main.java.model.BuildingType;
-import main.java.model.Case;
-import main.java.model.Citizen;
-import main.java.model.Grille;
+
+import main.java.model.*;
 
 public abstract class Building {
 
@@ -53,6 +51,8 @@ public abstract class Building {
      * Niveau amaximal
      */
     private int MaxLevel;
+
+
     /**
      * Indique si le bâtiment est détruit.
      */
@@ -66,13 +66,28 @@ public abstract class Building {
      */
 
     private List<Citizen> employees; 
+
     /**
      * Le taux de pollution du batiment.
      */
     private double polution ; 
-    private BuildingType buildingType ;
+
+    protected transient GrilleManager grilleManager;
+
+    protected transient Time gameTime;
+
+    private int weeklyRevenue;
+
+    private int accumulatedRevenue = 0;
+
+    private int cyclesSinceLastPayout = 0;
+
+    protected BuildingType buildingType;
 
 
+    /**
+     * Le taux de pollution du batiment.
+     */
     public Building(int xpos, int ypos , BuildingType buildingType) {
         this.xpos = xpos;
         this.ypos = ypos;
@@ -87,6 +102,7 @@ public abstract class Building {
 
         this.buildingType = buildingType ;
     }
+
 
     /**
      * Constructeur permettant de spécifier les dimensions et les coûts du bâtiment.
@@ -284,6 +300,18 @@ public abstract class Building {
 
     // Getters et Setters
 
+    public void setGrilleManager(GrilleManager grilleManager) {
+        this.grilleManager = grilleManager;
+    }
+
+    public void setGameTime(Time gameTime) {
+        this.gameTime = gameTime;
+    }
+
+    protected void setupRevenue(int weeklyRevenue) {
+        this.weeklyRevenue = weeklyRevenue;
+    }
+
     /**
      * Retourne la position X du bâtiment.
      *
@@ -313,6 +341,15 @@ public abstract class Building {
     }
 
     /**
+     * Modifie la position Y du bâtiment.
+     *
+     * @param ypos La nouvelle position Y du bâtiment.
+     */
+    public void setYpos(int ypos) {
+        this.ypos = ypos;
+    }
+
+    /**
      * Modifie la zone d'effet Y du bâtiment.
      *
      * @param coverage La nouvelle zone d'effet  du bâtiment.
@@ -328,15 +365,6 @@ public abstract class Building {
      */
     public int getCoverage() {
         return coverage;
-    }
-
-    /**
-     * Modifie la position Y du bâtiment.
-     *
-     * @param ypos La nouvelle position Y du bâtiment.
-     */
-    public void setYpos(int ypos) {
-        this.ypos = ypos;
     }
 
     /**
@@ -483,10 +511,30 @@ public abstract class Building {
         this.isDestroyed = isDestroyed;
     }
 
-   
+public void updateDailyRevenue() {
+    if (isDestroyed) return;
+    
+    // Micro-versement quotidien = weeklyRevenue / 7
+    int dailyAmount = weeklyRevenue / 7;
+    accumulatedRevenue += dailyAmount;
+    cyclesSinceLastPayout++;
+    
+    // Paiement progressif (1/7ème chaque jour)
+    if (cyclesSinceLastPayout >= 1) {
+        transferRevenue();
+        cyclesSinceLastPayout = 0;
+    }
+}
 
-    /**
-     * Retourne la liste des employés travaillant dans ce bâtiment.
+private void transferRevenue() {
+    if (accumulatedRevenue > 0 && grilleManager != null) {
+        int amountToTransfer = weeklyRevenue / 7; // Montant quotidien exact
+        grilleManager.getEconomy().earn(amountToTransfer);
+        accumulatedRevenue -= amountToTransfer;
+    }
+}
+
+    /* Retourne la liste des employés travaillant dans ce bâtiment.
      *
      * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
      */

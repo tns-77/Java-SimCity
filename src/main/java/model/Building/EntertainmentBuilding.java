@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import main.java.model.*;
 /**
  * Classe abstraite représentant un bâtiment d'entertainment ou de loisir
  * Ces batiments génère des revenues minimes mais augmente considérablement les taux de satistafactions
@@ -51,8 +52,6 @@ public abstract class EntertainmentBuilding extends Building {
         return productionRate;
     }
 
-    
-
     /**
      * Définit le taux de production de ressources du bâtiment.
      *
@@ -61,8 +60,4 @@ public abstract class EntertainmentBuilding extends Building {
     public void setProductionRate(double  productionRate) {
         this.productionRate = productionRate;
     }
-
-   
-
-
 }

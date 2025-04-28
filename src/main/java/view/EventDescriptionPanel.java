@@ -11,6 +11,7 @@ public class EventDescriptionPanel extends JPanel {
         setLayout(new BorderLayout());
         setBackground(new Color(240, 240, 240));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setSize(300,100);
 
         // Titre de l'événement
         titleLabel = new JLabel(title, SwingConstants.CENTER);

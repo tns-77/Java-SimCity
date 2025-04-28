@@ -2,6 +2,9 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.Timer;
+
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.view.Metropolis;
@@ -41,9 +44,9 @@ public class GrilleManager {
     private EventController eventController;
     private SeasonManager seasonManager;
     private Time gameTime;
+    private Time gameTime2;
     private boolean placingRoad;
     private Building batimentSelectionne;
-
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -73,22 +76,74 @@ public class GrilleManager {
         buildings = new ArrayList<>();
 
         gameTime = new Time(10);
+        gameTime2 = new Time(1);
+
+        // Enregistrer l'action de production pour tous les bâtiments
         gameTime.addCycleAction(() -> {
+            for (Building building : buildings) {
+                if (building instanceof FactoryBuilding) {
+                    ((FactoryBuilding) building).produce();
+                } else if (building instanceof EntertainmentBuilding) {
+                    ((EntertainmentBuilding) building).produce();
+                } else if (building instanceof Bank) {
+                    ((Bank) building).provideService();
+                }
+            }
             mettreAJourZones();
             appliquerInfluences();
         });
         
-        seasonManager.startSeasonCycle();
-        
         initPopulation();
+
+        gameTime2.addCycleAction(() -> {
+            String problem = statisticsnotwell();
+            if(problem!="") {
+                System.out.println("A");
+                metropolis.afficherProblem(problem);
+
+                Timer timer = new Timer(5000, e -> {
+                    metropolis.effacerProblem();
+                    System.out.println("B");
+                    ((Timer)e.getSource()).stop(); // Arrêter le timer
+                });
+
+                timer.setRepeats(false); // Important: ne pas répéter
+                timer.start();
+            }
+        });
+
+        seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent        
     }
 
     public void startTimeCycles() {
-        gameTime.startTimeCycles();
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.updateDailyRevenue();
+            }
+        });
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        gameTime2.startTimeCycles();
+    }
+
+    public void startTimeCycles2() {
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.updateDailyRevenue();
+            }
+        });
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        
     }
 
     public void stopTimeCycles() {
         gameTime.stopTimeCycles();
+    }
+
+    public void stopTimeCycles2() {
+        gameTime.stopTimeCycles();
+        gameTime2.stopTimeCycles();
     }
 
     public void showOption(int x, int y) {
@@ -103,7 +158,6 @@ public class GrilleManager {
             }
         }
     }
-
 
     public void mouseClicked(int x, int y) {
         int xW = x + metropolis.getCamera().getX();
@@ -131,8 +185,8 @@ public class GrilleManager {
                 }
             }
         }
-    
     }
+
     public void setCable(int x, int y) {
         int xWOffset = x + metropolis.getCamera().getX();
         int yWOffset = y + metropolis.getCamera().getY();
@@ -169,17 +223,6 @@ public class GrilleManager {
         for (Building b : buildings) {
             if (b != null) b.applyEffects(grille);
         }
-    }
-
-    public void ajouterZone(ZoneStatistique nouvelleZone) {
-        for (ZoneStatistique zoneExistante : zones) {
-            if (zoneExistante.chevauche(nouvelleZone)) {
-                System.out.println("Chevauchement détecté : zone non ajoutée.");
-                return;
-            }
-        }
-        zones.add(nouvelleZone);
-        System.out.println("Nouvelle zone ajoutée.");
     }
 
     private boolean isInsideGrid(int x, int y) {
@@ -253,6 +296,16 @@ public class GrilleManager {
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
 
+    public void ajouterZone(ZoneStatistique nouvelleZone) {
+        for (ZoneStatistique zoneExistante : zones) {
+            if (zoneExistante.chevauche(nouvelleZone)) {
+                System.out.println("Chevauchement détecté : zone non ajoutée.");
+                return;
+            }
+        }
+        zones.add(nouvelleZone);
+        System.out.println("Nouvelle zone ajoutée.");
+    }
 
     public void setEconomy(Economy economy) {
         this.economy = economy;
@@ -346,4 +399,7 @@ public class GrilleManager {
         return job;
     }
     
+    public String statisticsnotwell() {
+        return "";
+    }
 }

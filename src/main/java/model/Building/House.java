@@ -8,8 +8,7 @@ import main.java.model.BuildingType;
  */
 public class House extends ResidentialBuilding {
 
-
-    /**
+/**
      * Constructeur de House.
      * Initialise la maison avec des coordonnées et une capacité initiale de résidents.
      *
@@ -24,8 +23,6 @@ public class House extends ResidentialBuilding {
         setPolution(30);
         setcoverage(100);
         setBuildingType(BuildingType.HOUSE);
-
-        
     }
 
     @Override
@@ -37,5 +34,4 @@ public class House extends ResidentialBuilding {
             setHealth(getHealth()+10);
         }
     }
-
 }
