@@ -16,6 +16,7 @@ public class GrilleManager {
     private BuildingType currentBuildingType = BuildingType.HOUSE;
     private BuildingType selectedBuilding= null;
     private Citizen selectedCitizen = null;
+    private boolean job = false;
 
     private Metropolis metropolis;
     private Grille grille;
@@ -79,6 +80,7 @@ public class GrilleManager {
         
         seasonManager.startSeasonCycle();
         
+        initPopulation();
     }
 
     public void startTimeCycles() {
@@ -215,6 +217,13 @@ public class GrilleManager {
         population.add(new Citizen(JobType.UNEMPLOYED));
     }
 
+    private void initPopulation() {
+        int max = (int) (Math.random() * 21) + 10;
+        for (int i = 0; i < max; i++) {
+            addCitizen();
+        }
+    }
+
     // === GETTERS/SETTERS ===
     public Grille getGrille() { return grille; }
     public Economy getEconomy() { return economy; }
@@ -327,6 +336,14 @@ public class GrilleManager {
 
     public void setPlacingRoad(boolean placingRoad) {
         this.placingRoad = placingRoad;
+    }
+
+    public void setJob(boolean job) {
+        this.job = job;
+    }
+
+    public boolean isJob() {
+        return job;
     }
     
 }

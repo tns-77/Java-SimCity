@@ -29,7 +29,7 @@ public class CompanyBuilding extends Building {
      * @param ypos Position en Y du bâtiment
      */
     public CompanyBuilding(int xpos, int ypos) {
-        super(xpos, ypos,BuildingType.FACTORY_PROCESSING);
+        super(xpos, ypos,null);
         this.revenue = 0.0;
         this.operationalCost = 0.0;
         setBuildingType(BuildingType.FACTORY_CHEMICAL);

@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Classe représentant un logement social (HLM).
  * Ce type de bâtiment résidentiel est conçu pour offrir un logement abordable à un grand nombre de résidents.
@@ -17,11 +19,12 @@ public class SocialHousing extends ResidentialBuilding {
      * @param address L'adresse unique du bâtiment.
      * @see ResidentialBuilding#ResidentialBuilding(int, int, int, int)
      */
-    public SocialHousing(int xpos, int ypos, int address) {
-        super(xpos, ypos,0, 40);  // Capacité initiale : 20 résidents
+    public SocialHousing(int xpos, int ypos) {
+        super(xpos, ypos, 40);  // Capacité initiale : 20 résidents
         setCostBuilding(5000);           // Coût de construction réduit
         setCostMaintainingBuilding(300); // Coût de maintenance plus faible
         setPolution(50);
+        setBuildingType(BuildingType.SOCIALHOUSING);
     }
 
     @Override

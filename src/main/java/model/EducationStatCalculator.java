@@ -1,6 +1,6 @@
 package main.java.model;
-import main.java.model.Building.*;
 import java.util.*;
+import main.java.model.Building.*;
 
 /**
  * Cette classe est responsable du calcul du niveau d'éducation global de la ville
@@ -15,7 +15,7 @@ public class EducationStatCalculator {
         BuildingType.SCHOOL, 1.5,
         BuildingType.UNIVERSITY, 2.0,
         BuildingType.LIBRARY, 1.0,
-        BuildingType.MESEUM, 1.2,
+        BuildingType.MUSEUM, 1.2,
         BuildingType.CINEMA, 0.8
     );
 

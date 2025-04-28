@@ -2,11 +2,15 @@ package main.java.model;
 
 import java.util.UUID;
 
+import main.java.model.Building.ResidentialBuilding;
+
 /**
  * Classe représentant un citoyen dans la ville martienne.
  * Un citoyen possède un âge, un niveau de bonheur, un état de santé, un métier et un logement.
  */
 public class Citizen {
+    private String firstName;
+    private String lastName;
     private String id;
     private int age;
     private int happiness;
@@ -17,6 +21,22 @@ public class Citizen {
     private boolean isHomeless;   // Si le citoyen est sans abri
     private int address;          // L'ID du bâtiment où le citoyen réside (0 si sans abri)
     private double revenu;
+    private ResidentialBuilding home;
+
+    private static String[] firstNameList = {
+        "Marie", "Jean", "Pierre", "Sophie", "Claire", "Julien", "Camille", "Luc",
+        "Élise", "Antoine", "Nicolas", "Emma", "Thomas", "Hugo", "Alice", "Mathieu",
+        "Léa", "Victor", "Paul", "Charlotte", "Louis", "Chloé", "Adrien", "Sarah",
+        "Lucas", "Isabelle", "Maxime", "Manon", "Philippe", "Anaïs"
+    };
+
+    private static String[] lastNameList = {
+        "Durand", "Martin", "Bernard", "Dubois", "Moreau", "Lefebvre", "Rousseau", 
+        "Garnier", "Chevalier", "Blanc", "Dupont", "Henry", "Simon", "Richard", 
+        "Petit", "Robert", "Marchand", "Vidal", "Girard", "Lopez", "Clément", 
+        "Fontaine", "Renard", "Leclerc", "Bonnet", "François", "Barbier", 
+        "Perrot", "Mallet", "Lambert"
+    };
 
     /**
      * Constructeur de la classe Citizen.
@@ -29,7 +49,9 @@ public class Citizen {
      * @param isHomeless Statut de logement du citoyen (true si sans abri).
      * @param address   L'ID du bâtiment où le citoyen réside (0 si sans abri).
      */
-    public Citizen(int age, JobType job, int happiness, int health, boolean isHomeless, int address) {
+    public Citizen(String firstName, String lastName, int age, JobType job, int happiness, int health, boolean isHomeless, int address) {
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.id = generateUniqueId();
         this.age = age;
         this.job = job;
@@ -48,6 +70,8 @@ public class Citizen {
      * @param job Métier du citoyen.
      */
     public Citizen(JobType job) {
+        this.firstName = firstNameList[(int) (Math.random() * 30)];
+        this.lastName = lastNameList[(int) (Math.random() * 30)];
         this.id = generateUniqueId();
         this.age = 18 + (int) (Math.random() * 50); // Âge aléatoire entre 18 et 68 ans
         this.job = job;
@@ -161,7 +185,21 @@ public class Citizen {
         this.job = job;
     }
 
+    public String getFirstName() {
+        return firstName;
+    }
 
+    public String getLastName() {
+        return lastName;
+    }
+
+    public ResidentialBuilding getHome() {
+        return home;
+    }
+
+    public void setHome(ResidentialBuilding home) {
+        this.home = home;
+    }
     
 
     /**

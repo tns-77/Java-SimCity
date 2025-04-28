@@ -1,19 +1,25 @@
 package main.java.view;
 
 import java.awt.Color;
-import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.Rectangle;
+
+import javax.swing.ImageIcon;
 
 public class Menu {
 
     private Metropolis metropolis;
+
+    private Image backGroundImage ;
     
     private Rectangle bPlay;
     private Rectangle bOption;
     private Rectangle bQuit;
     
     public Menu(Metropolis metropolis) {
+        backGroundImage = new ImageIcon(Metropolis.findValidPath("asset/V1/SimCity.png")).getImage();
         bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 4 - 50 / 2, 150, 50);
         bOption = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
         bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 3 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
@@ -36,6 +42,14 @@ public class Menu {
     }
 
     public void render(Graphics g) {
+        g.drawImage(backGroundImage,0,0,metropolis.getWidth(),metropolis.getHeight(),null);
+
+        g.setColor(Color.ORANGE);
+        g.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 42));
+        String title = "SimCity";
+        int titleWidth = g.getFontMetrics().stringWidth(title);
+        g.drawString(title, (metropolis.getWidth() - titleWidth) / 2, 100); 
+
         drawButton(g, bPlay, "Play");
         drawButton(g, bOption, "Option");
         drawButton(g, bQuit, "Quit");
@@ -43,7 +57,7 @@ public class Menu {
 
     private void drawButton(Graphics g, Rectangle button, String text) {
 
-        g.setColor(Color.gray);
+        g.setColor(Color.white);
         g.fillRect(button.x, button.y, button.width, button.height);
 
         g.setColor(Color.black);

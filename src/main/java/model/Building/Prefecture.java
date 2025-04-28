@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une préfecture dans le jeu.
  * Ce bâtiment fournit des services administratifs et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class Prefecture extends ServiceBuilding {
         setCostBuilding(150000);            
         setCostMaintainingBuilding(10000);   
         setPolution(30);
+        setBuildingType(BuildingType.PREFECTURE);
     }
 
     /**
