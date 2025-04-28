@@ -2,12 +2,10 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.model.ElectricGraph.ElectricGraphBuilder;
 import main.java.model.ElectricGraph.ElectricNetworkGraph;
-import main.java.model.ElectricGraph.ElectricNode;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -82,6 +80,7 @@ public class GrilleManager {
             mettreAJourZones();
             appliquerInfluences();
             mettreAJourAlimentationElectrique();
+            
         });
         
         seasonManager.startSeasonCycle();
@@ -164,24 +163,26 @@ public class GrilleManager {
     }
 
     public void mettreAJourAlimentationElectrique() {
-        rebuildElectricGraphIfNeeded();
+        rebuildElectricGraphIfNeeded(); // Reconstruit si besoin
     
-        Set<ElectricNode> alimentees = electricGraph.getAlimentees();
+        if (electricGraph != null) {
+            // applique l'algo de Ford-Fulkerson pour répartir l'élec
+            electricGraph.applyFordFulkerson(electricGraph.getSuperSource(), electricGraph.getSuperSink());
     
-        for (ZoneStatistique zone : zones) {
-            boolean found = false;
-            for (ElectricNode node : alimentees) {
-                if (node.isSink() && node.getX() == zone.getX() && node.getY() == zone.getY()) {
+            // mise à jour du pourcentage d'alim
+            electricGraph.updateZoneAlimentation(electricGraph.getZoneNodeMap(), electricGraph.getSuperSink());
+    
+            // mise à jour de l'état
+            for (ZoneStatistique zone : zones) {
+                if (zone.getPourcentageAlimentation() >= 1.0) {
                     zone.setAlimentee(true);
-                    found = true;
-                    break;
+                } else {
+                    zone.setAlimentee(false);
                 }
-            }
-            if (!found) {
-                zone.setAlimentee(false);
             }
         }
     }
+    
     public void setGrapheElectricNeedsUpdate(boolean value) {
         this.grapheElectricNeedsUpdate = value;
     }

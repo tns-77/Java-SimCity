@@ -114,6 +114,11 @@ public class ElectricGraphBuilder {
 
         }
 
+        graph.setSuperSource(superSource);
+        graph.setSuperSink(superSink);
+        graph.setZoneNodeMap(zoneNodeMap);
+
+
         return graph;
     }
 }

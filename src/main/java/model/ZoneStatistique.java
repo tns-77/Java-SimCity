@@ -400,4 +400,12 @@ public class ZoneStatistique {
             this.alimentee = alimentee;
         }
 
+    public double getPourcentageAlimentation() {
+        return pourcentageAlimentation;
+    }
+
+    public void setPourcentageAlimentation(double pourcentageAlimentation) {
+        this.pourcentageAlimentation = pourcentageAlimentation;
+    }
+
 }

@@ -197,6 +197,8 @@ public class Render {
                 lineY += lineHeight;
                 g2.drawString("Relié au réseau électrique : " + (z.isAlimentee() ? "Oui" : "Non"), infoX + 10, lineY);
 
+
+
             }
             
 
