@@ -145,6 +145,7 @@ public class Metropolis extends JFrame {
        // destroyBuildingButton.setBounds(120,50,50,50);
         destroyBuildingButton.addActionListener(e ->{
             destructionMode = true ;
+            AlertMessage.showAlert("Warning : Destruction Mode !", this);
         });
 
         layeredPane.add(destroyBuildingButton, JLayeredPane.PALETTE_LAYER);
