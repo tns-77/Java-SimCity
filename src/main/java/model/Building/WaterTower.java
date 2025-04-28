@@ -1,4 +1,7 @@
 package main.java.model.Building;
+
+import main.java.model.BuildingType;
+
 /**
  * Sous-classe représentant un chateau d'eau   dans le jeu.
  * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
@@ -19,6 +22,7 @@ public class WaterTower extends FactoryBuilding {
         setCostBuilding(15000);            // Coût de construction
         setCostMaintainingBuilding(1000);    // Coût de maintenance
         setPolution(40);
+        setBuildingType(BuildingType.WATER_TOWER);
 
     }
 

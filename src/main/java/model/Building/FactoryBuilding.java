@@ -1,7 +1,5 @@
 package main.java.model.Building;
 
-import main.java.model.BuildingType;
-
 /**
  * Classe abstraite représentant un bâtiment d'usine dans le jeu.
  * Elle engloble les usines , les batiments qui gère les ressources : Eau , electrécité ainsi que les chatêaux d'aux et les éoliennes
@@ -9,7 +7,6 @@ import main.java.model.BuildingType;
 public abstract class FactoryBuilding extends Building {
     
     private double efficiency;  // L'efficacité de la production
-    private  FactoryBuilding type;
     
 
     /**
@@ -20,7 +17,7 @@ public abstract class FactoryBuilding extends Building {
      * @param ypos La position en Y du bâtiment sur la carte.
      */
     public FactoryBuilding(int xpos, int ypos) {
-        super(xpos, ypos,BuildingType.FACTORY_MANUFACTURING);
+        super(xpos, ypos, null);
         this.efficiency = 1.0;  // L'efficacité de la production par défaut à 1 (100%)
         setAccesWater(false);          
         setAccesElectricity(false);

@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une bibliothèque dans le jeu.
  * Ce bâtiment fournit des services éducatifs et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class Library extends ServiceBuilding {
         setCostBuilding(80000);            
         setCostMaintainingBuilding(6000);   
         setPolution(5);
+        setBuildingType(BuildingType.LIBRARY);
     }
 
     /**

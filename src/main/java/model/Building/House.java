@@ -18,7 +18,7 @@ public class House extends ResidentialBuilding {
      */
     public House(int xpos, int ypos) {
 
-        super(xpos, ypos,0,5); 
+        super(xpos, ypos,5); 
         setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);    // Coût de maintenance
         setPolution(30);

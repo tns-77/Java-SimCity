@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente un cimetière dans le jeu.
  * Ce bâtiment fournit un service funéraire et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class Graveyard extends ServiceBuilding {
         setCostBuilding(50000);            
         setCostMaintainingBuilding(2000);   
         setPolution(5);
+        setBuildingType(BuildingType.GRAVEYARD);
     }
 
     /**

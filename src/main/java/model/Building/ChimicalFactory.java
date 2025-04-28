@@ -17,9 +17,8 @@ public class ChimicalFactory extends FactoryBuilding {
      * @param ypos La position en Y du bâtiment sur la carte.
      * @param intermediateProduct Le produit intermédiaire fabriqué par l'usine.
      */
-    public ChimicalFactory(int xpos, int ypos, double polution) {
+    public ChimicalFactory(int xpos, int ypos) {
         super(xpos, ypos);
-        this.setPolution(polution);
         this.setEfficiency(0.5); 
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance

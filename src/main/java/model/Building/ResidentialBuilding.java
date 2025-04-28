@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-import main.java.model.BuildingType;
 import main.java.model.Citizen;
 
 /**o
@@ -26,9 +25,8 @@ public abstract class ResidentialBuilding extends Building {
      * @param address L'adresse du bâtiment (identifiant unique).
      * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
      */
-    public ResidentialBuilding(int xpos, int ypos, int address, int maxResidents) {
-        super(xpos, ypos,BuildingType.HOUSE);
-        this.address = address;
+    public ResidentialBuilding(int xpos, int ypos, int maxResidents) {
+        super(xpos, ypos,null);
         this.happinessLevel = 0.5; // Satisfaction par défaut
         this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
         this.maxResidents = maxResidents; // Capacité maximale de résidents
@@ -37,8 +35,29 @@ public abstract class ResidentialBuilding extends Building {
         adress ++ ; 
         setMaxLevel(3);
 
-
     }
+
+        /**
+     * Constructeur de la classe ResidentialBuilding.
+     * Initialise un bâtiment résidentiel avec des coordonnées, une adresse et un niveau de bonheur par défaut.
+     *
+     * @param xpos   La position en X du bâtiment sur la carte.
+     * @param ypos   La position en Y du bâtiment sur la carte.
+     * @param address L'adresse du bâtiment (identifiant unique).
+     * @param maxResidents Le nombre maximal de résidents que peut accueillir le bâtiment.
+     */
+    public ResidentialBuilding(int xpos, int ypos){
+        super(xpos, ypos,null);
+        this.happinessLevel = 0.5; // Satisfaction par défaut
+        this.residents = new ArrayList<>(); // Initialisation de la liste des résidents
+        this.maxResidents = maxResidents; // Capacité maximale de résidents
+        setAccesWater(false);          
+        setAccesElectricity(false);
+        adress ++ ; 
+        setMaxLevel(3);
+    }
+
+    
 
     /*
      * Améliore le bâtiment résidentiel.
