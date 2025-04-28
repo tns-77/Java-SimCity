@@ -83,7 +83,7 @@ public class PopulationManager {
      */
     public int calculateIndustrialDemand(Grille grille, int population) {
         int demand = (int) (population / industrialZoneCapacity);
-        industrialZoneConstructed = grille.countSpecificTileBuildingType(BuildingType.FACTORY_MANUFACTURING) + grille.countSpecificTileBuildingType(BuildingType.FACTORY_PROCESSING) + grille.countSpecificTileBuildingType(BuildingType.FACTORY_CHEMICAL) + grille.countSpecificTileBuildingType(BuildingType.FACTORY_ELECTRONICS);
+        industrialZoneConstructed = grille.countSpecificTileBuildingType(BuildingType.FACTORY_CHEMICAL) + grille.countSpecificTileBuildingType(BuildingType.FACTORY_ELECTRONICS);
         if (industrialZoneConstructed >= demand) {
             industrialDemand = 0;
         } else {
