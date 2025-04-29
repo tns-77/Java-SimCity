@@ -119,6 +119,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding() ;
                             if (metropolis.getGridController().isSuppressionValid(gridX, gridY))
                             {
+                                if (b instanceof Road) {
+                                    metropolis.getGridController().removeRoute(gridX, gridY);
+                                }
                                 metropolis.getGridController().supprimerBatiment(b);
                                 metropolis.setDestructionMode(false);
                                 metropolis.getGrilleManager().getBuildings().remove(b) ;
