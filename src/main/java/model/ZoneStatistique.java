@@ -27,7 +27,7 @@ public class ZoneStatistique {
 
     //alimentation en éléctricté
     private boolean alimentee = false;
-
+    private int fluxRecu = 0;
     // Statistiques
     private double tauxPollution;
     private double tauxCriminalite;
@@ -340,6 +340,15 @@ public class ZoneStatistique {
     public double getIndiceSecurite() {
         return indiceSecurite;
     }
+
+public int getFluxRecu() {
+    return fluxRecu;
+}
+
+public void setFluxRecu(int fluxRecu) {
+    this.fluxRecu = fluxRecu;
+}
+
 
     // Statistiques de base
     public double getTauxPollution() {

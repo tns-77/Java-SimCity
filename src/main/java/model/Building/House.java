@@ -25,6 +25,7 @@ public class House extends ResidentialBuilding {
         setcoverage(100);
         
         setBuildingType(BuildingType.HOUSE);
+        
 
         
     }
@@ -39,7 +40,7 @@ public class House extends ResidentialBuilding {
         }
     }
     public int getElectricityDemand() {
-        return 10000; // Par défaut, pas consommateur
+        return 10000; // Par défaut,  consommateur
     }
 
 }

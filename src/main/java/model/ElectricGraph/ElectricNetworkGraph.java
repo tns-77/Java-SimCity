@@ -33,7 +33,7 @@ public class ElectricNetworkGraph {
     }
 
     public void addEdge(ElectricNode from, ElectricNode to, double weight) {
-        edges.add(new ElectricEdge(from, to, weight,99999));
+        edges.add(new ElectricEdge(from, to, weight,100));
     }
 
      public Set<ElectricNode> getAlimentees() {
@@ -74,11 +74,20 @@ public class ElectricNetworkGraph {
             edge.setFlow(0);
         }
     
+        System.out.println("Début de l'algorithme Ford-Fulkerson");
+    
         // 2. Répéter tant qu'un chemin augmentant existe
         while (true) {
             List<ElectricEdge> path = findAugmentingPath(superSource, superSink);
             if (path == null) {
+                System.out.println("Aucun chemin augmentant trouvé, fin de l'algorithme.");
                 break; // Plus de chemin disponible ➔ Algo terminé
+            }
+    
+            // Log du chemin trouvé
+            System.out.println("Chemin augmentant trouvé avec les arêtes : ");
+            for (ElectricEdge edge : path) {
+                System.out.println("Arête: " + edge.getFrom().getId() + " -> " + edge.getTo().getId() + " avec capacité résiduelle : " + edge.getRemainingCapacity());
             }
     
             // 3. Trouver le bottleneck (plus petite capacité résiduelle sur le chemin)
@@ -87,12 +96,17 @@ public class ElectricNetworkGraph {
                 bottleneck = Math.min(bottleneck, edge.getRemainingCapacity());
             }
     
-            // 4. Pousser le flux du bottleneck sur tout le chemin
+            System.out.println("Bottleneck : " + bottleneck);
+    
+            // 4. Appliquer le flux sur tout le chemin
             for (ElectricEdge edge : path) {
                 edge.addFlow(bottleneck);
+                // Log pour vérifier le flux ajouté
+                System.out.println("Flux ajouté à l'arête: " + edge.getFrom().getId() + " -> " + edge.getTo().getId() + " Nouveau flux: " + edge.getFlow());
             }
         }
     }
+    
 
     private List<ElectricEdge> findAugmentingPath(ElectricNode source, ElectricNode sink) {
     Map<ElectricNode, ElectricEdge> parentMap = new HashMap<>();
@@ -132,19 +146,22 @@ public class ElectricNetworkGraph {
         for (Map.Entry<ZoneStatistique, ElectricNode> entry : zoneNodeMap.entrySet()) {
             ZoneStatistique zone = entry.getKey();
             ElectricNode nodeZone = entry.getValue();
-
-            // Chercher l’arête nodeZone ➔ superSink
+    
             for (ElectricEdge edge : edges) {
                 if (edge.getFrom() == nodeZone && edge.getTo() == superSink) {
                     int fluxRecu = edge.getFlow();
                     int demandeTotale = zone.getTotalDemand();
-                    double pourcentage = (demandeTotale == 0) ? 1.0 : (double) fluxRecu / demandeTotale;
+                    
+                    double pourcentage = (demandeTotale == 0) ? 1.0 : (double) Math.min(fluxRecu, demandeTotale) / demandeTotale;
+                    
                     zone.setPourcentageAlimentation(pourcentage);
+                    zone.setFluxRecu(fluxRecu);
                     break;
                 }
             }
         }
     }
+    
 
 
     

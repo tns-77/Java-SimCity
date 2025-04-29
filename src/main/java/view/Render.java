@@ -196,6 +196,16 @@ public class Render {
                 g2.drawString("Securite : " + String.format("%.2f", z.getIndiceSecurite()), infoX + 10, lineY);
                 lineY += lineHeight;
                 g2.drawString("Relié au réseau électrique : " + (z.isAlimentee() ? "Oui" : "Non"), infoX + 10, lineY);
+                lineY += lineHeight;
+                // Affichage du % d'alimentation (entre 0% et 100%)
+String pourcentageStr = String.format("%.0f%%", z.getPourcentageAlimentation() * 100);
+
+// Affichage du flux reçu réel
+String fluxStr = String.format("%d MW", z.getFluxRecu());
+
+// Dessin final
+g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr, infoX + 10, lineY);
+
 
 
 

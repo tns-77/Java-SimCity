@@ -71,29 +71,38 @@ public class ElectricGraphBuilder {
 
 
             
-            for (Building b : grille.getBuildings()) {
-                if (b instanceof ElectricPole adjPole) {
-                    int poleX = adjPole.getXpos();
-                    int poleY = adjPole.getYpos();
-                    int zoneX = zone.getX();
-                    int zoneY = zone.getY();
-                    int zoneWidth = zone.getWidth();
-                    int zoneHeight = zone.getHeight();
+            // Ajoute une connexion entre la centrale (PowerPlant) et les poteaux adjacents
+for (Building b : grille.getBuildings()) {
+    if (b instanceof PowerPlant plant) {
+        ElectricNode plantNode = new ElectricNode(nodeId++, plant.getXpos(), plant.getYpos(), true, false, plant.getEnergyOutput());
+        nodeMap.put(plant, plantNode);
+        graph.addNode(plantNode);
 
-                    boolean estAdjacentOuDansZone = 
-                        poleX >= zoneX - 1 && poleX <= zoneX + zoneWidth &&
-                        poleY >= zoneY - 1 && poleY <= zoneY + zoneHeight;
+        // Log pour vérifier la centrale
+        System.out.println("Centrale ajoutée: " + plant.getXpos() + ", " + plant.getYpos() + " avec capacité: " + plant.getEnergyOutput());
 
-                    if (estAdjacentOuDansZone) {
-                        ElectricNode poleNode = nodeMap.get(adjPole);
-                        if (poleNode != null) {
-                            System.out.println("Le puit est relié");
-                            graph.addEdge(poleNode, zoneNode, 1); // liaison poteau -> puits
-                        }
-                    }
-                    
+        // Connexion de la centrale aux poteaux adjacents
+        int[] dx = {0,  0, 1, -1};
+        int[] dy = {1, -1, 0,  0};
+
+        for (int d = 0; d < 4; d++) {
+            int nx = plant.getXpos() + dx[d];
+            int ny = plant.getYpos() + dy[d];
+
+            Case c = grille.getGrille().getCase(nx, ny);
+            if (c.getBuilding() instanceof ElectricPole adjPole) {
+                ElectricNode poleNode = nodeMap.get(adjPole);
+                if (poleNode != null) {
+                    graph.addEdge(plantNode, poleNode, 500); // La capacité des câbles (500 W ici)
+
+                    // Log pour vérifier la connexion
+                    System.out.println("Connexion ajoutée entre centrale (" + plant.getXpos() + ", " + plant.getYpos() + ") et poteau (" + adjPole.getXpos() + ", " + adjPole.getYpos() + ")");
                 }
             }
+        }
+    }
+}
+
         }
 
 

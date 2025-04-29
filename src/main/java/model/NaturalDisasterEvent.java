@@ -87,7 +87,6 @@ public class NaturalDisasterEvent extends Event {
 
             // Planifier des dommages globaux toutes les secondes
             eventScheduler.scheduleAtFixedRate(() -> {
-                System.out.println("Application des dommages globaux");
                 // Appliquer les dommages aux bâtiments
                 for (Building building : grilleManager.getBuildings()) {
                     buildingManager.takeDamage(building, damagePerInterval);
