@@ -48,6 +48,10 @@ public class GrilleManager {
     private boolean placingRoad;
     private Building batimentSelectionne;
 
+    private ArrayList<Citizen> newPopulation;
+    private boolean prefecturePresent;
+    private Time newPopulationRefresh;
+
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
      * différents gestionnaires du jeu.
@@ -74,9 +78,11 @@ public class GrilleManager {
         eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
         seasonManager = new SeasonManager(this);
         buildings = new ArrayList<>();
+        newPopulation = generateNewPopulation(10);
 
         gameTime = new Time(10);
         gameTime2 = new Time(1);
+        newPopulationRefresh = new Time(10);
 
         // Enregistrer l'action de production pour tous les bâtiments
         gameTime.addCycleAction(() -> {
@@ -113,6 +119,9 @@ public class GrilleManager {
         });
 
         seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent        
+
+        newPopulationRefresh.addCycleAction(() -> { if (newPopulation.isEmpty() || !metropolis.isNewCitizenManagerDialogOpen()) newPopulation = generateNewPopulation(10);});
+        newPopulationRefresh.startTimeCycles();
     }
 
     public void startTimeCycles() {
@@ -225,6 +234,10 @@ public class GrilleManager {
         }
     }
 
+    public void updatePrefecturePresent() {
+        prefecturePresent = grille.countSpecificTileBuildingType(BuildingType.PREFECTURE) > 0;
+    }
+
     private boolean isInsideGrid(int x, int y) {
         return x >= 0 && x < WORLD_WIDTH && y >= 0 && y < WORLD_HEIGHT;
     }
@@ -267,6 +280,23 @@ public class GrilleManager {
         }
     }
 
+    private static ArrayList<Citizen> generateNewPopulation(int size) {
+        ArrayList<Citizen> newPopulation = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            newPopulation.add(new Citizen(JobType.UNEMPLOYED));
+        }
+        return newPopulation;
+    }
+
+    public void addCitizenFromNewPopulation(Citizen c) {
+        population.add(c);
+        removeACitizenFromNewPopulation(c);
+    }
+
+    public void removeACitizenFromNewPopulation(Citizen c) {
+        newPopulation.remove(c);
+    }
+
     // === GETTERS/SETTERS ===
     public Grille getGrille() { return grille; }
     public Economy getEconomy() { return economy; }
@@ -295,6 +325,15 @@ public class GrilleManager {
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
+    public ArrayList<Citizen> getNewPopulation() {
+        return newPopulation;
+    }
+    public boolean isPrefecturePresent() {
+        return prefecturePresent;
+    }
+    public void setPrefecturePresent(boolean prefecturePresent) {
+        this.prefecturePresent = prefecturePresent;
+    }
 
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {

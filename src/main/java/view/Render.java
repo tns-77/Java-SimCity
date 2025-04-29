@@ -220,7 +220,12 @@ public class Render {
             metropolis.getPlaceBuildingButton().setVisible(true);
             metropolis.getRoadButton().setVisible(true);
             metropolis.getCitizenManagerButton().setVisible(true);
-            metropolis.getAddCitizenButton().setVisible(true);
+            if (metropolis.getGrilleManager().isPrefecturePresent()) {
+                metropolis.getAddCitizenButton().setVisible(true);
+            }
+            else {
+                metropolis.getAddCitizenButton().setVisible(false);
+            }
             metropolis.getZoneSelectionPanel().setVisible(true);
             if (ActionButton.isShown()) {
                 ActionButton.update();
