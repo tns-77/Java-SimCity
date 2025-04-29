@@ -94,6 +94,7 @@ public class Metropolis extends JFrame {
     public Sound soundEffect = new Sound() ;
 
     private boolean destructionMode ;
+    private boolean newCitizenManagerDialogOpen;
 
     /**
      * Constructeur de la fenêtre Metropolis.
@@ -220,7 +221,7 @@ public class Metropolis extends JFrame {
             AlertMessage.showAlert("Warning : Destruction Mode !", this);
         });
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
-        addCitizenButton.addActionListener(e -> grilleManager.addCitizen());
+        addCitizenButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openNewCitizenManagerDialog();}});
         citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
 
         actionButton = new ActionButton(this);
@@ -343,9 +344,9 @@ public class Metropolis extends JFrame {
         leftPanel.add(Box.createVerticalStrut(10));
         leftPanel.add(roadButton);
         leftPanel.add(Box.createVerticalStrut(10));
-        leftPanel.add(addCitizenButton);
-        leftPanel.add(Box.createVerticalStrut(10));
         leftPanel.add(citizenManagerButton);
+        leftPanel.add(Box.createVerticalStrut(10));
+        leftPanel.add(addCitizenButton);
         leftPanel.add(Box.createVerticalGlue());
         
         // Force la mise à jour
@@ -420,6 +421,18 @@ private JTextArea createNonFocusableTextArea(String text) {
         new CitizenManagerDialog(this) ;
     }
 
+    private void openNewCitizenManagerDialog() {
+        newCitizenManagerDialogOpen = true;
+        new NewCitizenManagerDialog(this);
+    }
+
+    public boolean isNewCitizenManagerDialogOpen() {
+        return newCitizenManagerDialogOpen;
+    }
+
+    public void setNewCitizenManagerDialogOpen(boolean newCitizenManagerDialogOpen) {
+        this.newCitizenManagerDialogOpen = newCitizenManagerDialogOpen;
+    }
 
     public boolean isDestructionMode ()
     {
