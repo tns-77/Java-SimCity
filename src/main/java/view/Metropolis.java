@@ -225,8 +225,8 @@ public class Metropolis extends JFrame {
         citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
 
         actionButton = new ActionButton(this);
-        layeredPane.add(ActionButton.getCompanyPanel(), BorderLayout.CENTER);
-        ActionButton.getCompanyPanel().setVisible(false);
+        layeredPane.add(ActionButton.getFactoryPanel(), BorderLayout.CENTER);
+        ActionButton.getFactoryPanel().setVisible(false);
         layeredPane.add(ActionButton.getResidentialPanel(), BorderLayout.CENTER);
         ActionButton.getResidentialPanel().setVisible(false);
         layeredPane.add(ActionButton.getTransportPanel(), BorderLayout.CENTER);
