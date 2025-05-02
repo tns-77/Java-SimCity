@@ -27,12 +27,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
-import javax.swing.plaf.metal.MetalBorders.PaletteBorder;
 
 import main.java.GameEngine;
 import main.java.controller.GridController;
 import main.java.controller.ZoneSelectionController;
-import main.java.model.BuildingType;
 import main.java.model.Camera;
 import main.java.model.Constants;
 import main.java.model.GrilleManager;
@@ -58,7 +56,6 @@ public class Metropolis extends JFrame {
     private Screen screen;
     private GameEngine gameEngine;
     private Render render;
-    private JPanel statMenu;
     private JLayeredPane rightPanel;
     private JPanel leftPanel;
     private JPanel event;
@@ -192,7 +189,16 @@ public class Metropolis extends JFrame {
         // Actions (garder les mêmes)
         toggleTimerButton.addActionListener(e -> toggleTimer());
         advanceTimeButton.addActionListener(e -> advanceTime(5));
-        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});
+        placeBuildingButton.addActionListener(e -> {
+            if(grilleManager.getSelectedBuilding() != null){
+                grilleManager.setSelectedBuilding(null);
+            }
+            else{
+                if (!grilleManager.isPlacingRoad()) {
+                    openBuildingSelector();
+                }
+            }
+        });
         destroyBuildingButton.addActionListener(e ->{
             destructionMode = true ;
             AlertMessage.showAlert("Warning : Destruction Mode !", this);

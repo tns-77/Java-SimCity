@@ -1,7 +1,6 @@
 package main.java.view;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.Road;
@@ -251,17 +250,17 @@ public class Render {
             for (Point p : cycle) {
                 System.out.println("(" + p.x + ", " + p.y + ")");
             }
-        /* 
-            g.setColor(Color.LIGHT_GRAY);  
+
+            g.setColor(Color.BLACK);  
             for (int i = 0; i < cycle.size() - 1; i++) {
                 Point p1 = cycle.get(i);
                 Point p2 = cycle.get(i + 1);
-                g.drawLine(p1.x * 30, p1.y * 30, p2.x * 30, p2.y * 30);  
+                g.drawLine(p1.x * 30 + 15 , p1.y * 30 + 15 , p2.x * 30 + 15 , p2.y * 30 + 15 );  
             }
             Point p1 = cycle.get(cycle.size() - 1);
             Point p2 = cycle.get(0);
-            g.drawLine(p1.x * 30, p1.y * 30, p2.x * 30, p2.y * 30);  
-        */
+            g.drawLine(p1.x * 30  + 15 , p1.y * 30 + 15 , p2.x * 30 + 15 , p2.y * 30 + 15 );  
+
         }
 
 
