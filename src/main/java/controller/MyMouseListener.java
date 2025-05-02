@@ -227,6 +227,14 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 case WATER_TREATMENT:
                                     b = new WaterTreatment(gridX, gridY);
                                     break;
+                                case AIRPORT:
+                                    b = new Airport(gridX, gridY);
+                                    break;
+                                case BUS:
+                                    b = new Bus(gridX, gridY);
+                                    break;
+                                case SUBWAY:
+                                    break;
                             }
                             
                             if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))

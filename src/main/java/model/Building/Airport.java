@@ -2,6 +2,8 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 
+import main.java.model.BuildingType;
+
 public class Airport extends Transport {
 
     private ArrayList<Airport> destinations = new ArrayList<>();
@@ -9,6 +11,7 @@ public class Airport extends Transport {
     public Airport(int xpos, int ypos) {
         super(xpos, ypos);
         setRevenue(824235.0);
+        setBuildingType(BuildingType.AIRPORT);
     }
 
     public ArrayList<Airport> getDestinations() {
