@@ -230,14 +230,13 @@ public class Metropolis extends JFrame {
     private void loadIcons() {
         try {
             // Chemin relatif depuis la racine du projet
-            String basePath = "asset/";
-            pauseIcon = loadScaledIcon(basePath + "Arrêter.png");
-            playIcon = loadScaledIcon(basePath + "Relancer.png");
-            forwardIcon = loadScaledIcon(basePath + "Avancer.png");
-            placeIcon = loadScaledIcon(basePath + "Positionner.png");
-            destroyIcon = loadScaledIcon(basePath + "Detruire.png");
-            roadIcon = loadScaledIcon(basePath + "Route.png");
-            citizenIcon = loadScaledIcon(basePath + "Citoyen.png"); // icône provisoire
+            pauseIcon = loadScaledIcon(findValidPath("asset/Arrêter.png"));
+            playIcon = loadScaledIcon(findValidPath("asset/Relancer.png"));
+            forwardIcon = loadScaledIcon(findValidPath("asset/Avancer.png"));
+            placeIcon = loadScaledIcon(findValidPath("asset/Positionner.png"));
+            destroyIcon = loadScaledIcon(findValidPath("asset/Detruire.png"));
+            roadIcon = loadScaledIcon(findValidPath("asset/Route.png"));
+            citizenIcon = loadScaledIcon(findValidPath("asset/Citoyen.png")); // icône provisoire
         } catch (Exception e) {
             System.err.println("Erreur chargement icônes: " + e.getMessage());
         }
@@ -360,22 +359,7 @@ public class Metropolis extends JFrame {
         rightPanel.add(statView, JLayeredPane.PALETTE_LAYER);
     }
 
-    //sera utilisé à l'avenir
-private JTextArea createNonFocusableTextArea(String text) {
-    JTextArea textArea = new JTextArea(text);
-    textArea.setEditable(false); // Empêche l'édition
-    textArea.setFocusable(false); // Empêche le focus
-    textArea.setOpaque(false);
-    textArea.setForeground(Color.WHITE);
-    textArea.setFont(new Font("Arial", Font.BOLD, 16));
-    return textArea;
-}
-    //sera utilisé à l'avenir
-    private JButton createNonFocusableButton(String text) {
-        JButton button = new JButton(text);
-        button.setFocusable(false); 
-        return button;
-    }
+
     /**
      * Bascule la visibilité du panneau de stats.
      * Replace le focus sur le jeu après l'action.

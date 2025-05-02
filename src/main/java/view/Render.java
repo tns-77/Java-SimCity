@@ -251,7 +251,19 @@ public class Render {
             for (Point p : cycle) {
                 System.out.println("(" + p.x + ", " + p.y + ")");
             }
+        /* 
+            g.setColor(Color.LIGHT_GRAY);  
+            for (int i = 0; i < cycle.size() - 1; i++) {
+                Point p1 = cycle.get(i);
+                Point p2 = cycle.get(i + 1);
+                g.drawLine(p1.x * 30, p1.y * 30, p2.x * 30, p2.y * 30);  
+            }
+            Point p1 = cycle.get(cycle.size() - 1);
+            Point p2 = cycle.get(0);
+            g.drawLine(p1.x * 30, p1.y * 30, p2.x * 30, p2.y * 30);  
+        */
         }
+
 
     }
 
