@@ -60,6 +60,11 @@ public class CompanyBuilding extends Building {
     public double calculateProfit() {
         return revenue - operationalCost;
     }
+
+    @Override
+    public boolean isRevenueGenerating() {
+        return true;
+    }
     
 
     // Getters et setters

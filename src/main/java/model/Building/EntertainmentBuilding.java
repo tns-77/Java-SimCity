@@ -25,6 +25,11 @@ public abstract class EntertainmentBuilding extends Building {
         setMaxLevel(2);
     }
 
+    @Override
+    public boolean isRevenueGenerating() {
+        return true;
+    }
+
     /**
      * Méthode abstraite pour produire des revenues.
      * Cette méthode doit être implémentée par les sous-classes pour définir les conséquences sur les batiments d'a côté.

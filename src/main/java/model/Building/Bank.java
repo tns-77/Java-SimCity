@@ -23,6 +23,11 @@ public class Bank extends ServiceBuilding {
         setBuildingType(BuildingType.BANK);
         setRevenue(453587.0);
     }
+    
+    @Override
+    public boolean isRevenueGenerating() {
+        return true;
+    }
 
     /**
      * Fournit le service de la banque.

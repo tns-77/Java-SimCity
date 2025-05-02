@@ -91,6 +91,7 @@ public abstract class Building {
 
     private double totalrevenue = 0.0;
 
+    private double funds = 0.0;
 
     /**
      * Le taux de pollution du batiment.
@@ -293,9 +294,54 @@ public abstract class Building {
     private double boundDouble(double value) {
         return Math.max(0, Math.min(1, value));
     }
+
+    public void performMonthlyFinancialUpdate(Economy economy, double taxRate, double subsidyAmount) {
+        if (isDestroyed) return;
+    
+        if (isRevenueGenerating()) {
+            double revenueGenerated = this.getRevenue();
+            this.addFunds(revenueGenerated);
+            this.removeFunds(this.getCostMaintainingBuilding());
+    
+            double profit = revenueGenerated - this.getCostMaintainingBuilding();
+            if (profit > 0) {
+                double tax = profit * taxRate;
+                this.removeFunds(tax);
+                economy.earn((int) Math.round(tax));
+            }
+    
+        } else {
+            this.addFunds(subsidyAmount);
+            this.removeFunds(this.getCostMaintainingBuilding());
+            economy.spend((int) Math.round(subsidyAmount));
+        }
+    
+        if (this.funds < 0 || !this.isAccesElectricity() || !this.isAccesWater()) {
+            this.setHealth(0); // bâtiment à l'arrêt
+            System.out.println("Bâtiment à l'arrêt : " + this);
+        }
+    }
     
     
+    public boolean isRevenueGenerating() {
+        return false;
+    }
+
+    public void addFunds(double amount) {
+        this.funds += amount;
+    }
     
+    public void removeFunds(double amount) {
+        this.funds -= amount;
+    }
+
+    public double getFunds() {
+        return funds;
+    }
+    
+    public void setFunds(double funds) {
+        this.funds = funds;
+    }
 
     /**
      * Méthode abstraite permettant d'améliorer le bâtiment (par exemple, augmenter sa capacité, 

@@ -47,6 +47,7 @@ public class GrilleManager {
     private Time gameTime2;
     private boolean placingRoad;
     private Building batimentSelectionne;
+    private int dayCounter = 0;
 
     private ArrayList<Citizen> newPopulation;
     private boolean prefecturePresent;
@@ -93,6 +94,20 @@ public class GrilleManager {
             }
             mettreAJourZones();
             appliquerInfluences();
+
+            dayCounter++;
+
+            // Fin du mois : tous les 30 jours
+            if (dayCounter == 30) {
+                double taxRate = 0.2;         // modifiable plus tard
+                double subsidyAmount = 2000;
+
+                for (Building building : buildings) {
+                    building.performMonthlyFinancialUpdate(economy, taxRate, subsidyAmount);
+                }
+
+                dayCounter = 0;
+            }
         });
         
         initPopulation();
@@ -292,6 +307,15 @@ public class GrilleManager {
 
     public void removeACitizenFromNewPopulation(Citizen c) {
         newPopulation.remove(c);
+    }
+
+    public void reduceActiveEventsDuration(int seconds) {
+        for (Event event : getEventManager().getActiveEvents()) {
+            if (event instanceof NaturalDisasterEvent nde) {
+                nde.reduceDuration(seconds);
+            }
+            // on pourra gérer d'autres types d’événements ici
+        }
     }
 
     // === GETTERS/SETTERS ===

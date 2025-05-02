@@ -71,6 +71,10 @@ public class Metropolis extends JFrame {
     private ImageIcon playIcon;
     private ImageIcon pauseIcon;
     private ImageIcon forwardIcon;
+    private ImageIcon placeIcon;
+    private ImageIcon destroyIcon;
+    private ImageIcon roadIcon;
+    private ImageIcon citizenIcon;
     private boolean isTimerRunning = false; // État du timer
     private static final int BUTTON_SIZE = 100; // Taille carrée des boutons
     private static final int ICON_SIZE = 100;  // Taille des icônes
@@ -161,44 +165,17 @@ public class Metropolis extends JFrame {
         zoneSelectionController = new ZoneSelectionController(this);
         screen.addMouseListener(zoneSelectionController);
 
-        // === Bouton placement bâtiment ===
-        placeBuildingButton = new JButton();
-        placeBuildingButton.setFocusable(false);
-        
-        ImageIcon icon1 = new ImageIcon(BuildingType.HOUSE.getImagePath());
-        Image scaledImage1 = icon1.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        placeBuildingButton.setIcon(new ImageIcon(scaledImage1));
-
-        destroyBuildingButton = new JButton();
-        destroyBuildingButton.setFocusable(false);
-        ImageIcon icon2 = new ImageIcon(Metropolis.findValidPath("asset/V1/demolish.png"));
-        Image scaledImage2 = icon2.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        destroyBuildingButton.setIcon(new ImageIcon(scaledImage2));
-        
-
-
-        roadButton = new JButton();
-        roadButton.setFocusable(false);
-        roadButton.setIcon(new ImageIcon(BuildingType.ROAD.getImagePath()));
-
-        addCitizenButton = new JButton();
-        addCitizenButton.setFocusable(false);
-        ImageIcon icon4 = new ImageIcon(BuildingType.HOUSE.getImagePath());
-        Image scaledImage4 = icon4.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        addCitizenButton.setIcon(new ImageIcon(scaledImage4));        
-
-        citizenManagerButton = new JButton();
-        citizenManagerButton.setFocusable(false);
-        ImageIcon icon3 = new ImageIcon(BuildingType.HOUSE.getImagePath());
-        Image scaledImage3 = icon3.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        citizenManagerButton.setIcon(new ImageIcon(scaledImage3));     
-
         // 1. Chargement robuste des images
         loadIcons();
 
         // 2. Création des boutons (identique à votre version originale)
         toggleTimerButton = createButton(pauseIcon, "Arrêter");
         advanceTimeButton = createButton(forwardIcon, "+1 jour");
+        placeBuildingButton = createButton(placeIcon, "Placer");
+        destroyBuildingButton = createButton(destroyIcon, "Détruire");
+        roadButton = createButton(roadIcon, "Route");
+        addCitizenButton = createButton(citizenIcon, "Ajouter citoyen");
+        citizenManagerButton = createButton(citizenIcon, "Gérer citoyens");
 
         // 3. Positionnement (identique à votre version)
         positionTimerButtons();
@@ -257,6 +234,10 @@ public class Metropolis extends JFrame {
             pauseIcon = loadScaledIcon(basePath + "Arrêter.png");
             playIcon = loadScaledIcon(basePath + "Relancer.png");
             forwardIcon = loadScaledIcon(basePath + "Avancer.png");
+            placeIcon = loadScaledIcon(basePath + "Positionner.png");
+            destroyIcon = loadScaledIcon(basePath + "Detruire.png");
+            roadIcon = loadScaledIcon(basePath + "Route.png");
+            citizenIcon = loadScaledIcon(basePath + "Citoyen.png"); // icône provisoire
         } catch (Exception e) {
             System.err.println("Erreur chargement icônes: " + e.getMessage());
         }
@@ -480,6 +461,7 @@ private JTextArea createNonFocusableTextArea(String text) {
         System.out.println("Avance le temps de " + seconds + " secondes");
         // Exemple : déclencher manuellement les actions du timer
         grilleManager.getGameTime().executeCycleActions2();
+        grilleManager.reduceActiveEventsDuration(seconds);
     }
 
 

@@ -26,6 +26,10 @@ public class ChimicalFactory extends FactoryBuilding {
         setRevenue(15000.0);
     }
 
+    @Override
+    public boolean isRevenueGenerating() {
+        return true;
+    }
 
     public void produce(){
     }

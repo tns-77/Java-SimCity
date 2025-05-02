@@ -263,6 +263,17 @@ public class NaturalDisasterEvent extends Event {
         return frames;
     }
 
+    public void reduceDuration(int seconds) {
+        if (!isActive) return;
+    
+        duration -= seconds;
+        if (duration <= 0) {
+            resolve(); // Arrêter immédiatement
+        } else {
+            System.out.println("⏩ Durée restante de l'événement " + name + " : " + duration + "s");
+        }
+    }
+
     public int getTornadoWidth() {
         return TORNADO_WIDTH;
     }

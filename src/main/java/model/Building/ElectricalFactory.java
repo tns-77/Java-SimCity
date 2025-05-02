@@ -26,6 +26,10 @@ public class ElectricalFactory extends FactoryBuilding {
         setRevenue(30000.0);
     }
 
+    @Override
+    public boolean isRevenueGenerating() {
+        return true;
+    }
 
     public void produce(){
         // le travail de l'usine, génère un peu d'argent 

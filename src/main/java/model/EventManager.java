@@ -51,4 +51,9 @@ public class EventManager {
         // Afficher la description de l'événement via le contrôleur
         eventController.showEventDescription(event.getName(), event.getDescription());
     }
+
+    public List<Event> getActiveEvents() {
+        return activeEvents;
+    }
+    
 }
