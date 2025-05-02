@@ -5,6 +5,7 @@ import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.Road;
 import main.java.model.BuildingType;
+import main.java.model.Car;
 import main.java.model.CaseType;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
@@ -15,6 +16,7 @@ import main.java.model.ZoneStatistique;
 public class Render {
 
     private Metropolis metropolis;
+    private Car car = null ;
 
     public Render(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -247,6 +249,9 @@ public class Render {
         if (graph.hasCycle()) {
             System.out.println("Cycle trouvé");
             List<Point> cycle = graph.getCyclePath();
+            if(car == null){
+                car = new Car(cycle) ;
+            }
             for (Point p : cycle) {
                 System.out.println("(" + p.x + ", " + p.y + ")");
             }
@@ -259,7 +264,9 @@ public class Render {
             }
             Point p1 = cycle.get(cycle.size() - 1);
             Point p2 = cycle.get(0);
-            g.drawLine(p1.x * 30  + 15 , p1.y * 30 + 15 , p2.x * 30 + 15 , p2.y * 30 + 15 );  
+            g.drawLine(p1.x * 30  + 15 , p1.y * 30 + 15 , p2.x * 30 + 15 , p2.y * 30 + 15 ); 
+            car.update();
+            car.draw(g2); 
 
         }
 

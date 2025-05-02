@@ -219,14 +219,11 @@ public class GrilleManager {
     }
 
     public void refreshGrid() {
-        for (int x = 0; x < grille.getWidth(); x++) {
-            for (int y = 0; y < grille.getHeight(); y++) {
-                Case currentCase = grille.getCase(x, y);
-            }
+        if (metropolis != null) {
+            metropolis.getScreen().repaint() ;
         }
-        if (metropolis != null) metropolis.getScreen().repaint();
-        
     }
+
     public void addBuilding(Building b){
         this.buildings.add(b);
     }
