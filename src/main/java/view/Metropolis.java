@@ -527,9 +527,10 @@ private JTextArea createNonFocusableTextArea(String text) {
         event.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         event.setSize(400,200);
 
-        int x = (getWidth() - 400) / 2;
-        int y = (getHeight() - 200) / 2;
-        event.setBounds(x,y,400,200);
+        int marginX = 10;
+        int marginY = 10;
+        int x = rightPanel.getWidth() - 400 - marginX;
+        event.setBounds(x, marginY, 400, 200);
         event.setOpaque(true);
 
         
@@ -568,9 +569,10 @@ private JTextArea createNonFocusableTextArea(String text) {
         problem.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         problem.setSize(400,200);
 
-        int x = (getWidth() - 400) / 2;
-        int y = (getHeight() - 200) / 2;
-        problem.setBounds(x,y,400,200);
+        int marginX = 10;
+        int marginY = 10;
+        int x = rightPanel.getWidth() - 400 - marginX;
+        problem.setBounds(x, marginY, 400, 200);
         problem.setOpaque(true);
 
         

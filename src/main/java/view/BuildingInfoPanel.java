@@ -79,7 +79,6 @@ public class BuildingInfoPanel extends JPanel {
         } else {
             if (currentBuilding instanceof CompanyBuilding cb) {
                 info.append("\n🏢 [Entreprise]\n");
-                info.append("💵 Revenus: ").append(cb.getRevenue()).append(" $/mois\n");
                 info.append("📉 Coûts: ").append(cb.getOperationalCost()).append(" $/mois\n");
                 info.append("📊 Profit: ").append(cb.calculateProfit()).append(" $/mois\n");
                 info.append("🌍 Pollution: ").append(cb.getPollutionLevel()).append("\n");
@@ -87,6 +86,10 @@ public class BuildingInfoPanel extends JPanel {
                 info.append("\n🏠 [Bâtiment Résidentiel]\n");
                 info.append("😊 Bonheur: ").append(String.format("%.2f", rb.getHappinessLevel() * 100)).append("%\n");
                 info.append("👨‍👩‍👧‍👦 Résidents: ").append(rb.getResidents().size()).append("/").append(rb.getMaxResidents()).append("\n");
+            }
+            if (currentBuilding instanceof Bank || currentBuilding instanceof Mall || currentBuilding instanceof Airport || currentBuilding instanceof Cinema || currentBuilding instanceof Garden || currentBuilding instanceof Museum || currentBuilding instanceof Stadium || currentBuilding instanceof Store) {
+                info.append("💵 Revenus: ").append(currentBuilding.getRevenue()).append(" $/mois\n");
+                info.append("💵 Revenus Cumulés: ").append(currentBuilding.getTotalrevenue()).append(" $\n");
             }
         }
 

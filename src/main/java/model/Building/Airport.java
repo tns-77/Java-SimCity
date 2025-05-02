@@ -8,6 +8,7 @@ public class Airport extends Transport {
 
     public Airport(int xpos, int ypos) {
         super(xpos, ypos);
+        setRevenue(824235.0);
     }
 
     public ArrayList<Airport> getDestinations() {

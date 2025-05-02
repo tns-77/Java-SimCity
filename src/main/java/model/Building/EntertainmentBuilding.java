@@ -23,8 +23,6 @@ public abstract class EntertainmentBuilding extends Building {
         setAccesWater(false);          // Par défaut, pas besoin d'eau
         setAccesElectricity(false);    // Par défaut, pas besoin d'électricité
         setMaxLevel(2);
-
-
     }
 
     /**

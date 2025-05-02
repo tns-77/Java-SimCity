@@ -23,7 +23,7 @@ public class ElectricalFactory extends FactoryBuilding {
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
         setBuildingType(BuildingType.FACTORY_ELECTRONICS);
-
+        setRevenue(30000.0);
     }
 
 

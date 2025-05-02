@@ -21,6 +21,7 @@ public class Bank extends ServiceBuilding {
         setCostMaintainingBuilding(15000);   
         setPolution(40);
         setBuildingType(BuildingType.BANK);
+        setRevenue(453587.0);
     }
 
     /**

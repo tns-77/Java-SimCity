@@ -10,7 +10,7 @@ public class Garden extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(20);
         setBuildingType(BuildingType.GARDEN);
-
+        setRevenue(1754.0);
     }
 
     public void produce(){

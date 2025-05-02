@@ -2,6 +2,7 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import main.java.model.*;
 
@@ -76,13 +77,19 @@ public abstract class Building {
 
     protected transient Time gameTime;
 
-    private int weeklyRevenue;
-
-    private int accumulatedRevenue = 0;
-
-    private int cyclesSinceLastPayout = 0;
-
     protected BuildingType buildingType;
+
+    private double revenue;
+
+    private double accumulatedFloatRevenue = 0.0;
+
+    private int dayCounter = 0;
+
+    private double revenueThisMonth = 0.0;
+
+    private final Random random = new Random();
+
+    private double totalrevenue = 0.0;
 
 
     /**
@@ -99,7 +106,6 @@ public abstract class Building {
         this.employees = new ArrayList<>();
         this.polution = 50 ; 
         this.coverage = 50 ; 
-
         this.buildingType = buildingType ;
     }
 
@@ -308,10 +314,6 @@ public abstract class Building {
         this.gameTime = gameTime;
     }
 
-    protected void setupRevenue(int weeklyRevenue) {
-        this.weeklyRevenue = weeklyRevenue;
-    }
-
     /**
      * Retourne la position X du bâtiment.
      *
@@ -511,28 +513,43 @@ public abstract class Building {
         this.isDestroyed = isDestroyed;
     }
 
-public void updateDailyRevenue() {
-    if (isDestroyed) return;
+    public void updateDailyRevenue() {
+        if (isDestroyed || grilleManager == null) return;
     
-    // Micro-versement quotidien = weeklyRevenue / 7
-    int dailyAmount = weeklyRevenue / 7;
-    accumulatedRevenue += dailyAmount;
-    cyclesSinceLastPayout++;
+        dayCounter++;
+        double dailyBase = revenue / 30.0;
     
-    // Paiement progressif (1/7ème chaque jour)
-    if (cyclesSinceLastPayout >= 1) {
-        transferRevenue();
-        cyclesSinceLastPayout = 0;
-    }
-}
+        double variance = dailyBase * 0.2; // +/-20% de variation
+        double min = dailyBase - variance;
+        double max = dailyBase + variance;
+    
+        double todayRevenue;
+    
+        if (dayCounter < 30) {
+            // Tirage aléatoire réaliste
+            todayRevenue = min + (max - min) * random.nextDouble();
+            revenueThisMonth += todayRevenue;
+        } else {
+            // 30e jour → ajustement pour corriger l'écart
+            todayRevenue = revenue - revenueThisMonth;
+            revenueThisMonth = 0;
+            dayCounter = 0;
+        }
 
-private void transferRevenue() {
-    if (accumulatedRevenue > 0 && grilleManager != null) {
-        int amountToTransfer = weeklyRevenue / 7; // Montant quotidien exact
-        grilleManager.getEconomy().earn(amountToTransfer);
-        accumulatedRevenue -= amountToTransfer;
+        totalrevenue += todayRevenue;
+    
+        grilleManager.getEconomy().earn((int) todayRevenue);
+        accumulatedFloatRevenue += todayRevenue - (int) todayRevenue; // stocker les centimes
+    
+        // Transfert des centimes dès qu'on atteint un euro entier
+        int centimes = (int) accumulatedFloatRevenue;
+        if (centimes >= 1) {
+            grilleManager.getEconomy().earn(centimes);
+            accumulatedFloatRevenue -= centimes;
+        }
     }
-}
+    
+    
 
     /* Retourne la liste des employés travaillant dans ce bâtiment.
      *
@@ -614,5 +631,20 @@ private void transferRevenue() {
         this.buildingType = buildingType;
     }
 
+    public double getRevenue() {
+        return revenue;
+    }
+
+    public void setRevenue(double revenue) {
+        this.revenue = revenue;
+    }
+
+    public double getTotalrevenue() {
+        return totalrevenue;
+    }
+
+    public void setTotalrevenue(double totalrevenue) {
+        this.totalrevenue = totalrevenue;
+    }
 }
 

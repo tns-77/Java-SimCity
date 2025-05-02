@@ -87,13 +87,9 @@ public class GrilleManager {
         // Enregistrer l'action de production pour tous les bâtiments
         gameTime.addCycleAction(() -> {
             for (Building building : buildings) {
-                if (building instanceof FactoryBuilding) {
-                    ((FactoryBuilding) building).produce();
-                } else if (building instanceof EntertainmentBuilding) {
-                    ((EntertainmentBuilding) building).produce();
-                } else if (building instanceof Bank) {
-                    ((Bank) building).provideService();
-                }
+                if (building instanceof Bank || building instanceof Mall || building instanceof Airport || building instanceof Cinema || building instanceof Garden || building instanceof Museum || building instanceof Stadium || building instanceof Store) {
+                    building.updateDailyRevenue();
+            }
             }
             mettreAJourZones();
             appliquerInfluences();
@@ -128,6 +124,7 @@ public class GrilleManager {
         gameTime.addCycleAction(() -> {
             // 1. Mise à jour quotidienne (1 cycle = 1 jour)
             for (Building building : buildings) {
+                building.setGrilleManager(this);
                 building.updateDailyRevenue();
             }
         });
