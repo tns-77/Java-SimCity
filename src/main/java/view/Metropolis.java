@@ -13,7 +13,6 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -27,12 +26,9 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
-import javax.swing.plaf.metal.MetalBorders.PaletteBorder;
-
 import main.java.GameEngine;
 import main.java.controller.GridController;
 import main.java.controller.ZoneSelectionController;
-import main.java.model.BuildingType;
 import main.java.model.Camera;
 import main.java.model.Constants;
 import main.java.model.GrilleManager;
@@ -135,7 +131,7 @@ public class Metropolis extends JFrame {
     
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         setUndecorated(true);
-        setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight());
+        setSize(gd.getDisplayMode().getWidth()-400, gd.getDisplayMode().getHeight() -400);
         
         leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
         leftPanel.setBackground(new Color(82, 106, 80));
