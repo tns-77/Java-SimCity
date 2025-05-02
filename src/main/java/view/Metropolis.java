@@ -54,7 +54,6 @@ public class Metropolis extends JFrame {
     private Screen screen;
     private GameEngine gameEngine;
     private Render render;
-    private JPanel statMenu;
     private JLayeredPane rightPanel;
     private JPanel leftPanel;
     private JPanel event;
@@ -188,7 +187,16 @@ public class Metropolis extends JFrame {
         // Actions (garder les mêmes)
         toggleTimerButton.addActionListener(e -> toggleTimer());
         advanceTimeButton.addActionListener(e -> advanceTime(5));
-        placeBuildingButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad()) {openBuildingSelector();}});
+        placeBuildingButton.addActionListener(e -> {
+            if(grilleManager.getSelectedBuilding() != null){
+                grilleManager.setSelectedBuilding(null);
+            }
+            else{
+                if (!grilleManager.isPlacingRoad()) {
+                    openBuildingSelector();
+                }
+            }
+        });
         destroyBuildingButton.addActionListener(e ->{
             destructionMode = true ;
             AlertMessage.showAlert("Warning : Destruction Mode !", this);
