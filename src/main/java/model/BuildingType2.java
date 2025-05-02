@@ -1,4 +1,6 @@
 package main.java.model;
+import main.java.model.Building.*;
+
 /**
  * Nouvelle énumération simplifiée BuildingType2.
  * Cette version associe à chaque type de bâtiment une instance créée
@@ -36,10 +38,7 @@ public enum BuildingType2 {
     UNIVERSITY(new University(0, 0)),
     PREFECTURE(new Prefecture(0, 0)),
     BANK(new Bank(0, 0)),
-    AIRPORT(new Airport(0, 0)),
-    BUS(new BusStation(0, 0)),
-    SUBWAY(new SubwayStation(0, 0)),
-    ROAD(new Road(0, 0));
+    AIRPORT(new Airport(0, 0));
 
     /**
      * Instance précréée associée à ce type, initialisée avec les coordonnées (0,0).
