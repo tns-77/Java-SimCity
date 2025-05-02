@@ -138,7 +138,7 @@ public class Metropolis extends JFrame {
         setSize(gd.getDisplayMode().getWidth(), gd.getDisplayMode().getHeight());
         
         leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
-        leftPanel.setBackground(Color.WHITE);
+        leftPanel.setBackground(new Color(82, 106, 80));
         leftPanel.setOpaque(true);
         leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
 
