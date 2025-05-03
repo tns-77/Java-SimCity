@@ -32,9 +32,10 @@ public class ElectricNetworkGraph {
         nodes.add(node);
     }
 
-    public void addEdge(ElectricNode from, ElectricNode to, double weight) {
-        edges.add(new ElectricEdge(from, to, weight,100));
+    public void addEdge(ElectricNode from, ElectricNode to, double weight, double capacity) {
+        edges.add(new ElectricEdge(from, to, weight, capacity));
     }
+    
 
      public Set<ElectricNode> getAlimentees() {
     Set<ElectricNode> alimentees = new HashSet<>();
@@ -91,10 +92,11 @@ public class ElectricNetworkGraph {
             }
     
             // 3. Trouver le bottleneck (plus petite capacité résiduelle sur le chemin)
-            int bottleneck = Integer.MAX_VALUE;
+            double bottleneck = Double.MAX_VALUE;
             for (ElectricEdge edge : path) {
                 bottleneck = Math.min(bottleneck, edge.getRemainingCapacity());
             }
+
     
             System.out.println("Bottleneck : " + bottleneck);
     
@@ -141,6 +143,8 @@ public class ElectricNetworkGraph {
     return null; // Aucun chemin augmentant trouvé
     }
 
+    
+
 
     public void updateZoneAlimentation(Map<ZoneStatistique, ElectricNode> zoneNodeMap, ElectricNode superSink) {
         for (Map.Entry<ZoneStatistique, ElectricNode> entry : zoneNodeMap.entrySet()) {
@@ -152,7 +156,7 @@ public class ElectricNetworkGraph {
                     int fluxRecu = edge.getFlow();
                     int demandeTotale = zone.getTotalDemand();
                     
-                    double pourcentage = (demandeTotale == 0) ? 1.0 : (double) Math.min(fluxRecu, demandeTotale) / demandeTotale;
+                    double pourcentage = (demandeTotale == 0) ? 0.0 : (double) Math.min(fluxRecu, demandeTotale) / demandeTotale;
                     
                     zone.setPourcentageAlimentation(pourcentage);
                     zone.setFluxRecu(fluxRecu);

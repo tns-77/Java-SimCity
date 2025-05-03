@@ -5,10 +5,10 @@ public class ElectricEdge {
     private ElectricNode to;
     private double weight;
     private int flow;
-    private int capacity; 
+    private double capacity; 
 
 
-    public ElectricEdge(ElectricNode from, ElectricNode to, double weight,int capacity) {
+    public ElectricEdge(ElectricNode from, ElectricNode to, double weight,double capacity) {
         this.from = from;
         this.to = to;
         this.weight = weight;
@@ -21,7 +21,7 @@ public class ElectricEdge {
     public double getWeight() { return weight; }
 
     
-    public int getCapacity() {
+    public double getCapacity() {
         return capacity;
     }
     
@@ -37,11 +37,11 @@ public class ElectricEdge {
         this.flow = flow;
     }
     
-    public int getRemainingCapacity() {
+    public double getRemainingCapacity() {
         return capacity - flow;
     }
     
-    public void addFlow(int value) {
+    public void addFlow(double value) {
         this.flow += value;
     }
     

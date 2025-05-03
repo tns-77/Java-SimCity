@@ -1,6 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Grille;
 
 /**
  * Sous-classe représentant une usine de traitement dans le jeu.
@@ -26,6 +29,28 @@ public class ElectricalFactory extends FactoryBuilding {
         setBuildingType(BuildingType.FACTORY_ELECTRONICS);
 
     }
+
+    private List<ElectricPole> connectedPoles = new ArrayList<>();
+
+    public void connectToPole(ElectricPole pole) {
+        if (pole != null && !connectedPoles.contains(pole)) {
+            connectedPoles.add(pole);
+        }
+    }
+    
+
+    public List<ElectricPole> getConnectedPoles() {
+        return connectedPoles;
+    }
+    public boolean connectToPoleIfValid(ElectricPole pole, Grille grille) {
+    int dist = Math.abs(this.getXpos() - pole.getXpos()) + Math.abs(this.getYpos() - pole.getYpos());
+    if (dist > ElectricPole.MAX_CABLE_LENGTH) return false;
+    connectToPole(pole);
+    this.connectToPole(pole);
+    return true;
+}   
+
+
 
 
     public void produce(){

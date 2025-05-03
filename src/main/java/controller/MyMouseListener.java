@@ -11,6 +11,7 @@ import main.java.model.Building.Bus;
 import main.java.model.Building.CompanyBuilding;
 import main.java.model.Building.ElectricPole;
 import main.java.model.Building.ElectricPoleBig;
+import main.java.model.Building.ElectricalFactory;
 import main.java.model.Building.House;
 import main.java.model.Building.PowerPlant;
 import main.java.model.Building.Road;
@@ -141,6 +142,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                     case ELECTRIC_POLEBIG -> new ElectricPoleBig(gridX, gridY);
                                     case POWER_PLANT->new PowerPlant(gridX, gridY);
                                     case HOUSE -> new House(gridX, gridY);
+                                    case FACTORY_ELECTRONICS -> new ElectricalFactory(gridX, gridY);
                                     default -> null;
                                 };
 
@@ -178,7 +180,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                             isDrawingCable = true;
                                             System.out.println("📌 Début du câble depuis le poteau (" + b.getXpos() + "," + b.getYpos() + ")");
                                         } else {
-                                            boolean success = cableStartPole.connecterVers(b.getXpos(), b.getYpos(), metropolis.getGrilleManager().getGrille());
+                                            boolean success = cableStartPole.connecterVers(b.getXpos(), b.getYpos(), metropolis.getGrilleManager());
                                             if (success) {
                                                 System.out.println("🔗 Câble connecté !");
                                             } else {
@@ -190,6 +192,30 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                         
                                         return; // Ne continue pas avec la sélection de bâtiment classique
                                     }
+                                    // 🔌 Connexion depuis une factory vers un poteau
+                                        else if (b instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, b)) {
+                                            if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
+                                                factory.connectToPole(cableStartPole);
+                                                System.out.println("✅ Factory reliée au poteau !");
+                                            } else {
+                                                System.out.println("⚠️ Déjà connectée !");
+                                            }
+                                            isDrawingCable = false;
+                                            cableStartPole = null;
+                                            return;
+                                        }
+                                        else if (b instanceof PowerPlant plant && isInBuilding2(worldX, worldY, b)) {
+                                            if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
+                                                plant.connectToPole(cableStartPole);
+                                                System.out.println("✅ Centrale reliée au poteau !");
+                                            } else {
+                                                System.out.println("⚠️ Déjà connectée !");
+                                            }
+                                            isDrawingCable = false;
+                                            cableStartPole = null;
+                                            return;
+                                        }
+
                                 }
 
                             boolean buildingSelected = false;

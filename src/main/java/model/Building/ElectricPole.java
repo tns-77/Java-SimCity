@@ -3,7 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
-import main.java.model.Grille;
+import main.java.model.GrilleManager;
 
 public class ElectricPole extends Building {
     public static final int MAX_CABLE_LENGTH = 5;
@@ -38,44 +38,53 @@ public class ElectricPole extends Building {
         }
     }
 
-    public boolean connecterVers(int xDest, int yDest, Grille grille) {
+    public boolean connecterVers(int xDest, int yDest, GrilleManager grille) {
         int xStart = this.getXpos();
         int yStart = this.getYpos();
     
-    
-        // 2. Vérifie la distance max
+        // 1. Vérifie la distance max
         int distance = Math.abs(xStart - xDest) + Math.abs(yStart - yDest);
         if (distance > MAX_CABLE_LENGTH) {
             System.out.println("❌ Connexion refusée : distance trop grande.");
             return false;
         }
     
-        // 3. Vérifie que la destination est un autre ElectricPole
-        Building dest = grille.getCase(xDest, yDest).getBuilding();
-        if (!(dest instanceof ElectricPole targetPole)) {
-            System.out.println("❌ Connexion refusée : destination non valide.");
+        // 2. Recherche manuelle du poteau cible dans la liste des bâtiments
+        ElectricPole targetPole = null;
+        for (Building b : grille.getBuildings()) {
+            if (b instanceof ElectricPole ep &&
+                ep.getXpos() == xDest &&
+                ep.getYpos() == yDest) {
+                targetPole = ep;
+                break;
+            }
+        }
+    
+        if (targetPole == null) {
+            System.out.println("❌ Connexion refusée : aucun poteau trouvé à (" + xDest + "," + yDest + ")");
             return false;
         }
     
-        // 4. Interdit l'auto-connexion
+        // 3. Interdit l'auto-connexion
         if (this == targetPole) {
             System.out.println("❌ Connexion refusée : un poteau ne peut pas se connecter à lui-même.");
             return false;
         }
     
-        // 5. Vérifie que la connexion n'existe pas déjà
+        // 4. Vérifie que la connexion n'existe pas déjà
         if (connectedPoles.contains(targetPole)) {
             System.out.println("❌ Connexion refusée : les poteaux sont déjà connectés.");
             return false;
         }
     
-        // 6. Connexion dans les deux sens
+        // 5. Connexion dans les deux sens
         connectedPoles.add(targetPole);
         targetPole.getConnectedPoles().add(this);
     
         System.out.println("✅ Connexion créée entre (" + xStart + "," + yStart + ") et (" + xDest + "," + yDest + ")");
         return true;
     }
+    
     
     
     public int getMaxCableLength(){

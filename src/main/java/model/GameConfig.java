@@ -32,7 +32,10 @@ public class GameConfig {
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
         structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
+        structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 1);
         structureSizes.put(BuildingType.ELECTRIC_POLEBIG, 2);
+        structureSizes.put(BuildingType.POWER_PLANT, 2);
+
 
 
         // Définition des coûts de construction des bâtiments

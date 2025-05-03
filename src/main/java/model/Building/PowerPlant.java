@@ -1,10 +1,17 @@
 package main.java.model.Building;
-    /**
+
+import java.util.ArrayList;
+import java.util.List;
+import main.java.model.BuildingType;
+
+/**
      * Sous-classe représentant une station une centrale electrique  dans le jeu.
      * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
      */
     public class PowerPlant extends FactoryBuilding {
         int energyOutput;
+        private List<ElectricPole> connectedPoles = new ArrayList<>();
+
         
     /**
          * Constructeur de la classe PowerPlant.
@@ -18,18 +25,31 @@ package main.java.model.Building;
             this.setPolution(45);
             this.setEfficiency(0.5); 
             setCostBuilding(150000);            // Coût de construction
+            setBuildingType(BuildingType.POWER_PLANT);
+
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
-            energyOutput=500;
 
         }
+
+
+        public void connectToPole(ElectricPole pole) {
+            if (!connectedPoles.contains(pole)) {
+                connectedPoles.add(pole);
+            }
+        }
+
+        public List<ElectricPole> getConnectedPoles() {
+            return connectedPoles;
+        }
+
     
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }
         
         public double getProductionValue() {
-            return energyOutput; //(watt)
+            return 10000; //(watt)
         }
 
 

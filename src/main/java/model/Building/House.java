@@ -40,7 +40,7 @@ public class House extends ResidentialBuilding {
         }
     }
     public int getElectricityDemand() {
-        return 10000; // Par défaut,  consommateur
+        return 100; // Par défaut,  consommateur
     }
 
 }

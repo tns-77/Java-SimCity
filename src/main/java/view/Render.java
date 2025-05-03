@@ -5,6 +5,8 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.ElectricPole;
+import main.java.model.Building.ElectricalFactory;
+import main.java.model.Building.PowerPlant;
 import main.java.model.Building.Road;
 import main.java.model.BuildingType;
 import main.java.model.CaseType;
@@ -300,22 +302,42 @@ g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr,
     }
 
     private void drawElectricConnections(Graphics2D g2, int tileSize) {
-        for (Building b : metropolis.getGrilleManager().getBuildings()) {
-            if (b instanceof ElectricPole p1) {
-                for (ElectricPole p2 : p1.getConnectedPoles()) {
-                    if (p1.getXpos() < p2.getXpos() || (p1.getXpos() == p2.getXpos() && p1.getYpos() < p2.getYpos())) {
-                        int x1 = p1.getXpos() * tileSize + tileSize / 2;
-                        int y1 = p1.getYpos() * tileSize + tileSize / 2;
-                        int x2 = p2.getXpos() * tileSize + tileSize / 2;
-                        int y2 = p2.getYpos() * tileSize + tileSize / 2;
-    
-                        g2.setColor(new Color(255, 255, 0, 60));
-                        g2.setStroke(new BasicStroke(3));
-                        g2.drawLine(x1, y1, x2, y2);
-                    }
+    for (Building b : metropolis.getGrilleManager().getBuildings()) {
+        // 🟧 Poteau ↔ Poteau
+        if (b instanceof ElectricPole p1) {
+            for (ElectricPole p2 : p1.getConnectedPoles()) {
+                if (p1.getXpos() < p2.getXpos() || (p1.getXpos() == p2.getXpos() && p1.getYpos() < p2.getYpos())) {
+                    drawCable(g2, tileSize, p1.getXpos(), p1.getYpos(), p2.getXpos(), p2.getYpos(), new Color(255, 255, 0, 60));
                 }
             }
         }
+
+        // 🟦 Factory ↔ Poteau
+        else if (b instanceof ElectricalFactory factory) {
+            for (ElectricPole pole : factory.getConnectedPoles()) {
+                drawCable(g2, tileSize, factory.getXpos(), factory.getYpos(), pole.getXpos(), pole.getYpos(), new Color(255, 140, 0, 180));
+            }
+        }
+
+        // 🟩 Centrale ↔ Poteau
+        else if (b instanceof PowerPlant plant) {
+            for (ElectricPole pole : plant.getConnectedPoles()) {
+                drawCable(g2, tileSize, plant.getXpos(), plant.getYpos(), pole.getXpos(), pole.getYpos(), new Color(0, 255, 255, 180));
+            }
+        }
+        }
     }
+
+    private void drawCable(Graphics2D g2, int tileSize, int x1, int y1, int x2, int y2, Color color) {
+        int cx1 = x1 * tileSize + tileSize / 2;
+        int cy1 = y1 * tileSize + tileSize / 2;
+        int cx2 = x2 * tileSize + tileSize / 2;
+        int cy2 = y2 * tileSize + tileSize / 2;
+
+        g2.setColor(color);
+        g2.setStroke(new BasicStroke(3));
+        g2.drawLine(cx1, cy1, cx2, cy2);
+    }
+
     
 }

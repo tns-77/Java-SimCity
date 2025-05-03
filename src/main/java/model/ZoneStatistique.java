@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.model.Building.Building;
 import main.java.model.Building.CompanyBuilding;
+import main.java.model.Building.ElectricalFactory;
 import main.java.model.Building.EntertainmentBuilding;
 import main.java.model.Building.FactoryBuilding;
 import main.java.model.Building.ResidentialBuilding;
@@ -88,6 +89,7 @@ public class ZoneStatistique {
     public void mettreAJourBatiments(List<Building> tousLesBatiments) {
         buildingsDansZone.clear();
         for (Building b : tousLesBatiments) {
+            
             ajouterBuilding(b); // Appelle ta méthode centralisée
         }
     }
@@ -416,5 +418,15 @@ public void setFluxRecu(int fluxRecu) {
     public void setPourcentageAlimentation(double pourcentageAlimentation) {
         this.pourcentageAlimentation = pourcentageAlimentation;
     }
+
+    public ElectricalFactory getFactory() {
+    for (Building b : buildingsDansZone) {
+        if (b instanceof ElectricalFactory f) {
+            return f;
+        }
+    }
+    return null;
+    }
+
 
 }

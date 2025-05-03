@@ -79,8 +79,7 @@ public class GrilleManager {
         gameTime.addCycleAction(() -> {
             mettreAJourZones();
             appliquerInfluences();
-            mettreAJourAlimentationElectrique();
-            
+            mettreAJourAlimentationElectrique();            
         });
         
         seasonManager.startSeasonCycle();
@@ -194,6 +193,7 @@ public void rebuildElectricGraphIfNeeded() {
         grapheElectricNeedsUpdate = false;
     }
 }
+
 
 
 
