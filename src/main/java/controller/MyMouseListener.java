@@ -237,7 +237,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                     break;
                             }
                             
-                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY))
+                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY) && metropolis.getGrilleManager().getEconomy().canAfford(b.getCostBuilding()))
                             {
                                 metropolis.getGridController().placerBatiment(b, gridX, gridY);
                                 metropolis.getGrilleManager().addBuilding(b);
