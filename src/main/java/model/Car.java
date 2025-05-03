@@ -1,7 +1,7 @@
 package main.java.model;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.Point;
 import java.util.List;
 
@@ -11,9 +11,9 @@ public class Car {
     private int pixelX, pixelY;
     private int speed = 2;
     private int tileSize = 30;
-    private Color currentColor;
     private int dirX = 0;
     private int dirY = 0;
+    private CarDirection currentDirection;
 
     public Car(List<Point> path) {
         this.path = path;
@@ -23,7 +23,7 @@ public class Car {
         Point next = path.get(1);
         this.dirX = next.x - start.x;
         this.dirY = next.y - start.y;
-        this.currentColor = getColorFromDirection(dirX, dirY);
+        this.currentDirection = getDirectionFromVector(dirX, dirY);
     }
 
     public void update() {
@@ -43,7 +43,7 @@ public class Car {
             if (newDirX != dirX || newDirY != dirY) {
                 dirX = newDirX;
                 dirY = newDirY;
-                currentColor = getColorFromDirection(dirX, dirY);
+                currentDirection = getDirectionFromVector(dirX, dirY);
             }
         } else {
             if (dx > 0){
@@ -61,17 +61,20 @@ public class Car {
         }
     }
 
-    private Color getColorFromDirection(int dx, int dy) {
-        if (dx == 1) return Color.GREEN;      //droite
-        if (dx == -1) return Color.RED;       //gauche
-        if (dy == 1) return Color.YELLOW;     //bas
-        if (dy == -1) return Color.BLUE;      //haut
-        return Color.WHITE;                   
+    private CarDirection getDirectionFromVector(int dx, int dy) {
+        if (dx == 1) return CarDirection.RIGHT;
+        if (dx == -1) return CarDirection.LEFT;
+        if (dy == 1) return CarDirection.DOWN;
+        if (dy == -1) return CarDirection.UP;
+        return CarDirection.UP;
     }
 
     public void draw(Graphics2D g2) {
-        g2.setColor(currentColor);
-        g2.fillOval(pixelX - 6, pixelY - 6, 12, 12);
+        Image original = currentDirection.getImage();
+        if (original != null) {
+            g2.drawImage(original, pixelX - original.getWidth(null) / 2, pixelY - original.getHeight(null) / 2, null);
+        }
     }
 }
 
+ 
