@@ -9,10 +9,10 @@ import main.java.view.Metropolis;
 public enum CarDirection 
 {
     
-    UP("asset/images/car_up.png") ,
-    DOWN("asset/images/car_down.png") ,
-    LEFT("asset/images/car_left.png") ,
-    RIGHT("asset/images/car_right.png") ;
+    UP("asset/Vehicle/up.png") ,
+    DOWN("asset/Vehicle/down.png") ,
+    LEFT("asset/Vehicle/left.png") ,
+    RIGHT("asset/Vehicle/right.png") ;
 
     private String imagePath;
     private Image image;
