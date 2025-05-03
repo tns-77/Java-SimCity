@@ -53,6 +53,8 @@ public class GrilleManager {
     private boolean prefecturePresent;
     private Time newPopulationRefresh;
 
+    private ArrayList<Vehicule> vehiculeList = new ArrayList<>();
+
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
      * différents gestionnaires du jeu.
@@ -458,5 +460,13 @@ public class GrilleManager {
     
     public String statisticsnotwell() {
         return "";
+    }
+
+    public ArrayList<Vehicule> getVehiculeList() {
+        return vehiculeList;
+    }
+
+    public void addVehiculeToList(Vehicule vehicule) {
+        vehiculeList.add(vehicule);
     }
 }

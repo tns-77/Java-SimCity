@@ -11,6 +11,7 @@ import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
 import main.java.model.RoadGraph;
+import main.java.model.Vehicule;
 import main.java.model.ZoneStatistique;
 
 public class Render {
@@ -268,6 +269,11 @@ public class Render {
             car.update();
             car.draw(g2); 
 
+        }
+
+        for (Vehicule v : metropolis.getGrilleManager().getVehiculeList()) {
+            v.update();
+            v.draw(g2);
         }
 
 

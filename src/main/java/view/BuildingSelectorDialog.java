@@ -40,8 +40,7 @@ public class BuildingSelectorDialog extends JDialog {
         // 2. Boucle sur tous les BuildingType pour construire chaque ligne
         for (BuildingType imgType : BuildingType.values()) {
             // a) Ignorer les types BUS, SUBWAY, ROAD
-            if (imgType == BuildingType.BUS ||
-                imgType == BuildingType.SUBWAY ||
+            if (imgType == BuildingType.SUBWAY ||
                 imgType == BuildingType.ROAD ||
                 imgType.getImage() == null) {
                 continue; // passe au suivant

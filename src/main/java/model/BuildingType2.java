@@ -38,6 +38,7 @@ public enum BuildingType2 {
     UNIVERSITY(new University(0, 0)),
     PREFECTURE(new Prefecture(0, 0)),
     BANK(new Bank(0, 0)),
+    BUSSTATION(new BusStation(0, 0)),
     AIRPORT(new Airport(0, 0));
 
     /**

@@ -230,8 +230,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 case AIRPORT:
                                     b = new Airport(gridX, gridY);
                                     break;
-                                case BUS:
-                                    b = new Bus(gridX, gridY);
+                                case BUSSTATION:
+                                    b = new BusStation(gridX, gridY);
                                     break;
                                 case SUBWAY:
                                     break;
@@ -344,8 +344,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
                                 PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
                             }
-                            else if (PublicTransport.getTransport().getClass().equals(Bus.class)) {
-                                PublicTransport.linkBus((Bus)PublicTransport.getTransport(), (Bus)b);
+                            else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                                PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
                             }
                             else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
                                 PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);

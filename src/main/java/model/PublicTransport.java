@@ -1,18 +1,21 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import main.java.model.Building.Airport;
-import main.java.model.Building.Bus;
+import main.java.model.Building.BusStation;
 import main.java.model.Building.Subway;
 import main.java.model.Building.Transport;
 import main.java.view.Metropolis;
+import java.awt.Point;
 
 public class PublicTransport {
 
     private static Metropolis metropolis;
     private static Transport transport;
     private static boolean[][] visited;
+    private static ArrayList<Point> path = new ArrayList<>();
 
     public PublicTransport(Metropolis metropolis) {
         this.metropolis = metropolis;
@@ -20,6 +23,7 @@ public class PublicTransport {
 
     private static boolean isAccessible(int x, int y, int x2, int y2, BuildingType buildingType) {
         visited = new boolean[metropolis.getGrilleManager().getGrille().getWidth()][metropolis.getGrilleManager().getGrille().getHeight()];
+        path.clear();
         return isAccessible2(x, y, x2, y2, buildingType);
     }
 
@@ -28,35 +32,22 @@ public class PublicTransport {
             return true;
         }
         visited[x][y] = true;
-        class Pair {
-            private int x;
-            private int y;
+        Point p = new Point(x, y);
+        path.add(p);
 
-            public Pair(int x, int y) {
-                this.x = x;
-                this.y = y;
-            }
-
-            public int getX() {
-                return x;
-            }
-
-            public int getY() {
-                return y;
-            }
-        }
-        ArrayList<Pair> list = new ArrayList<>();
-        list.add(new Pair(x - 1, y));
-        list.add(new Pair(x, y - 1));
-        list.add(new Pair(x + 1, y));
-        list.add(new Pair(x, y + 1));
+        ArrayList<Point> list = new ArrayList<>();
+        list.add(new Point(x - 1, y));
+        list.add(new Point(x, y - 1));
+        list.add(new Point(x + 1, y));
+        list.add(new Point(x, y + 1));
         for (int i = 0; i < list.size(); i++) {
-            if (isRoadOrBuildingType(list.get(i).getX(), list.get(i).getY(), buildingType)) {
-                if (isAccessible2(list.get(i).getX(), list.get(i).getY(), x2, y2, buildingType)) {
+            if (isRoadOrBuildingType(list.get(i).x, list.get(i).y, buildingType)) {
+                if (isAccessible2(list.get(i).x, list.get(i).y, x2, y2, buildingType)) {
                     return true;
                 }
             }
         }
+        path.remove(p);
         return false;
     }
 
@@ -78,14 +69,27 @@ public class PublicTransport {
         b.removeDestination(a);
     }
 
-    public static void linkBus(Bus a, Bus b) {
-        if (isAccessible(a.getXpos(), a.getYpos(), b.getXpos(), b.getYpos(), BuildingType.BUS)) {
+    public static void linkBus(BusStation a, BusStation b) {
+        if (!a.getDestinations().contains(b) && isAccessible(a.getXpos(), a.getYpos(), b.getXpos(), b.getYpos(), BuildingType.BUSSTATION)) {
             a.addDestination(b);
             b.addDestination(a);
+            ArrayList<Point> path2 = new ArrayList<>();
+            path.remove(0);
+            for (Point point : path) {
+                path2.add(point);
+            }
+            for (int i = path.size() - 1; i >= 0; i--) {
+                path2.add(path.get(i));
+            }
+            addBus(path2);
         }
     }
 
-    public static void unlinkBus(Bus a, Bus b) {
+    private static void addBus(List<Point> path) {
+        metropolis.getGrilleManager().addVehiculeToList(new Bus(path));
+    }
+
+    public static void unlinkBus(BusStation a, BusStation b) {
         a.removeDestination(b);
         b.removeDestination(a);
     }

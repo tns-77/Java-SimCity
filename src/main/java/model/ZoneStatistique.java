@@ -172,7 +172,7 @@ public class ZoneStatistique {
     
                 BuildingType type = b.getBuildingType();
                 if (type == BuildingType.ROAD) roadCells++;
-                if (type == BuildingType.BUS || type == BuildingType.SUBWAY) transportCells++;
+                if (type == BuildingType.BUSSTATION || type == BuildingType.SUBWAY) transportCells++;
                 if (type == BuildingType.GARDEN) espacesVerts++;
     
                 if (b instanceof ResidentialBuilding res) {

@@ -82,7 +82,7 @@ public class GameConfig {
         structureSizes.put(BuildingType.FIRE_STATION, 3); // Caserne de pompiers = 3x3
         structureSizes.put(BuildingType.AIRPORT,7);
         structureSizes.put(BuildingType.WATER_TREATMENT, 2);
-        structureSizes.put(BuildingType.BUS, 1);
+        structureSizes.put(BuildingType.BUSSTATION, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
         structureSizes.put(BuildingType.WATER_TREATMENT, 2);
@@ -119,7 +119,7 @@ public class GameConfig {
         tileCost.put(BuildingType.FIRE_STATION,       new FireStation(0, 0).getCostBuilding());
         tileCost.put(BuildingType.AIRPORT,            10);
         tileCost.put(BuildingType.WATER_TREATMENT,    new WaterTreatment(0, 0).getCostBuilding());
-        tileCost.put(BuildingType.BUS,                10);
+        tileCost.put(BuildingType.BUSSTATION,                10);
         tileCost.put(BuildingType.SUBWAY,             10);
         tileCost.put(BuildingType.ROAD,               10);
         tileCost.put(BuildingType.FACTORY_ELECTRONICS,new ElectricalFactory(0, 0).getCostBuilding());
@@ -152,7 +152,7 @@ public class GameConfig {
         buildingConstructionTime.put(BuildingType.HOUSE, 5);
         buildingConstructionTime.put(BuildingType.MAYOR, 10);
         buildingConstructionTime.put(BuildingType.AIRPORT, 12);
-        buildingConstructionTime.put(BuildingType.BUS, 10);
+        buildingConstructionTime.put(BuildingType.BUSSTATION, 10);
         buildingConstructionTime.put(BuildingType.SUBWAY, 10);
         buildingConstructionTime.put(BuildingType.ROAD, 10);
         buildingDestructionTime.put(BuildingType.POLICE, 20);
@@ -162,7 +162,7 @@ public class GameConfig {
         buildingDestructionTime.put(BuildingType.HOUSE, 5);
         buildingDestructionTime.put(BuildingType.MAYOR, 10);
         buildingDestructionTime.put(BuildingType.AIRPORT, 12);
-        buildingDestructionTime.put(BuildingType.BUS, 10);
+        buildingDestructionTime.put(BuildingType.BUSSTATION, 10);
         buildingDestructionTime.put(BuildingType.SUBWAY, 10);
         buildingDestructionTime.put(BuildingType.ROAD, 10);
 

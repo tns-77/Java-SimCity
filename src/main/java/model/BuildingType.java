@@ -103,7 +103,7 @@ public enum BuildingType {
     AIRPORT("asset/V1/AIRPORT.png"),
 
     /** Représente un arrêt de bus ou une station de bus. */
-    BUS("asset/V1/BUS_STATION.png"),
+    BUSSTATION("asset/V1/BUS_STATION.png"),
 
     /** Représente une station de métro. */
     SUBWAY("asset/V1/ROAD_0.png"),
