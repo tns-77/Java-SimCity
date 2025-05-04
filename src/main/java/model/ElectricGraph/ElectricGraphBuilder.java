@@ -67,34 +67,44 @@ public class ElectricGraphBuilder {
         }
     
         // 4. Connexion factory → poteaux et superSink
-        for (Building b : grille.getBuildings()) {
-            if (b instanceof ElectricalFactory factory) {
-                int demand = factory.getElectricityDemand();
-                ElectricNode node = new ElectricNode(nodeId++, factory.getXpos(), factory.getYpos(), false, true, demand);
-                nodeMap.put(factory, node);
-                graph.addNode(node);
-    
-                for (ElectricPole connectedPole : factory.getConnectedPoles()) {
-                    ElectricNode poleNode = nodeMap.get(connectedPole);
-                    if (poleNode != null) {
-                        graph.addEdge(poleNode, node, 1.0, demand);
-                    }
-                }
-    
-                graph.addEdge(node, superSink, 1.0, demand);
-    
-                for (ZoneStatistique zone : grille.getZones()) {
-                    if (zone.contient(factory)) {
-                        zoneNodeMap.put(zone, node);
-                        break;
-                    }
-                }
+for (Building b : grille.getBuildings()) {
+    if (b instanceof ElectricalFactory factory) {
+        // Trouver la zone associée à la factory
+        ZoneStatistique zone = null;
+        for (ZoneStatistique z : grille.getZones()) {
+            if (z.contient(factory)) {
+                zone = z;
+                break;
             }
         }
-    
-        graph.setSuperSource(superSource);
-        graph.setSuperSink(superSink);
-        graph.setZoneNodeMap(zoneNodeMap);
+
+        if (zone == null) {
+            System.out.println("⚠️ Factory non incluse dans une zone : (" + factory.getXpos() + "," + factory.getYpos() + ")");
+            continue;
+        }
+
+        int demand = zone.getTotalDemand(); // ✅ Demande réelle
+
+        ElectricNode node = new ElectricNode(nodeId++, factory.getXpos(), factory.getYpos(), false, true, demand);
+        nodeMap.put(factory, node);
+        graph.addNode(node);
+
+        for (ElectricPole connectedPole : factory.getConnectedPoles()) {
+            ElectricNode poleNode = nodeMap.get(connectedPole);
+            if (poleNode != null) {
+                graph.addEdge(poleNode, node, 1.0, demand);
+            }
+        }
+
+        graph.addEdge(node, superSink, 1.0, demand);
+        zoneNodeMap.put(zone, node);
+    }
+}
+
+graph.setSuperSource(superSource);
+graph.setSuperSink(superSink);
+graph.setZoneNodeMap(zoneNodeMap);
+
     
         System.out.println("\uD83D\uDD0C Graphe électrique construit :");
         System.out.println("➡️  " + graph.getNodes().size() + " noeuds");

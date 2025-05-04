@@ -173,7 +173,7 @@ public class GrilleManager {
     
             // mise à jour de l'état
             for (ZoneStatistique zone : zones) {
-                if (zone.getPourcentageAlimentation() >= 1.0) {
+                if (zone.getPourcentageAlimentation() > 0.0) {
                     zone.setAlimentee(true);
                 } else {
                     zone.setAlimentee(false);

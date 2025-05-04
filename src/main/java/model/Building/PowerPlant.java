@@ -49,7 +49,7 @@ import main.java.model.BuildingType;
         }
         
         public double getProductionValue() {
-            return 10000; //(watt)
+            return 300; //(watt)
         }
 
 

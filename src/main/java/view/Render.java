@@ -199,14 +199,12 @@ public class Render {
                 lineY += lineHeight;
                 g2.drawString("Relié au réseau électrique : " + (z.isAlimentee() ? "Oui" : "Non"), infoX + 10, lineY);
                 lineY += lineHeight;
-                // Affichage du % d'alimentation (entre 0% et 100%)
-String pourcentageStr = String.format("%.0f%%", z.getPourcentageAlimentation() * 100);
-
-// Affichage du flux reçu réel
-String fluxStr = String.format("%d MW", z.getFluxRecu());
-
-// Dessin final
-g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr, infoX + 10, lineY);
+                g2.drawString("Demande totale : " + z.getTotalDemand() + " MW", infoX + 10, lineY);
+                lineY += lineHeight;
+                String pourcentageStr = String.format("%.0f%%", z.getPourcentageAlimentation() * 100);
+                String fluxStr = String.format("%d MW", z.getFluxRecu());
+                 // Dessin final
+                g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr, infoX + 10, lineY);
 
 
 
@@ -303,7 +301,7 @@ g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr,
 
     private void drawElectricConnections(Graphics2D g2, int tileSize) {
     for (Building b : metropolis.getGrilleManager().getBuildings()) {
-        // 🟧 Poteau ↔ Poteau
+        // Poteau ↔ Poteau
         if (b instanceof ElectricPole p1) {
             for (ElectricPole p2 : p1.getConnectedPoles()) {
                 if (p1.getXpos() < p2.getXpos() || (p1.getXpos() == p2.getXpos() && p1.getYpos() < p2.getYpos())) {
@@ -312,14 +310,14 @@ g2.drawString("Alimentation : " + pourcentageStr + " | Flux reçu : " + fluxStr,
             }
         }
 
-        // 🟦 Factory ↔ Poteau
+        // Factory ↔ Poteau
         else if (b instanceof ElectricalFactory factory) {
             for (ElectricPole pole : factory.getConnectedPoles()) {
                 drawCable(g2, tileSize, factory.getXpos(), factory.getYpos(), pole.getXpos(), pole.getYpos(), new Color(255, 140, 0, 180));
             }
         }
 
-        // 🟩 Centrale ↔ Poteau
+        // Centrale ↔ Poteau
         else if (b instanceof PowerPlant plant) {
             for (ElectricPole pole : plant.getConnectedPoles()) {
                 drawCable(g2, tileSize, plant.getXpos(), plant.getYpos(), pole.getXpos(), pole.getYpos(), new Color(0, 255, 255, 180));
