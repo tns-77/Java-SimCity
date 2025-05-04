@@ -301,11 +301,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         
                     }
-                    else if (e.getButton() == MouseEvent.BUTTON2) {
+                    else if (e.getButton() == MouseEvent.BUTTON3) {
                         List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        // metropolis.getGrilleManager().showOption(e.getX(), e.getY());
-                        
 
                         for (Building b : buildings) {
                             if (isInBuilding2(worldX, worldY, b)) {
@@ -313,27 +310,27 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 return;
                             }
                         }
-                        
 
                         ActionButton.hidePanel();
-                    }
-                    else if (e.getButton() == MouseEvent.BUTTON3) {
-                        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        // Clic droit -> Afficher les stats si on clique sur un bâtiment
-                        
-
-                        for (Building b : buildings) {
-                            if (isInBuilding(worldX, worldY, b)) {
-                                // Affiche uniquement si on clique sur un bâtiment
-                                metropolis.getScreen().showBuildingInfo(b);
-                                return;
-                            }
-                        }
-
-                        // Si on clique ailleurs, on cache le panneau
                         metropolis.getScreen().hideBuildingInfo();
                     }
+                    // else if (e.getButton() == MouseEvent.BUTTON3) {
+                    //     List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+                    //     // Clic droit -> Afficher les stats si on clique sur un bâtiment
+                        
+
+                    //     for (Building b : buildings) {
+                    //         if (isInBuilding(worldX, worldY, b)) {
+                    //             // Affiche uniquement si on clique sur un bâtiment
+                    //             metropolis.getScreen().showBuildingInfo(b);
+                    //             return;
+                    //         }
+                    //     }
+
+                    //     // Si on clique ailleurs, on cache le panneau
+                    //     metropolis.getScreen().hideBuildingInfo();
+                    // }
                 }
                 else {
                     List<Building> buildings = metropolis.getGrilleManager().getBuildings();

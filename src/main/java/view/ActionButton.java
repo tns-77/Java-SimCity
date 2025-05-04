@@ -74,7 +74,9 @@ public class ActionButton {
         button4.setFocusable(false);
         transportPanel.add(button4);
         button4.addActionListener(e -> {
-            System.out.println("transport : 4");
+            // System.out.println("transport : 4");
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
     }
 
@@ -110,7 +112,9 @@ public class ActionButton {
         button4.setFocusable(false);
         residentialPanel.add(button4);
         button4.addActionListener(e -> {
-            System.out.println("residential : 4");
+            // System.out.println("residential : 4");
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
     }
 
@@ -125,7 +129,10 @@ public class ActionButton {
         button1.setFocusable(false);
         factoryPanel.add(button1);
         button1.addActionListener(e -> {
-            System.out.println("factory : 1");
+            // System.out.println("factory : 1");
+            for (Citizen c : ((FactoryBuilding)selectedBuilding).getEmployees()) {
+                System.out.println(c.getId());
+            }
         });
 
         JButton button2 = new JButton();
@@ -147,9 +154,8 @@ public class ActionButton {
         factoryPanel.add(button4);
         button4.addActionListener(e -> {
             // System.out.println("company : 4");
-            for (Citizen c : ((FactoryBuilding)selectedBuilding).getEmployees()) {
-                System.out.println(c.getId());
-            }
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
         
     }
@@ -165,6 +171,9 @@ public class ActionButton {
             else if (selectedBuilding instanceof Transport) {
                 transportPanel.setVisible(true);
             }
+            else {
+                residentialPanel.setVisible(true);
+            }
         }
     }
 
@@ -179,6 +188,9 @@ public class ActionButton {
         }
         else if (selectedBuilding instanceof Transport) {
             transportPanel.setLocation(x, y);
+        }
+        else {
+            residentialPanel.setLocation(x, y);
         }
     }
 
