@@ -6,7 +6,7 @@ import javax.swing.ImageIcon;
 
 import main.java.view.Metropolis;
 
-public enum VehiculeDirection 
+public enum VehicleDirection 
 {
     
     CAR_UP("asset/Vehicle/Car_up.png") ,
@@ -22,7 +22,7 @@ public enum VehiculeDirection
     private String imagePath;
     private Image image;
 
-    VehiculeDirection(String imagePath) 
+    VehicleDirection(String imagePath) 
     {
         this.imagePath = Metropolis.findValidPath(imagePath);
         if (this.imagePath != null) {

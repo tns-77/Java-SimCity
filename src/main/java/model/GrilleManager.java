@@ -53,7 +53,7 @@ public class GrilleManager {
     private boolean prefecturePresent;
     private Time newPopulationRefresh;
 
-    private ArrayList<Vehicule> vehiculeList = new ArrayList<>();
+    private ArrayList<Vehicle> vehiculeList = new ArrayList<>();
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -462,11 +462,11 @@ public class GrilleManager {
         return "";
     }
 
-    public ArrayList<Vehicule> getVehiculeList() {
+    public ArrayList<Vehicle> getVehiculeList() {
         return vehiculeList;
     }
 
-    public void addVehiculeToList(Vehicule vehicule) {
+    public void addVehiculeToList(Vehicle vehicule) {
         vehiculeList.add(vehicule);
     }
 }

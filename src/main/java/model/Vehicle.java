@@ -5,7 +5,7 @@ import java.awt.Image;
 import java.awt.Point;
 import java.util.List;
 
-public abstract class Vehicule {
+public abstract class Vehicle {
 
     private List<Point> path;
     private int pathIndex = 0;
@@ -14,9 +14,9 @@ public abstract class Vehicule {
     private int tileSize = 30;
     private int dirX = 0;
     private int dirY = 0;
-    private VehiculeDirection currentDirection;
+    private VehicleDirection currentDirection;
 
-    public Vehicule(List<Point> path) {
+    public Vehicle(List<Point> path) {
         this.path = path;
         Point start = path.get(0);
         this.pixelX = start.x * tileSize + tileSize / 2;
@@ -62,13 +62,17 @@ public abstract class Vehicule {
         }
     }
 
-    protected abstract VehiculeDirection getDirectionFromVector(int dx, int dy);
+    protected abstract VehicleDirection getDirectionFromVector(int dx, int dy);
 
     public void draw(Graphics2D g2) {
         Image original = currentDirection.getImage();
         if (original != null) {
             g2.drawImage(original, pixelX - original.getWidth(null) / 2, pixelY - original.getHeight(null) / 2, null);
         }
+    }
+
+    public List<Point> getPath() {
+        return path;
     }
     
 }
