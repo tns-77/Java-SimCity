@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
 import main.java.model.Building.Building;
+import main.java.model.GrilleManager;
 import main.java.model.ZoneStatistique;
 
 public class Screen extends JPanel {
@@ -76,8 +77,8 @@ public class Screen extends JPanel {
         int cameraX = metropolis.getCamera().getX();
         int cameraY = metropolis.getCamera().getY();
 
-        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - cameraX;
-        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - cameraY;
+        int screenX = trackedBuilding.getXpos() * GrilleManager.TILE_SIZE - cameraX;
+        int screenY = trackedBuilding.getYpos() * GrilleManager.TILE_SIZE - cameraY;
 
         int panelX = screenX + 15;
         int panelY = screenY - metropolis.getBuildingInfoPanel().getPreferredSize().height - 10;
