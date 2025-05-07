@@ -198,8 +198,12 @@ public class Metropolis extends JFrame {
             }
         });
         destroyBuildingButton.addActionListener(e ->{
-            destructionMode = true ;
-            AlertMessage.showAlert("Warning : Destruction Mode !", this);
+            destructionMode = !destructionMode ;
+            if(destructionMode){
+            AlertMessage.showAlert("Warning : Destruction Mode !", this,true);
+            }else{
+                AlertMessage.hidePersistentAlert();
+            }
         });
         roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
         addCitizenButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openNewCitizenManagerDialog();}});
