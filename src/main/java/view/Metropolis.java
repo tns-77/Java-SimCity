@@ -101,12 +101,6 @@ public class Metropolis extends JFrame {
      * l'interface (fenêtre, panneaux, boutons, contrôleurs).
      */
     public Metropolis() {
-        camera = new Camera(0, 0);
-        layeredPane = new JPanel(new BorderLayout());
-        rightPanel = new JLayeredPane();
-        leftPanel = new JPanel();
-        event = new JPanel();
-        problem = new JPanel();
         initGame();
         initWindow();
  // ➀ : Écoute le redimensionnement de la fenêtre
@@ -164,61 +158,19 @@ public class Metropolis extends JFrame {
         loadIcons();
 
         // 2. Création des boutons (identique à votre version originale)
-        toggleTimerButton = createButton(pauseIcon, "Arrêter");
-        advanceTimeButton = createButton(forwardIcon, "+1 jour");
-        placeBuildingButton = createButton(placeIcon, "Placer");
-        destroyBuildingButton = createButton(destroyIcon, "Détruire");
-        roadButton = createButton(roadIcon, "Route");
-        addCitizenButton = createButton(citizenIcon, "Ajouter citoyen");
-        citizenManagerButton = createButton(citizenIcon, "Gérer citoyens");
+        initButtons();
 
         // 3. Positionnement (identique à votre version)
         positionTimerButtons();
 
         // Masquage initial (comme dans votre version)
-        toggleTimerButton.setVisible(false);
-        advanceTimeButton.setVisible(false);
-        placeBuildingButton.setVisible(false);
-        destroyBuildingButton.setVisible(false);
-        roadButton.setVisible(false);
-        addCitizenButton.setVisible(false);
-        citizenManagerButton.setVisible(false);
+        hideButtons();
 
         // Actions (garder les mêmes)
-        toggleTimerButton.addActionListener(e -> toggleTimer());
-        advanceTimeButton.addActionListener(e -> advanceTime(5));
-        placeBuildingButton.addActionListener(e -> {
-            if(grilleManager.getSelectedBuilding() != null){
-                grilleManager.setSelectedBuilding(null);
-            }
-            else{
-                if (!grilleManager.isPlacingRoad()) {
-                    openBuildingSelector();
-                }
-            }
-        });
-        destroyBuildingButton.addActionListener(e ->{
-            destructionMode = !destructionMode ;
-            if(destructionMode){
-            AlertMessage.showAlert("Warning : Destruction Mode !", this,true);
-            }else{
-                AlertMessage.hidePersistentAlert();
-            }
-        });
-        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
-        addCitizenButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openNewCitizenManagerDialog();}});
-        citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
+        initButtonsListener();
 
-        actionButton = new ActionButton(this);
-        layeredPane.add(ActionButton.getFactoryPanel(), BorderLayout.CENTER);
-        ActionButton.getFactoryPanel().setVisible(false);
-        layeredPane.add(ActionButton.getResidentialPanel(), BorderLayout.CENTER);
-        ActionButton.getResidentialPanel().setVisible(false);
-        layeredPane.add(ActionButton.getTransportPanel(), BorderLayout.CENTER);
-        ActionButton.getTransportPanel().setVisible(false);
-
-        publicTransport = new PublicTransport(this);
-
+        initActionButton();
+        
         setVisible(true);
         adaptToWindowSize();
 
@@ -342,6 +294,62 @@ public class Metropolis extends JFrame {
         leftPanel.repaint();
     }
 
+    private void initActionButton() {
+        actionButton = new ActionButton(this);
+        layeredPane.add(ActionButton.getFactoryPanel(), BorderLayout.CENTER);
+        ActionButton.getFactoryPanel().setVisible(false);
+        layeredPane.add(ActionButton.getResidentialPanel(), BorderLayout.CENTER);
+        ActionButton.getResidentialPanel().setVisible(false);
+        layeredPane.add(ActionButton.getTransportPanel(), BorderLayout.CENTER);
+        ActionButton.getTransportPanel().setVisible(false);
+    }
+
+    private void initButtonsListener() {
+        toggleTimerButton.addActionListener(e -> toggleTimer());
+        advanceTimeButton.addActionListener(e -> advanceTime(5));
+        placeBuildingButton.addActionListener(e -> {
+            if(grilleManager.getSelectedBuilding() != null){
+                grilleManager.setSelectedBuilding(null);
+            }
+            else{
+                if (!grilleManager.isPlacingRoad()) {
+                    openBuildingSelector();
+                }
+            }
+        });
+        destroyBuildingButton.addActionListener(e ->{
+            destructionMode = !destructionMode ;
+            if(destructionMode){
+            AlertMessage.showAlert("Warning : Destruction Mode !", this,true);
+            }else{
+                AlertMessage.hidePersistentAlert();
+            }
+        });
+        roadButton.addActionListener(e -> {if (grilleManager.getSelectedBuilding() == null) {grilleManager.setPlacingRoad(!grilleManager.isPlacingRoad());}});
+        addCitizenButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openNewCitizenManagerDialog();}});
+        citizenManagerButton.addActionListener(e -> {if (!grilleManager.isPlacingRoad() && grilleManager.getSelectedBuilding() == null) {openCitizenManagerDialog();}});
+    }
+
+    private void initButtons() {
+        toggleTimerButton = createButton(pauseIcon, "Arrêter");
+        advanceTimeButton = createButton(forwardIcon, "+1 jour");
+        placeBuildingButton = createButton(placeIcon, "Placer");
+        destroyBuildingButton = createButton(destroyIcon, "Détruire");
+        roadButton = createButton(roadIcon, "Route");
+        addCitizenButton = createButton(citizenIcon, "Ajouter citoyen");
+        citizenManagerButton = createButton(citizenIcon, "Gérer citoyens");
+    }
+
+    private void hideButtons() {
+        toggleTimerButton.setVisible(false);
+        advanceTimeButton.setVisible(false);
+        placeBuildingButton.setVisible(false);
+        destroyBuildingButton.setVisible(false);
+        roadButton.setVisible(false);
+        addCitizenButton.setVisible(false);
+        citizenManagerButton.setVisible(false);
+    }
+
     private void repositionButtons() {
         toggleTimerButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
         if (isTimerRunning) {
@@ -381,9 +389,15 @@ public class Metropolis extends JFrame {
     }
 
     private void initGame() {
+        camera = new Camera(0, 0);
+        layeredPane = new JPanel(new BorderLayout());
+        rightPanel = new JLayeredPane();
+        leftPanel = new JPanel();
+        event = new JPanel();
+        problem = new JPanel();
         grilleManager = new GrilleManager(this);
         gameEngine = new GameEngine(this);
-        
+        publicTransport = new PublicTransport(this);
     }
 
     private void openBuildingSelector() {
@@ -679,39 +693,39 @@ public class Metropolis extends JFrame {
     }
 
     /**
- * Recalcule et applique la taille et la position de tous les composants
- * en fonction de la taille actuelle de la fenêtre.
- */
-private void adaptToWindowSize() {
-    int w = getContentPane().getWidth();
-    int h = getContentPane().getHeight();
+     * Recalcule et applique la taille et la position de tous les composants
+     * en fonction de la taille actuelle de la fenêtre.
+     */
+    private void adaptToWindowSize() {
+        int w = getContentPane().getWidth();
+        int h = getContentPane().getHeight();
 
-    // ➂ : Écran de jeu = 80% largeur × 80% hauteur
-    screen.setSize((int)(w * 0.8), (int)(h * 0.8));
+        // ➂ : Écran de jeu = 80% largeur × 80% hauteur
+        screen.setSize((int)(w * 0.8), (int)(h * 0.8));
 
-    
+        
 
-    // ➄ : Taille des boutons = 5% de la largeur de la fenêtre
-    int btnSize = (int)(w * 0.05);
+        // ➄ : Taille des boutons = 5% de la largeur de la fenêtre
+        int btnSize = (int)(w * 0.05);
 
-    placeBuildingButton .setBounds((int)(w * 0.05), (int)(h * 0.05), btnSize, btnSize);
-    destroyBuildingButton.setBounds((int)(w * 0.12), (int)(h * 0.05), btnSize, btnSize);
-    roadButton          .setBounds((int)(w * 0.05), (int)(h * 0.12), btnSize, btnSize);
+        placeBuildingButton .setBounds((int)(w * 0.05), (int)(h * 0.05), btnSize, btnSize);
+        destroyBuildingButton.setBounds((int)(w * 0.12), (int)(h * 0.05), btnSize, btnSize);
+        roadButton          .setBounds((int)(w * 0.05), (int)(h * 0.12), btnSize, btnSize);
 
-    addCitizenButton     .setBounds((int)(w * 0.05), (int)(h * 0.90), btnSize, btnSize);
-    citizenManagerButton .setBounds(
-        w - btnSize - (int)(w * 0.05),
-        (int)(h * 0.05),
-        btnSize,
-        btnSize
-    );
+        addCitizenButton     .setBounds((int)(w * 0.05), (int)(h * 0.90), btnSize, btnSize);
+        citizenManagerButton .setBounds(
+            w - btnSize - (int)(w * 0.05),
+            (int)(h * 0.05),
+            btnSize,
+            btnSize
+        );
 
-    // ➅ : Boutons timer : utilise votre repositionButtons()
-    repositionButtons();
+        // ➅ : Boutons timer : utilise votre repositionButtons()
+        repositionButtons();
 
-    // ➆ : Force la mise à jour du layout
-    layeredPane.revalidate();
-    layeredPane.repaint();
-}
+        // ➆ : Force la mise à jour du layout
+        layeredPane.revalidate();
+        layeredPane.repaint();
+    }
 
 }
