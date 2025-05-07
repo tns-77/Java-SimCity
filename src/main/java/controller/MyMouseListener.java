@@ -10,6 +10,7 @@ import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
 import main.java.model.ZoneStatistique;
 import main.java.view.ActionButton;
+import main.java.view.AlertMessage;
 import main.java.view.GameStates;
 import main.java.view.Metropolis;
 
@@ -121,6 +122,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             {
                                 metropolis.getGridController().supprimerBatiment(b);
                                 metropolis.setDestructionMode(false);
+                                AlertMessage.hidePersistentAlert();
                                 metropolis.getGrilleManager().getBuildings().remove(b) ;
                                 if (b instanceof Road) {
                                     metropolis.getGridController().removeRoute(gridX, gridY);
