@@ -74,22 +74,15 @@ public class ElectricNetworkGraph {
         for (ElectricEdge edge : edges) {
             edge.setFlow(0);
         }
-    
-        System.out.println("Début de l'algorithme Ford-Fulkerson");
-    
+        
         // 2. Répéter tant qu'un chemin augmentant existe
         while (true) {
             List<ElectricEdge> path = findAugmentingPath(superSource, superSink);
             if (path == null) {
-                System.out.println("Aucun chemin augmentant trouvé, fin de l'algorithme.");
                 break; // Plus de chemin disponible ➔ Algo terminé
             }
     
-            // Log du chemin trouvé
-            System.out.println("Chemin augmentant trouvé avec les arêtes : ");
-            for (ElectricEdge edge : path) {
-                System.out.println("Arête: " + edge.getFrom().getId() + " -> " + edge.getTo().getId() + " avec capacité résiduelle : " + edge.getRemainingCapacity());
-            }
+            
     
             // 3. Trouver le bottleneck (plus petite capacité résiduelle sur le chemin)
             double bottleneck = Double.MAX_VALUE;
@@ -98,13 +91,11 @@ public class ElectricNetworkGraph {
             }
 
     
-            System.out.println("Bottleneck : " + bottleneck);
     
             // 4. Appliquer le flux sur tout le chemin
             for (ElectricEdge edge : path) {
                 edge.addFlow(bottleneck);
                 // Log pour vérifier le flux ajouté
-                System.out.println("Flux ajouté à l'arête: " + edge.getFrom().getId() + " -> " + edge.getTo().getId() + " Nouveau flux: " + edge.getFlow());
             }
         }
     }
@@ -160,6 +151,9 @@ public class ElectricNetworkGraph {
                     
                     zone.setPourcentageAlimentation(pourcentage);
                     zone.setFluxRecu(fluxRecu);
+                    if (zone.getElectricalFactory() != null)
+                            zone.getElectricalFactory().setFluxDisponible(fluxRecu);
+
                     break;
                 }
             }

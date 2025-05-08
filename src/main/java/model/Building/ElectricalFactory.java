@@ -4,14 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
 import main.java.model.Grille;
-
+import main.java.model.ZoneStatistique;
 /**
  * Sous-classe représentant une usine de traitement dans le jeu.
  * Une usine de traitement transforme des matières premières en un produit intermédiaire ou final.
  * Elle hérite de la classe `FactoryBuilding` et redéfinit les méthodes pour gérer la production, l'impact environnemental, et la rentabilité.
  */
 public class ElectricalFactory extends FactoryBuilding {
-
 
     /**
      * Constructeur de la classe ElectricalFactory.
@@ -20,57 +19,115 @@ public class ElectricalFactory extends FactoryBuilding {
      * @param xpos La position en X du bâtiment sur la carte.
      * @param ypos La position en Y du bâtiment sur la carte.
      */
+    private final List<ElectricPole> connectedPoles = new ArrayList<>();
+    private final List<Building> alimentesManuellement = new ArrayList<>();
+
+    private int fluxDisponible = 0;
+    private int fluxUtilise = 0;
+
+    private ZoneStatistique zone;
+
     public ElectricalFactory(int xpos, int ypos) {
         super(xpos, ypos);
-        this.setEfficiency(0.5); 
-        setCostBuilding(100000);            // Coût de construction
-        setCostMaintainingBuilding(5000);    // Coût de maintenance
+        this.setEfficiency(0.5);
+        setCostBuilding(100000);
+        setCostMaintainingBuilding(5000);
         setPolution(60);
         setBuildingType(BuildingType.FACTORY_ELECTRONICS);
-
     }
 
-    private List<ElectricPole> connectedPoles = new ArrayList<>();
+
+
+    
+
+    //  LOGIQUE DE CONNEXION =
+
+    public boolean peutAjouter(Building b) {
+        return !alimentesManuellement.contains(b)
+            && getFluxUtilise() + b.getElectricityDemand() <= fluxDisponible;
+    }
+
+    public void toggleAlimentation(Building b) {
+        if (alimentesManuellement.contains(b)) {
+            alimentesManuellement.remove(b);
+            b.setAccesElectricity(false); 
+        } else if (peutAjouter(b)) {
+            alimentesManuellement.add(b);
+            b.setAccesElectricity(true); 
+        }
+        mettreAJourFluxUtilise();
+    }
+    
+
+    public void mettreAJourFluxUtilise() {
+        fluxUtilise = alimentesManuellement.stream()
+            .mapToInt(Building::getElectricityDemand)
+            .sum();
+    }
+
+    public void mettreAJourApresAjoutOuSuppression() {
+        if (zone == null) return;
+        alimentesManuellement.removeIf(b -> !zone.getBuildingsDansZone().contains(b));
+        mettreAJourFluxUtilise();
+    }
+
+    // connexions des poteaux entre eux
 
     public void connectToPole(ElectricPole pole) {
         if (pole != null && !connectedPoles.contains(pole)) {
             connectedPoles.add(pole);
         }
     }
-    
+
+    public boolean connectToPoleIfValid(ElectricPole pole, Grille grille) {
+        int dist = Math.abs(this.getXpos() - pole.getXpos()) + Math.abs(this.getYpos() - pole.getYpos());
+        if (dist > ElectricPole.MAX_CABLE_LENGTH) return false;
+        connectToPole(pole);
+        return true;
+    }
+
+    //  Logique d’usine 
+
+    public void produce() {
+        // Simule la production (énergie, ressources…)
+    }
+    public int getFluxDisponible() {
+        return fluxDisponible;
+    }
+
+    public void setFluxDisponible(int newFlux) {
+        this.fluxDisponible = newFlux;
+        mettreAJourFluxUtilise(); 
+    }
+
+    public int getFluxUtilise() {
+        return fluxUtilise;
+    }
+
+    public ZoneStatistique getZone() {
+        return zone;
+    }
+
+    public void setZone(ZoneStatistique zone) {
+        this.zone = zone;
+    }
 
     public List<ElectricPole> getConnectedPoles() {
         return connectedPoles;
     }
-    public boolean connectToPoleIfValid(ElectricPole pole, Grille grille) {
-    int dist = Math.abs(this.getXpos() - pole.getXpos()) + Math.abs(this.getYpos() - pole.getYpos());
-    if (dist > ElectricPole.MAX_CABLE_LENGTH) return false;
-    connectToPole(pole);
-    this.connectToPole(pole);
-    return true;
-}   
 
-
-
-
-    public void produce(){
-        // le travail de l'usine, génère un peu d'argent 
+    public List<Building> getAlimentesManuellement() {
+        return alimentesManuellement;
     }
-
-    /**
-     * Améliore la production de l'usine .
-     * Les améliorations peuvent augmenter la quantité de produit fabriqué, réduire la consommation ou améliorer l'efficacité.
-     */
     @Override
     public void levelUp() {
-        if (getLevel() < getMaxLevel()) {  
-             setLevel(getLevel() + 1);
-            setEfficiency(getEfficiency() * 1.2);  
-            setPolution(getPolution() *0.9);
-            setHealth(getHealth()+10);
+        if (getLevel() < getMaxLevel()) {
+            setLevel(getLevel() + 1);
+            setEfficiency(getEfficiency() * 1.2);
+            setPolution(getPolution() * 0.9);
+            setHealth(getHealth() + 10);
             setCostMaintainingBuilding(getCostMaintainingBuilding() - 500);
-            setcoverage(getCoverage()-10);
-
-        }    
+            setcoverage(getCoverage() - 10);
+        }
     }
 }
