@@ -4,7 +4,6 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.util.List;
-
 import main.java.model.Building.*;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
@@ -264,8 +263,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
 
                         else if (metropolis.getGrilleManager().isPlacingRoad()) {
-                            int gridX = worldX / tileSize;
-                            int gridY = worldY / tileSize;
                             Road r = new Road(gridX, gridY);
                             System.out.println(r.getBuildingType());
                             if (metropolis.getGridController().isPlacementValid(r, gridX, gridY))
@@ -280,14 +277,14 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
                                 // 🔌 Gestion connexion poteau à poteau
-                                for (Building b : buildings) {
-                                    if (b instanceof ElectricPole && isInBuilding2(worldX, worldY, b)) {
+                                for (Building bat : buildings) {
+                                    if (bat instanceof ElectricPole && isInBuilding2(worldX, worldY, bat)) {
                                         if (cableStartPole == null) {
-                                            cableStartPole = (ElectricPole) b;
+                                            cableStartPole = (ElectricPole) bat;
                                             isDrawingCable = true;
-                                            System.out.println("📌 Début du câble depuis le poteau (" + b.getXpos() + "," + b.getYpos() + ")");
+                                            System.out.println("📌 Début du câble depuis le poteau (" + bat.getXpos() + "," + bat.getYpos() + ")");
                                         } else {
-                                            boolean success = cableStartPole.connecterVers(b.getXpos(), b.getYpos(), metropolis.getGrilleManager());
+                                            boolean success = cableStartPole.connecterVers(bat.getXpos(), bat.getYpos(), metropolis.getGrilleManager());
                                             if (success) {
                                                 System.out.println("🔗 Câble connecté !");
                                             } else {
@@ -326,9 +323,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 }
 
                             boolean buildingSelected = false;
-                            for (Building b : buildings) {
-                                int bx = b.getXpos() * tileSize;
-                                int by = b.getYpos() * tileSize;
+                            for (Building bat : buildings) {
+                                int bx = bat.getXpos() * tileSize;
+                                int by = bat.getYpos() * tileSize;
                                 if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
                                     metropolis.getGrilleManager().setBatimentSelectionne(b);
                                     buildingSelected = true;
@@ -419,7 +416,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             if (e.getButton() == MouseEvent.BUTTON1) {
                 metropolis.getMenu().mouseClicked(e.getX(), e.getY());
             }
-        }
+        }}
     }
     public boolean isDrawingCable() {
         return isDrawingCable;

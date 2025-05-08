@@ -5,9 +5,10 @@ import javax.swing.ImageIcon;
 import main.java.view.Metropolis;
 
 /**
- * Enumération représentant tous les bâtiments dans le jeu. Il y a au total 32 bâtiments.
+ * Enumération représentant tous les batiments dans le jeu. Il y a au total 32 batiments
  */
-public enum BuildingType {
+
+ public enum BuildingType {
 
     /** Représente une usine chimique. */
     FACTORY_CHEMICAL("asset/V1/FACTORY_CHEMICAL_1.png"),
@@ -107,24 +108,30 @@ public enum BuildingType {
 
     /** Représente une station de métro. */
     SUBWAY("asset/V1/ROAD_0.png"),
-     
-     ELECTRIC_POLEBIG("asset/V1/ElectricPole.png"),
-    ELECTRIC_POLE("asset/V1/ElectricPoleSmall.png"),
 
     /** Représente une route. */
-    ROAD("asset/V1/ROAD_0.png");
+    ROAD("asset/V1/ROAD_0.png"),
+
+    ELECTRIC_POLEBIG("asset/V1/ElectricPole.png"),
+    ELECTRIC_POLE("asset/V1/ElectricPoleSmall.png");
   
+
 
     private String imagePath;
     private Image image;
 
+
+
     BuildingType(String imagePath) {
         this.imagePath = Metropolis.findValidPath(imagePath);
-        if (this.imagePath != null) {
+        if (this.imagePath != null)
+        {
             ImageIcon imageIcon = new ImageIcon(this.imagePath);
             this.image = imageIcon.getImage();
         }
     }
+
+
 
     public String getImagePath() {
         return this.imagePath;
@@ -133,4 +140,5 @@ public enum BuildingType {
     public Image getImage() {
         return this.image;
     }
+
 }

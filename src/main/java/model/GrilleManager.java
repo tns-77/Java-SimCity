@@ -2,9 +2,7 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.Timer;
-
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.model.ElectricGraph.ElectricGraphBuilder;
@@ -209,19 +207,8 @@ public class GrilleManager {
             }
         }
     }
-<<<<<<< src/main/java/model/GrilleManager.java
-=======
 
-    public void setCable(int x, int y) {
-        int xWOffset = x + metropolis.getCamera().getX();
-        int yWOffset = y + metropolis.getCamera().getY();
-        if (isInsideGrid(xWOffset, yWOffset)) {
-            int xGrid = xWOffset / TILE_SIZE;
-            int yGrid = yWOffset / TILE_SIZE;
-            grille.setElectricityCable(xGrid, yGrid);
-        }
-    }
->>>>>>> src/main/java/model/GrilleManager.java
+    
 
     public void refreshGrid() {
         if (metropolis != null) {
@@ -248,7 +235,6 @@ public class GrilleManager {
         }
     }
 
-<<<<<<< src/main/java/model/GrilleManager.java
     public void mettreAJourAlimentationElectrique() {
         rebuildElectricGraphIfNeeded(); // Reconstruit si besoin
     
@@ -284,22 +270,8 @@ public void rebuildElectricGraphIfNeeded() {
 
 
 
-
-
-
-    public void ajouterZone(ZoneStatistique nouvelleZone) {
-        for (ZoneStatistique zoneExistante : zones) {
-            if (zoneExistante.chevauche(nouvelleZone)) {
-                System.out.println("Chevauchement détecté : zone non ajoutée.");
-                return;
-            }
-        }
-        zones.add(nouvelleZone);
-        System.out.println("Nouvelle zone ajoutée.");
-=======
     public void updatePrefecturePresent() {
         prefecturePresent = grille.countSpecificTileBuildingType(BuildingType.PREFECTURE) > 0;
->>>>>>> src/main/java/model/GrilleManager.java
     }
 
     private boolean isInsideGrid(int x, int y) {

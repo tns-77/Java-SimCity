@@ -1,11 +1,9 @@
 package main.java.view;
 
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.util.List;
 import main.java.model.*;
 import main.java.model.Building.*;
-import main.java.model.ElectricGraph.*;
 
 public class Render {
 
@@ -78,19 +76,20 @@ public class Render {
         if (metropolis.getGrilleManager().getGrille().getCase(i, j).hasNaturalDisaster()) {
             NaturalDisasterEvent event = metropolis.getGrilleManager().getGrille().getCase(i, j).getNaturalDisaster();
             if (event.isActive()) {
-                BufferedImage img = event.getCurrentFrame();
-                if (img != null) {
-                    g.drawImage(img, i * tileSize, j * tileSize, tileSize, tileSize, null);
-                    event.updateAnimation();
+                // Dessiner seulement si la case fait partie de la zone actuelle
+                if (event.isInZone(i, j)) {
+                    g.drawImage(event.getCurrentFrame(), 
+                        event.getCurrentX() * tileSize, 
+                        event.getCurrentY() * tileSize, 
+                        tileSize * event.getTornadoWidth(), 
+                        tileSize * event.getTornadoHeight(), 
+                        null);
                 }
             }
         }
 
-        if (metropolis.getGrilleManager().isCableView() &&
-            metropolis.getGrilleManager().getGrille().getCase(i, j).isElectricityCable()) {
-            g.setColor(Color.GREEN);
-            g.fillRect(i * tileSize, j * tileSize, tileSize, tileSize);
-        }
+
+        
     }
 
     private void drawBuildings(Graphics2D g) {

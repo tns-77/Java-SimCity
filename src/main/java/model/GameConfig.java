@@ -85,9 +85,6 @@ public class GameConfig {
         structureSizes.put(BuildingType.BUSSTATION, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
-
-        structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
-        structureSizes.put(BuildingType.ELECTRIC_POLEBIG, 2);
         structureSizes.put(BuildingType.WATER_TREATMENT, 2);
         structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 3);
         structureSizes.put(BuildingType.SOCIALHOUSING, 2);
