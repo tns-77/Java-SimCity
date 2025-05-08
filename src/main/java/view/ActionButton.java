@@ -15,6 +15,7 @@ import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
 import main.java.model.Building.Building;
 import main.java.model.Building.CompanyBuilding;
+import main.java.model.Building.FactoryBuilding;
 import main.java.model.Building.ResidentialBuilding;
 import main.java.model.Building.Transport;
 
@@ -23,7 +24,7 @@ public class ActionButton {
     private static Metropolis metropolis;
 
     private static Building selectedBuilding;
-    private static JPanel companyPanel = new JPanel();
+    private static JPanel factoryPanel = new JPanel();
     private static JPanel residentialPanel = new JPanel();
     private static JPanel transportPanel = new JPanel();
 
@@ -34,7 +35,7 @@ public class ActionButton {
 
     public ActionButton (Metropolis metropolis) {
         this.metropolis = metropolis;
-        initCompanyPanel();
+        initFactoryPanel();
         initResidentialPanel();
         initTransportPanel();
     }
@@ -52,6 +53,7 @@ public class ActionButton {
         button1.addActionListener(e -> {
             // System.out.println("transport : 1");
             PublicTransport.setTransport((Transport)selectedBuilding);
+            hidePanel();
         });
 
         JButton button2 = new JButton();
@@ -72,7 +74,9 @@ public class ActionButton {
         button4.setFocusable(false);
         transportPanel.add(button4);
         button4.addActionListener(e -> {
-            System.out.println("transport : 4");
+            // System.out.println("transport : 4");
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
     }
 
@@ -108,54 +112,58 @@ public class ActionButton {
         button4.setFocusable(false);
         residentialPanel.add(button4);
         button4.addActionListener(e -> {
-            System.out.println("residential : 4");
+            // System.out.println("residential : 4");
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
     }
 
-    private static void initCompanyPanel() {
-        companyPanel.setBackground(Color.blue);
-        companyPanel.setBounds(100 - 12 - 45 - 5, 100 - 65, 125, 35);
-        companyPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+    private static void initFactoryPanel() {
+        factoryPanel.setBackground(Color.blue);
+        factoryPanel.setBounds(100 - 12 - 45 - 5, 100 - 65, 125, 35);
+        factoryPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
-        companyPanel.setLayout(new GridLayout(1, 0, 5, 5));
+        factoryPanel.setLayout(new GridLayout(1, 0, 5, 5));
         
         JButton button1 = new JButton();
         button1.setFocusable(false);
-        companyPanel.add(button1);
+        factoryPanel.add(button1);
         button1.addActionListener(e -> {
-            System.out.println("company : 1");
+            // System.out.println("factory : 1");
+            for (Citizen c : ((FactoryBuilding)selectedBuilding).getEmployees()) {
+                System.out.println(c.getId());
+            }
         });
 
         JButton button2 = new JButton();
         button2.setFocusable(false);
-        companyPanel.add(button2);
+        factoryPanel.add(button2);
         button2.addActionListener(e -> {
-            System.out.println("company : 2");
+            System.out.println("factory : 2");
         });
 
         JButton button3 = new JButton();
         button3.setFocusable(false);
-        companyPanel.add(button3);
+        factoryPanel.add(button3);
         button3.addActionListener(e -> {
-            System.out.println("company : 3");
+            System.out.println("factory : 3");
         });
 
         JButton button4 = new JButton();
         button4.setFocusable(false);
-        companyPanel.add(button4);
+        factoryPanel.add(button4);
         button4.addActionListener(e -> {
             // System.out.println("company : 4");
-            for (Citizen c : ((CompanyBuilding)selectedBuilding).getEmployees()) {
-                System.out.println(c.getId());
-            }
+            metropolis.getScreen().showBuildingInfo(selectedBuilding);
+            hidePanel();
         });
         
     }
 
     private static void showPanel() {
         if (selectedBuilding != null) {
-            if (selectedBuilding instanceof CompanyBuilding) {
-                companyPanel.setVisible(true);
+            if (selectedBuilding instanceof FactoryBuilding) {
+                factoryPanel.setVisible(true);
             }
             else if (selectedBuilding instanceof ResidentialBuilding) {
                 residentialPanel.setVisible(true);
@@ -163,14 +171,17 @@ public class ActionButton {
             else if (selectedBuilding instanceof Transport) {
                 transportPanel.setVisible(true);
             }
+            else {
+                residentialPanel.setVisible(true);
+            }
         }
     }
 
     public static void update() {
-        x = selectedBuilding.getXpos() * GrilleManager.TILE_SIZE - 12 - 30 - 5 - metropolis.getCamera().getX() + 15 * (GameConfig.structureSizes.get(selectedBuilding.getBuildingType()) - 1);
+        x = selectedBuilding.getXpos() * GrilleManager.TILE_SIZE - 12 - 30 - 5 + 200 - metropolis.getCamera().getX() + 15 * (GameConfig.structureSizes.get(selectedBuilding.getBuildingType()) - 1);
         y = selectedBuilding.getYpos() * GrilleManager.TILE_SIZE - 65 - metropolis.getCamera().getY();
-        if (selectedBuilding instanceof CompanyBuilding) {
-            companyPanel.setLocation(x, y);
+        if (selectedBuilding instanceof FactoryBuilding) {
+            factoryPanel.setLocation(x, y);
         }
         else if (selectedBuilding instanceof ResidentialBuilding) {
             residentialPanel.setLocation(x, y);
@@ -178,11 +189,14 @@ public class ActionButton {
         else if (selectedBuilding instanceof Transport) {
             transportPanel.setLocation(x, y);
         }
+        else {
+            residentialPanel.setLocation(x, y);
+        }
     }
 
     public static void hidePanel() {
         shown = false;
-        companyPanel.setVisible(false);
+        factoryPanel.setVisible(false);
         residentialPanel.setVisible(false);
         transportPanel.setVisible(false);
     }
@@ -200,8 +214,8 @@ public class ActionButton {
         return selectedBuilding;
     }
 
-    public static JPanel getCompanyPanel() {
-        return companyPanel;
+    public static JPanel getFactoryPanel() {
+        return factoryPanel;
     }
 
     public static JPanel getResidentialPanel() {

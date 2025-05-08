@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente un hôpital dans le jeu.
  * Ce bâtiment fournit un service de soins médicaux et peut être amélioré en niveau.
@@ -18,6 +20,7 @@ public class Hospital extends ServiceBuilding {
         setCostBuilding(200000);            
         setCostMaintainingBuilding(8000);   
         setPolution(25);
+        setBuildingType(BuildingType.HOSPITAL);
     }
 
     /**

@@ -11,7 +11,7 @@ public class Cinema extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.CINEMA);
-
+        setRevenue(31478.0);
     }
 
     public void produce(){

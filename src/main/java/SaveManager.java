@@ -203,7 +203,7 @@ public class SaveManager {
         int maxResidents = Integer.parseInt(parts[6]);
         double happinessLevel = Double.parseDouble(parts[7]);
     
-        SocialHousing building = new SocialHousing(x, y, address);
+        SocialHousing building = new SocialHousing(x, y);
         building.setHealth(health);
         building.setDestroyed(destroyed);
         building.setMaxResidents(maxResidents);

@@ -2,6 +2,9 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.Timer;
+
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.model.ElectricGraph.ElectricGraphBuilder;
@@ -18,6 +21,7 @@ public class GrilleManager {
     private BuildingType currentBuildingType = BuildingType.HOUSE;
     private BuildingType selectedBuilding= null;
     private Citizen selectedCitizen = null;
+    private boolean job = false;
 
     private Metropolis metropolis;
     private Grille grille;
@@ -41,12 +45,18 @@ public class GrilleManager {
     private EventController eventController;
     private SeasonManager seasonManager;
     private Time gameTime;
+    private Time gameTime2;
     private boolean placingRoad;
     private Building batimentSelectionne;
     private ElectricNetworkGraph electricGraph;
     private boolean grapheElectricNeedsUpdate = true;
+    private int dayCounter = 0;
 
+    private ArrayList<Citizen> newPopulation;
+    private boolean prefecturePresent;
+    private Time newPopulationRefresh;
 
+    private ArrayList<Vehicle> vehiculeList = new ArrayList<>();
 
     /**
      * Constructeur de GrilleManager. Initialise la grille ainsi que les
@@ -74,24 +84,93 @@ public class GrilleManager {
         eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
         seasonManager = new SeasonManager(this);
         buildings = new ArrayList<>();
+        newPopulation = generateNewPopulation(10);
 
         gameTime = new Time(10);
+        gameTime2 = new Time(1);
+        newPopulationRefresh = new Time(10);
+
+        // Enregistrer l'action de production pour tous les bâtiments
         gameTime.addCycleAction(() -> {
+            for (Building building : buildings) {
+                if (building instanceof Bank || building instanceof Mall || building instanceof Airport || building instanceof Cinema || building instanceof Garden || building instanceof Museum || building instanceof Stadium || building instanceof Store) {
+                    building.updateDailyRevenue();
+            }
+            }
             mettreAJourZones();
             appliquerInfluences();
             mettreAJourAlimentationElectrique();            
+
+            dayCounter++;
+
+            // Fin du mois : tous les 30 jours
+            if (dayCounter == 30) {
+                double taxRate = 0.2;         // modifiable plus tard
+                double subsidyAmount = 2000;
+
+                for (Building building : buildings) {
+                    building.performMonthlyFinancialUpdate(economy, taxRate, subsidyAmount);
+                }
+
+                dayCounter = 0;
+            }
         });
         
-        seasonManager.startSeasonCycle();
-        
+        initPopulation();
+
+        gameTime2.addCycleAction(() -> {
+            String problem = statisticsnotwell();
+            if(problem!="") {
+                System.out.println("A");
+                metropolis.afficherProblem(problem);
+
+                Timer timer = new Timer(5000, e -> {
+                    metropolis.effacerProblem();
+                    System.out.println("B");
+                    ((Timer)e.getSource()).stop(); // Arrêter le timer
+                });
+
+                timer.setRepeats(false); // Important: ne pas répéter
+                timer.start();
+            }
+        });
+
+        seasonManager.startSeasonCycle(); // Remplace l'ancien triggerRandomEvent        
+
+        newPopulationRefresh.addCycleAction(() -> { if (newPopulation.isEmpty() || !metropolis.isNewCitizenManagerDialogOpen()) newPopulation = generateNewPopulation(10);});
+        newPopulationRefresh.startTimeCycles();
     }
 
     public void startTimeCycles() {
-        gameTime.startTimeCycles();
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.setGrilleManager(this);
+                building.updateDailyRevenue();
+            }
+        });
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        gameTime2.startTimeCycles();
+    }
+
+    public void startTimeCycles2() {
+        gameTime.addCycleAction(() -> {
+            // 1. Mise à jour quotidienne (1 cycle = 1 jour)
+            for (Building building : buildings) {
+                building.updateDailyRevenue();
+            }
+        });
+        gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        
     }
 
     public void stopTimeCycles() {
         gameTime.stopTimeCycles();
+    }
+
+    public void stopTimeCycles2() {
+        gameTime.stopTimeCycles();
+        gameTime2.stopTimeCycles();
     }
 
     public void showOption(int x, int y) {
@@ -106,7 +185,6 @@ public class GrilleManager {
             }
         }
     }
-
 
     public void mouseClicked(int x, int y) {
         int xW = x + metropolis.getCamera().getX();
@@ -130,18 +208,27 @@ public class GrilleManager {
                 }
             }
         }
-    
     }
+<<<<<<< src/main/java/model/GrilleManager.java
+=======
+
+    public void setCable(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            int xGrid = xWOffset / TILE_SIZE;
+            int yGrid = yWOffset / TILE_SIZE;
+            grille.setElectricityCable(xGrid, yGrid);
+        }
+    }
+>>>>>>> src/main/java/model/GrilleManager.java
 
     public void refreshGrid() {
-        for (int x = 0; x < grille.getWidth(); x++) {
-            for (int y = 0; y < grille.getHeight(); y++) {
-                Case currentCase = grille.getCase(x, y);
-            }
+        if (metropolis != null) {
+            metropolis.getScreen().repaint() ;
         }
-        if (metropolis != null) metropolis.getScreen().repaint();
-        
     }
+
     public void addBuilding(Building b){
         grapheElectricNeedsUpdate = true;
         this.buildings.add(b);
@@ -161,6 +248,7 @@ public class GrilleManager {
         }
     }
 
+<<<<<<< src/main/java/model/GrilleManager.java
     public void mettreAJourAlimentationElectrique() {
         rebuildElectricGraphIfNeeded(); // Reconstruit si besoin
     
@@ -208,6 +296,10 @@ public void rebuildElectricGraphIfNeeded() {
         }
         zones.add(nouvelleZone);
         System.out.println("Nouvelle zone ajoutée.");
+=======
+    public void updatePrefecturePresent() {
+        prefecturePresent = grille.countSpecificTileBuildingType(BuildingType.PREFECTURE) > 0;
+>>>>>>> src/main/java/model/GrilleManager.java
     }
 
     private boolean isInsideGrid(int x, int y) {
@@ -232,6 +324,39 @@ public void rebuildElectricGraphIfNeeded() {
 
     public void addCitizen() {
         population.add(new Citizen(JobType.UNEMPLOYED));
+    }
+
+    private void initPopulation() {
+        int max = (int) (Math.random() * 21) + 10;
+        for (int i = 0; i < max; i++) {
+            addCitizen();
+        }
+    }
+
+    private static ArrayList<Citizen> generateNewPopulation(int size) {
+        ArrayList<Citizen> newPopulation = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            newPopulation.add(new Citizen(JobType.UNEMPLOYED));
+        }
+        return newPopulation;
+    }
+
+    public void addCitizenFromNewPopulation(Citizen c) {
+        population.add(c);
+        removeACitizenFromNewPopulation(c);
+    }
+
+    public void removeACitizenFromNewPopulation(Citizen c) {
+        newPopulation.remove(c);
+    }
+
+    public void reduceActiveEventsDuration(int seconds) {
+        for (Event event : getEventManager().getActiveEvents()) {
+            if (event instanceof NaturalDisasterEvent nde) {
+                nde.reduceDuration(seconds);
+            }
+            // on pourra gérer d'autres types d’événements ici
+        }
     }
 
     // === GETTERS/SETTERS ===
@@ -260,7 +385,26 @@ public void rebuildElectricGraphIfNeeded() {
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
+    public ArrayList<Citizen> getNewPopulation() {
+        return newPopulation;
+    }
+    public boolean isPrefecturePresent() {
+        return prefecturePresent;
+    }
+    public void setPrefecturePresent(boolean prefecturePresent) {
+        this.prefecturePresent = prefecturePresent;
+    }
 
+    public void ajouterZone(ZoneStatistique nouvelleZone) {
+        for (ZoneStatistique zoneExistante : zones) {
+            if (zoneExistante.chevauche(nouvelleZone)) {
+                System.out.println("Chevauchement détecté : zone non ajoutée.");
+                return;
+            }
+        }
+        zones.add(nouvelleZone);
+        System.out.println("Nouvelle zone ajoutée.");
+    }
 
     public void setEconomy(Economy economy) {
         this.economy = economy;
@@ -342,5 +486,24 @@ public void rebuildElectricGraphIfNeeded() {
     public void setPlacingRoad(boolean placingRoad) {
         this.placingRoad = placingRoad;
     }
+
+    public void setJob(boolean job) {
+        this.job = job;
+    }
+
+    public boolean isJob() {
+        return job;
+    }
     
+    public String statisticsnotwell() {
+        return "";
+    }
+
+    public ArrayList<Vehicle> getVehiculeList() {
+        return vehiculeList;
+    }
+
+    public void addVehiculeToList(Vehicle vehicule) {
+        vehiculeList.add(vehicule);
+    }
 }

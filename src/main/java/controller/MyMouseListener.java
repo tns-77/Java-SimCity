@@ -4,24 +4,14 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.util.List;
-import main.java.model.Building.Airport;
-import main.java.model.Building.Building;
-import main.java.model.Building.BuildingManager;
-import main.java.model.Building.Bus;
-import main.java.model.Building.CompanyBuilding;
-import main.java.model.Building.ElectricPole;
-import main.java.model.Building.ElectricPoleBig;
-import main.java.model.Building.ElectricalFactory;
-import main.java.model.Building.House;
-import main.java.model.Building.PowerPlant;
-import main.java.model.Building.Road;
-import main.java.model.Building.Subway;
-import main.java.model.BuildingType;
+
+import main.java.model.Building.*;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
 import main.java.model.ZoneStatistique;
 import main.java.view.ActionButton;
+import main.java.view.AlertMessage;
 import main.java.view.GameStates;
 import main.java.view.Metropolis;
 
@@ -109,13 +99,24 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
                         if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
-                            for (Building b : metropolis.getGrilleManager().getBuildings()) {
-                                if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
-                                    BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
-                                    break;
+                            if (metropolis.getGrilleManager().isJob()) {
+                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                    if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
+                                        BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
+                                        break;
+                                    }
+                                }
+                            }
+                            else {
+                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
+                                    if (b instanceof ResidentialBuilding && isInBuilding2(worldX, worldY, b)) {
+                                        BuildingManager.addResidents((ResidentialBuilding) b, metropolis.getGrilleManager().getSelectedCitizen());
+                                        break;
+                                    }
                                 }
                             }
                             metropolis.getGrilleManager().setSelectedCitizen(null);
+                            metropolis.getGrilleManager().setJob(false);
                         }
 
                         else if (metropolis.isDestructionMode())
@@ -127,32 +128,138 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             {
                                 metropolis.getGridController().supprimerBatiment(b);
                                 metropolis.setDestructionMode(false);
+                                AlertMessage.hidePersistentAlert();
                                 metropolis.getGrilleManager().getBuildings().remove(b) ;
+                                if (b instanceof Road) {
+                                    metropolis.getGridController().removeRoute(gridX, gridY);
+                                }
+                                else if (b instanceof Prefecture) {
+                                    metropolis.getGrilleManager().updatePrefecturePresent();
+                                }
                             }
                         }
         
 
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
-                                int gridX = worldX / tileSize;
-                                int gridY = worldY / tileSize;
-                                BuildingType selectedType = metropolis.getGrilleManager().getSelectedBuilding();
 
-                                Building b = switch (selectedType) {
-                                    case ELECTRIC_POLE -> new ElectricPole(gridX, gridY);
-                                    case ELECTRIC_POLEBIG -> new ElectricPoleBig(gridX, gridY);
-                                    case POWER_PLANT->new PowerPlant(gridX, gridY);
-                                    case HOUSE -> new House(gridX, gridY);
-                                    case FACTORY_ELECTRONICS -> new ElectricalFactory(gridX, gridY);
-                                    default -> null;
-                                };
-
-                                if (b != null && metropolis.getGridController().isPlacementValid(b, gridX, gridY)) {
-                                    metropolis.getGridController().placerBatiment(b, gridX, gridY);
-                                    metropolis.getGrilleManager().addBuilding(b);
-                                    metropolis.getGrilleManager().getGrille().addBuilding(b);
+                            int gridX = worldX / tileSize;
+                            int gridY = worldY / tileSize;
+                            Building b = null ;
+                            switch (metropolis.getGrilleManager().getSelectedBuilding()) {
+                                case FACTORY_CHEMICAL:
+                                    b = new ChimicalFactory(gridX, gridY);
+                                    break;
+                                case FACTORY_ELECTRONICS:
+                                    b = new ElectricalFactory(gridX, gridY);
+                                    break;
+                                case SOCIALHOUSING:
+                                    b = new SocialHousing(gridX, gridY);
+                                    break;
+                                case HOUSEBUILDING:
+                                    b = new HouseBuilding(gridX, gridY);
+                                    break;
+                                case HOUSE:
+                                    b = new House(gridX, gridY);
+                                    break;
+                                case MAYOR:
+                                    b = new Mayor(gridX, gridY);
+                                    break;
+                                case POLICE:
+                                    b = new Police(gridX, gridY);
+                                    break;
+                                case PRISON:
+                                    b = new Prison(gridX, gridY);
+                                    break;
+                                case POST:
+                                    b = new Post(gridX, gridY);
+                                    break;
+                                case HOTEL:
+                                    b = new Hotel(gridX, gridY);
+                                    break;
+                                case LIBRARY:
+                                    b = new Library(gridX, gridY);
+                                    break;
+                                case FIRE_STATION:
+                                    b = new FireStation(gridX, gridY);
+                                    break;
+                                case HOSPITAL:
+                                    b = new Hospital(gridX, gridY);
+                                    break;
+                                case SCHOOL:
+                                    b = new School(gridX, gridY);
+                                    break;
+                                case MALL:
+                                    b = new Mall(gridX, gridY);
+                                    break;
+                                case POWER_PLANT:
+                                    b = new PowerPlant(gridX, gridY);
+                                    break;
+                                case WATER_TOWER:
+                                    b = new WaterTower(gridX, gridY);
+                                    break;
+                                case WINDTURBINE:
+                                    b = new WindTurbine(gridX, gridY);
+                                    break;
+                                case BANK:
+                                    b = new Bank(gridX, gridY);
+                                    break;
+                                case GRAVEYARD:
+                                    b = new Graveyard(gridX, gridY);
+                                    break;
+                                case UNIVERSITY:
+                                    b = new University(gridX, gridY);
+                                    break;
+                                case PREFECTURE:
+                                    b = new Prefecture(gridX, gridY);
+                                    break;
+                                case MUSEUM:
+                                    b = new Museum(gridX, gridY);
+                                    break;
+                                case CINEMA:
+                                    b = new Cinema(gridX, gridY);
+                                    break;
+                                case STADIUM:
+                                    b = new Stadium(gridX, gridY);
+                                    break;
+                                case GARDEN:
+                                    b = new Garden(gridX, gridY);
+                                    break;
+                                case STORE:
+                                    b = new Store(gridX, gridY);
+                                    break;
+                                case RESTAURANT:
+                                    b = new Restaurant(gridX, gridY);
+                                    break;
+                                case PARK:
+                                    b = new Park(gridX, gridY);
+                                    break;
+                                case WATER_TREATMENT:
+                                    b = new WaterTreatment(gridX, gridY);
+                                    break;
+                                case AIRPORT:
+                                    b = new Airport(gridX, gridY);
+                                    break;
+                                case BUSSTATION:
+                                    b = new BusStation(gridX, gridY);
+                                    break;
+                                case ELECTRIC_POLE:
+                                     b = new ElectricPole(gridX, gridY);
+                                     break;
+                                case ELECTRIC_POLEBIG:
+                                    b= new ElectricPoleBig(gridX, gridY);
+                                    break;
+                                case SUBWAY:
+                                    break;
+                            }
+                            
+                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY) && metropolis.getGrilleManager().getEconomy().canAfford(b.getCostBuilding()))
+                            {
+                                metropolis.getGridController().placerBatiment(b, gridX, gridY);
+                                metropolis.getGrilleManager().addBuilding(b);
+                                metropolis.getGrilleManager().getGrille().addBuilding(b);
+                                if (b instanceof Prefecture) {
+                                    metropolis.getGrilleManager().setPrefecturePresent(true);
                                 }
-
-                                metropolis.getGrilleManager().setSelectedBuilding(null);
                             }
 
 
@@ -253,11 +360,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         
                     }
-                    else if (e.getButton() == MouseEvent.BUTTON2) {
+                    else if (e.getButton() == MouseEvent.BUTTON3) {
                         List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        // metropolis.getGrilleManager().showOption(e.getX(), e.getY());
-                        
 
                         for (Building b : buildings) {
                             if (isInBuilding2(worldX, worldY, b)) {
@@ -265,27 +369,27 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 return;
                             }
                         }
-                        
 
                         ActionButton.hidePanel();
-                    }
-                    else if (e.getButton() == MouseEvent.BUTTON3) {
-                        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        // Clic droit -> Afficher les stats si on clique sur un bâtiment
-                        
-
-                        for (Building b : buildings) {
-                            if (isInBuilding(worldX, worldY, b)) {
-                                // Affiche uniquement si on clique sur un bâtiment
-                                metropolis.getScreen().showBuildingInfo(b);
-                                return;
-                            }
-                        }
-
-                        // Si on clique ailleurs, on cache le panneau
                         metropolis.getScreen().hideBuildingInfo();
                     }
+                    // else if (e.getButton() == MouseEvent.BUTTON3) {
+                    //     List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+                    //     // Clic droit -> Afficher les stats si on clique sur un bâtiment
+                        
+
+                    //     for (Building b : buildings) {
+                    //         if (isInBuilding(worldX, worldY, b)) {
+                    //             // Affiche uniquement si on clique sur un bâtiment
+                    //             metropolis.getScreen().showBuildingInfo(b);
+                    //             return;
+                    //         }
+                    //     }
+
+                    //     // Si on clique ailleurs, on cache le panneau
+                    //     metropolis.getScreen().hideBuildingInfo();
+                    // }
                 }
                 else {
                     List<Building> buildings = metropolis.getGrilleManager().getBuildings();
@@ -296,8 +400,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
                                 PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
                             }
-                            else if (PublicTransport.getTransport().getClass().equals(Bus.class)) {
-                                PublicTransport.linkBus((Bus)PublicTransport.getTransport(), (Bus)b);
+                            else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                                PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
                             }
                             else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
                                 PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);

@@ -10,6 +10,7 @@ public class Time {
     private ScheduledExecutorService scheduler;
     private final List<Runnable> cycleActions = new ArrayList<>();
     private final int cycleDuration;
+    private int cycleCount = 0;
 
     public Time(int cycleDuration) {
         this.cycleDuration = cycleDuration;
@@ -40,6 +41,7 @@ public class Time {
     }
 
     private void executeCycleActions() {
+        cycleCount++; // Incrémenter le compteur à chaque cycle
         long startTime = System.currentTimeMillis();
         System.out.println("Déclenchement du cycle à : " + startTime);
         for (Runnable action : cycleActions) {
@@ -60,5 +62,9 @@ public class Time {
 
     public void executeCycleActions2() {
         this.executeCycleActions(); // Rend la méthode publique
+    }
+
+    public int getCycleCount() {
+        return cycleCount;
     }
 }

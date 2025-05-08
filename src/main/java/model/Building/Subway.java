@@ -2,12 +2,15 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 
+import main.java.model.BuildingType;
+
 public class Subway extends Transport {
 
     private ArrayList<Subway> destinations = new ArrayList<>();
 
     public Subway(int xpos, int ypos) {
         super(xpos, ypos);
+        setBuildingType(BuildingType.SUBWAY);
     }
 
     public ArrayList<Subway> getDestinations() {

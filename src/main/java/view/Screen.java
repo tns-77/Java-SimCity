@@ -9,6 +9,7 @@ import javax.swing.JPanel;
 import main.java.controller.KeyboardListener;
 import main.java.controller.MyMouseListener;
 import main.java.model.Building.Building;
+import main.java.model.GrilleManager;
 import main.java.model.ZoneStatistique;
 
 public class Screen extends JPanel {
@@ -18,6 +19,7 @@ public class Screen extends JPanel {
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
     private Building trackedBuilding;
+    private static final int UI_PANEL_WIDTH = 300; // Largeur panel boutons
 
     private boolean isSelectingZone = false;
     private String selectedZoneType = null;
@@ -41,17 +43,13 @@ public class Screen extends JPanel {
         addMouseMotionListener(myMouseListener);
         addKeyListener(keyboardListener);
         addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-                @Override
-                public void mouseMoved(java.awt.event.MouseEvent e) {
-                    metropolis.getZoneSelectionController().updateMousePosition(e.getX(), e.getY());
-                    myMouseListener.setMouseX(e.getX());
-                    myMouseListener.setMouseY(e.getY());
-            
-                    repaint();
-                }
-            });
-            
-        
+
+            @Override
+            public void mouseMoved(java.awt.event.MouseEvent e) {
+                metropolis.getZoneSelectionController().updateMousePosition(e.getX(), e.getY());
+                // repaint();
+            }
+        });
     }
 
     public void showBuildingInfo(Building building) {
@@ -80,8 +78,8 @@ public class Screen extends JPanel {
         int cameraX = metropolis.getCamera().getX();
         int cameraY = metropolis.getCamera().getY();
 
-        int screenX = trackedBuilding.getXpos() * metropolis.getGrilleManager().TILE_SIZE - cameraX;
-        int screenY = trackedBuilding.getYpos() * metropolis.getGrilleManager().TILE_SIZE - cameraY;
+        int screenX = trackedBuilding.getXpos() * GrilleManager.TILE_SIZE - cameraX;
+        int screenY = trackedBuilding.getYpos() * GrilleManager.TILE_SIZE - cameraY;
 
         int panelX = screenX + 15;
         int panelY = screenY - metropolis.getBuildingInfoPanel().getPreferredSize().height - 10;

@@ -92,10 +92,11 @@ public class BuildingInfoPanel extends JPanel {
             info.append("⚡ Électricité: ").append(currentBuilding.isAccesElectricity() ? "✔" : "✘").append("\n");
             info.append("💧 Eau: ").append(currentBuilding.isAccesWater() ? "✔" : "✘").append("\n");
             info.append("💰 Coût de maintenance: ").append(currentBuilding.getCostMaintainingBuilding()).append("$/mois\n");
+            info.append("💼 Fonds disponibles: ").append(String.format("%.2f", currentBuilding.getFunds())).append(" $\n");
+            info.append("⛔ Statut: ").append(currentBuilding.getHealth() <= 0 ? "À l'arrêt" : "Actif").append("\n");
         } else {
             if (currentBuilding instanceof CompanyBuilding cb) {
                 info.append("\n🏢 [Entreprise]\n");
-                info.append("💵 Revenus: ").append(cb.getRevenue()).append(" $/mois\n");
                 info.append("📉 Coûts: ").append(cb.getOperationalCost()).append(" $/mois\n");
                 info.append("📊 Profit: ").append(cb.calculateProfit()).append(" $/mois\n");
                 info.append("🌍 Pollution: ").append(cb.getPollutionLevel()).append("\n");
@@ -103,6 +104,13 @@ public class BuildingInfoPanel extends JPanel {
                 info.append("\n🏠 [Bâtiment Résidentiel]\n");
                 info.append("😊 Bonheur: ").append(String.format("%.2f", rb.getHappinessLevel() * 100)).append("%\n");
                 info.append("👨‍👩‍👧‍👦 Résidents: ").append(rb.getResidents().size()).append("/").append(rb.getMaxResidents()).append("\n");
+            }
+            if (currentBuilding instanceof Bank || currentBuilding instanceof Mall || currentBuilding instanceof Airport || currentBuilding instanceof Cinema || currentBuilding instanceof Garden || currentBuilding instanceof Museum || currentBuilding instanceof Stadium || currentBuilding instanceof Store) {
+                info.append("💵 Revenus: ").append(currentBuilding.getRevenue()).append(" $/mois\n");
+                info.append("💵 Revenus Cumulés: ").append(currentBuilding.getTotalrevenue()).append(" $\n"); 
+            }
+            if (!currentBuilding.isRevenueGenerating()) {
+                info.append("🏛 Subvention estimée: 2000 $/mois\n"); // Valeur par défaut (modifiable dans panel plus tard)
             }
         }
 

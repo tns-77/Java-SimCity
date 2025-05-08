@@ -59,6 +59,29 @@ public class GridController {
         }
     }
 
+    public void removeRoute(int x, int y) {
+        if (x > 0) {
+            if (grille.getCase(x - 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x - 1, y).getBuilding()).removeDirection(Road.RIGHT);
+            }
+        }
+        if (x < grille.getWidth() - 1) {
+            if (grille.getCase(x + 1, y).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x + 1, y).getBuilding()).removeDirection(Road.LEFT);
+            }
+        }
+        if (y > 0) {
+            if (grille.getCase(x, y - 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y - 1).getBuilding()).removeDirection(Road.DOWN);
+            }
+        }
+        if (y < grille.getHeight() - 1) {
+            if (grille.getCase(x, y + 1).getBuilding() instanceof Road) {
+                ((Road)grille.getCase(x, y + 1).getBuilding()).removeDirection(Road.UP);
+            }
+        }
+    }
+
     public void placerRoute(int x, int y) {
         Road r = new Road(x, y);
         placerBatiment(r, x, y);

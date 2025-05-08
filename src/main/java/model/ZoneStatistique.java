@@ -166,13 +166,12 @@ public class ZoneStatistique {
 
                 Building b = c.getBuilding();
                 if (b == null) continue;
-
-                switch (b.getBuildingType()) {
-                    case ROAD -> roadCells++;
-                    case BUS, SUBWAY -> transportCells++;
-                    case GARDEN -> espacesVerts++;
-                }
-
+    
+                BuildingType type = b.getBuildingType();
+                if (type == BuildingType.ROAD) roadCells++;
+                if (type == BuildingType.BUSSTATION || type == BuildingType.SUBWAY) transportCells++;
+                if (type == BuildingType.GARDEN) espacesVerts++;
+    
                 if (b instanceof ResidentialBuilding res) {
                     populationReelle += res.getResidents().size();
                     totalSatisfaction += calculerSatisfactionResidents(res);

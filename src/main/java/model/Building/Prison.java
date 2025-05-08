@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente une prison dans le jeu.
  * Ce bâtiment fournit un service de sécurité et peut être amélioré en niveau.
@@ -18,6 +20,9 @@ public class Prison extends ServiceBuilding {
         setCostBuilding(200000);            
         setCostMaintainingBuilding(25000);   
         setPolution(30);
+        setBuildingType(BuildingType.PRISON);
+
+        
     }
 
     /**

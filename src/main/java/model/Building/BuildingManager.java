@@ -102,10 +102,12 @@ public class BuildingManager {
             System.out.println("Pas assez d'employés dans le bâtiment pour le rôle " + requiredJob);
         }
     }
-
+    
     public static void hireStaff(Building b, Citizen c) {
-        b.addEmployee(c);
-        c.setJob(JobType.EMPLOYEE);
+        if (b.getHumanCapacity() > b.getEmployees().size()) {
+            b.addEmployee(c);
+            c.setJob(JobType.EMPLOYEE);
+        }
     }
 
     public static void fireStaff(ArrayList<Building> bList, Citizen c) {
@@ -153,7 +155,7 @@ public class BuildingManager {
     *
     * @param building Le bâtiment résidentiel dont on met à jour le bonheur.
     */
-    private void updateHappiness(ResidentialBuilding building) {
+    private static void updateHappiness(ResidentialBuilding building) {
         double baseHappiness = 0.5; // Valeur de référence
 
         // Mise à jour du bonheur de chaque résident en fonction des conditions du bâtiment
@@ -208,15 +210,30 @@ public class BuildingManager {
      * @param building Le bâtiment résidentiel où les résidents sont ajoutés.
      * @param citizen Le citoyen à ajouter.
      */
-    public void addResidents(ResidentialBuilding building, Citizen citizen) {
+    public static void addResidents(ResidentialBuilding building, Citizen citizen) {
         int maxCapacity = building.getMaxResidents();  // Capacité maximale de résidents dans le batiment 
         if (building.getResidents().size() < maxCapacity) {
             building.getResidents().add(citizen); // Ajout du citoyen à la liste des résidents
             citizen.setAddress(building.getAddress());
+            citizen.setHome(building);
+            citizen.setHomeless(false);
             updateHappiness(building); // Mise à jour du bonheur du bâtiment
             System.out.println(citizen.getId() + " a été ajouté en tant que résident. Population actuelle : " + building.getResidents().size());
         } else {
             System.out.println("Capacité maximale atteinte. Impossible d'ajouter " + citizen.getId());
+        }
+    }
+
+    public static void removeResidents(ResidentialBuilding building, Citizen citizen) {
+        if (building.getResidents().contains(citizen)) {
+            building.getResidents().remove(citizen); // Retrait du citoyen de la liste des résidents
+            updateHappiness(building); // Mise à jour du bonheur du bâtiment
+            citizen.setAddress(0);
+            citizen.setHome(null);
+            citizen.setHomeless(true);
+            System.out.println(citizen.getId() + " a quitté le bâtiment. Population actuelle : " + building.getResidents().size());
+        } else {
+            System.out.println("Le citoyen " + citizen.getId() + " n'est pas un résident de ce bâtiment.");
         }
     }
 

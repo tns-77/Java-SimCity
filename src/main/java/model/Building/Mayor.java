@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import main.java.model.BuildingType;
+
 /**
  * Représente un bâtiment de type mairie dans le jeu.
  * Ce bâtiment fournit un service de gouvernance et peut être amélioré en niveau.
@@ -18,6 +20,8 @@ public class Mayor extends ServiceBuilding {
         setCostBuilding(100000);            
         setCostMaintainingBuilding(5000);   
         setPolution(30);
+        setBuildingType(BuildingType.MAYOR);
+
     }
 
     /**

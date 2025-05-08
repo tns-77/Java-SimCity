@@ -29,6 +29,7 @@ import main.java.model.BuildingType;
 
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
+            setBuildingType(BuildingType.POWER_PLANT);
 
         }
 

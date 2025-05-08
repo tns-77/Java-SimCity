@@ -79,5 +79,8 @@ public class Road extends Building {
         this.direction -= direction;
         updateImage();
     }
-    
+
+    public void setBuildingType(BuildingType buildingType) {
+        this.buildingType = buildingType;
+    }
 }

@@ -2,10 +2,9 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-import main.java.model.BuildingType;
-import main.java.model.Case;
-import main.java.model.Citizen;
-import main.java.model.Grille;
+import java.util.Random;
+
+import main.java.model.*;
 
 public abstract class Building {
 
@@ -53,6 +52,8 @@ public abstract class Building {
      * Niveau amaximal
      */
     private int MaxLevel;
+
+
     /**
      * Indique si le bâtiment est détruit.
      */
@@ -66,13 +67,35 @@ public abstract class Building {
      */
 
     private List<Citizen> employees; 
+
     /**
      * Le taux de pollution du batiment.
      */
     private double polution ; 
-    private BuildingType buildingType ;
 
+    protected transient GrilleManager grilleManager;
 
+    protected transient Time gameTime;
+
+    protected BuildingType buildingType;
+
+    private double revenue;
+
+    private double accumulatedFloatRevenue = 0.0;
+
+    private int dayCounter = 0;
+
+    private double revenueThisMonth = 0.0;
+
+    private final Random random = new Random();
+
+    private double totalrevenue = 0.0;
+
+    private double funds = 0.0;
+
+    /**
+     * Le taux de pollution du batiment.
+     */
     public Building(int xpos, int ypos , BuildingType buildingType) {
         this.xpos = xpos;
         this.ypos = ypos;
@@ -84,9 +107,9 @@ public abstract class Building {
         this.employees = new ArrayList<>();
         this.polution = 50 ; 
         this.coverage = 50 ; 
-
         this.buildingType = buildingType ;
     }
+
 
     /**
      * Constructeur permettant de spécifier les dimensions et les coûts du bâtiment.
@@ -142,7 +165,7 @@ public abstract class Building {
         switch (this.buildingType) {
     
             //  INDUSTRIE 
-            case FACTORY_MANUFACTURING, FACTORY_PROCESSING:
+            case FACTORY_ELECTRONICS:
                 targetCase.setPolution((targetCase.getPolution() + (25 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
@@ -202,7 +225,7 @@ public abstract class Building {
                 affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
                 break;
     
-            case CINEMA, MESEUM:
+            case CINEMA, MUSEUM:
                 affectResidentialBuilding(targetBuilding, 0, 0.25 * distanceFactor);
                 break;
     
@@ -270,9 +293,54 @@ public abstract class Building {
     private double boundDouble(double value) {
         return Math.max(0, Math.min(1, value));
     }
+
+    public void performMonthlyFinancialUpdate(Economy economy, double taxRate, double subsidyAmount) {
+        if (isDestroyed) return;
+    
+        if (isRevenueGenerating()) {
+            double revenueGenerated = this.getRevenue();
+            this.addFunds(revenueGenerated);
+            this.removeFunds(this.getCostMaintainingBuilding());
+    
+            double profit = revenueGenerated - this.getCostMaintainingBuilding();
+            if (profit > 0) {
+                double tax = profit * taxRate;
+                this.removeFunds(tax);
+                economy.earn((int) Math.round(tax));
+            }
+    
+        } else {
+            this.addFunds(subsidyAmount);
+            this.removeFunds(this.getCostMaintainingBuilding());
+            economy.spend((int) Math.round(subsidyAmount));
+        }
+    
+        if (this.funds < 0 || !this.isAccesElectricity() || !this.isAccesWater()) {
+            this.setHealth(0); // bâtiment à l'arrêt
+            System.out.println("Bâtiment à l'arrêt : " + this);
+        }
+    }
     
     
+    public boolean isRevenueGenerating() {
+        return false;
+    }
+
+    public void addFunds(double amount) {
+        this.funds += amount;
+    }
     
+    public void removeFunds(double amount) {
+        this.funds -= amount;
+    }
+
+    public double getFunds() {
+        return funds;
+    }
+    
+    public void setFunds(double funds) {
+        this.funds = funds;
+    }
 
     /**
      * Méthode abstraite permettant d'améliorer le bâtiment (par exemple, augmenter sa capacité, 
@@ -282,6 +350,14 @@ public abstract class Building {
     public abstract void levelUp();
 
     // Getters et Setters
+
+    public void setGrilleManager(GrilleManager grilleManager) {
+        this.grilleManager = grilleManager;
+    }
+
+    public void setGameTime(Time gameTime) {
+        this.gameTime = gameTime;
+    }
 
     /**
      * Retourne la position X du bâtiment.
@@ -312,6 +388,15 @@ public abstract class Building {
     }
 
     /**
+     * Modifie la position Y du bâtiment.
+     *
+     * @param ypos La nouvelle position Y du bâtiment.
+     */
+    public void setYpos(int ypos) {
+        this.ypos = ypos;
+    }
+
+    /**
      * Modifie la zone d'effet Y du bâtiment.
      *
      * @param coverage La nouvelle zone d'effet  du bâtiment.
@@ -327,15 +412,6 @@ public abstract class Building {
      */
     public int getCoverage() {
         return coverage;
-    }
-
-    /**
-     * Modifie la position Y du bâtiment.
-     *
-     * @param ypos La nouvelle position Y du bâtiment.
-     */
-    public void setYpos(int ypos) {
-        this.ypos = ypos;
     }
 
     /**
@@ -482,10 +558,45 @@ public abstract class Building {
         this.isDestroyed = isDestroyed;
     }
 
-   
+    public void updateDailyRevenue() {
+        if (isDestroyed || grilleManager == null) return;
+    
+        dayCounter++;
+        double dailyBase = revenue / 30.0;
+    
+        double variance = dailyBase * 0.2; // +/-20% de variation
+        double min = dailyBase - variance;
+        double max = dailyBase + variance;
+    
+        double todayRevenue;
+    
+        if (dayCounter < 30) {
+            // Tirage aléatoire réaliste
+            todayRevenue = min + (max - min) * random.nextDouble();
+            revenueThisMonth += todayRevenue;
+        } else {
+            // 30e jour → ajustement pour corriger l'écart
+            todayRevenue = revenue - revenueThisMonth;
+            revenueThisMonth = 0;
+            dayCounter = 0;
+        }
 
-    /**
-     * Retourne la liste des employés travaillant dans ce bâtiment.
+        totalrevenue += todayRevenue;
+    
+        grilleManager.getEconomy().earn((int) todayRevenue);
+        accumulatedFloatRevenue += todayRevenue - (int) todayRevenue; // stocker les centimes
+    
+        // Transfert des centimes dès qu'on atteint un euro entier
+        int centimes = (int) accumulatedFloatRevenue;
+        if (centimes >= 1) {
+            grilleManager.getEconomy().earn(centimes);
+            accumulatedFloatRevenue -= centimes;
+        }
+    }
+    
+    
+
+    /* Retourne la liste des employés travaillant dans ce bâtiment.
      *
      * @return une liste de {@link Citizen} représentant les employés de ce bâtiment.
      */
@@ -576,5 +687,21 @@ public abstract class Building {
     }
     
 
+
+    public double getRevenue() {
+        return revenue;
+    }
+
+    public void setRevenue(double revenue) {
+        this.revenue = revenue;
+    }
+
+    public double getTotalrevenue() {
+        return totalrevenue;
+    }
+
+    public void setTotalrevenue(double totalrevenue) {
+        this.totalrevenue = totalrevenue;
+    }
 }
 
