@@ -71,7 +71,7 @@ import main.java.view.Metropolis;
     STADIUM("asset/V1/STADIUM_1.png"),
 
     /** Représente une centrale électrique. */
-    POWER_PLANT("asset/V1/POWER_PLANT_1.png"),
+    POWER_PLANT("asset/V1/FACTORY_CHEMICAL_1.png"),
 
     /** Représente un château d'eau. */
     WATER_TOWER("asset/V1/WATER_TOWER_1.png"),
