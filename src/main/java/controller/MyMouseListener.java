@@ -402,23 +402,21 @@ for (Building bat : buildings) {
 
 
                     for (Building b : buildings) {
-                        if(b.getClass().equals(PublicTransport.getTransport()!=null)){
-                            if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
-                                if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
-                                    PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
-                                }
-                                else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
-                                    PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
-                                }
-                                else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
-                                    PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);
-                                }
-                                PublicTransport.setTransport(null);
-                                return;
+                        if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
+                            if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
+                                PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
                             }
+                            else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                                PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
+                            }
+                            else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
+                                PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);
+                            }
+                            PublicTransport.setTransport(null);
+                            return;
                         }
-                        
                     }
+
 
                     PublicTransport.setTransport(null);
                 }
