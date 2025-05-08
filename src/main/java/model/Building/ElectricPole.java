@@ -18,6 +18,8 @@ public class ElectricPole extends Building {
         setAccesWater(false);
         setPolution(0);                     // Pas de pollution
         setcoverage(0);                     // Pas d’effet de rayon
+        setBuildingType(BuildingType.ELECTRIC_POLE);
+
     }
 
     @Override

@@ -185,7 +185,7 @@ public class Metropolis extends JFrame {
         rightPanel.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER);
         layeredPane.add(leftPanel, BorderLayout.WEST);
         layeredPane.add(rightPanel, BorderLayout.CENTER);
-        screen.initInputs();               // pour que la souris/clavier marchent
+        screen.setFocusable(true);
         screen.requestFocusInWindow();     // pour que les touches soient captées
 
     }

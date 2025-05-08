@@ -275,64 +275,68 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             {
                                 metropolis.getGridController().placerRoute(gridX, gridY);
                             }
-                        }
+                        }}
 
                         else {
                             // Gestion sélection de bâtiment existant
                                 metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
                             
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-                                for (Building bat : buildings) {
-                                    if (bat instanceof ElectricPole ) {
-                                        if (cableStartPole == null) {
-                                            cableStartPole = (ElectricPole) bat;
-                                            isDrawingCable = true;
-                                            System.out.println("📌 Début du câble depuis le poteau (" + bat.getXpos() + "," + bat.getYpos() + ")");
-                                        } else {
-                                            boolean success = cableStartPole.connecterVers(bat.getXpos(), bat.getYpos(), metropolis.getGrilleManager());
-                                            if (success) {
-                                                System.out.println("🔗 Câble connecté !");
-                                            } else {
-                                                System.out.println("❌ Connexion refusée.");
-                                            }
-                                            isDrawingCable = false;
-                                            cableStartPole = null;
-                                        }
-                                        
-                                        return; // Ne continue pas avec la sélection de bâtiment classique
-                                    }
-                                    // 🔌 Connexion depuis une factory vers un poteau
-                                        else if (b instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, b)) {
-                                            if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
-                                                factory.connectToPole(cableStartPole);
-                                                System.out.println("✅ Factory reliée au poteau !");
-                                            } else {
-                                                System.out.println("⚠️ Déjà connectée !");
-                                            }
-                                            isDrawingCable = false;
-                                            cableStartPole = null;
-                                            return;
-                                        }
-                                        else if (b instanceof PowerPlant plant && isInBuilding2(worldX, worldY, b)) {
-                                            if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
-                                                plant.connectToPole(cableStartPole);
-                                                System.out.println("✅ Centrale reliée au poteau !");
-                                            } else {
-                                                System.out.println("⚠️ Déjà connectée !");
-                                            }
-                                            isDrawingCable = false;
-                                            cableStartPole = null;
-                                            return;
-                                        }
+                                // Nouveau : on ne traite les ElectricPole QUE si on a cliqué dessus
+for (Building bat : buildings) {
+    if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
+        // soit on initialise le départ du câble
+        if (cableStartPole == null) {
+            cableStartPole = pole;
+            isDrawingCable = true;
+            System.out.println("📌 Début du câble depuis le poteau (" + pole.getXpos() + "," + pole.getYpos() + ")");
+        }
+        // soit on tente la connexion vers un second poteau
+        else {
+            // si c'est le même, connectTo renverra false et affichera le bon message
+            boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
+            if (success) {
+                System.out.println("🔗 Câble connecté !");
+            } else {
+                System.out.println("❌ Connexion refusée.");
+            }
+            isDrawingCable = false;
+            cableStartPole = null;
+        }
+        return; // on sort, pas de gestion de selection de bâtiment après
+    }
+    // 🔌 Connexion usines / centrales ↔ poteaux (identique à toi)
+    else if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
+        if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
+            factory.connectToPole(cableStartPole);
+            System.out.println("✅ Factory reliée au poteau !");
+        } else {
+            System.out.println("⚠️ Déjà connectée !");
+        }
+        isDrawingCable = false;
+        cableStartPole = null;
+        return;
+    }
+    else if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
+        if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
+            plant.connectToPole(cableStartPole);
+            System.out.println("✅ Centrale reliée au poteau !");
+        } else {
+            System.out.println("⚠️ Déjà connectée !");
+        }
+        isDrawingCable = false;
+        cableStartPole = null;
+        return;
+    }
+}
 
-                                }
 
                             boolean buildingSelected = false;
                             for (Building bat : buildings) {
                                 int bx = bat.getXpos() * tileSize;
                                 int by = bat.getYpos() * tileSize;
                                 if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
-                                    metropolis.getGrilleManager().setBatimentSelectionne(b);
+                                    metropolis.getGrilleManager().setBatimentSelectionne(bat);
                                     buildingSelected = true;
                                     break;
                                 }
@@ -424,7 +428,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             if (e.getButton() == MouseEvent.BUTTON1) {
                 metropolis.getMenu().mouseClicked(e.getX(), e.getY());
             }
-        }}
+        }
     }
     public boolean isDrawingCable() {
         return isDrawingCable;
