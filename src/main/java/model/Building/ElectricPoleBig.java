@@ -10,7 +10,7 @@ import main.java.model.Grille;
 public class ElectricPoleBig extends Building {
 
     public ElectricPoleBig(int xpos, int ypos) {
-        super(xpos, ypos, BuildingType.ELECTRIC_POLEBIG);
+        super(xpos, ypos, BuildingType.ELECTRIC_POLE);
         setCostBuilding(10000);               // Faible coût de construction
         setCostMaintainingBuilding(50);     // Entretien minimal
         setAccesElectricity(false);         // Le poteau ne consomme ni ne produit

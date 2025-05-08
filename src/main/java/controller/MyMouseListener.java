@@ -88,13 +88,21 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
 @Override
     public void mouseClicked(MouseEvent e) {
+        if (GameStates.gameState != GameStates.GAME) {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
+            return;
+        }
+        
         if (GameStates.gameState == GameStates.GAME) {
             int worldX = e.getX() + metropolis.getCamera().getX();
             int worldY = e.getY() + metropolis.getCamera().getY();
             int tileSize = GrilleManager.TILE_SIZE;
 
             
-                if (PublicTransport.getTransport() == null) {
+
+            if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
                         if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
@@ -244,9 +252,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 case ELECTRIC_POLE:
                                      b = new ElectricPole(gridX, gridY);
                                      break;
-                                case ELECTRIC_POLEBIG:
-                                    b= new ElectricPoleBig(gridX, gridY);
-                                    break;
+                                
                                 case SUBWAY:
                                     break;
                             }
@@ -276,9 +282,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
                             
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-                                // 🔌 Gestion connexion poteau à poteau
                                 for (Building bat : buildings) {
-                                    if (bat instanceof ElectricPole && isInBuilding2(worldX, worldY, bat)) {
+                                    if (bat instanceof ElectricPole ) {
                                         if (cableStartPole == null) {
                                             cableStartPole = (ElectricPole) bat;
                                             isDrawingCable = true;
@@ -393,19 +398,22 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
 
                     for (Building b : buildings) {
-                        if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
-                            if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
-                                PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
+                        if(b.getClass().equals(PublicTransport.getTransport()!=null)){
+                            if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
+                                if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
+                                    PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
+                                }
+                                else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                                    PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
+                                }
+                                else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
+                                    PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);
+                                }
+                                PublicTransport.setTransport(null);
+                                return;
                             }
-                            else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
-                                PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
-                            }
-                            else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
-                                PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);
-                            }
-                            PublicTransport.setTransport(null);
-                            return;
                         }
+                        
                     }
 
                     PublicTransport.setTransport(null);

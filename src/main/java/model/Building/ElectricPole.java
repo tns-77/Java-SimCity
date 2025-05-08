@@ -32,10 +32,10 @@ public class ElectricPole extends Building {
 
     @Override
     public void levelUp() {
-        if (getBuildingType() != BuildingType.ELECTRIC_POLEBIG) {
+        /*if (getBuildingType() != BuildingType.ELECTRIC_POLEBIG) {
             setBuildingType(BuildingType.ELECTRIC_POLEBIG);
             setCostMaintainingBuilding(getCostMaintainingBuilding() + 25); // petit coût en plus
-        }
+        }*/
     }
 
     public boolean connecterVers(int xDest, int yDest, GrilleManager grille) {

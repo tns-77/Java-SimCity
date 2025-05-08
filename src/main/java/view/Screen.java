@@ -47,7 +47,9 @@ public class Screen extends JPanel {
             @Override
             public void mouseMoved(java.awt.event.MouseEvent e) {
                 metropolis.getZoneSelectionController().updateMousePosition(e.getX(), e.getY());
-                // repaint();
+                myMouseListener.setMouseX(e.getX());
+                myMouseListener.setMouseY(e.getY());
+
             }
         });
     }

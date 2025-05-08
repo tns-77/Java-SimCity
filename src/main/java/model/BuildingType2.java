@@ -39,7 +39,9 @@ public enum BuildingType2 {
     PREFECTURE(new Prefecture(0, 0)),
     BANK(new Bank(0, 0)),
     BUSSTATION(new BusStation(0, 0)),
-    AIRPORT(new Airport(0, 0));
+    AIRPORT(new Airport(0, 0)),
+    ELECTRIC_POLE(new ElectricPole(0, 0));
+
 
     /**
      * Instance précréée associée à ce type, initialisée avec les coordonnées (0,0).

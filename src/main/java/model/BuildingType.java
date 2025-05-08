@@ -112,8 +112,8 @@ import main.java.view.Metropolis;
     /** Représente une route. */
     ROAD("asset/V1/ROAD_0.png"),
 
-    ELECTRIC_POLEBIG("asset/V1/ElectricPole.png"),
     ELECTRIC_POLE("asset/V1/ElectricPoleSmall.png");
+    
   
 
 
