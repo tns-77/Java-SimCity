@@ -26,7 +26,7 @@ public class Grille {
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Case(CaseType.CLEARED,i,j);
+                grid[i][j] = new Case(CaseType.WILD,i,j);
             }
         }
         this.zone=zone;
@@ -50,7 +50,7 @@ public class Grille {
                 {
                     int x = centerX + dx ;
                     int y = centerY + dy ;
-                    if (x >= 0 && x < width && y >= 0 && y < height && grid[x][y].getCaseType() == CaseType.CLEARED)
+                    if (x >= 0 && x < width && y >= 0 && y < height && grid[x][y].getCaseType() == CaseType.WILD)
                     {
                         grid[x][y].setCaseType(CaseType.TREE);;
                     }
@@ -76,7 +76,7 @@ public class Grille {
             int[] cell = queue.poll();
             for (int[] dir : directions) {
                 int ni = cell[0] + dir[0], nj = cell[1] + dir[1];
-                if (ni >= 0 && ni < height && nj >= 0 && nj < width && grid[ni][nj].getCaseType() == CaseType.CLEARED) {
+                if (ni >= 0 && ni < height && nj >= 0 && nj < width && grid[ni][nj].getCaseType() == CaseType.WILD) {
                     grid[ni][nj].setCaseType(CaseType.TREE);
                 }
             }
