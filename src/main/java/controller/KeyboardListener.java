@@ -40,10 +40,14 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().getUtilityManager(),
                     metropolis.getGrilleManager(),
                     metropolis.getGrilleManager().getBuildings(),
+                    metropolis.getGrilleManager().getZones(),
+                    metropolis.getGrilleManager().getPopulation(),
+                    metropolis.getGrilleManager().getNewPopulation(),
                     metropolis.getGrilleManager().getBuildingManager(),
                     metropolis
                 );
                 
+
                 SaveManager.saveGame(gameState, "saves/game_save.txt"); // Utiliser l'extension .json
                 break;
     

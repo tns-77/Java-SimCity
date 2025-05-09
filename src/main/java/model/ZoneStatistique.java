@@ -378,4 +378,25 @@ public class ZoneStatistique {
     public void setIndiceDivertissement(double indiceDivertissement) {
         this.indiceDivertissement = indiceDivertissement;
     }
+
+    public List<Building> getBuildingsDansZone() {
+        return buildingsDansZone;
+    }
+    
+    public void setBuildingsDansZone(List<Building> buildingsDansZone) {
+        this.buildingsDansZone = buildingsDansZone;
+    }
+    
+
+    @Override
+    public String toString() {
+        return x + "," + y + "," + width + "," + height + "," + type + "," +
+            tauxPollution + "," + tauxCriminalite + "," + tauxSatisfaction + "," +
+            populationTotale + "," + densite + "," + pib + "," +
+            indiceDynamismeEconomique + "," + indiceBienEtre + "," +
+            indiceImpactEcologique + "," + indiceConnectivite + "," +
+            indiceSecurite + "," + indiceDivertissement;
+    }
+
+
 }

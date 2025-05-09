@@ -11,6 +11,7 @@ import main.java.model.Building.*;
 
 public class SaveManager {
 
+    
     /**
      * Sauvegarde l'état du jeu dans un fichier texte.
      *
@@ -57,7 +58,24 @@ public class SaveManager {
                 writer.write(((CompanyBuilding)building).toString() + "\n");
                 else if (building instanceof SocialHousing) {
                     writer.write(((SocialHousing)building).toString() + "\n");
+                }else{
+                    writer.write(building.getXpos()+","+building.getYpos()+","+building.getBuildingType()+"\n");
                 }
+            }
+
+            writer.write("Zones:\n");
+            for(ZoneStatistique zone : gameState.getZones()){
+                writer.write(zone.toString()+"\n");
+            }
+
+            writer.write("Population List :\n");
+            for(Citizen citizen : gameState.getPopulationList()){
+                writer.write(citizen.toString()+"\n");
+            }
+
+            writer.write("New Population List : \n");
+            for(Citizen citizen : gameState.getNewPopulation()){
+                writer.write(citizen.toString()+"\n");
             }
 
             System.out.println("Jeu sauvegardé en texte : " + filePath);
@@ -84,6 +102,9 @@ public class SaveManager {
             TaxManager taxManager = new TaxManager(10);
             UtilityManager utilityManager = new UtilityManager();
             List<Building> buildings = new ArrayList<>();
+            List<ZoneStatistique> zones = new ArrayList<>();
+            List<Citizen> populationList = new ArrayList<>();
+            List<Citizen> newPopulation = new ArrayList<>();
 
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith("Grille:")) {
@@ -120,7 +141,7 @@ public class SaveManager {
             }
 
             return new GameState(grille, economy, population, serviceManager, populationManager,
-                                satisfactionManager, taxManager, utilityManager, null, buildings, null, null);
+                                satisfactionManager, taxManager, utilityManager, null, buildings,zones,populationList,newPopulation, null, null);
         } catch (IOException e) {
             System.err.println("Erreur lors du chargement : " + e.getMessage());
             return null;
