@@ -26,13 +26,9 @@ public abstract class FactoryBuilding extends Building {
     }
 
     public double getProductionValue() {
-        // 100000 est la valeur brute de production d'une usine 100% efficace
-        return 100_000 * this.getEfficiency();
+        return 1000;
     }
     
-
-
-
 
     /**
      * Retourne l'efficacité de la production de l'usine.

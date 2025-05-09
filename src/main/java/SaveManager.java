@@ -87,7 +87,7 @@ public class SaveManager {
 
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith("Grille:")) {
-                    grille = parseGrille(reader);
+                    //grille = parseGrille(reader);
                 } else if (line.startsWith("Economy:")) {
                     economy = new Economy(Integer.parseInt(reader.readLine()));
                 } else if (line.startsWith("Population:")) {

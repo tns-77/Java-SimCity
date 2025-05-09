@@ -178,7 +178,6 @@ public abstract class Building {
                 break;
     
             case POWER_PLANT:
-                targetCase.setElectricityCable(true);
                 targetCase.setPolution((targetCase.getPolution() + (int)(15 * distanceFactor)));
                 affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
                 break;
@@ -676,6 +675,18 @@ public abstract class Building {
     public void setBuildingType(BuildingType buildingType) {
         this.buildingType = buildingType;
     }
+
+    public int getElectricityDemand() {
+        return 0; // Par défaut, pas consommateur
+    }
+    
+    
+    
+    public int getEnergyOutput() {
+        return 0; // Par défaut, pas producteur
+    }
+    
+
 
     public double getRevenue() {
         return revenue;

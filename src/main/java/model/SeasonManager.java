@@ -1,14 +1,13 @@
 package main.java.model;
 
 import java.util.Random;
-import java.util.concurrent.TimeUnit;
 
 public class SeasonManager {
     public enum Season {
-        SPRING("Printemps", 90, 0.15),
-        SUMMER("Été", 90, 0.18),
-        AUTUMN("Automne", 90, 0.20),
-        WINTER("Hiver", 90, 0.22);
+        SPRING("Printemps", 10, 0.15),
+        SUMMER("Été", 10, 0.18),
+        AUTUMN("Automne", 10, 0.20),
+        WINTER("Hiver", 10, 0.22);
 
         public final String name;
         public final int duration; // en secondes (simulation)
@@ -81,7 +80,7 @@ public class SeasonManager {
                                 grilleManager)
                     : new PoliticalEvent("Grève des Transports", 
                                        grilleManager.getGrille(), 
-                                       60,
+                                       10,
                                        0, 0, 5, 0, 0, 12,
                                        true, false,
                                        grilleManager,
@@ -106,7 +105,7 @@ public class SeasonManager {
                                               grilleManager);
                     case 2: return new PoliticalEvent("Afflux Touristique",
                                                     grilleManager.getGrille(),
-                                                    45,
+                                                    15,
                                                     0, 0, -10, 0, 5, 0,
                                                     true, false,
                                                     grilleManager,
@@ -139,7 +138,7 @@ public class SeasonManager {
                                                grilleManager);
                     case 1: return new PoliticalEvent("Subventions Chauffage",
                                                     grilleManager.getGrille(),
-                                                    60,
+                                                    15,
                                                     0, 5, 0, 0, 10, 0,
                                                     true, false,
                                                     grilleManager,
