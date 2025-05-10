@@ -208,15 +208,13 @@ public class Citizen {
      */
     @Override
     public String toString() {
-        return "Citizen{" +
-                "id='" + id + '\'' +
-                ", age=" + age +
-                ", job=" + job +
-                ", happiness=" + happiness +
-                ", health=" + health +
-                ", isHomeless=" + isHomeless +
-                ", address=" + address +
-                '}';
+        return  id +
+                ","+ age +
+                "," + job +
+                "," + happiness +
+                "," + health +
+                "," + isHomeless +
+                "," + address;
     }
 
     public double getRevenu() {

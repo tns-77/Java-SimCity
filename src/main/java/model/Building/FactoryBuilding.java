@@ -62,9 +62,7 @@ public abstract class FactoryBuilding extends Building {
 
     @Override
     public String toString() {
-        return super.toString() + ", FactoryBuilding{" +
-                "efficiency=" + efficiency +
-                '}';
+        return super.toString() + "," + efficiency;
     }
 
 

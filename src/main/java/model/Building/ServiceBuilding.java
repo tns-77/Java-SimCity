@@ -64,10 +64,8 @@ public abstract class ServiceBuilding extends Building {
 
     @Override
     public String toString() {
-        return super.toString() + ", ServiceBuilding{" +
-                "serviceQuality=" + serviceQuality +
-                ", ServiceType=" + ServiceType +
-                '}';
+        return super.toString() + "," + serviceQuality +
+                "," + ServiceType;
     }
 
 

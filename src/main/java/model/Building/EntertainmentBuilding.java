@@ -65,9 +65,7 @@ public abstract class EntertainmentBuilding extends Building {
     }
     @Override
     public String toString() {
-        return super.toString() + ", EntertainmentBuilding{" +
-                "productionRate=" + productionRate +
-                '}';
+        return super.toString() + "," + productionRate;
     }
 
 
