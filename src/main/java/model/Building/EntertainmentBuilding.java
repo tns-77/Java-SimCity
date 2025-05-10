@@ -63,4 +63,12 @@ public abstract class EntertainmentBuilding extends Building {
     public void setProductionRate(double  productionRate) {
         this.productionRate = productionRate;
     }
+    @Override
+    public String toString() {
+        return super.toString() + ", EntertainmentBuilding{" +
+                "productionRate=" + productionRate +
+                '}';
+    }
+
+
 }

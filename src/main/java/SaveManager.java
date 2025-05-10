@@ -59,7 +59,7 @@ public class SaveManager {
                 else if (building instanceof SocialHousing) {
                     writer.write(((SocialHousing)building).toString() + "\n");
                 }else{
-                    writer.write(building.getXpos()+","+building.getYpos()+","+building.getBuildingType()+"\n");
+                    writer.write(building.toString());
                 }
             }
 

@@ -62,6 +62,15 @@ public abstract class ServiceBuilding extends Building {
         this.ServiceType = ServiceType;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + ", ServiceBuilding{" +
+                "serviceQuality=" + serviceQuality +
+                ", ServiceType=" + ServiceType +
+                '}';
+    }
+
+
 
 
 

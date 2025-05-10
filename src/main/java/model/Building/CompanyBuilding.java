@@ -133,8 +133,11 @@ public class CompanyBuilding extends Building {
 
     @Override
     public String toString() {
-        return "CompanyBuilding," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
-            getHumanCapacity() + "," + getRevenue() + "," + getOperationalCost() + "," + isAccesElectricity() + "," + isAccesWater() + "," + getPollutionLevel();
+        return super.toString() + ", CompanyBuilding{" +
+                "revenue=" + revenue +
+                ", operationalCost=" + operationalCost +
+                ", pollutionLevel=" + pollutionLevel +
+                '}';
     }
 
     

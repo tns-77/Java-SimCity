@@ -692,5 +692,34 @@ public abstract class Building {
     public void setTotalrevenue(double totalrevenue) {
         this.totalrevenue = totalrevenue;
     }
+
+    //Méthode utile pour la sauvegarde 
+    @Override
+    public String toString() {
+        return "Building{" +
+                "xpos=" + xpos +
+                ", ypos=" + ypos +
+                ", coverage=" + coverage +
+                ", accesWater=" + accesWater +
+                ", accesElectricity=" + accesElectricity +
+                ", costBuilding=" + costBuilding +
+                ", costMaintainingBuilding=" + costMaintainingBuilding +
+                ", health=" + health +
+                ", humanCapacity=" + humanCapacity +
+                ", level=" + level +
+                ", MaxLevel=" + MaxLevel +
+                ", isDestroyed=" + isDestroyed +
+                ", isInDisasterZone=" + isInDisasterZone +
+                ", polution=" + polution +
+                ", buildingType=" + buildingType +
+                ", revenue=" + revenue +
+                ", accumulatedFloatRevenue=" + accumulatedFloatRevenue +
+                ", dayCounter=" + dayCounter +
+                ", revenueThisMonth=" + revenueThisMonth +
+                ", totalrevenue=" + totalrevenue +
+                ", funds=" + funds +
+                '}';
+    }
+
 }
 
