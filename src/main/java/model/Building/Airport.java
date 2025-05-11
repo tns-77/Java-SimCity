@@ -14,6 +14,10 @@ public class Airport extends Transport {
         setBuildingType(BuildingType.AIRPORT);
     }
 
+    public Airport(String[] parts) {
+        super(parts);
+    }
+
     public ArrayList<Airport> getDestinations() {
         return destinations;
     }

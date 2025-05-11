@@ -24,6 +24,10 @@ import main.java.model.BuildingType;
             setPolution(40);
             setBuildingType(BuildingType.WINDTURBINE);
         }
+
+    public WindTurbine(String[] parts) {
+        super(parts);
+    }
     
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 

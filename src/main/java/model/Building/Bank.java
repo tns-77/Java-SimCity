@@ -23,6 +23,10 @@ public class Bank extends ServiceBuilding {
         setBuildingType(BuildingType.BANK);
         setRevenue(453587.0);
     }
+
+    public Bank(String[] parts){
+        super(parts);
+    }
     
     @Override
     public boolean isRevenueGenerating() {

@@ -49,7 +49,7 @@ public class GrilleManager {
     private Building batimentSelectionne;
     private int dayCounter = 0;
 
-    private ArrayList<Citizen> newPopulation;
+    private List<Citizen> newPopulation;
     private boolean prefecturePresent;
     private Time newPopulationRefresh;
 
@@ -345,8 +345,11 @@ public class GrilleManager {
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
-    public ArrayList<Citizen> getNewPopulation() {
+    public List<Citizen> getNewPopulation() {
         return newPopulation;
+    }
+    public void setNewPopulation(List<Citizen> newPopulation) {
+        this.newPopulation = newPopulation;
     }
     public boolean isPrefecturePresent() {
         return prefecturePresent;
@@ -368,10 +371,12 @@ public class GrilleManager {
 
     public void setEconomy(Economy economy) {
         this.economy = economy;
+        metropolis.getGridController().setEconomy(economy);
     }
     
     public void setGrille(Grille grille) {
         this.grille = grille;
+        metropolis.getGridController().setGrille(grille);
     }
     
     public void setMetropolis(Metropolis metropolis) {
@@ -436,6 +441,7 @@ public class GrilleManager {
     
     public void setZones(List<ZoneStatistique> zones) {
         this.zones = zones;
+        grille.zone = zones;
     }
     
     public void setBuildingOption(boolean buildingOption) {

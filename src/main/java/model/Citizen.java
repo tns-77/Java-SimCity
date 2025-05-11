@@ -80,7 +80,31 @@ public class Citizen {
         this.isHomeless = true; // Par défaut, le citoyen est sans abri
         this.address = 0;  // Aucun bâtiment assigné
     }
-    
+
+    public Citizen(String[] parts) {
+        String firstName = parts[0];
+        String lastName = parts[1];
+        String id = parts[2];
+        int age = Integer.parseInt(parts[3]);
+        JobType job = Enum.valueOf(JobType.class, parts[4]);
+        int happiness = Integer.parseInt(parts[5]);
+        int health = Integer.parseInt(parts[6]);
+        boolean isHomeless = Boolean.parseBoolean(parts[7]);
+        int address = Integer.parseInt(parts[8]);
+        double revenu = Double.parseDouble(parts[9]);
+
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.id = id;
+        this.age = age;
+        this.happiness = happiness;
+        this.health = health;
+        this.job = job;
+        this.isHomeless = isHomeless;
+        this.address = address;
+        this.revenu = revenu;
+    }
+
     /**
      * Génère un identifiant unique pour le citoyen.
      * @return Identifiant unique sous forme de chaîne de caractères.
@@ -208,13 +232,16 @@ public class Citizen {
      */
     @Override
     public String toString() {
-        return  id +
+        return  firstName +
+                "," + lastName +
+                "," + id +
                 ","+ age +
                 "," + job +
                 "," + happiness +
                 "," + health +
                 "," + isHomeless +
-                "," + address;
+                "," + address +
+                "," + revenu;
     }
 
     public double getRevenu() {

@@ -256,7 +256,7 @@ public class Render {
     }
 
     private void drawBuildings(Graphics2D g) {
-        for (Building b : metropolis.getGrilleManager().getGrille().getBatiments()) {
+        for (Building b : metropolis.getGrilleManager().getBuildings()) {
             drawBuilding(g, b);
         }
     }

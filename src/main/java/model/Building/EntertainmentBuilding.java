@@ -25,6 +25,12 @@ public abstract class EntertainmentBuilding extends Building {
         setMaxLevel(2);
     }
 
+    protected EntertainmentBuilding(String[] parts) {
+        super(parts);
+        double productionRate = Double.parseDouble(parts[21]);
+        this.productionRate = productionRate;
+    }
+
     @Override
     public boolean isRevenueGenerating() {
         return true;

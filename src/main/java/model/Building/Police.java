@@ -24,6 +24,10 @@ public class Police extends ServiceBuilding {
 
     }
 
+    public Police(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la police.
      * Actuellement, cette méthode ne contient aucune implémentation.

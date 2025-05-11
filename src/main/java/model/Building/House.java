@@ -25,6 +25,10 @@ public class House extends ResidentialBuilding {
         setBuildingType(BuildingType.HOUSE);
     }
 
+    public House(String[] parts) {
+        super(parts);
+    }
+
     @Override
     public void levelUp(){
         if (getLevel() < getMaxLevel()) {

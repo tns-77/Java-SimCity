@@ -22,6 +22,10 @@ public class Post extends ServiceBuilding {
         setBuildingType(BuildingType.POST);
     }
 
+    public Post(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la poste
      * Actuellement, cette méthode ne contient aucune implémentation.

@@ -23,6 +23,10 @@ public class Prefecture extends ServiceBuilding {
         setBuildingType(BuildingType.PREFECTURE);
     }
 
+    public Prefecture(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la préfecture.
      * Actuellement, cette méthode ne contient aucune implémentation.

@@ -23,6 +23,10 @@ public class University extends ServiceBuilding {
         setBuildingType(BuildingType.UNIVERSITY);
     }
 
+    public University(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de l'université.
      * Actuellement, cette méthode ne contient aucune implémentation.

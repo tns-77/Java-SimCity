@@ -23,6 +23,10 @@ public class Library extends ServiceBuilding {
         setBuildingType(BuildingType.LIBRARY);
     }
 
+    public Library(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la bibliothèque.
      * Actuellement, cette méthode ne contient aucune implémentation.

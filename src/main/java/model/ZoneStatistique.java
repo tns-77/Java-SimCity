@@ -48,6 +48,43 @@ public class ZoneStatistique {
         this.type = type;
     }
 
+    public ZoneStatistique(String[] parts) {
+        int x = Integer.parseInt(parts[0]);
+        int y = Integer.parseInt(parts[1]);
+        int width = Integer.parseInt(parts[2]);
+        int height = Integer.parseInt(parts[3]);
+        String type = parts[4];
+        double tauxPollution = Double.parseDouble(parts[5]);
+        double tauxCriminalite = Double.parseDouble(parts[6]);
+        double tauxSatisfaction = Double.parseDouble(parts[7]);
+        int populationTotale = Integer.parseInt(parts[8]);
+        int densite = Integer.parseInt(parts[9]);
+        double pib = Double.parseDouble(parts[10]);
+        double indiceDynamismeEconomique = Double.parseDouble(parts[11]);
+        double indiceBienEtre = Double.parseDouble(parts[12]);
+        double indiceImpactEcologique = Double.parseDouble(parts[13]);
+        double indiceConnectivite = Double.parseDouble(parts[14]);
+        double indiceSecurite = Double.parseDouble(parts[15]);
+        double indiceDivertissement = Double.parseDouble(parts[16]);
+
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.type = type;
+        this.tauxPollution = tauxPollution;
+        this.tauxCriminalite = tauxCriminalite;
+        this.tauxSatisfaction = tauxSatisfaction;
+        this.populationTotale = populationTotale;
+        this.densite = densite;
+        this.pib = pib;
+        this.indiceDynamismeEconomique = indiceDynamismeEconomique;
+        this.indiceBienEtre = indiceBienEtre;
+        this.indiceImpactEcologique = indiceImpactEcologique;
+        this.indiceConnectivite = indiceConnectivite;
+        this.indiceSecurite = indiceSecurite;
+        this.indiceDivertissement = indiceDivertissement;
+    }
 
     /**
      * Vérifie si la case (tile) se trouve dans la zone.

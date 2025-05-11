@@ -23,6 +23,10 @@ public class Hospital extends ServiceBuilding {
         setBuildingType(BuildingType.HOSPITAL);
     }
 
+    public Hospital(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de l'hôpital.
      * Actuellement, cette méthode ne contient aucune implémentation.

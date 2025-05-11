@@ -28,6 +28,10 @@ public class HouseBuilding extends ResidentialBuilding {
 
     }
 
+    public HouseBuilding(String[] parts) {
+        super(parts);
+    }
+
     
     @Override
     public void levelUp(){
