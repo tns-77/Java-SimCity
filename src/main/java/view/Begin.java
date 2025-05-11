@@ -1,12 +1,8 @@
 package main.java.view;
-
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.Rectangle;
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
+import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import javax.swing.*;
 
 /**
  * La classe Begin représente le panneau de sélection du mode de jeu  du jeu SimCity.
@@ -20,23 +16,18 @@ public class Begin extends JPanel {
     /** Image d'arrière-plan du menu. */
     private Image backGroundImage;
 
-    /** Rectangle représentant le bouton "retour". */
-    private Rectangle retour;
+    private Rectangle buttonP, buttonN, buttonH; // Les boutons "Choisir" de chaque panneau
 
     /** Descriptions (3 lignes) pour chaque mode. */
     private String[][] modeDescriptions = {
-        { "Ligne 1 paisible", "Ligne 2 paisible", "Ligne 3 paisible" },
-        { "Ligne 1 normale", "Ligne 2 normale", "Ligne 3 normale" },
-        { "Ligne 1 hardcore", "Ligne 2 hardcore", "Ligne 3 hardcore" }
+        { "-Budget initiale : 100 000 000 $ ", "-Popularité initiale : 99 % ","-Peu d'évenements aléatoires", "OBJECTIFS : ", "    - Atteindre les 20 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité." },
+        { "-Budget initiale : 20 000 000 $ ", "-Popularité initiale : 60 % ","-Evenements aléatoires randomisé ", "OBJECTIFS : ", "    - Atteindre les 30 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité.", "   -Créer 04 zones différentes","        aménagés" },
+        { "-Budget initiale : 10 000 000 $ ", "-Popularité initiale : 30 % ","-Evenements aléatoires plus fréquents", "OBJECTIFS : ", "    - Chaque zone est autosuffisante" ,"       energiquement et financièrement. ","     -Polution globale inférieur à 50% ","    - Redresser la satisfaction globale :", "      (au dessus de 50% en popularité.)" },
     };
 
     /** Titres des modes affichés en haut des panels. */
-    private String[] modeNames = { "Paisible", "Normale", "Hardcore" };
+    private String[] modeNames = { "     PAISIBLE", "     NORMALE", "     DIFFICILE" };
 
-        /** Sous-panneaux Swing pour chaque mode. */
-    private final JPanel panelPaisible;
-    private final JPanel panelNormale;
-    private final JPanel panelHardcore;
 
     /**
      * Constructeur du menu principal.
@@ -46,44 +37,55 @@ public class Begin extends JPanel {
     public Begin(Metropolis metropolis) {
 
         backGroundImage = new ImageIcon(Metropolis.findValidPath("asset/V1/SimCity.png")).getImage();
-        
-        retour  = new Rectangle(40, 40, 120, 40);
-
-
-         // Crée et positionne les sous-panneaux
-        panelPaisible = createModePanel( modeNames[0], modeDescriptions[0]);
-        panelNormale  = createModePanel( modeNames[1], modeDescriptions[1]);
-        panelHardcore = createModePanel( modeNames[2], modeDescriptions[2]);
-
-        // Positionnement des panels
-        int panelWidth = 300;
-        int panelHeight = 400;
-        int gap = 50;
-        int startX = (metropolis.getWidth() - (3 * panelWidth + 2 * gap)) / 2;
-        
-        panelPaisible.setBounds(startX, 150, panelWidth, panelHeight);
-        panelNormale.setBounds(startX + panelWidth + gap, 150, panelWidth, panelHeight);
-        panelHardcore.setBounds(startX + 2 * (panelWidth + gap), 150, panelWidth, panelHeight);
-
-        this.add(panelPaisible);
-        this.add(panelNormale);
-        this.add(panelHardcore);
-
         this.metropolis = metropolis;
+
+        // Initialisation des trois panneaux
+        buttonP = new Rectangle(100, 200, 300, 400);
+        buttonN = new Rectangle(450, 200, 300, 400);
+        buttonH = new Rectangle(800, 200, 300, 400);
+        
+        this.setLayout(null);
+
+                // Rendre le panel focalisable et lui demander le focus
+        setFocusable(true);
+        requestFocusInWindow();
+
+        // Ajouter un KeyListener pour détecter P, N, D
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                char c = Character.toUpperCase(e.getKeyChar());
+                switch (c) {
+                    case 'P':
+                        selectPaisible();
+                        break;
+                    case 'N':
+                        selectNormale();
+                        break;
+                    case 'D':
+                        selectDifficile();
+                        break;
+                }
+            }
+        });
     }
 
-    /**
-     * Méthode appelée lorsqu'un clic de souris est détecté.
-     * Elle vérifie si le clic est à l'intérieur d'un des boutons et agit en conséquence :
-     * démarrer le jeu, ouvrir les options ou quitter l'application.
-     *
-     * @param x Position X du clic de souris.
-     * @param y Position Y du clic de souris.
-     */
-    public void mouseClicked(int x, int y) {
-        if (retour.contains(x, y)) {
-            GameStates.gameState = GameStates.MENU;
-        }
+    private void selectPaisible() {
+        // Action "Paisible"
+        metropolis.initWindow2();
+        GameStates.gameState = GameStates.GAME;
+        metropolis.showTimerButtons();
+        metropolis.setTimerRunning(true);
+    }
+
+    private void selectNormale() {
+        // Action "Normale"
+        GameStates.gameState = GameStates.OPTION;
+    }
+
+    private void selectDifficile() {
+        // Action "Difficile"
+        System.exit(0);
     }
 
     /**
@@ -96,99 +98,63 @@ public class Begin extends JPanel {
 
         g.setColor(Color.ORANGE);
         g.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 42));
-        String title = "Choisir la difficulté : ";
+        String title = "CHOISIR UNE DIFFICULTE :";
         int titleWidth = g.getFontMetrics().stringWidth(title);
         g.drawString(title, (metropolis.getWidth() - titleWidth) / 2, 100);
 
-        drawButton(g, retour, "Retour");
-
+        drawTextInRectangle(g, buttonP,0);
+        drawTextInRectangle(g, buttonN,1);
+        drawTextInRectangle(g, buttonH,2);
 
     }
 
-
-        /**
-     * Dessine les boutons "Choisir" dans les sous-panels (en bas à droite)
+    
+     /**
+     * Méthode pour dessiner un rectangle avec du texte venant de modeDescriptions selon l'indice i.
+     * Le titre sera centré et espacé des autres lignes de texte.
+     * @param g Le contexte graphique
+     * @param rect Le rectangle où dessiner le texte
+     * @param i L'indice du mode (0 = Paisible, 1 = Normale, 2 = Hardcore)
      */
-    private void drawPanelButton(Graphics g, Rectangle button, String text) {
-        g.setColor(new Color(200, 230, 255)); // Couleur différente pour les boutons de panel
-        g.fillRect(button.x, button.y, button.width, button.height);
-
-        g.setColor(Color.darkGray);
-        g.drawRect(button.x, button.y, button.width, button.height);
-        g.drawRect(button.x + 1, button.y + 1, button.width - 2, button.height - 2);
-
-        g.setFont(new Font("Tahoma", Font.BOLD, 14));
-        int textWidth = g.getFontMetrics().stringWidth(text);
-        int textHeight = g.getFontMetrics().getHeight();
-        g.drawString(text, 
-                    button.x + (button.width - textWidth) / 2,
-                    button.y + (button.height + textHeight / 2) / 2);
-    }
-
-    /**
-     * Méthode utilitaire pour dessiner un bouton avec son texte.
-     *
-     * @param g      Contexte graphique.
-     * @param button Rectangle représentant le bouton.
-     * @param text   Texte à afficher au centre du bouton.
-     */
-    private void drawButton(Graphics g, Rectangle button, String text) {
-        g.setColor(Color.white);
-        g.fillRect(button.x, button.y, button.width, button.height);
-
+    public void drawTextInRectangle(Graphics g, Rectangle rect, int i) {
+        // Dessiner le rectangle
+        g.setColor(Color.GRAY); // Choisir la couleur du rectangle
+        g.fillRect(rect.x, rect.y, rect.width, rect.height); // Remplir le rectangle
         g.setColor(Color.black);
-        g.drawRect(button.x, button.y, button.width, button.height);
-        g.drawRect(button.x + 1, button.y + 1, button.width - 2, button.height - 2);
+        g.drawRect(rect.x, rect.y, rect.width, rect.height);
+        g.drawRect(rect.x + 1, rect.y + 1, rect.width - 2, rect.height - 2);
 
-        g.drawString(text, button.x - g.getFontMetrics().stringWidth(text) / 2 + button.width / 2,
-                     button.y + g.getFontMetrics().getHeight() / 3 + button.height / 2);
-    }
+        // --- Titre ---
+        // Définir la police et la taille pour le titre (police différente)
+        Font titleFont = new Font("Arial", Font.BOLD, 20); // Titre en gras et taille 20
+        g.setFont(titleFont);  // Appliquer la police pour le titre
 
-/**
-     * Crée un panel de mode avec son contenu et son bouton
-     */
-    private JPanel createModePanel(String title, String[] content) {
-        return new JPanel() {
-            private final Rectangle choisirBtn = new Rectangle(0, 0, 120, 40); // Taille du bouton
-            
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                
-                // Fond du panel
-                g.setColor(new Color(255, 255, 255, 220));
-                g.fillRect(0, 0, getWidth(), getHeight());
-                
-                // Bordure
-                g.setColor(Color.BLACK);
-                g.drawRect(0, 0, getWidth() - 1, getHeight() - 1);
-                
-                // Titre
-                g.setColor(Color.BLUE);
-                g.setFont(new Font("Tahoma", Font.BOLD, 24));
-                int titleWidth = g.getFontMetrics().stringWidth(title);
-                g.drawString(title, (getWidth() - titleWidth) / 2, 40);
-                
-                // Contenu
-                g.setColor(Color.BLACK);
-                g.setFont(new Font("Tahoma", Font.PLAIN, 14));
-                for (int i = 0; i < content.length; i++) {
-                    int lineWidth = g.getFontMetrics().stringWidth(content[i]);
-                    g.drawString(content[i], (getWidth() - lineWidth) / 2, 100 + i * 30);
-                }
-                
-                // Positionnement du bouton en bas à droite
-                choisirBtn.setBounds(
-                    getWidth() - choisirBtn.width - 20,  // 20px du bord droit
-                    getHeight() - choisirBtn.height - 20, // 20px du bas
-                    choisirBtn.width, 
-                    choisirBtn.height
-                );
-                
-                drawPanelButton(g, choisirBtn, "Choisir");
-            }
-        };
+        // Centrer le titre dans le rectangle
+        FontMetrics fm = g.getFontMetrics();
+        int titleWidth = fm.stringWidth(modeNames[i]);
+        int titleX = rect.x + (rect.width - titleWidth) / 2;  // Centrage horizontal
+        int titleY = rect.y + 20; // Position verticale du titre
+
+        // Dessiner le titre
+        g.setColor(Color.WHITE); // Choisir la couleur du texte du titre
+        g.drawString(modeNames[i], titleX, titleY); // Dessiner le titre (mode)
+
+        // --- Description ---
+        // Définir la police et la taille pour la description (police différente)
+        Font descriptionFont = new Font("Arial", Font.PLAIN, 16); // Description normale et taille 16
+        g.setFont(descriptionFont);  // Appliquer la police pour la description
+
+        // Dessiner les lignes de description
+        int yPosition = titleY + 50; // Espacement après le titre
+        for (String line : modeDescriptions[i]) {
+            g.drawString(line, rect.x + 20, yPosition); // Dessiner chaque ligne de description
+            yPosition += 35; // Décalage vertical pour la prochaine ligne
+        }
+        
     }
 }
+
+
+
     
 

@@ -48,8 +48,9 @@ public class Render {
             metropolis.getMenu().render(g);
             hideButtons();
         }
-        else if (GameStates.gameState == GameStates.OPTION) {
-            // TODO: render options screen if needed
+        else if (GameStates.gameState == GameStates.BEGIN) {
+            metropolis.getBegin().render(g);
+            showButtons();
         }
     }
 

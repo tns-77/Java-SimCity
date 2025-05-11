@@ -78,6 +78,7 @@ public class Metropolis extends JFrame {
     private GridController gridController ;
 
     private Menu menu;
+    private Begin begin; 
     private BuildingInfoPanel buildingInfoPanel;
 
     private JButton roadButton;
@@ -132,6 +133,7 @@ public class Metropolis extends JFrame {
 
         render = new Render(this);
         menu = new Menu(this);
+        begin = new Begin(this);
 
         //  Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
@@ -586,6 +588,10 @@ public class Metropolis extends JFrame {
 
     public Render getRender() {
         return render;
+    }
+
+    public Begin getBegin() {
+        return begin;
     }
 
     public GameEngine getGameEngine() {

@@ -53,10 +53,7 @@ public class Menu extends JPanel {
      */
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
-            metropolis.initWindow2();
-            GameStates.gameState = GameStates.GAME;
-            metropolis.showTimerButtons();
-            metropolis.setTimerRunning(true);
+            GameStates.gameState = GameStates.BEGIN;
         } else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;
         } else if (bQuit.contains(x, y)) {
@@ -102,3 +99,6 @@ public class Menu extends JPanel {
                      button.y + g.getFontMetrics().getHeight() / 3 + button.height / 2);
     }
 }
+/*        choisirP = new JButton(100, 200, 300, 450);
+        choisirN = new JButton(450, 200, 300, 450);
+        choisirH = new JButton(800, 200, 300, 450); */
