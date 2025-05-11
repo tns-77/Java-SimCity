@@ -11,6 +11,8 @@ public class Museum extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.MUSEUM);
+        setcoverage(300);
+
         setRevenue(17452.0);
     }
 

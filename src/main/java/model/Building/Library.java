@@ -21,6 +21,7 @@ public class Library extends ServiceBuilding {
         setCostMaintainingBuilding(6000);   
         setPolution(5);
         setBuildingType(BuildingType.LIBRARY);
+        setcoverage(150);
     }
 
     /**

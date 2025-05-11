@@ -11,6 +11,8 @@ public class Stadium extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.STADIUM);
+        setcoverage(200);
+
         setRevenue(175420.0);
     }
 

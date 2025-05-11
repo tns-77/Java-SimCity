@@ -23,6 +23,8 @@ public class HouseBuilding extends ResidentialBuilding {
         setCostBuilding(7000);           // Coût de construction réduit
         setCostMaintainingBuilding(500); // Coût de maintenance plus faible
         setPolution(40);
+        setcoverage(100);
+
         setBuildingType(BuildingType.HOUSEBUILDING);
 
 

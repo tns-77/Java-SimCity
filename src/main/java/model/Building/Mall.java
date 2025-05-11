@@ -11,6 +11,8 @@ public class Mall extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.MALL);
+        setcoverage(300);
+
         setRevenue(384520.0);
     }
 

@@ -11,6 +11,8 @@ public class Garden extends EntertainmentBuilding {
         setPolution(20);
         setBuildingType(BuildingType.GARDEN);
         setRevenue(1754.0);
+        setcoverage(150);
+
     }
 
     public void produce(){

@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import main.java.model.*;
 
 /**
@@ -35,6 +34,8 @@ public class ElectricalFactory extends FactoryBuilding {
         setPolution(60);
         setBuildingType(BuildingType.FACTORY_ELECTRONICS);
         setRevenue(30000.0);
+        setcoverage(130);
+
     }
 
     @Override

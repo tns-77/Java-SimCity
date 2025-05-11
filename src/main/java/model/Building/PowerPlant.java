@@ -26,10 +26,10 @@ import main.java.model.BuildingType;
             this.setEfficiency(0.5); 
             setCostBuilding(150000);            // Coût de construction
             setBuildingType(BuildingType.POWER_PLANT);
+            setcoverage(400);
 
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
-            setBuildingType(BuildingType.POWER_PLANT);
 
         }
 

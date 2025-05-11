@@ -21,6 +21,7 @@ public class Hospital extends ServiceBuilding {
         setCostMaintainingBuilding(8000);   
         setPolution(25);
         setBuildingType(BuildingType.HOSPITAL);
+        setcoverage(300);
     }
 
     /**

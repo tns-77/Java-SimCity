@@ -222,8 +222,8 @@ public class Render {
         Building selected = metropolis.getGrilleManager().getBatimentSelectionne();
         if (selected != null) {
             int radius = selected.getCoverage();
-            int centerX = selected.getXpos() * tileSize + tileSize / 2;
-            int centerY = selected.getYpos() * tileSize + tileSize / 2;
+            int centerX = selected.getXpos() * tileSize + tileSize * (GameConfig.structureSizes.get(selected.getBuildingType()))/ 2;
+            int centerY = selected.getYpos() * tileSize + tileSize *((GameConfig.structureSizes.get(selected.getBuildingType())))/ 2;
             g.setColor(new Color(255, 0, 0, 60));
             g.fillOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
         }

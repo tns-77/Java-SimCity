@@ -11,6 +11,8 @@ public class Hotel extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.HOTEL);
+        setcoverage(100);
+
 
     }
 

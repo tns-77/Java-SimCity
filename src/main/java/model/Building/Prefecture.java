@@ -21,6 +21,7 @@ public class Prefecture extends ServiceBuilding {
         setCostMaintainingBuilding(10000);   
         setPolution(30);
         setBuildingType(BuildingType.PREFECTURE);
+        setcoverage(0);
     }
 
     /**

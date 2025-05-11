@@ -10,6 +10,8 @@ public class Restaurant extends EntertainmentBuilding {
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
         setPolution(30);
+        setcoverage(200);
+
         setBuildingType(BuildingType.RESTAURANT);
 
     }

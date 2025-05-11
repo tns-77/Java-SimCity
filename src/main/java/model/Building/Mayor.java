@@ -21,7 +21,7 @@ public class Mayor extends ServiceBuilding {
         setCostMaintainingBuilding(5000);   
         setPolution(30);
         setBuildingType(BuildingType.MAYOR);
-
+        setcoverage(0);
     }
 
     /**

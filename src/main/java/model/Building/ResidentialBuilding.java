@@ -32,6 +32,7 @@ public abstract class ResidentialBuilding extends Building {
         this.maxResidents = maxResidents; // Capacité maximale de résidents
         setAccesWater(false);          
         setAccesElectricity(false);
+
         adress ++ ; 
         setMaxLevel(3);
 
