@@ -34,6 +34,7 @@ public class Menu extends JPanel{
             metropolis.showTimerButtons(); // Afficher le bouton du timer
             // Forcer l'état "en cours" au démarrage
             metropolis.setTimerRunning(true);
+            metropolis.getScreen().requestFocus();
         }
         else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;

@@ -138,8 +138,52 @@ public abstract class Building {
         this.coverage = 50 ; 
     }
 
+    protected Building(String[] parts) {
+        int xpos = Integer.parseInt(parts[0]);
+        int ypos = Integer.parseInt(parts[1]);
+        int coverage = Integer.parseInt(parts[2]);
+        boolean accesWater = Boolean.parseBoolean(parts[3]);
+        boolean accesElectricity = Boolean.parseBoolean(parts[4]);
+        int costBuilding = Integer.parseInt(parts[5]);
+        int costMaintainingBuilding = Integer.parseInt(parts[6]);
+        int health = Integer.parseInt(parts[7]);
+        int humanCapacity = Integer.parseInt(parts[8]);
+        int level = Integer.parseInt(parts[9]);
+        int maxLevel = Integer.parseInt(parts[10]);
+        boolean isDestroyed = Boolean.parseBoolean(parts[11]);
+        boolean isInDisasterZone = Boolean.parseBoolean(parts[12]);
+        double polution = Double.parseDouble(parts[13]);
+        BuildingType buildingType = Enum.valueOf(BuildingType.class, parts[14]);
+        double revenue = Double.parseDouble(parts[15]);
+        double accumulatedFloatRevenue = Double.parseDouble(parts[16]);
+        int dayCounter = Integer.parseInt(parts[17]);
+        double revenueThisMonth = Double.parseDouble(parts[18]);
+        double totalrevenue = Double.parseDouble(parts[19]);
+        double funds = Double.parseDouble(parts[20]);
 
-    
+        this.xpos = xpos;
+        this.ypos = ypos;
+        this.coverage = coverage;
+        this.accesWater = accesWater;
+        this.accesElectricity = accesElectricity;
+        this.costBuilding = costBuilding;
+        this.costMaintainingBuilding = costMaintainingBuilding;
+        this.health = health;
+        this.humanCapacity = humanCapacity;
+        this.level = level;
+        MaxLevel = maxLevel;
+        this.isDestroyed = isDestroyed;
+        this.isInDisasterZone = isInDisasterZone;
+        this.polution = polution;
+        this.buildingType = buildingType;
+        this.revenue = revenue;
+        this.accumulatedFloatRevenue = accumulatedFloatRevenue;
+        this.dayCounter = dayCounter;
+        this.revenueThisMonth = revenueThisMonth;
+        this.totalrevenue = totalrevenue;
+        this.funds = funds;
+    }
+
 
     public void applyEffects(Grille grille) {
         List<Case> casesInSquare = grille.getCasesInSquare(xpos, ypos, coverage);
@@ -703,5 +747,32 @@ public abstract class Building {
     public void setTotalrevenue(double totalrevenue) {
         this.totalrevenue = totalrevenue;
     }
+
+    //Méthode utile pour la sauvegarde 
+    @Override
+    public String toString() {
+        return  xpos +
+                "," + ypos +
+                "," + coverage +
+                "," + accesWater +
+                "," + accesElectricity +
+                "," + costBuilding +
+                "," + costMaintainingBuilding +
+                "," + health +
+                "," + humanCapacity +
+                "," + level +
+                "," + MaxLevel +
+                "," + isDestroyed +
+                "," + isInDisasterZone +
+                "," + polution +
+                "," + buildingType +
+                "," + revenue +
+                "," + accumulatedFloatRevenue +
+                "," + dayCounter +
+                "," + revenueThisMonth +
+                "," + totalrevenue +
+                "," + funds;
+    }
+
 }
 

@@ -14,6 +14,10 @@ public class Store extends EntertainmentBuilding {
         setRevenue(19573.0);
     }
 
+    public Store(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

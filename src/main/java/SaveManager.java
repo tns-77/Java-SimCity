@@ -11,6 +11,7 @@ import main.java.model.Building.*;
 
 public class SaveManager {
 
+    
     /**
      * Sauvegarde l'état du jeu dans un fichier texte.
      *
@@ -53,12 +54,34 @@ public class SaveManager {
 
             writer.write("Buildings:\n");
             for (Building building : gameState.getBuildings()) {
-                if(building instanceof CompanyBuilding)
-                writer.write(((CompanyBuilding)building).toString() + "\n");
-                else if (building instanceof SocialHousing) {
-                    writer.write(((SocialHousing)building).toString() + "\n");
-                }
+                // if(building instanceof CompanyBuilding)
+                // writer.write(((CompanyBuilding)building).toString() + "\n");
+                // else if (building instanceof SocialHousing) {
+                //     writer.write(((SocialHousing)building).toString() + "\n");
+                // }else{
+                //     writer.write(building.toString());
+                // }
+                writer.write(building.toString() + "\n");
             }
+            writer.write("\n");
+
+            writer.write("Zones:\n");
+            for(ZoneStatistique zone : gameState.getZones()){
+                writer.write(zone.toString()+"\n");
+            }
+            writer.write("\n");
+
+            writer.write("Population List :\n");
+            for(Citizen citizen : gameState.getPopulationList()){
+                writer.write(citizen.toString()+"\n");
+            }
+            writer.write("\n");
+
+            writer.write("New Population List :\n");
+            for(Citizen citizen : gameState.getNewPopulation()){
+                writer.write(citizen.toString()+"\n");
+            }
+            writer.write("\n");
 
             System.out.println("Jeu sauvegardé en texte : " + filePath);
         } catch (IOException e) {
@@ -84,47 +107,84 @@ public class SaveManager {
             TaxManager taxManager = new TaxManager(10);
             UtilityManager utilityManager = new UtilityManager();
             List<Building> buildings = new ArrayList<>();
+            List<ZoneStatistique> zones = new ArrayList<>();
+            List<Citizen> populationList = new ArrayList<>();
+            List<Citizen> newPopulation = new ArrayList<>();
 
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith("Grille:")) {
-                    //grille = parseGrille(reader);
-                } else if (line.startsWith("Economy:")) {
+                    grille = parseGrille(reader);
+                } 
+                else if (line.startsWith("Economy:")) {
                     economy = new Economy(Integer.parseInt(reader.readLine()));
-                } else if (line.startsWith("Population:")) {
+                } 
+                else if (line.startsWith("Population:")) {
                     population = Integer.parseInt(reader.readLine());
-                } else if (line.startsWith("ServiceManager:")) {
+                } 
+                else if (line.startsWith("ServiceManager:")) {
                     String[] parts = reader.readLine().split(",");
                     serviceManager.setPoliceCoverage(Integer.parseInt(parts[0]));
                     serviceManager.setFireCoverage(Integer.parseInt(parts[1]));
                     serviceManager.setHealthCoverage(Integer.parseInt(parts[2]));
                     serviceManager.setEducationCoverage(Integer.parseInt(parts[3]));
-                } else if (line.startsWith("PopulationManager:")) {
+                } 
+                else if (line.startsWith("PopulationManager:")) {
                     String[] parts = reader.readLine().split(",");
                     populationManager.setPopulation(Integer.parseInt(parts[0]));
                     populationManager.setResidentialDemand(Integer.parseInt(parts[1]));
                     populationManager.setCommercialDemand(Integer.parseInt(parts[2]));
                     populationManager.setIndustrialDemand(Integer.parseInt(parts[3]));
-                } else if (line.startsWith("SatisfactionManager:")) {
+                } 
+                else if (line.startsWith("SatisfactionManager:")) {
                     satisfactionManager.setSatisfaction(Integer.parseInt(reader.readLine()));
-                } else if (line.startsWith("TaxManager:")) {
+                } 
+                else if (line.startsWith("TaxManager:")) {
                     taxManager.setTaxRate(Integer.parseInt(reader.readLine()));
-                } else if (line.startsWith("UtilityManager:")) {
+                } 
+                else if (line.startsWith("UtilityManager:")) {
                     String[] parts = reader.readLine().split(",");
                     utilityManager.setHasWater(Boolean.parseBoolean(parts[0]));
                     utilityManager.setHasElectricity(Boolean.parseBoolean(parts[1]));
-                } else if (line.startsWith("Buildings:")) {
+                } 
+                else if (line.startsWith("Buildings:")) {
                     while ((line = reader.readLine()) != null && !line.isEmpty()) {
                         buildings.add(parseBuilding(line));
+                    }
+                }
+
+                else if (line.startsWith("Zones:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        zones.add(parseZone(line));
+                    }
+                }
+                else if (line.startsWith("Population List :")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        populationList.add(parseCitizen(line));
+                    }
+                }
+                else if (line.startsWith("New Population List :")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        newPopulation.add(parseCitizen(line));
                     }
                 }
             }
 
             return new GameState(grille, economy, population, serviceManager, populationManager,
-                                satisfactionManager, taxManager, utilityManager, null, buildings, null, null);
+                                satisfactionManager, taxManager, utilityManager, null, buildings,zones,populationList,newPopulation, null, null);
         } catch (IOException e) {
             System.err.println("Erreur lors du chargement : " + e.getMessage());
             return null;
         }
+    }
+
+    private static Citizen parseCitizen(String line) {
+        String[] parts = line.split(",");
+        return new Citizen(parts);
+    }
+
+    private static ZoneStatistique parseZone(String line) {
+        String[] parts = line.split(",");
+        return new ZoneStatistique(parts);
     }
 
     private static Grille parseGrille(BufferedReader reader) throws IOException {
@@ -139,11 +199,25 @@ public class SaveManager {
         Grille grille = new Grille(width, height,zone);
 
         // Lire les lignes suivantes pour remplir la grille
-        for (int x = 0; x < height; x++) {
+        for (int y = 0; y < height; y++) {
             String line = reader.readLine();
             String[] cases = line.split(",");
-            for (int y = 0; y < width; y++) {
-                CaseType caseType = CaseType.valueOf(cases[y]); // Convertir la chaîne en enum CaseType
+            for (int x = 0; x < width; x++) {
+                CaseType caseType = CaseType.WILD;
+                switch (Integer.parseInt(cases[x])) {
+                    case 0:
+                        caseType = CaseType.CLEARED;
+                        break;
+                    case 1:
+                        caseType = CaseType.OCCUPIED;
+                        break;
+                    case 2:
+                        caseType = CaseType.TREE;
+                        break;
+                    case 3:
+                        caseType = CaseType.WILD;
+                        break;
+                }
                 grille.setTypeCase(x, y, caseType); // Définir le type de la case
             }
         }
@@ -155,60 +229,137 @@ public class SaveManager {
         // Diviser la ligne en parties séparées par des virgules
         String[] parts = line.split(",");
     
-        // Extraire le type de bâtiment
-        String buildingType = parts[0];
+        // // Extraire le type de bâtiment
+        // String buildingType = parts[0];
     
-        // Créer le bâtiment en fonction du type
-        switch (buildingType) {
-            case "CompanyBuilding":
-                return parseCompanyBuilding(parts);
-            case "SocialHousing":
-                return parseSocialHousing(parts);
+        // // Créer le bâtiment en fonction du type
+        // switch (buildingType) {
+        //     case "CompanyBuilding":
+        //         return parseCompanyBuilding(parts);
+        //     case "SocialHousing":
+        //         return parseSocialHousing(parts);
+        //     default:
+        //         throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
+        // }
+
+        return loadBuilding(parts);
+    }
+
+    private static Building loadBuilding(String[] parts) {
+        switch (Enum.valueOf(BuildingType.class, parts[14])) {
+            case AIRPORT:
+                return new Airport(parts);
+            case BANK:
+                return new Bank(parts);
+            case BUSSTATION:
+                return new BusStation(parts);
+            case CINEMA:
+                return new Cinema(parts);
+            case FACTORY_CHEMICAL:
+                return new ChimicalFactory(parts);
+            case FACTORY_ELECTRONICS:
+                return new ElectricalFactory(parts);
+            case FIRE_STATION:
+                return new FireStation(parts);
+            case GARDEN:
+                return new Garden(parts);
+            case GRAVEYARD:
+                return new Graveyard(parts);
+            case HOSPITAL:
+                return new Hospital(parts);
+            case HOTEL:
+                return new Hotel(parts);
+            case HOUSE:
+                return new House(parts);
+            case HOUSEBUILDING:
+                return new HouseBuilding(parts);
+            case LIBRARY:
+                return new Library(parts);
+            case MALL:
+                return new Mall(parts);
+            case MAYOR:
+                return new Mayor(parts);
+            case MUSEUM:
+                return new Museum(parts);
+            case PARK:
+                return new Park(parts);
+            case POLICE:
+                return new Police(parts);
+            case POST:
+                return new Post(parts);
+            case POWER_PLANT:
+                return new PowerPlant(parts);
+            case PREFECTURE:
+                return new Prefecture(parts);
+            case PRISON:
+                return new Prison(parts);
+            case RESTAURANT:
+                return new Restaurant(parts);
+            case ROAD:
+                return new Road(parts);
+            case SCHOOL:
+                return new School(parts);
+            case SOCIALHOUSING:
+                return new SocialHousing(parts);
+            case STADIUM:
+                return new Stadium(parts);
+            case STORE:
+                return new Store(parts);
+            case SUBWAY:
+                return new Subway(parts);
+            case UNIVERSITY:
+                return new University(parts);
+            case WATER_TOWER:
+                return new WaterTower(parts);
+            case WATER_TREATMENT:
+                return new WaterTreatment(parts);
+            case WINDTURBINE:
+                return new WindTurbine(parts);
             default:
-                throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
+                throw new IllegalArgumentException("Type de bâtiment non supporté : " + parts[14]);
         }
     }
     
-    private static CompanyBuilding parseCompanyBuilding(String[] parts) {
-        int x = Integer.parseInt(parts[1]);
-        int y = Integer.parseInt(parts[2]);
-        int health = Integer.parseInt(parts[3]);
-        boolean destroyed = Boolean.parseBoolean(parts[4]);
-        int humanCapacity = Integer.parseInt(parts[5]);
-        double revenue = Double.parseDouble(parts[6]);
-        double operationalCost = Double.parseDouble(parts[7]);
-        boolean accessElectricity = Boolean.parseBoolean(parts[8]);
-        boolean accessWater = Boolean.parseBoolean(parts[9]);
-        double pollutionLevel = Double.parseDouble(parts[10]);
+    // private static CompanyBuilding parseCompanyBuilding(String[] parts) {
+    //     int x = Integer.parseInt(parts[1]);
+    //     int y = Integer.parseInt(parts[2]);
+    //     int health = Integer.parseInt(parts[3]);
+    //     boolean destroyed = Boolean.parseBoolean(parts[4]);
+    //     int humanCapacity = Integer.parseInt(parts[5]);
+    //     double revenue = Double.parseDouble(parts[6]);
+    //     double operationalCost = Double.parseDouble(parts[7]);
+    //     boolean accessElectricity = Boolean.parseBoolean(parts[8]);
+    //     boolean accessWater = Boolean.parseBoolean(parts[9]);
+    //     double pollutionLevel = Double.parseDouble(parts[10]);
     
-        CompanyBuilding building = new CompanyBuilding(x, y);
-        building.setHealth(health);
-        building.setDestroyed(destroyed);
-        building.setHumanCapacity(humanCapacity);
-        building.setRevenue(revenue);
-        building.setOperationalCost(operationalCost);
-        building.setAccesElectricity(accessElectricity);
-        building.setAccesWater(accessWater);
-        building.setPollutionLevel(pollutionLevel);
+    //     CompanyBuilding building = new CompanyBuilding(x, y);
+    //     building.setHealth(health);
+    //     building.setDestroyed(destroyed);
+    //     building.setHumanCapacity(humanCapacity);
+    //     building.setRevenue(revenue);
+    //     building.setOperationalCost(operationalCost);
+    //     building.setAccesElectricity(accessElectricity);
+    //     building.setAccesWater(accessWater);
+    //     building.setPollutionLevel(pollutionLevel);
     
-        return building;
-    }
+    //     return building;
+    // }
     
-    private static SocialHousing parseSocialHousing(String[] parts) {
-        int x = Integer.parseInt(parts[1]);
-        int y = Integer.parseInt(parts[2]);
-        int health = Integer.parseInt(parts[3]);
-        boolean destroyed = Boolean.parseBoolean(parts[4]);
-        int address = Integer.parseInt(parts[5]);
-        int maxResidents = Integer.parseInt(parts[6]);
-        double happinessLevel = Double.parseDouble(parts[7]);
+    // private static SocialHousing parseSocialHousing(String[] parts) {
+    //     int x = Integer.parseInt(parts[1]);
+    //     int y = Integer.parseInt(parts[2]);
+    //     int health = Integer.parseInt(parts[3]);
+    //     boolean destroyed = Boolean.parseBoolean(parts[4]);
+    //     int address = Integer.parseInt(parts[5]);
+    //     int maxResidents = Integer.parseInt(parts[6]);
+    //     double happinessLevel = Double.parseDouble(parts[7]);
     
-        SocialHousing building = new SocialHousing(x, y);
-        building.setHealth(health);
-        building.setDestroyed(destroyed);
-        building.setMaxResidents(maxResidents);
-        building.setHappinessLevel(happinessLevel);
+    //     SocialHousing building = new SocialHousing(x, y);
+    //     building.setHealth(health);
+    //     building.setDestroyed(destroyed);
+    //     building.setMaxResidents(maxResidents);
+    //     building.setHappinessLevel(happinessLevel);
     
-        return building;
-    }
+    //     return building;
+    // }
 }

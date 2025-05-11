@@ -14,6 +14,10 @@ public class Mall extends EntertainmentBuilding {
         setRevenue(384520.0);
     }
 
+    public Mall(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

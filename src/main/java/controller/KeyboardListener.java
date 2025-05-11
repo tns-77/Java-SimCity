@@ -37,18 +37,23 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().getUtilityManager(),
                     metropolis.getGrilleManager(),
                     metropolis.getGrilleManager().getBuildings(),
+                    metropolis.getGrilleManager().getZones(),
+                    metropolis.getGrilleManager().getPopulation(),
+                    metropolis.getGrilleManager().getNewPopulation(),
                     metropolis.getGrilleManager().getBuildingManager(),
                     metropolis
                 );
                 
-                SaveManager.saveGame(gameState, "saves/game_save.txt"); // Utiliser l'extension .json
+
+                SaveManager.saveGame(gameState, "2025-vr1-b-metropolis/saves/game_save.txt"); // Utiliser l'extension .json
+                System.out.println("Game saved");
                 break;
     
             case 'l': // Charger l'état du jeu
-                GameState loadedGameState = SaveManager.loadGame("saves/game_save.txt");
+                GameState loadedGameState = SaveManager.loadGame("2025-vr1-b-metropolis/saves/game_save.txt");
                 if (loadedGameState != null) {
                     // Restaurer tous les composants du jeu
-                    metropolis = loadedGameState.getMetropolis();
+                    // metropolis = loadedGameState.getMetropolis();
                     metropolis.getGrilleManager().setGrille(loadedGameState.getGrille());
                     metropolis.getGrilleManager().setEconomy(loadedGameState.getEconomy());
                     metropolis.getGrilleManager().getPopulationManager().setPopulation(loadedGameState.getPopulation());
@@ -59,9 +64,16 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().setUtilityManager(loadedGameState.getUtilityManager());
                     metropolis.getGrilleManager().setBuildings(loadedGameState.getBuildings());
                     metropolis.getGrilleManager().setBuildingManager(loadedGameState.getBuildingManager());
+                    metropolis.getGrilleManager().setZones(loadedGameState.getZones());
+                    metropolis.getGrilleManager().setPopulation(loadedGameState.getPopulationList());
+                    metropolis.getGrilleManager().setNewPopulation(loadedGameState.getNewPopulation());
+                    System.out.println(loadedGameState.getZones().size());
+                    System.out.println(loadedGameState.getZones().get(0).getX() + " " + loadedGameState.getZones().get(0).getY());
+                    System.out.println(loadedGameState.getZones().get(0).getWidth() + " " + loadedGameState.getZones().get(0).getHeight());
 
                     // Rafraîchir l'affichage
                     metropolis.refreshView();
+                    System.out.println("save loaded");
                 } else {
                     System.err.println("Aucune sauvegarde trouvée.");
                 }

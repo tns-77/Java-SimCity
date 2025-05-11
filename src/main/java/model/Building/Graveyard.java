@@ -23,6 +23,10 @@ public class Graveyard extends ServiceBuilding {
         setBuildingType(BuildingType.GRAVEYARD);
     }
 
+    public Graveyard(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service du cimetière.
      * Actuellement, cette méthode ne contient aucune implémentation.

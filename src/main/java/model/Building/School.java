@@ -23,6 +23,10 @@ public class School extends ServiceBuilding {
         setBuildingType(BuildingType.SCHOOL);
     }
 
+    public School(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de l'école.
      * Actuellement, cette méthode ne contient aucune implémentation.

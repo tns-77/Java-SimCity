@@ -24,6 +24,10 @@ public class FireStation extends ServiceBuilding {
 
     }
 
+    public FireStation(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la caserne de pompiers.
      * Actuellement, cette méthode ne contient aucune implémentation.

@@ -123,5 +123,12 @@ public class GridController {
             grille.supprimerBatiment(b);
         }
     }
+
+    public void setGrille(Grille grille) {
+        this.grille = grille;
+    }
     
+    public void setEconomy(Economy economy) {
+        this.economy = economy;
+    }
 }

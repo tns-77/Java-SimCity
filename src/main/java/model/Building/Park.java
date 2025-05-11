@@ -14,6 +14,10 @@ public class Park extends EntertainmentBuilding {
 
     }
 
+    public Park(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
     }
 

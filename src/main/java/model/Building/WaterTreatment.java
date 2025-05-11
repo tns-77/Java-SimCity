@@ -26,6 +26,10 @@ public class WaterTreatment extends FactoryBuilding {
 
     }
 
+    public WaterTreatment(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // le travail de l'usine, à implémenter avec le timer 
     }

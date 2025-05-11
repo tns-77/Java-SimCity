@@ -24,6 +24,10 @@ public class Mayor extends ServiceBuilding {
 
     }
 
+    public Mayor(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la mairie.
      * Actuellement, cette méthode ne contient aucune implémentation.

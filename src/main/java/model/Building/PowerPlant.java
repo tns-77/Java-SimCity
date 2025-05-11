@@ -45,6 +45,10 @@ import main.java.model.BuildingType;
         }
 
     
+    public PowerPlant(String[] parts) {
+        super(parts);
+    }
+    
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }

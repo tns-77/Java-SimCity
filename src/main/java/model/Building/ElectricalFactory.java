@@ -37,6 +37,10 @@ public class ElectricalFactory extends FactoryBuilding {
         setRevenue(30000.0);
     }
 
+    public ElectricalFactory(String[] parts) {
+        super(parts);
+    }
+
     @Override
     public boolean isRevenueGenerating() {
         return true;

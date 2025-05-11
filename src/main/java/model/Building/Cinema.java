@@ -14,6 +14,10 @@ public class Cinema extends EntertainmentBuilding {
         setRevenue(31478.0);
     }
 
+    public Cinema(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

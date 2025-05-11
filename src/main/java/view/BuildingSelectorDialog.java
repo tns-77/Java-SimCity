@@ -137,6 +137,7 @@ public class BuildingSelectorDialog extends JDialog {
                 metropolis.getGrilleManager().setCurrentBuildingType(imgType);
                 metropolis.getGrilleManager().setSelectedBuilding(imgType);
                 dispose(); // fermer le dialogue
+                metropolis.getScreen().requestFocus();
             }
         });
 
