@@ -1,7 +1,7 @@
 package main.java.view;
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.*;
 
 /**
@@ -46,46 +46,38 @@ public class Begin extends JPanel {
         
         this.setLayout(null);
 
-                // Rendre le panel focalisable et lui demander le focus
-        setFocusable(true);
-        requestFocusInWindow();
-
-        // Ajouter un KeyListener pour détecter P, N, D
-        addKeyListener(new KeyAdapter() {
+        // Ajouter un MouseListener pour écouter les clics de souris
+        this.addMouseListener(new MouseAdapter() {
             @Override
-            public void keyPressed(KeyEvent e) {
-                char c = Character.toUpperCase(e.getKeyChar());
-                switch (c) {
-                    case 'P':
-                        selectPaisible();
-                        break;
-                    case 'N':
-                        selectNormale();
-                        break;
-                    case 'D':
-                        selectDifficile();
-                        break;
-                }
+            public void mouseClicked(MouseEvent e) {
+                int x = e.getX();  // Obtenir la position X du clic
+                int y = e.getY();  // Obtenir la position Y du clic
+                mouseClique(x, y); // Appeler la méthode personnalisée pour gérer le clic
             }
         });
     }
 
-    private void selectPaisible() {
-        // Action "Paisible"
-        metropolis.initWindow2();
-        GameStates.gameState = GameStates.GAME;
-        metropolis.showTimerButtons();
-        metropolis.setTimerRunning(true);
-    }
+    /**
+     * Méthode appelée lorsqu'un clic de souris est détecté.
+     * Elle vérifie si le clic est à l'intérieur d'un des boutons et agit en conséquence :
+     * démarrer le jeu, ouvrir les options ou quitter l'application.
+     *
+     * @param x Position X du clic de souris.
+     * @param y Position Y du clic de souris.
+     */
+    public void mouseClique(int x, int y) {
+        if (buttonP.contains(x, y)) {
+            System.out.println("haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaehehehe");
+            metropolis.initWindow2();
+            GameStates.gameState = GameStates.GAME;
+            metropolis.showTimerButtons();
+            metropolis.setTimerRunning(true);
 
-    private void selectNormale() {
-        // Action "Normale"
-        GameStates.gameState = GameStates.OPTION;
-    }
-
-    private void selectDifficile() {
-        // Action "Difficile"
-        System.exit(0);
+        } else if (buttonN.contains(x, y)) {
+            GameStates.gameState = GameStates.OPTION;
+        } else if (buttonH.contains(x, y)) {
+            System.exit(0);
+        }
     }
 
     /**
