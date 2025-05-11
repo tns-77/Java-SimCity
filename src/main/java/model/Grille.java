@@ -31,7 +31,7 @@ public class Grille {
         }
         this.zone=zone;
         
-        initializeForests(10,3);
+        //initializeForests(10,3);
     }
 
 
@@ -106,10 +106,7 @@ public class Grille {
         return count;
     }
 
-    public void setElectricityCable(int x, int y) {
-        grid[x][y].setElectricityCable(!getCase(x, y).isElectricityCable());
 
-    }
     
     public int countSpecificTileBuildingType(BuildingType type) {
         int count = 0;
@@ -123,6 +120,23 @@ public class Grille {
         return count;
     }
 
+
+
+    public boolean isPlacementValid(Building b, int x, int y, int size) {
+        if (!isCaseLibre(x, y, size)){
+            return false;
+        } 
+        if(b.getBuildingType()==BuildingType.ROAD||b.getBuildingType()==BuildingType.ELECTRIC_POLE){
+            return true;
+        }
+        if (!estZoneCompatible(b, x, y, size)) {
+            System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
+            return false;
+        }
+        return !estAdjacentIncompatible(b, x, y);
+    }
+    
+    
     public int getWidth() {
         return this.width;
     }
@@ -214,19 +228,7 @@ public class Grille {
     }
 
 
-    public boolean isPlacementValid(Building b, int x, int y, int size) {
-        if (!isCaseLibre(x, y, size)){
-            return false;
-        } 
-        if(b.getBuildingType()==BuildingType.ROAD){
-            return true;
-        }
-        if (!estZoneCompatible(b, x, y, size)) {
-            System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
-            return false;
-        }
-        return !estAdjacentIncompatible(b, x, y);
-    }
+    
 
     public void placerBatiment(Building b, int x, int y) {
         int size = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);

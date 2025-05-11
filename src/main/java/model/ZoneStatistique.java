@@ -1,15 +1,7 @@
 package main.java.model;
 
-import java.util.ArrayList;
-import java.util.List;
-import main.java.model.Building.Building;
-import main.java.model.Building.CompanyBuilding;
-import main.java.model.Building.EntertainmentBuilding;
-import main.java.model.Building.FactoryBuilding;
-import main.java.model.Building.ResidentialBuilding;
-import main.java.model.Building.ResourceBuilding;
-import main.java.model.Building.ServiceBuilding;
-
+import java.util.*;
+import main.java.model.Building.*;
 /**
  * Représente une zone dans le simulateur avec des statistiques évoluées.
  * Les indicateurs calculés incluent : taux de pollution, criminalité, satisfaction,
@@ -18,27 +10,25 @@ import main.java.model.Building.ServiceBuilding;
  *
  */
 public class ZoneStatistique {
-    // Coordonnées et dimensions de la zone
-    private int x, y, width, height;
+
+    private final int x, y, width, height;
     // Type de zone ("RESIDENTIEL", "INDUSTRIEL", "COMMERCIAL", "AFFAIRES", etc.)
-    private String type;
+
+    private final String type;
     // Liste des bâtiments présents dans la zone (mise à jour par ajouterBuilding ou mettreAJourBatiments)
-    private List<Building> buildingsDansZone = new ArrayList<>();
+
+    private final List<Building> buildingsDansZone = new ArrayList<>();
+
+    // Électricité 
+    private boolean alimentee = false;
+    private int fluxRecu = 0;
+    private double pourcentageAlimentation = 0;
 
     // Statistiques
-    private double tauxPollution;
-    private double tauxCriminalite;
-    private double tauxSatisfaction;
-    private int populationTotale;
-    private int densite;
-    private double pib;                         // Produit Intérieur Brut de la zone
-    private double indiceDynamismeEconomique;   // Indice d'activité économique locale
-    private double indiceBienEtre;              // Indice global de qualité de vie
-    private double indiceImpactEcologique;      // Mesure de l'impact environnemental
-    private double indiceConnectivite;          // Indice de desserte/infrastructures (ex : réseau routier)
-    private double indiceSecurite;              // Indice de sécurité (basé sur la criminalité)
-    private double indiceDivertissement;
-
+    private double tauxPollution, tauxCriminalite, tauxSatisfaction;
+    private int populationTotale, densite;
+    private double pib, indiceDynamismeEconomique, indiceBienEtre;
+    private double indiceImpactEcologique, indiceConnectivite, indiceSecurite, indiceDivertissement;
 
     public ZoneStatistique(int x, int y, int width, int height, String type) {
         this.x = x;
@@ -47,6 +37,7 @@ public class ZoneStatistique {
         this.height = height;
         this.type = type;
     }
+
 
     public ZoneStatistique(String[] parts) {
         int x = Integer.parseInt(parts[0]);
@@ -86,10 +77,12 @@ public class ZoneStatistique {
         this.indiceDivertissement = indiceDivertissement;
     }
 
+
+
     /**
      * Vérifie si la case (tile) se trouve dans la zone.
      */
-    public boolean containsTile(int tileX, int tileY) {
+        public boolean containsTile(int tileX, int tileY) {
         return tileX >= x && tileX < x + width && tileY >= y && tileY < y + height;
     }
 
@@ -97,20 +90,29 @@ public class ZoneStatistique {
      * Vérifie si un bâtiment se trouve dans la zone.
      */
     public boolean contient(Building b) {
-        int bx = b.getXpos();
-        int by = b.getYpos();
-        return bx >= x && bx < x + width && by >= y && by < y + height;
+        return containsTile(b.getXpos(), b.getYpos());
     }
 
-    /**
+    public boolean contient(int px, int py) {
+        return containsTile(px, py);
+    }
+
+    public boolean chevauche(ZoneStatistique autre) {
+        return x < autre.x + autre.width &&
+               x + width > autre.x &&
+               y < autre.y + autre.height &&
+               y + height > autre.y;
+    }
+
+ /**
      * Ajoute un bâtiment à la liste interne s'il se trouve dans la zone.
      */
-    public void ajouterBuilding(Building b) {
+        public void ajouterBuilding(Building b) {
         if (contient(b)) {
             buildingsDansZone.add(b);
         }
     }
-    
+
     /**
      * Met à jour la liste des bâtiments présents dans la zone, en filtrant
      * l'ensemble des bâtiments fournis.
@@ -120,30 +122,18 @@ public class ZoneStatistique {
     public void mettreAJourBatiments(List<Building> tousLesBatiments) {
         buildingsDansZone.clear();
         for (Building b : tousLesBatiments) {
-            ajouterBuilding(b); // Appelle ta méthode centralisée
+            ajouterBuilding(b);
+            if (b instanceof ElectricalFactory factory && this.contient(factory)) {
+                factory.setZone(this);
+            }
+            
+            
+            
         }
     }
-    
 
-    /**
-     * Vérifie si les coordonnées (x, y) se trouvent dans la zone.
-     */
-    public boolean contient(int x, int y) {
-        return x >= this.x && x < this.x + this.width &&
-               y >= this.y && y < this.y + this.height;
-    }
-
-    /**
-     * Vérifie si cette zone chevauche (se superpose) avec une autre zone.
-     *
-     * @param autre La zone avec laquelle vérifier le chevauchement.
-     * @return true si les zones se chevauchent, false sinon.
-     */
-    public boolean chevauche(ZoneStatistique autre) {
-        return this.x < autre.x + autre.width &&
-               this.x + this.width > autre.x &&
-               this.y < autre.y + autre.height &&
-               this.y + this.height > autre.y;
+    public List<Building> getBuildingsDansZone() {
+        return buildingsDansZone;
     }
 
     /**
@@ -154,56 +144,67 @@ public class ZoneStatistique {
      * @return true si le bâtiment est compatible, false sinon.
      */
     public boolean isCompatibleWith(BuildingType type) {
-        String zoneType = this.type.toUpperCase();
-        return switch (zoneType) {
+        return switch (this.type.toUpperCase()) {
             case "RESIDENTIEL" -> type == BuildingType.HOUSE || type == BuildingType.SOCIALHOUSING;
-            case "COMMERCIAL"  -> type == BuildingType.RESTAURANT;
-            case "INDUSTRIEL"  -> type == BuildingType.FACTORY_CHEMICAL || type == BuildingType.FACTORY_ELECTRONICS;
-            case "AFFAIRES"    -> type == BuildingType.PREFECTURE || type == BuildingType.BANK;
-            default            -> true;
+            case "COMMERCIAL" -> type == BuildingType.RESTAURANT;
+            case "INDUSTRIEL" -> type == BuildingType.FACTORY_CHEMICAL || type == BuildingType.FACTORY_ELECTRONICS;
+            case "AFFAIRES" -> type == BuildingType.PREFECTURE || type == BuildingType.BANK;
+            default -> true;
         };
     }
 
+    // Elec
+    public boolean isAlimentee() {
+        return alimentee;
+    }
 
+    public void setAlimentee(boolean alimentee) {
+        this.alimentee = alimentee;
+    }
 
-   
+    public int getFluxRecu() {
+        return fluxRecu;
+    }
 
-    /**
-     * Met à jour l'ensemble des statistiques de la zone en parcourant toutes
-     * les cases de la grille situées dans la zone, en agrégant pollution, criminalité,
-     * satisfaction et contributions économiques, puis en calculant les indicateurs spécifiques.
-     *
-     * Cette méthode s'appuie sur la logique des indices avancés (PIB, dynamisme économique, bien-être, impact écologique,
-     * connectivité et sécurité) en fonction du type de zone.
-     *
-     * @param grille La grille du jeu contenant les cases.
-     */
+    public void setFluxRecu(int fluxRecu) {
+        this.fluxRecu = fluxRecu;
+    }
+
+    public double getPourcentageAlimentation() {
+        return pourcentageAlimentation;
+    }
+
+    public void setPourcentageAlimentation(double pourcentage) {
+        this.pourcentageAlimentation = pourcentage;
+    }
+
+    public int getTotalDemand() {
+        return buildingsDansZone.stream().mapToInt(Building::getElectricityDemand).sum();
+    }
+
+    public ElectricalFactory getElectricalFactory() {
+        for (Building b : buildingsDansZone) {
+            if (b instanceof ElectricalFactory f) return f;
+        }
+        return null;
+    }
+
+    // === Mise à jour des statistiques ===
     public void mettreAJourStatistiquesComplete(Grille grille) {
-        double totalPollution = 0;
-        double totalCriminalite = 0;
-        double totalSatisfaction = 0;
-        double totalPIB = 0;
-    
-        int totalCells = 0;
-        int roadCells = 0;
-        int transportCells = 0;
-    
-        int populationReelle = 0;
-        int populationTravailleuse = 0;
-        int citoyensDesservisParServices = 0;
-        int citoyensDesservisParLoisirs = 0;
-        int espacesVerts = 0;
-        int nbBatimentsIndustriels = 0;
-    
+        double totalPollution = 0, totalCriminalite = 0, totalSatisfaction = 0, totalPIB = 0;
+        int totalCells = 0, roadCells = 0, transportCells = 0;
+        int populationReelle = 0, populationTravailleuse = 0, citoyensDesservisParServices = 0;
+        int citoyensDesservisParLoisirs = 0, espacesVerts = 0, nbBatimentsIndustriels = 0;
+
         for (int i = x; i < x + width; i++) {
             for (int j = y; j < y + height; j++) {
                 Case c = grille.getCase(i, j);
                 if (c == null) continue;
                 totalCells++;
-    
+
                 totalPollution += c.getPolution();
                 totalCriminalite += c.getCriminalite();
-    
+
                 Building b = c.getBuilding();
                 if (b == null) continue;
     
@@ -213,146 +214,122 @@ public class ZoneStatistique {
                 if (type == BuildingType.GARDEN) espacesVerts++;
     
                 if (b instanceof ResidentialBuilding res) {
-                    int nbRes = res.getResidents().size();
-                    populationReelle += nbRes;
+                    populationReelle += res.getResidents().size();
                     totalSatisfaction += calculerSatisfactionResidents(res);
                     totalPIB += calculerPIBResidents(res);
                 }
-    
+
                 if (b instanceof CompanyBuilding comp) {
                     int nbEmp = comp.getEmployees().size();
                     populationTravailleuse += nbEmp;
                     totalSatisfaction += calculerSatisfactionEntreprise(comp, nbEmp);
                     totalPIB += comp.getRevenue();
                 }
-    
+
                 if (b instanceof ServiceBuilding service) {
-                    int served = countCitizensWithinRadius(service, service.getCoverage(), grille.getBatiments()); // à implémenter ou estimer
+                    int served = countCitizensWithinRadius(service, service.getCoverage(), grille.getBatiments());
                     citoyensDesservisParServices += served;
                     totalSatisfaction += service.getServiceQuality() * served;
                 }
-    
+
                 if (b instanceof FactoryBuilding factory) {
                     nbBatimentsIndustriels++;
                     double eff = factory.getEfficiency();
                     int estimatedWorkers = estimerMainDoeuvreUsine(eff);
                     populationTravailleuse += estimatedWorkers;
                     totalSatisfaction -= calculerMalusUsine(eff, estimatedWorkers);
-                    totalPIB += factory.getEfficiency() * 100; // estimation
+                    totalPIB += factory.getEfficiency() * 100;// estimation
                 }
-    
+
                 if (b instanceof ResourceBuilding resource) {
-                    int prod = resource.getProductionRate();
-                    int cap = resource.getHumanCapacity();
+                    int prod = resource.getProductionRate(), cap = resource.getHumanCapacity();
                     totalSatisfaction -= calculerImpactExtraction(prod, cap);
                     populationTravailleuse += cap;
-                    totalPIB += prod *10;
+                    totalPIB += prod * 10;
                 }
+
                 if (b instanceof EntertainmentBuilding loisir) {
                     int served = countCitizensWithinRadius(loisir, loisir.getCoverage(), grille.getBatiments());
                     citoyensDesservisParLoisirs += served;
-                    totalSatisfaction += 0.2 * served;  // ajustable selon l'effet moyen d'un bâtiment de loisir
+                    totalSatisfaction += 0.2 * served;
                 }
-
-    
-                
             }
         }
-    
+
         populationTotale = populationReelle + populationTravailleuse;
         tauxPollution = totalCells > 0 ? totalPollution / totalCells : 0;
         tauxCriminalite = totalCells > 0 ? totalCriminalite / totalCells : 0;
         tauxSatisfaction = populationTotale > 0 ? totalSatisfaction / populationTotale : 0;
         densite = totalCells > 0 ? populationTotale / totalCells : 0;
-    
-        indiceConnectivite = totalCells > 0 ? (roadCells + 2 * transportCells) / (double) totalCells : 0;
+
+        indiceConnectivite = ratio(roadCells + 2 * transportCells, totalCells);
         indiceSecurite = 1 - (tauxCriminalite / 100.0);
-    
-        indiceImpactEcologique = 
-            0.5 * tauxPollution / 100.0 +
-            0.3 * ratio(nbBatimentsIndustriels, buildingsDansZone.size()) -
-            0.2 * ratio(espacesVerts, buildingsDansZone.size());
-    
-        indiceDynamismeEconomique = ratio((int)totalPIB,populationTravailleuse);
+        indiceImpactEcologique = 0.5 * tauxPollution / 100.0
+                                + 0.3 * ratio(nbBatimentsIndustriels, buildingsDansZone.size())
+                                - 0.2 * ratio(espacesVerts, buildingsDansZone.size());
+        indiceDynamismeEconomique = ratio((int) totalPIB, populationTravailleuse);
         indiceDivertissement = ratio(citoyensDesservisParLoisirs, populationTotale);
 
-    
-        indiceBienEtre =
-            0.5 * tauxSatisfaction +
-            0.2 * indiceSecurite +
-            0.1 * ratio(citoyensDesservisParServices, populationTotale) +
-            0.1 * ratio(citoyensDesservisParLoisirs, populationTotale) -
-            0.1 * indiceImpactEcologique;
-    
+        indiceBienEtre = 0.5 * tauxSatisfaction
+                       + 0.2 * indiceSecurite
+                       + 0.1 * ratio(citoyensDesservisParServices, populationTotale)
+                       + 0.1 * ratio(citoyensDesservisParLoisirs, populationTotale)
+                       - 0.1 * indiceImpactEcologique;
+
         pib = totalPIB;
     }
 
+    // === Utilitaires internes ===
     private double ratio(int a, int b) {
         return b == 0 ? 0 : (double) a / b;
     }
 
     private int countCitizensWithinRadius(Building center, int radius, List<Building> allBuildings) {
-        int cx = center.getXpos();
-        int cy = center.getYpos();
-        int total = 0;
-    
+        int cx = center.getXpos(), cy = center.getYpos(), total = 0;
         for (Building b : allBuildings) {
-            int dx = b.getXpos() - cx;
-            int dy = b.getYpos() - cy;
-            double distanceSquared = dx * dx + dy * dy;
-    
-            if (distanceSquared <= radius * radius) {
-                total += b.getEmployees().size();  // C'est ta vraie population ici
+            int dx = b.getXpos() - cx, dy = b.getYpos() - cy;
+            if ((dx * dx + dy * dy) <= radius * radius) {
+                total += b.getEmployees().size();
             }
         }
-    
         return total;
     }
-    
-    
-    
 
     private double calculerSatisfactionResidents(ResidentialBuilding res) {
-        return res.getResidents().stream()
-                 .mapToDouble(c -> c.getHappiness() / 100.0)
-                 .sum();
+        return res.getResidents().stream().mapToDouble(c -> c.getHappiness() / 100.0).sum();
     }
-    
+
     private double calculerPIBResidents(ResidentialBuilding res) {
-        return res.getResidents().stream()
-                 .mapToDouble(c -> c.getRevenu() * (c.getHappiness() / 100.0))
-                 .sum();
+        return res.getResidents().stream().mapToDouble(c -> c.getRevenu() * (c.getHappiness() / 100.0)).sum();
     }
-    
+
     private double calculerSatisfactionEntreprise(CompanyBuilding comp, int nbEmp) {
         return comp.calculateProfit() > 0 ? 0.8 * nbEmp : 0.4 * nbEmp;
     }
-    
+
     private int estimerMainDoeuvreUsine(double efficiency) {
-        return (int) Math.ceil(20.0 / efficiency); // Ajustable
+        return (int) Math.ceil(20.0 / efficiency);
     }
-    
+
     private double calculerMalusUsine(double efficiency, int workers) {
         return (1.0 - efficiency) * 0.5 * workers;
     }
-    
-    private double calculerImpactExtraction(int production, int capacity) {
-        return (production / 100.0) * capacity;
-    }
-    
 
-
-    public double getPib() {
-        return pib;
+    private double calculerImpactExtraction(int prod, int cap) {
+        return (prod / 100.0) * cap;
     }
 
-    public double getIndiceDynamismeEconomique() {
-        return indiceDynamismeEconomique;
-    }
+    public String getType() { return type; }
+    public int getX() { return x; }
+    public int getY() { return y; }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
 
-    public double getIndiceBienEtre() {
-        return indiceBienEtre;
-    }
+    public double getTauxPollution() { return tauxPollution; }
+    public double getTauxCriminalite() { return tauxCriminalite; }
+    public double getTauxSatisfaction() { return tauxSatisfaction; }
+    public int getPopulationTotale() { return populationTotale; }
+    public int getDensite() { return densite; }
 
     public double getIndiceImpactEcologique() {
         return indiceImpactEcologique;
@@ -435,5 +412,14 @@ public class ZoneStatistique {
             indiceSecurite + "," + indiceDivertissement;
     }
 
+
+    public double getPib() { return pib; }
+    public double getIndiceDynamismeEconomique() { return indiceDynamismeEconomique; }
+    public double getIndiceBienEtre() { return indiceBienEtre; }
+    public double getIndiceImpactEcologique() { return indiceImpactEcologique; }
+    public double getIndiceConnectivite() { return indiceConnectivite; }
+    public double getIndiceSecurite() { return indiceSecurite; }
+    public double getIndiceDivertissement() { return indiceDivertissement; }
+    public void setIndiceDivertissement(double indice) { this.indiceDivertissement = indice; }
 
 }

@@ -20,9 +20,6 @@ public class KeyboardListener implements KeyListener {
             case ' ':
                 metropolis.getGrilleManager().changeType();
                 break;
-            case 's':
-                metropolis.getGrilleManager().setCableView();
-                break;
             case 'u':  
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
