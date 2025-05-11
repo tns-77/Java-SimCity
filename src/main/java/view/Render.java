@@ -8,7 +8,6 @@ import main.java.model.BuildingType;
 import main.java.model.Car;
 import main.java.model.CaseType;
 import main.java.model.GameConfig;
-import main.java.model.Grille;
 import main.java.model.GrilleManager;
 import main.java.model.NaturalDisasterEvent;
 import main.java.model.RoadGraph;

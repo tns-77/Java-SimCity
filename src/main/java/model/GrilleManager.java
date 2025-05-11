@@ -2,9 +2,7 @@ package main.java.model;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.Timer;
-
 import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.view.Metropolis;
@@ -68,7 +66,7 @@ public class GrilleManager {
 
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE,zones);
 
-        economy = new Economy(100001);
+        economy = new Economy(1000000001);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
         serviceManager = new ServiceManager();
