@@ -294,7 +294,12 @@ public class Grille {
                         a += 0;
                         break;
                     case OCCUPIED:
-                        a += 1;
+                        if (grid[j][i].getBuildingType() == BuildingType.ROAD) {
+                            a += 4;
+                        }
+                        else {
+                            a += 1;
+                        }
                         break;
                     case TREE:
                         a += 2;

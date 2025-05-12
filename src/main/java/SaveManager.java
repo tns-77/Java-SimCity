@@ -217,6 +217,13 @@ public class SaveManager {
                     case 3:
                         caseType = CaseType.WILD;
                         break;
+                    case 4:
+                        caseType = CaseType.OCCUPIED;
+
+                        Case selectedCase = grille.getCase(x,y);
+                        selectedCase.setBuilding(new Road(x, y));
+                        selectedCase.setCaseType(CaseType.OCCUPIED);
+                        selectedCase.setBuildingType(BuildingType.ROAD);
                 }
                 grille.setTypeCase(x, y, caseType); // Définir le type de la case
             }

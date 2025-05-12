@@ -4,6 +4,11 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import main.java.GameState;
 import main.java.SaveManager;
+import main.java.model.BuildingType;
+import main.java.model.Case;
+import main.java.model.CaseType;
+import main.java.model.GrilleManager;
+import main.java.model.Building.Road;
 import main.java.view.Metropolis;
 
 public class KeyboardListener implements KeyListener {
@@ -70,6 +75,15 @@ public class KeyboardListener implements KeyListener {
                     System.out.println(loadedGameState.getZones().size());
                     System.out.println(loadedGameState.getZones().get(0).getX() + " " + loadedGameState.getZones().get(0).getY());
                     System.out.println(loadedGameState.getZones().get(0).getWidth() + " " + loadedGameState.getZones().get(0).getHeight());
+
+                    for (int i = 0; i < metropolis.getGrilleManager().getGrille().getHeight(); i++) {
+                        for (int j = 0; j < metropolis.getGrilleManager().getGrille().getWidth(); j++) {
+                            if (metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType() == CaseType.OCCUPIED &&
+                            metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType() == BuildingType.ROAD) {
+                                metropolis.getGridController().placerRoute(i, j);
+                            }
+                        }
+                    }
 
                     // Rafraîchir l'affichage
                     metropolis.refreshView();
