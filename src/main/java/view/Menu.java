@@ -53,7 +53,11 @@ public class Menu extends JPanel {
      */
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
-            GameStates.gameState = GameStates.BEGIN;
+             metropolis.initWindow2();
+            GameStates.gameState = GameStates.GAME;
+            metropolis.showTimerButtons();
+            metropolis.setTimerRunning(true);
+
         } else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;
         } else if (bQuit.contains(x, y)) {

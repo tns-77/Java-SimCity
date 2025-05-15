@@ -67,11 +67,11 @@ public class Begin extends JPanel {
      */
     public void mouseClique(int x, int y) {
         if (buttonP.contains(x, y)) {
-            System.out.println("haaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaehehehe");
             metropolis.initWindow2();
             GameStates.gameState = GameStates.GAME;
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
+
 
         } else if (buttonN.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;

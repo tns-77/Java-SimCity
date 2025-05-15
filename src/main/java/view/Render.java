@@ -13,16 +13,35 @@ import main.java.model.NaturalDisasterEvent;
 import main.java.model.RoadGraph;
 import main.java.model.Vehicle;
 import main.java.model.ZoneStatistique;
+/**
+ * Classe responsable du rendu graphique du jeu.
+ * 
+ * Cette classe gère l'affichage de la carte, des bâtiments, des véhicules, 
+ * ainsi que des différents panneaux d'information et des boutons en fonction 
+ * de l'état actuel du jeu.
+ * 
+ * Elle utilise l'objet {@link Metropolis} pour accéder aux données du modèle.
+ */
 
 public class Render {
 
     private Metropolis metropolis;
     private Car car = null ;
 
+/**
+     * Constructeur de la classe Render.
+     * 
+     * @param metropolis L'instance de Metropolis contenant le modèle du jeu.
+     */
     public Render(Metropolis metropolis) {
         this.metropolis = metropolis;
     }
 
+    /**
+     * Méthode principale de rendu appelée pour dessiner la scène selon l'état du jeu.
+     * 
+     * @param g Le contexte graphique sur lequel dessiner.
+     */
     public void render(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
 
@@ -54,6 +73,11 @@ public class Render {
         }
     }
 
+    /**
+     * Dessine le rayon de couverture du bâtiment sélectionné.
+     * 
+     * @param g Le contexte graphique 2D.
+     */
     private void drawBuildingRadius(Graphics2D g) {
         int tileSize = GrilleManager.TILE_SIZE;
         Building selected = metropolis.getGrilleManager().getBatimentSelectionne();
@@ -66,6 +90,11 @@ public class Render {
         }
     }
 
+    /**
+     * Dessine les véhicules sur la carte, y compris une voiture animée sur un cycle détecté.
+     * 
+     * @param g Le contexte graphique 2D.
+     */
     private void drawVehicule(Graphics2D g) {
         RoadGraph graph = new RoadGraph(metropolis.getGrilleManager().getGrille());
 
@@ -99,6 +128,11 @@ public class Render {
         }
     }
 
+    /**
+     * Affiche le panneau d'information pour la zone survolée, avec des statistiques diverses.
+     * 
+     * @param g Le contexte graphique 2D.
+     */
     private void drawZoneInfoPanel(Graphics2D g) {
         if (metropolis.getScreen().isShowZoneInfo() && metropolis.getScreen().getHoveredZone() != null) {
             int tileSize = GrilleManager.TILE_SIZE;
@@ -144,6 +178,9 @@ public class Render {
         }
     }
 
+    /**
+     * Cache les boutons de l'interface liés à la construction et gestion.
+     */
     private void hideButtons() {
         metropolis.getPlaceBuildingButton().setVisible(false);
         metropolis.getRoadButton().setVisible(false);
@@ -166,6 +203,11 @@ public class Render {
         metropolis.getZoneSelectionPanel().setVisible(true);
     }
 
+    /**
+     * Dessine la carte complète en appelant drawTile pour chaque case.
+     * 
+     * @param g Le contexte graphique 2D.
+     */
     private void drawMap(Graphics2D g) {
         for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
             for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
@@ -174,6 +216,13 @@ public class Render {
         }
     }
 
+    /**
+     * Dessine une case de la grille selon son type.
+     * 
+     * @param g Le contexte graphique 2D.
+     * @param x Coordonnée X de la case.
+     * @param y Coordonnée Y de la case.
+     */
     private void drawTile(Graphics2D g, int i, int j) {
         int tileSize = GrilleManager.TILE_SIZE;
         CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
@@ -209,6 +258,11 @@ public class Render {
         }
     }
 
+    /**
+     * Dessine tous les bâtiments présents sur la grille.
+     * 
+     * @param g Le contexte graphique 2D.
+     */
     private void drawSelectedBuilding(Graphics2D g) {
         if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
             int tileSize = GrilleManager.TILE_SIZE;
@@ -255,12 +309,24 @@ public class Render {
             g.setStroke(s);
     }
 
+    /**
+     * Dessine un bâtiment selon son type et ses propriétés.
+     * 
+     * @param g Le contexte graphique 2D.
+     * @param b Le bâtiment à dessiner.
+     */
     private void drawBuildings(Graphics2D g) {
         for (Building b : metropolis.getGrilleManager().getGrille().getBatiments()) {
             drawBuilding(g, b);
         }
     }
 
+    /**
+     * Dessine un bâtiment selon son type et ses propriétés.
+     * 
+     * @param g Le contexte graphique 2D.
+     * @param b Le bâtiment à dessiner.
+     */
     private void drawBuilding(Graphics2D g, Building bat) {
         int tileSize = GrilleManager.TILE_SIZE;
         Image buildingImage = bat.getBuildingType().getImage();
@@ -315,6 +381,9 @@ public class Render {
         }
     }
 
+       /**
+     * Met à jour le panneau d'action en fonction du bâtiment sélectionné.
+     */
     private void updateActionPanel() {
         if (ActionButton.isShown()) {
             ActionButton.update();

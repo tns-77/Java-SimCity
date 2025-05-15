@@ -88,6 +88,15 @@ public class KeyboardListener implements KeyListener {
             
                 metropolis.repaint();
             }
+            else if (e.getKeyCode() ==  KeyEvent.VK_I){
+                metropolis.getCamera().zoomIn();
+                metropolis.repaint();
+            }
+            else if (e.getKeyCode() ==  KeyEvent.VK_O){
+            metropolis.getCamera().zoomOut();
+            metropolis.repaint();
+
+            }
             
         }
 
