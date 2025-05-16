@@ -20,6 +20,8 @@ public class School extends ServiceBuilding {
         setCostBuilding(80000);            
         setCostMaintainingBuilding(4000);   
         setPolution(5);
+        setcoverage(300);
+
         setBuildingType(BuildingType.SCHOOL);
     }
 

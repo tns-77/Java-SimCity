@@ -19,6 +19,7 @@ public class Hospital extends ServiceBuilding {
         setServiceQuality(0.5); 
         setCostBuilding(200000);            
         setCostMaintainingBuilding(8000);   
+        setcoverage(300);
         setPolution(25);
         setBuildingType(BuildingType.HOSPITAL);
     }

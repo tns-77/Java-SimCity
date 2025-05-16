@@ -20,6 +20,7 @@ public class Police extends ServiceBuilding {
         setCostBuilding(200000);            
         setCostMaintainingBuilding(10000);   
         setPolution(30);
+        setcoverage(300);
         setBuildingType(BuildingType.POLICE);
 
     }

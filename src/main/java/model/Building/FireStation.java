@@ -20,6 +20,8 @@ public class FireStation extends ServiceBuilding {
         setCostBuilding(120000);            
         setCostMaintainingBuilding(5000);   
         setPolution(30);
+        setcoverage(300);
+
         setBuildingType(BuildingType.FIRE_STATION);
 
     }

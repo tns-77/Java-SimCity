@@ -22,6 +22,7 @@ public class ChimicalFactory extends FactoryBuilding {
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
         setPolution(60);
+        setcoverage(130);
         setBuildingType(BuildingType.FACTORY_CHEMICAL);
         setRevenue(15000.0);
     }

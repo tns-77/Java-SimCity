@@ -21,6 +21,8 @@ public class Prison extends ServiceBuilding {
         setCostMaintainingBuilding(25000);   
         setPolution(30);
         setBuildingType(BuildingType.PRISON);
+        setcoverage(150);
+
 
         
     }

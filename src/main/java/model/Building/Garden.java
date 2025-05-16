@@ -9,6 +9,7 @@ public class Garden extends EntertainmentBuilding {
         setCostMaintainingBuilding(750);
         setProductionRate(30);   
         setPolution(20);
+        setcoverage(150);
         setBuildingType(BuildingType.GARDEN);
         setRevenue(1754.0);
     }

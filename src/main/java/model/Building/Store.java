@@ -12,6 +12,8 @@ public class Store extends EntertainmentBuilding {
         setPolution(30);
         setBuildingType(BuildingType.STORE);
         setRevenue(19573.0);
+        setcoverage(250);
+
     }
 
     public void produce(){

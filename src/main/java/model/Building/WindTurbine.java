@@ -21,7 +21,8 @@ import main.java.model.BuildingType;
             this.setEfficiency(0.5); 
             setCostBuilding(15000);            // Coût de construction
             setCostMaintainingBuilding(1000);    // Coût de maintenance
-            setPolution(40);
+            setPolution(10);
+            setcoverage(30);
             setBuildingType(BuildingType.WINDTURBINE);
         }
     

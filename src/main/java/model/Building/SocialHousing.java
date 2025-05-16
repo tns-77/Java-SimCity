@@ -24,6 +24,8 @@ public class SocialHousing extends ResidentialBuilding {
         setCostBuilding(5000);           // Coût de construction réduit
         setCostMaintainingBuilding(300); // Coût de maintenance plus faible
         setPolution(50);
+        setcoverage(130);
+
         setBuildingType(BuildingType.SOCIALHOUSING);
     }
 

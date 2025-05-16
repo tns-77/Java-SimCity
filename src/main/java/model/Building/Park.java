@@ -10,6 +10,7 @@ public class Park extends EntertainmentBuilding {
         setCostMaintainingBuilding(750);
         setProductionRate(30);   
         setPolution(20);
+        setcoverage(100);
         setBuildingType(BuildingType.PARK);
 
     }

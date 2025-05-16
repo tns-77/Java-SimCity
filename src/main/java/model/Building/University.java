@@ -20,6 +20,8 @@ public class University extends ServiceBuilding {
         setCostBuilding(300000);            
         setCostMaintainingBuilding(120000);   
         setPolution(50);
+        setcoverage(300);
+
         setBuildingType(BuildingType.UNIVERSITY);
     }
 

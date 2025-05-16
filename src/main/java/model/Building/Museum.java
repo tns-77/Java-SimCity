@@ -12,6 +12,8 @@ public class Museum extends EntertainmentBuilding {
         setPolution(30);
         setBuildingType(BuildingType.MUSEUM);
         setRevenue(17452.0);
+        setcoverage(300);
+
     }
 
     public void produce(){
