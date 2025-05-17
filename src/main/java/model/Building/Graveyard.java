@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -20,8 +21,23 @@ public class Graveyard extends ServiceBuilding {
         setCostBuilding(50000);            
         setCostMaintainingBuilding(2000);   
         setPolution(5);
+        setcoverage(50);
         setBuildingType(BuildingType.GRAVEYARD);
     }
+    public Graveyard(String[] parts) {
+        super(parts);
+    }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -2, 1.0, ResidentialBuilding.class)
+        );
+    }
+
+
+
+    
 
     /**
      * Fournit le service du cimetière.

@@ -1,6 +1,7 @@
 package main.java.model.Building;
 
 import java.awt.Image;
+import java.util.List;
 import javax.swing.ImageIcon;
 import main.java.model.BuildingType;
 import main.java.view.Metropolis;
@@ -25,6 +26,10 @@ public class Road extends Building {
         setCostMaintainingBuilding(5);
         setBuildingType(BuildingType.ROAD);
 
+    }
+
+    public Road(String[] parts) {
+        super(parts);
     }
 
     private static Image[] initArrayImage() {
@@ -82,5 +87,10 @@ public class Road extends Building {
 
     public void setBuildingType(BuildingType buildingType) {
         this.buildingType = buildingType;
+    }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(); 
     }
 }

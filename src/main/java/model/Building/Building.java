@@ -1,9 +1,10 @@
 package main.java.model.Building;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
-
+import java.util.Set;
 import main.java.model.*;
 
 public abstract class Building {
@@ -138,129 +139,100 @@ public abstract class Building {
         this.coverage = 50 ; 
     }
 
+    protected Building(String[] parts) {
+        int xpos = Integer.parseInt(parts[0]);
+        int ypos = Integer.parseInt(parts[1]);
+        int coverage = Integer.parseInt(parts[2]);
+        boolean accesWater = Boolean.parseBoolean(parts[3]);
+        boolean accesElectricity = Boolean.parseBoolean(parts[4]);
+        int costBuilding = Integer.parseInt(parts[5]);
+        int costMaintainingBuilding = Integer.parseInt(parts[6]);
+        int health = Integer.parseInt(parts[7]);
+        int humanCapacity = Integer.parseInt(parts[8]);
+        int level = Integer.parseInt(parts[9]);
+        int maxLevel = Integer.parseInt(parts[10]);
+        boolean isDestroyed = Boolean.parseBoolean(parts[11]);
+        boolean isInDisasterZone = Boolean.parseBoolean(parts[12]);
+        double polution = Double.parseDouble(parts[13]);
+        BuildingType buildingType = Enum.valueOf(BuildingType.class, parts[14]);
+        double revenue = Double.parseDouble(parts[15]);
+        double accumulatedFloatRevenue = Double.parseDouble(parts[16]);
+        int dayCounter = Integer.parseInt(parts[17]);
+        double revenueThisMonth = Double.parseDouble(parts[18]);
+        double totalrevenue = Double.parseDouble(parts[19]);
+        double funds = Double.parseDouble(parts[20]);
 
-    
+        this.xpos = xpos;
+        this.ypos = ypos;
+        this.coverage = coverage;
+        this.accesWater = accesWater;
+        this.accesElectricity = accesElectricity;
+        this.costBuilding = costBuilding;
+        this.costMaintainingBuilding = costMaintainingBuilding;
+        this.health = health;
+        this.humanCapacity = humanCapacity;
+        this.level = level;
+        MaxLevel = maxLevel;
+        this.isDestroyed = isDestroyed;
+        this.isInDisasterZone = isInDisasterZone;
+        this.polution = polution;
+        this.buildingType = buildingType;
+        this.revenue = revenue;
+        this.accumulatedFloatRevenue = accumulatedFloatRevenue;
+        this.dayCounter = dayCounter;
+        this.revenueThisMonth = revenueThisMonth;
+        this.totalrevenue = totalrevenue;
+        this.funds = funds;
+    }
+
 
     public void applyEffects(Grille grille) {
         List<Case> casesInSquare = grille.getCasesInSquare(xpos, ypos, coverage);
-        double radiusSquared = coverage * coverage;
+        double radius = ((double) coverage) / GrilleManager.TILE_SIZE;
+
+        double radiusSquared = radius * radius;
     
-        for (Case targetCase : casesInSquare) {
-            int dx = targetCase.getX() - xpos;
-            int dy = targetCase.getY() - ypos;
-        
-            if (dx * dx + dy * dy <= radiusSquared) {
-                Building targetBuilding = targetCase.getBuilding(); // peut être null
-                applyEffect(targetCase, targetBuilding, dx, dy);
-            }
-        }
+        Set<Building> buildingsDéjàTouchés = new HashSet<>();
+
+for (Case targetCase : casesInSquare) {
+    int dx = targetCase.getX() - xpos;
+    int dy = targetCase.getY() - ypos;
+    if (dx * dx + dy * dy <= radiusSquared) {
+        Building targetBuilding = targetCase.getBuilding();
+        if (targetBuilding != null && buildingsDéjàTouchés.contains(targetBuilding)) continue;
+
+        applyEffect(targetCase, targetBuilding, dx, dy);
+
+        if (targetBuilding != null)
+            buildingsDéjàTouchés.add(targetBuilding);
+    }
+}
+
         
     }
     
     private void applyEffect(Case targetCase, Building targetBuilding, int dx, int dy) {
         double distance = Math.sqrt(dx * dx + dy * dy);
-        double distanceFactor = Math.max(0, Math.min(1, 1 - (distance / coverage)));
-        BuildingType targetType = targetCase.getBuildingType();
+        double distanceFactor = Math.max(0, Math.min(1, 1 - (distance / getCoverage())));
     
-        switch (this.buildingType) {
-    
-            //  INDUSTRIE 
-            case FACTORY_ELECTRONICS:
-                targetCase.setPolution((targetCase.getPolution() + (25 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
-                break;
-    
-            case FACTORY_CHEMICAL:
-                targetCase.setPolution((targetCase.getPolution() + (int)(50 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, -20 * distanceFactor, -0.15 * distanceFactor);
-                if (targetType == BuildingType.WATER_TOWER)
-                    affectServiceBuilding(targetBuilding, -30 * distanceFactor);
-                break;
-    
-            case POWER_PLANT:
-                targetCase.setElectricityCable(true);
-                targetCase.setPolution((targetCase.getPolution() + (int)(15 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, -5 * distanceFactor, -0.05 * distanceFactor);
-                break;
-    
-            case WINDTURBINE, WATER_TOWER:
-                affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.05 * distanceFactor);
-                break;
-    
-            //  SERVICES PUBLICS 
-            case POLICE:
-                targetCase.setCriminalite((targetCase.getCriminalite() - (int)(35 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, 0, 0.1 * distanceFactor);
-                break;
-    
-            case HOSPITAL:
-                affectResidentialBuilding(targetBuilding, 30 * distanceFactor, 0.15 * distanceFactor);
-                break;
-    
-            case FIRE_STATION:
-                if (targetBuilding instanceof ResidentialBuilding residential) {
-                    // residential.setFireRisk(boundInt(residential.getFireRisk() - (int)(60 * distanceFactor)));
-                }
-                break;
-    
-            case PRISON:
-                targetCase.setCriminalite((targetCase.getCriminalite() - (int)(50 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, 0, -0.25 * distanceFactor);
-                break;
-    
-            case PREFECTURE, MAYOR, LIBRARY, POST:
-                affectResidentialBuilding(targetBuilding, 10 * distanceFactor, 0.1 * distanceFactor);
-                break;
-    
-            case UNIVERSITY, SCHOOL:
-                affectResidentialBuilding(targetBuilding, 0, 0.2 * distanceFactor);
-                break;
-    
-            case GRAVEYARD:
-                affectResidentialBuilding(targetBuilding, 0, -0.15 * distanceFactor);
-                break;
-    
-            //  CULTURE / LOISIRS 
-            case GARDEN:
-                targetCase.setPolution((targetCase.getPolution() - (int)(15 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, 5 * distanceFactor, 0.3 * distanceFactor);
-                break;
-    
-            case CINEMA, MUSEUM:
-                affectResidentialBuilding(targetBuilding, 0, 0.25 * distanceFactor);
-                break;
-    
-            case STADIUM:
-                targetCase.setPolution((targetCase.getPolution() + (int)(20 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, 0, 0.4 * distanceFactor);
-                break;
-    
-            //  COMMERCES
-            case STORE:
-                affectResidentialBuilding(targetBuilding, 0, 0.15 * distanceFactor);
-                break;
-    
-            case MALL:
-                affectResidentialBuilding(targetBuilding, 0, 0.3 * distanceFactor);
-                affectCompanyBuilding(targetBuilding, 0.2 * distanceFactor);
-                break;
-    
-            //  AUTRES 
-            case AIRPORT:
-                targetCase.setPolution((targetCase.getPolution() + (int)(40 * distanceFactor)));
-                affectResidentialBuilding(targetBuilding, -10 * distanceFactor, -0.3 * distanceFactor);
-                if (targetType == BuildingType.HOTEL)
-                    affectCompanyBuilding(targetBuilding, 0.5 * distanceFactor);
-                break;
-    
-            case BANK:
-                affectCompanyBuilding(targetBuilding, 0.25 * distanceFactor);
-                break;
-    
-            default:
-                break;
+        for (InfluenceEffect effect : getInfluenceProfile()) {
+            if (effect.appliesTo(targetBuilding)) {
+                System.out.printf("Effet %s appliqué à distance %.2f sur %s%n",
+                effect.getType(), distanceFactor, targetBuilding);
+                effect.apply(targetCase, targetBuilding, distanceFactor);
+            }
         }
     }
+   
+    
+
+    
+    
+    
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(); 
+    }
+    
     
     
     
@@ -677,6 +649,18 @@ public abstract class Building {
         this.buildingType = buildingType;
     }
 
+    public int getElectricityDemand() {
+        return 0; // Par défaut, pas consommateur
+    }
+    
+    
+    
+    public int getEnergyOutput() {
+        return 0; // Par défaut, pas producteur
+    }
+    
+
+
     public double getRevenue() {
         return revenue;
     }
@@ -692,5 +676,32 @@ public abstract class Building {
     public void setTotalrevenue(double totalrevenue) {
         this.totalrevenue = totalrevenue;
     }
+
+    //Méthode utile pour la sauvegarde 
+    @Override
+    public String toString() {
+        return  xpos +
+                "," + ypos +
+                "," + coverage +
+                "," + accesWater +
+                "," + accesElectricity +
+                "," + costBuilding +
+                "," + costMaintainingBuilding +
+                "," + health +
+                "," + humanCapacity +
+                "," + level +
+                "," + MaxLevel +
+                "," + isDestroyed +
+                "," + isInDisasterZone +
+                "," + polution +
+                "," + buildingType +
+                "," + revenue +
+                "," + accumulatedFloatRevenue +
+                "," + dayCounter +
+                "," + revenueThisMonth +
+                "," + totalrevenue +
+                "," + funds;
+    }
+
 }
 

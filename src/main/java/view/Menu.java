@@ -57,7 +57,9 @@ public class Menu extends JPanel {
             metropolis.initWindow2();
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
-        } else if (bOption.contains(x, y)) {
+            metropolis.getScreen().requestFocus();
+        }
+        else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;
         } else if (bQuit.contains(x, y)) {
             System.exit(0);

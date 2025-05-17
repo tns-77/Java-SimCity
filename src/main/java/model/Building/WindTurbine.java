@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -21,13 +22,26 @@ import main.java.model.BuildingType;
             this.setEfficiency(0.5); 
             setCostBuilding(15000);            // Coût de construction
             setCostMaintainingBuilding(1000);    // Coût de maintenance
-            setPolution(40);
+            setPolution(10);
+            setcoverage(30);
             setBuildingType(BuildingType.WINDTURBINE);
         }
+
+    public WindTurbine(String[] parts) {
+        super(parts);
+    }
     
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }
+
+            @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 1, 1.0, ResidentialBuilding.class)
+        );
+    }
+
     
         @Override
     public void levelUp() {

@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -20,18 +21,39 @@ public class House extends ResidentialBuilding {
         super(xpos, ypos,5); 
         setCostBuilding(10000);            // Coût de construction
         setCostMaintainingBuilding(500);    // Coût de maintenance
-        setPolution(30);
+        setPolution(2);
         setcoverage(100);
+        
         setBuildingType(BuildingType.HOUSE);
+        
     }
+
+    public House(String[] parts) {
+        super(parts);
+    }
+
+    @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null), 
+            new InfluenceEffect(InfluenceType.CRIMINALITE, 1, 1.0, null) 
+        );
+    }
+    
+
+    
 
     @Override
     public void levelUp(){
         if (getLevel() < getMaxLevel()) {
             setLevel(getLevel() + 1);
              this.setMaxResidents(this.getMaxResidents() +1);  
-            this.setPolution(getPolution()-3);
+            this.setPolution(getPolution()*0.8);
             setHealth(getHealth()+10);
         }
     }
+    public int getElectricityDemand() {
+        return 100; // Par défaut,  consommateur
+    }
+
 }

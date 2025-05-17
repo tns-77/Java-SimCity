@@ -20,7 +20,12 @@ public class Library extends ServiceBuilding {
         setCostBuilding(80000);            
         setCostMaintainingBuilding(6000);   
         setPolution(5);
+        setcoverage(150);
         setBuildingType(BuildingType.LIBRARY);
+    }
+
+    public Library(String[] parts) {
+        super(parts);
     }
 
     /**

@@ -25,14 +25,16 @@ public abstract class FactoryBuilding extends Building {
 
     }
 
+    protected FactoryBuilding(String[] parts) {
+        super(parts);
+        double efficiency = Double.parseDouble(parts[21]);
+        this.efficiency = efficiency;
+    }
+
     public double getProductionValue() {
-        // 100000 est la valeur brute de production d'une usine 100% efficace
-        return 100_000 * this.getEfficiency();
+        return 1000;
     }
     
-
-
-
 
     /**
      * Retourne l'efficacité de la production de l'usine.
@@ -59,5 +61,12 @@ public abstract class FactoryBuilding extends Building {
     public void setEfficiency(double efficiency) { 
         this.efficiency = efficiency; 
     }
+
+    @Override
+    public String toString() {
+        return super.toString() + "," + efficiency;
+    }
+
+
 }
 
