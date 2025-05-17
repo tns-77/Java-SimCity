@@ -38,9 +38,7 @@ public class Bank extends ServiceBuilding {
     }
 
 
-    public Bank(String[] parts){
-        super(parts);
-    }
+
     
     @Override
     public boolean isRevenueGenerating() {
