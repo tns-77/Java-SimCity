@@ -1,9 +1,9 @@
 package main.java.view;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import main.java.model.*;
-import main.java.model.GrilleManager;
 
 /**
  * {@code StatGeneralView} est un panneau Swing affichant les statistiques générales
@@ -14,7 +14,6 @@ public class StatGeneralView extends JPanel {
 
     private final GrilleManager grilleManager;
     private final javax.swing.Timer refreshTimer;
-
 
     /**
      * Construit un panneau de statistiques générales pour une ville.
@@ -36,35 +35,33 @@ public class StatGeneralView extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBackground(new Color(0, 0, 0, 220));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        setPreferredSize(new Dimension(400, 0));
+        setPreferredSize(new Dimension(400, 700));
     }
 
     /**
      * Initialise et ajoute les composants graphiques du panneau.
      */
     private void initUIComponents() {
-                // Section Économie
+        // Section Économie
         add(createSectionPanel("ÉCONOMIE",
             createStatLine("Budget", grilleManager.getEconomy().getBudget() + " $"),
             createStatLine("Dépenses", grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois")
         ));
 
-        add(Box.createVerticalStrut(30));
+        add(Box.createVerticalStrut(15));
+
         // Section Population
         add(createSectionPanel("POPULATION",
             createStatLine("Habitants", grilleManager.getPopulationManager().getPopulation()),
             createStatLine("Demande logements", grilleManager.getPopulationManager().getResidentialDemand()),
             createStatLine("Zones construites", getZonesInfo()),
-            createStatLine("Criminalité ",   CriminaliteGlobalStatCalculator(grilleManager)  + "%" ),
-            createStatLine("Santé  ",   HealthStatCalculator(grilleManager)  + "%" ),
-            createStatLine("Education ",   EducationStatCalculator(grilleManager)  + "%" )
-
-
-
-
+            createStatLine("Criminalité", CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%"),
+            createStatLine("Santé", HealthStatCalculator.calculerSante(grilleManager) + "%"),
+            createStatLine("Education", EducationStatCalculator.calculerEducation(grilleManager) + "%")
         ));
 
         add(Box.createVerticalStrut(15));
+
         // Section Satisfaction
         add(createSectionPanel("SATISFACTION",
             createStatLine("Générale", grilleManager.getSatisfactionManager().getSatisfaction() + "%"),
@@ -72,11 +69,12 @@ public class StatGeneralView extends JPanel {
         ));
 
         add(Box.createVerticalStrut(15));
+
         // Section Infrastructure
         add(createSectionPanel("INFRASTRUCTURE",
             createStatLine("Électricité", grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘"),
             createStatLine("Bâtiments", getPublicBuildingsInfo()),
-            createStatLine("Pollution ", PollutionGlobalStatCalculator(grilleManager) + "%" )
+            createStatLine("Pollution", PollutionGlobalStatCalculator.calculerPollutionGlobale(grilleManager) + "%")
         ));
     }
 
@@ -96,7 +94,6 @@ public class StatGeneralView extends JPanel {
         for (JComponent line : lines) {
             panel.add(line);
         }
-
         return panel;
     }
 
@@ -160,24 +157,23 @@ public class StatGeneralView extends JPanel {
      * Rafraîchit toutes les statistiques affichées à l'écran.
      */
     public void refreshStats() {
+        // Économie
         refreshSection(0, 0, grilleManager.getEconomy().getBudget() + " $");
         refreshSection(0, 1, grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois");
-
+        // Population
         refreshSection(1, 0, grilleManager.getPopulationManager().getPopulation());
         refreshSection(1, 1, grilleManager.getPopulationManager().getResidentialDemand());
         refreshSection(1, 2, getZonesInfo());
-        refreshSection(1, 3, CriminaliteGlobalStatCalculator(grilleManager));
-        refreshSection(1, 4, HealthStatCalculator(grilleManager));
-        refreshSection(1, 5, EducationStatCalculator(grilleManager));
-
+        refreshSection(1, 3, CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%");
+        refreshSection(1, 4, HealthStatCalculator.calculerSante(grilleManager) + "%");
+        refreshSection(1, 5, EducationStatCalculator.calculerEducation(grilleManager) + "%");
+        // Satisfaction
         refreshSection(2, 0, grilleManager.getSatisfactionManager().getSatisfaction() + "%");
         refreshSection(2, 1, getServicesInfo());
-
+        // Infrastructure
         refreshSection(3, 0, grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘");
-        refreshSection(3, 1, grilleManager.getUtilityManager().hasWater() ? "✔" : "✘");
-        refreshSection(3, 2, getPublicBuildingsInfo());
-        refreshSection(3, 3, PollutionGlobalStatCalculator(grilleManager));
-
+        refreshSection(3, 1, getPublicBuildingsInfo());
+        refreshSection(3, 2, PollutionGlobalStatCalculator.calculerPollutionGlobale(grilleManager) + "%");
     }
 
     /**
@@ -192,9 +188,9 @@ public class StatGeneralView extends JPanel {
         if (section instanceof JPanel) {
             Component line = ((JPanel) section).getComponent(lineIndex);
             if (line instanceof JPanel) {
-                Component valueComponent = ((JPanel) line).getComponent(1);
-                if (valueComponent instanceof JTextArea) {
-                    ((JTextArea) valueComponent).setText(value.toString());
+                Component valueComp = ((JPanel) line).getComponent(1);
+                if (valueComp instanceof JTextArea) {
+                    ((JTextArea) valueComp).setText(value.toString());
                 }
             }
         }
