@@ -1,9 +1,9 @@
 package main.java.view;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.Timer;
 import java.util.TimerTask;
+import javax.swing.*;
 
 public class AlertMessage {
 
@@ -42,9 +42,8 @@ public class AlertMessage {
         JDialog dialog = new JDialog(parent);
         dialog.setUndecorated(true);
         dialog.setAlwaysOnTop(true);
-        dialog.setSize(400, 120);
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        int x = (screenSize.width - dialog.getWidth()) / 2;
+        dialog.setSize(250, 75);
+        int x = 200;
         int y = 50;
         dialog.setLocation(x, y);
 
@@ -63,7 +62,7 @@ public class AlertMessage {
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         JLabel label = new JLabel(message, SwingConstants.CENTER);
         label.setForeground(Color.WHITE);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        label.setFont(new Font("Segoe UI", Font.BOLD, 13));
         panel.add(label, BorderLayout.CENTER);
         dialog.setContentPane(panel);
 
