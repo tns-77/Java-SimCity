@@ -1,6 +1,7 @@
 package main.java.model.Building;
 
 import java.util.ArrayList;
+
 import main.java.model.BuildingType;
 
 public class BusStation extends Transport {
@@ -9,8 +10,6 @@ public class BusStation extends Transport {
 
     public BusStation(int xpos, int ypos) {
         super(xpos, ypos);
-        setCostBuilding(10000);            
-        setCostMaintainingBuilding(5000);
         setBuildingType(BuildingType.BUSSTATION);
     }
 

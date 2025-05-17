@@ -71,7 +71,7 @@ public class GrilleManager {
 
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE,zones);
 
-        economy = new Economy(1000000001);
+        economy = new Economy(100001);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
         serviceManager = new ServiceManager();

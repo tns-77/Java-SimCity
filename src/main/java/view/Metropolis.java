@@ -6,6 +6,8 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
 import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -78,7 +80,6 @@ public class Metropolis extends JFrame {
     private GridController gridController ;
 
     private Menu menu;
-    private Begin begin; 
     private BuildingInfoPanel buildingInfoPanel;
 
     private JButton roadButton;
@@ -101,7 +102,14 @@ public class Metropolis extends JFrame {
      */
     public Metropolis() {
         initGame();
-        initWindow();  
+        initWindow();
+ // ➀ : Écoute le redimensionnement de la fenêtre
+        this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+                public void componentResized(java.awt.event.ComponentEvent e) {
+                    adaptToWindowSize();
+                }
+        });    
         initStatView();
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
         destructionMode = false ;        
@@ -111,15 +119,14 @@ public class Metropolis extends JFrame {
      * Initialise la fenêtre pleine écran sans bordure, les panneaux et les boutons.
      */
     private void initWindow() {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
-        setUndecorated(false); // garde la barre de titre avec la croix
-        setSize(1200,750);
-        setLocationRelativeTo(null); // centre la fenêtre à l'ouverture
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // ferme l'application
-        setTitle("Metropolis"); // Un titre pour la fenêtre
-
+    
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        setUndecorated(true);
+        setSize(gd.getDisplayMode().getWidth()-400, gd.getDisplayMode().getHeight() -400);
         
-        leftPanel.setPreferredSize(new Dimension(150,900));
+        leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
         leftPanel.setBackground(new Color(82, 106, 80));
         leftPanel.setOpaque(true);
         leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
@@ -128,12 +135,11 @@ public class Metropolis extends JFrame {
     
         screen = new Screen(this);
         screen.setOpaque(true);
-        screen.setBounds(0, 0,1200, 750);
+        screen.setBounds(0, 0, getWidth(), getHeight());
         layeredPane.add(screen, BorderLayout.CENTER);
 
         render = new Render(this);
         menu = new Menu(this);
-        begin = new Begin(this);
 
         //  Initialisation du panneau d'infos des bâtiments
         buildingInfoPanel = new BuildingInfoPanel();
@@ -142,7 +148,7 @@ public class Metropolis extends JFrame {
 
         // === Panneau sélection de zone ===
         zoneSelectionPanel = new ZoneSelectionPanel(this);
-        zoneSelectionPanel.setBounds(0, 670, 1050, 40);
+        zoneSelectionPanel.setBounds(0, getHeight() - 120, getWidth(), 50);
         layeredPane.add(zoneSelectionPanel, BorderLayout.CENTER);
 
         zoneSelectionController = new ZoneSelectionController(this);
@@ -166,6 +172,7 @@ public class Metropolis extends JFrame {
         initActionButton();
         
         setVisible(true);
+        adaptToWindowSize();
 
     }
 
@@ -245,13 +252,13 @@ public class Metropolis extends JFrame {
 
     private void positionTimerButtons() {
         
-        toggleTimerButton.setSize(40, 40);
-        advanceTimeButton.setSize(40, 40);
-        placeBuildingButton.setSize(40, 40);
-        destroyBuildingButton.setSize(40,40);
-        roadButton.setSize(40, 40);
-        addCitizenButton.setSize(40, 40);
-        citizenManagerButton.setSize(40, 40);
+        toggleTimerButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
+        advanceTimeButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
+        placeBuildingButton.setSize(50, 50);
+        destroyBuildingButton.setSize(50,50);
+        roadButton.setSize(50, 50);
+        addCitizenButton.setSize(50, 50);
+        citizenManagerButton.setSize(50, 50);
 
         toggleTimerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         advanceTimeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -316,7 +323,7 @@ public class Metropolis extends JFrame {
         destroyBuildingButton.addActionListener(e ->{
             destructionMode = !destructionMode ;
             if(destructionMode){
-            AlertMessage.showAlert("Warning :  Destruction Mode !", this,true);
+            AlertMessage.showAlert("Warning : Destruction Mode !", this,true);
             }else{
                 AlertMessage.hidePersistentAlert();
             }
@@ -347,16 +354,15 @@ public class Metropolis extends JFrame {
     }
 
     private void repositionButtons() {
-        toggleTimerButton.setSize(40, 40);
+        toggleTimerButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
         if (isTimerRunning) {
-            advanceTimeButton.setSize(40, 40);
+            advanceTimeButton.setSize(BUTTON_SIZE, BUTTON_SIZE);
         }
-        advanceTimeButton.setSize(40, 40);
-        placeBuildingButton.setSize(40, 40);
-        destroyBuildingButton.setSize(40,40);
-        roadButton.setSize(40, 40);
-        addCitizenButton.setSize(40, 40);
-        citizenManagerButton.setSize(40, 40);
+        placeBuildingButton.setSize(50, 50);
+        destroyBuildingButton.setSize(50,50);
+        roadButton.setSize(50, 50);
+        addCitizenButton.setSize(50, 50);
+        citizenManagerButton.setSize(50, 50);
     }
     
     /**
@@ -593,10 +599,6 @@ public class Metropolis extends JFrame {
         return render;
     }
 
-    public Begin getBegin() {
-        return begin;
-    }
-
     public GameEngine getGameEngine() {
         return gameEngine;
     }
@@ -693,7 +695,40 @@ public class Metropolis extends JFrame {
         grilleManager.stopTimeCycles();
     }
 
-    public StatGeneralView getStatView(){
-        return statView ; 
+    /**
+     * Recalcule et applique la taille et la position de tous les composants
+     * en fonction de la taille actuelle de la fenêtre.
+     */
+    private void adaptToWindowSize() {
+        int w = getContentPane().getWidth();
+        int h = getContentPane().getHeight();
+
+        // ➂ : Écran de jeu = 80% largeur × 80% hauteur
+        screen.setSize((int)(w * 0.8), (int)(h * 0.8));
+
+        
+
+        // ➄ : Taille des boutons = 5% de la largeur de la fenêtre
+        int btnSize = (int)(w * 0.05);
+
+        placeBuildingButton .setBounds((int)(w * 0.05), (int)(h * 0.05), btnSize, btnSize);
+        destroyBuildingButton.setBounds((int)(w * 0.12), (int)(h * 0.05), btnSize, btnSize);
+        roadButton          .setBounds((int)(w * 0.05), (int)(h * 0.12), btnSize, btnSize);
+
+        addCitizenButton     .setBounds((int)(w * 0.05), (int)(h * 0.90), btnSize, btnSize);
+        citizenManagerButton .setBounds(
+            w - btnSize - (int)(w * 0.05),
+            (int)(h * 0.05),
+            btnSize,
+            btnSize
+        );
+
+        // ➅ : Boutons timer : utilise votre repositionButtons()
+        repositionButtons();
+
+        // ➆ : Force la mise à jour du layout
+        layeredPane.revalidate();
+        layeredPane.repaint();
     }
+
 }
