@@ -88,11 +88,10 @@ public class InfluenceEffect {
     }
     
     private double applySmooth(double current, double delta) {
+        double ratio = current / 100.0;
         double factor = delta > 0
-            ? (1.0 - (current / 100.0))
-            : (current / 100.0);
-    
-        factor = clamp(factor, 0.1, 1.0); // minimum 10% d'effet
+            ? Math.pow(1.0 - ratio, 1.5)
+            : Math.pow(ratio, 1.5);
     
         return current + delta * factor;
     }
