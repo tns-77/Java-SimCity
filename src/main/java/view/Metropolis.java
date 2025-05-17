@@ -690,5 +690,7 @@ public class Metropolis extends JFrame {
         grilleManager.stopTimeCycles();
     }
 
-    
+    public StatGeneralView getStatView(){
+        return statView ; 
+    }
 }

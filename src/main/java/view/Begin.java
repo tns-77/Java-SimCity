@@ -1,7 +1,5 @@
 package main.java.view;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import javax.swing.*;
 
 /**
@@ -43,18 +41,6 @@ public class Begin extends JPanel {
         buttonP = new Rectangle(100, 200, 300, 400);
         buttonN = new Rectangle(450, 200, 300, 400);
         buttonH = new Rectangle(800, 200, 300, 400);
-        
-        this.setLayout(null);
-
-        // Ajouter un MouseListener pour écouter les clics de souris
-        this.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                int x = e.getX();  // Obtenir la position X du clic
-                int y = e.getY();  // Obtenir la position Y du clic
-                mouseClique(x, y); // Appeler la méthode personnalisée pour gérer le clic
-            }
-        });
     }
 
     /**
@@ -65,18 +51,12 @@ public class Begin extends JPanel {
      * @param x Position X du clic de souris.
      * @param y Position Y du clic de souris.
      */
-    public void mouseClique(int x, int y) {
+    public void mouseClicked(int x, int y) {
         if (buttonP.contains(x, y)) {
-            metropolis.initWindow2();
             GameStates.gameState = GameStates.GAME;
+             metropolis.initWindow2();
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
-
-
-        } else if (buttonN.contains(x, y)) {
-            GameStates.gameState = GameStates.OPTION;
-        } else if (buttonH.contains(x, y)) {
-            System.exit(0);
         }
     }
 
