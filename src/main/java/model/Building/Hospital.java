@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -29,6 +30,15 @@ public class Hospital extends ServiceBuilding {
      * Actuellement, cette méthode ne contient aucune implémentation.
      */
     public void provideService() {}
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, 4, 1.0, ResidentialBuilding.class),
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 2, 1.0, ResidentialBuilding.class)
+    );
+}
+
 
     /**
      * Améliore le niveau de l'hôpital si le niveau maximum n'est pas atteint.

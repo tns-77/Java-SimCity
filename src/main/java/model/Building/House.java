@@ -25,9 +25,9 @@ public class House extends ResidentialBuilding {
         
         setBuildingType(BuildingType.HOUSE);
         
-
-        
     }
+
+    
 
     @Override
     public void levelUp(){

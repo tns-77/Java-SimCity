@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -30,6 +31,16 @@ public class Police extends ServiceBuilding {
      * Actuellement, cette méthode ne contient aucune implémentation.
      */
     public void provideService() {}
+
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.CRIMINALITE, -12, 1.0, null),
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 2, 1.0, ResidentialBuilding.class)
+    );
+}
+
 
     /**
      * Améliore le niveau du poste de police si le niveau maximum n'est pas atteint.

@@ -1,7 +1,9 @@
 package main.java.model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import javax.swing.Timer;
 import main.java.controller.EventController;
 import main.java.model.Building.*;
@@ -230,9 +232,15 @@ public class GrilleManager {
     
 
     public void appliquerInfluences() {
+        Set<Building> batimentsDéjàTraités = new HashSet<>();
+
         for (Building b : buildings) {
-            if (b != null) b.applyEffects(grille);
+            if (b != null && !batimentsDéjàTraités.contains(b)) {
+                b.applyEffects(grille);
+                batimentsDéjàTraités.add(b);
+            }
         }
+
     }
 
     public void mettreAJourAlimentationElectrique() {

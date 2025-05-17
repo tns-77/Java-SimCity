@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 public class Mall extends EntertainmentBuilding {
@@ -19,6 +20,15 @@ public class Mall extends EntertainmentBuilding {
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class),
+        new InfluenceEffect(InfluenceType.REVENUE, 0.1, 1.0, CompanyBuilding.class)
+    );
+}
+
 
     @Override
     public void levelUp() {

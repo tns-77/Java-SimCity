@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -29,6 +30,14 @@ import main.java.model.BuildingType;
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 
         }
+
+            @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 1, 1.0, ResidentialBuilding.class)
+        );
+    }
+
     
         @Override
     public void levelUp() {

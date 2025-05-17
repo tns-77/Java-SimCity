@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -25,6 +26,15 @@ public class WaterTreatment extends FactoryBuilding {
         setBuildingType(BuildingType.WATER_TREATMENT);
 
     }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, -10, 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, 2, 1.0, ResidentialBuilding.class)
+        );
+    }
+
 
     public void produce(){
         // le travail de l'usine, à implémenter avec le timer 

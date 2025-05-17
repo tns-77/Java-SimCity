@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -24,6 +25,14 @@ public class Bank extends ServiceBuilding {
         setBuildingType(BuildingType.BANK);
         setRevenue(453587.0);
     }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.REVENUE, 0.1, 1.0, CompanyBuilding.class)
+        );
+    }
+
     
     @Override
     public boolean isRevenueGenerating() {

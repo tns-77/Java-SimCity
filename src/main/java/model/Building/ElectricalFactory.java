@@ -42,6 +42,15 @@ public class ElectricalFactory extends FactoryBuilding {
         return true;
     }
 
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.POLLUTION, 10, 1.0, null),
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -2, 1.0, ResidentialBuilding.class)
+    );
+}
+
+
 
     
 

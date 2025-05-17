@@ -53,6 +53,15 @@ import main.java.model.BuildingType;
             return 300; //(watt)
         }
 
+            @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, 25, 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -3, 1.0, ResidentialBuilding.class)
+        );
+    }
+
+
 
         
     

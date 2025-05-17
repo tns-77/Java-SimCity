@@ -47,7 +47,6 @@ public class Case {
         this.x=x;
         this.y=y;
         this.polution=0;
-        this.criminalite=0;
 
     }
 

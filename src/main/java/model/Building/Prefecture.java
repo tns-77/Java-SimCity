@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -24,6 +25,15 @@ public class Prefecture extends ServiceBuilding {
 
         setBuildingType(BuildingType.PREFECTURE);
     }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 2, 1.0, ResidentialBuilding.class),
+            new InfluenceEffect(InfluenceType.CRIMINALITE, -10, 1.0, null)
+        );
+    }
+
 
     /**
      * Fournit le service de la préfecture.

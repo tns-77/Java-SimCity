@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.*;
 
 /**
@@ -34,6 +35,16 @@ public class ChimicalFactory extends FactoryBuilding {
 
     public void produce(){
     }
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.POLLUTION, 15, 1.0, null),
+        new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, -5, 1.0, ResidentialBuilding.class),
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -3, 1.0, ResidentialBuilding.class)
+    );
+}
+
 
     /**
      * Améliore la production de l'usine chimique.
