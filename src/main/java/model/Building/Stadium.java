@@ -10,7 +10,7 @@ public class Stadium extends EntertainmentBuilding {
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
         setProductionRate(30);   
-        setPolution(30);
+        setPolution(1);
         setBuildingType(BuildingType.STADIUM);
         setRevenue(175420.0);
         setcoverage(200);
@@ -23,8 +23,8 @@ public class Stadium extends EntertainmentBuilding {
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
-            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 6, 1.0, ResidentialBuilding.class),
-            new InfluenceEffect(InfluenceType.POLLUTION, 5, 1.0, null)
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, getPolution(), 1.0, ResidentialBuilding.class),
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null)
         );
     }
 

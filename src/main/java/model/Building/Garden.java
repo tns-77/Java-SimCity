@@ -9,7 +9,7 @@ public class Garden extends EntertainmentBuilding {
         setCostBuilding(15000);            
         setCostMaintainingBuilding(750);
         setProductionRate(30);   
-        setPolution(20);
+        setPolution(-8);
         setcoverage(150);
         setBuildingType(BuildingType.GARDEN);
         setRevenue(1754.0);
@@ -21,7 +21,7 @@ public class Garden extends EntertainmentBuilding {
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
-        new InfluenceEffect(InfluenceType.POLLUTION, -8, 1.0, null),
+        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 4, 1.0, ResidentialBuilding.class)
     );
 }
@@ -32,7 +32,7 @@ public List<InfluenceEffect> getInfluenceProfile() {
         if (getLevel() < getMaxLevel()) {  
              setLevel(getLevel() + 1);
             setProductionRate(getProductionRate()*1.2);  
-            setPolution(getPolution() *0.8);
+            setPolution(getPolution() *1.2);
             setHealth(getHealth()+10);
             setCostMaintainingBuilding(getCostMaintainingBuilding() - 75);
             setcoverage(getCoverage()+10);

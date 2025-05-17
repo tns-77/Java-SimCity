@@ -10,8 +10,8 @@ public class Park extends EntertainmentBuilding {
         setCostBuilding(15000);            
         setCostMaintainingBuilding(750);
         setProductionRate(30);   
-        setPolution(20);
-        setcoverage(100);
+        setPolution(-8);
+        setcoverage(150);
         setBuildingType(BuildingType.PARK);
 
     }
@@ -22,7 +22,7 @@ public class Park extends EntertainmentBuilding {
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
-            new InfluenceEffect(InfluenceType.POLLUTION, -8, 1.0, null),
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
             new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
         );
     }

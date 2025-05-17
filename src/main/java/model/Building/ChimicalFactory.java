@@ -22,7 +22,7 @@ public class ChimicalFactory extends FactoryBuilding {
         this.setEfficiency(0.5); 
         setCostBuilding(100000);            // Coût de construction
         setCostMaintainingBuilding(5000);    // Coût de maintenance
-        setPolution(60);
+        setPolution(15);
         setcoverage(130);
         setBuildingType(BuildingType.FACTORY_CHEMICAL);
         setRevenue(15000.0);
@@ -39,7 +39,7 @@ public class ChimicalFactory extends FactoryBuilding {
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
-        new InfluenceEffect(InfluenceType.POLLUTION, 15, 1.0, null),
+        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
         new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, -5, 1.0, ResidentialBuilding.class),
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -3, 1.0, ResidentialBuilding.class)
     );

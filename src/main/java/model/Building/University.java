@@ -20,7 +20,7 @@ public class University extends ServiceBuilding {
         setServiceQuality(0.5); 
         setCostBuilding(300000);            
         setCostMaintainingBuilding(120000);   
-        setPolution(50);
+        setPolution(4);
         setcoverage(300);
 
         setBuildingType(BuildingType.UNIVERSITY);
@@ -30,7 +30,9 @@ public class University extends ServiceBuilding {
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
+        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
+
     );
 }
 

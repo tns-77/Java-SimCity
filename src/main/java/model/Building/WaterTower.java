@@ -22,7 +22,7 @@ public class WaterTower extends FactoryBuilding {
         this.setEfficiency(0.5); 
         setCostBuilding(15000);            // Coût de construction
         setCostMaintainingBuilding(1000);    // Coût de maintenance
-        setPolution(40);
+        setPolution(3);
         setBuildingType(BuildingType.WATER_TOWER);
 
     }

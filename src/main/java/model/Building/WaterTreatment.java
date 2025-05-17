@@ -22,7 +22,7 @@ public class WaterTreatment extends FactoryBuilding {
         this.setEfficiency(0.5); 
         setCostBuilding(150000);            // Coût de construction
         setCostMaintainingBuilding(7500);    // Coût de maintenance
-        setPolution(50);
+        setPolution(5);
         setBuildingType(BuildingType.WATER_TREATMENT);
 
     }
@@ -30,7 +30,7 @@ public class WaterTreatment extends FactoryBuilding {
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
-            new InfluenceEffect(InfluenceType.POLLUTION, -10, 1.0, null),
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
             new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, 2, 1.0, ResidentialBuilding.class)
         );
     }

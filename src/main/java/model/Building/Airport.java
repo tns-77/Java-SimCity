@@ -11,6 +11,7 @@ public class Airport extends Transport {
     public Airport(int xpos, int ypos) {
         super(xpos, ypos);
         setRevenue(824235.0);
+        setPolution(30);
         setBuildingType(BuildingType.AIRPORT);
     }
 
@@ -18,7 +19,7 @@ public class Airport extends Transport {
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
-            new InfluenceEffect(InfluenceType.POLLUTION, 35, 1.0, null),
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
             new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -6, 1.0, ResidentialBuilding.class),
             new InfluenceEffect(InfluenceType.REVENUE, 0.2, 1.0, CompanyBuilding.class)
         );
