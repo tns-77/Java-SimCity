@@ -1,6 +1,5 @@
 package main.java.model.Building;
 
-import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -20,28 +19,9 @@ public class University extends ServiceBuilding {
         setServiceQuality(0.5); 
         setCostBuilding(300000);            
         setCostMaintainingBuilding(120000);   
-        setPolution(4);
-        setcoverage(300);
-
+        setPolution(50);
         setBuildingType(BuildingType.UNIVERSITY);
     }
-
-    
-    public University(String[] parts) {
-        super(parts);
-    }
-
-
-    @Override
-public List<InfluenceEffect> getInfluenceProfile() {
-    return List.of(
-        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
-        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
-
-    );
-}
-
-
 
     /**
      * Fournit le service de l'université.

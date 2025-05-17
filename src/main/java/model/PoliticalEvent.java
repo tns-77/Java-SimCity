@@ -80,6 +80,7 @@ public class PoliticalEvent extends Event {
 
             // Planifier des impacts toutes les secondes
             eventScheduler.scheduleAtFixedRate(() -> {
+                System.out.println("Application des impacts locaux");
                 // Appliquer les impacts sur le bonheur
                 for (Citizen citizen : grilleManager.getPopulation()) {
                     citizen.setHappiness(citizen.getHappiness() + finalHappinessImpactPerInterval);

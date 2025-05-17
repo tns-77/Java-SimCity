@@ -1,6 +1,5 @@
 package main.java.model.Building;
 
-import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -24,19 +23,6 @@ public class Mayor extends ServiceBuilding {
         setBuildingType(BuildingType.MAYOR);
 
     }
-
-    public Mayor(String[] parts) {
-        super(parts);
-    }
-    
-    @Override
-    public List<InfluenceEffect> getInfluenceProfile() {
-    return List.of(
-        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
-        );
-    }
-
-    
 
     /**
      * Fournit le service de la mairie.

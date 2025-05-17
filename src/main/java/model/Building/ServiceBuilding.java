@@ -1,9 +1,5 @@
 package main.java.model.Building;
 
-import java.security.Provider.Service;
-
-import main.java.model.BuildingType;
-
 /**
  * Classe abstraite représentant un bâtiment de service public.
  * Les bâtiments de service public n'engendrent pas directement de revenus, 
@@ -28,14 +24,6 @@ public abstract class ServiceBuilding extends Building {
         super(xpos, ypos,null);
         this.serviceQuality = 1.0; // Qualité de service maximale par défaut
         setMaxLevel(2);
-    }
-
-    protected ServiceBuilding(String[] parts) {
-        super(parts);
-        double serviceQuality = Double.parseDouble(parts[21]);
-        ServiceType serviceType = Enum.valueOf(ServiceType.class, parts[22]);
-        this.serviceQuality = serviceQuality;
-        this.ServiceType = serviceType;
     }
 
 
@@ -73,13 +61,6 @@ public abstract class ServiceBuilding extends Building {
     public void setServiceType(ServiceType ServiceType) {
         this.ServiceType = ServiceType;
     }
-
-    @Override
-    public String toString() {
-        return super.toString() + "," + serviceQuality +
-                "," + ServiceType;
-    }
-
 
 
 

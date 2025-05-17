@@ -6,13 +6,6 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Metropolis",
-            "request": "launch",
-            "mainClass": "main.java.view.Metropolis",
-            "projectName": "2025-vr1-b-metropolis_909dd7cc"
-        },
-        {
-            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"

@@ -1,14 +1,10 @@
 package main.java.model;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import javax.swing.Timer;
 import main.java.controller.EventController;
 import main.java.model.Building.*;
-import main.java.model.ElectricGraph.ElectricGraphBuilder;
-import main.java.model.ElectricGraph.ElectricNetworkGraph;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -25,6 +21,7 @@ public class GrilleManager {
 
     private Metropolis metropolis;
     private Grille grille;
+    private boolean cableView;
     private boolean buildingOption;
 
 
@@ -48,11 +45,9 @@ public class GrilleManager {
     private Time gameTime2;
     private boolean placingRoad;
     private Building batimentSelectionne;
-    private ElectricNetworkGraph electricGraph;
-    private boolean grapheElectricNeedsUpdate = true;
     private int dayCounter = 0;
 
-    private List<Citizen> newPopulation;
+    private ArrayList<Citizen> newPopulation;
     private boolean prefecturePresent;
     private Time newPopulationRefresh;
 
@@ -99,7 +94,6 @@ public class GrilleManager {
             }
             mettreAJourZones();
             appliquerInfluences();
-            mettreAJourAlimentationElectrique();            
 
             dayCounter++;
 
@@ -193,7 +187,11 @@ public class GrilleManager {
             int xGrid = xW / TILE_SIZE;
             int yGrid = yW / TILE_SIZE;
             if (!buildingOption) {
-                grille.setTypeCase(xGrid, yGrid, currentType);
+                if (!cableView) {
+                    grille.setTypeCase(xGrid, yGrid, currentType);
+                } else {
+                    grille.setElectricityCable(xGrid, yGrid);
+                }
             } else {
                 if (isInsideRect(batimentSelectionne.getXpos() - 57, batimentSelectionne.getYpos() - 60, 25, 25, xW, yW)) {
                     // action bouton 1
@@ -210,7 +208,15 @@ public class GrilleManager {
         }
     }
 
-    
+    public void setCable(int x, int y) {
+        int xWOffset = x + metropolis.getCamera().getX();
+        int yWOffset = y + metropolis.getCamera().getY();
+        if (isInsideGrid(xWOffset, yWOffset)) {
+            int xGrid = xWOffset / TILE_SIZE;
+            int yGrid = yWOffset / TILE_SIZE;
+            grille.setElectricityCable(xGrid, yGrid);
+        }
+    }
 
     public void refreshGrid() {
         if (metropolis != null) {
@@ -219,12 +225,12 @@ public class GrilleManager {
     }
 
     public void addBuilding(Building b){
-        grapheElectricNeedsUpdate = true;
         this.buildings.add(b);
     }
 
     public void mettreAJourZones() {
         for (ZoneStatistique zone : zones) {
+            System.out.println("on");
             zone.mettreAJourBatiments(buildings);
             zone.mettreAJourStatistiquesComplete(grille);
         }
@@ -232,51 +238,10 @@ public class GrilleManager {
     
 
     public void appliquerInfluences() {
-        Set<Building> batimentsDéjàTraités = new HashSet<>();
-
         for (Building b : buildings) {
-            if (b != null && !batimentsDéjàTraités.contains(b)) {
-                b.applyEffects(grille);
-                batimentsDéjàTraités.add(b);
-            }
-        }
-
-    }
-
-    public void mettreAJourAlimentationElectrique() {
-        rebuildElectricGraphIfNeeded(); // Reconstruit si besoin
-    
-        if (electricGraph != null) {
-            // applique l'algo de Ford-Fulkerson pour répartir l'élec
-            electricGraph.applyFordFulkerson(electricGraph.getSuperSource(), electricGraph.getSuperSink());
-    
-            // mise à jour du pourcentage d'alim
-            electricGraph.updateZoneAlimentation(electricGraph.getZoneNodeMap(), electricGraph.getSuperSink());
-    
-            // mise à jour de l'état
-            for (ZoneStatistique zone : zones) {
-                if (zone.getPourcentageAlimentation() > 0.0) {
-                    zone.setAlimentee(true);
-                } else {
-                    zone.setAlimentee(false);
-                }
-            }
+            if (b != null) b.applyEffects(grille);
         }
     }
-    
-    public void setGrapheElectricNeedsUpdate(boolean value) {
-        this.grapheElectricNeedsUpdate = value;
-    }
-    
-public void rebuildElectricGraphIfNeeded() {
-    if (grapheElectricNeedsUpdate) {
-        ElectricGraphBuilder builder = new ElectricGraphBuilder();
-        electricGraph = builder.buildFromGrille(this);
-        grapheElectricNeedsUpdate = false;
-    }
-}
-
-
 
     public void updatePrefecturePresent() {
         prefecturePresent = grille.countSpecificTileBuildingType(BuildingType.PREFECTURE) > 0;
@@ -290,6 +255,17 @@ public void rebuildElectricGraphIfNeeded() {
         return x < x2 && y < y2 && x + width > x2 && y + height > y2;
     }
 
+    private boolean isElectricityCableConnected(int x, int y, int step) {
+        if (step > 8 || x < 0 || y < 0 || x >= grille.getWidth() || y >= grille.getHeight()
+                || !grille.getCase(x, y).isElectricityCable()) {
+            return false;
+        }
+        if (grille.getCase(x, y).getBuildingType() == BuildingType.POWER_PLANT) return true;
+        return isElectricityCableConnected(x + 1, y, step + 1)
+                || isElectricityCableConnected(x - 1, y, step + 1)
+                || isElectricityCableConnected(x, y + 1, step + 1)
+                || isElectricityCableConnected(x, y - 1, step + 1);
+    }
 
     public void changeType() {
         CaseType[] values = CaseType.values();
@@ -353,6 +329,8 @@ public void rebuildElectricGraphIfNeeded() {
     public ResourceManager getResourceManager() { return resourceManager; }
     public Time getGameTime() { return gameTime; }
     public SeasonManager getSeasonManager() { return seasonManager; }
+    public boolean isCableView() { return cableView; }
+    public void setCableView() { this.cableView = !cableView; }
     public boolean isBuildingOption() { return buildingOption; }
     public Building getBatimentSelectionne() { return batimentSelectionne; }
     public void setBatimentSelectionne(Building building) { this.batimentSelectionne = building; }
@@ -365,11 +343,8 @@ public void rebuildElectricGraphIfNeeded() {
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
-    public List<Citizen> getNewPopulation() {
+    public ArrayList<Citizen> getNewPopulation() {
         return newPopulation;
-    }
-    public void setNewPopulation(List<Citizen> newPopulation) {
-        this.newPopulation = newPopulation;
     }
     public boolean isPrefecturePresent() {
         return prefecturePresent;
@@ -391,12 +366,10 @@ public void rebuildElectricGraphIfNeeded() {
 
     public void setEconomy(Economy economy) {
         this.economy = economy;
-        metropolis.getGridController().setEconomy(economy);
     }
     
     public void setGrille(Grille grille) {
         this.grille = grille;
-        metropolis.getGridController().setGrille(grille);
     }
     
     public void setMetropolis(Metropolis metropolis) {
@@ -446,7 +419,10 @@ public void rebuildElectricGraphIfNeeded() {
     public void setGameTime(Time gameTime) {
         this.gameTime = gameTime;
     }
- 
+    
+    public void setCableView(boolean cableView) {
+        this.cableView = cableView;
+    }
     
     public Citizen getSelectedCitizen() {
         return selectedCitizen;
@@ -458,7 +434,6 @@ public void rebuildElectricGraphIfNeeded() {
     
     public void setZones(List<ZoneStatistique> zones) {
         this.zones = zones;
-        grille.zone = zones;
     }
     
     public void setBuildingOption(boolean buildingOption) {

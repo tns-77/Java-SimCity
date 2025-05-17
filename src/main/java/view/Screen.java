@@ -62,13 +62,10 @@ public class Screen extends JPanel {
         addMouseMotionListener(myMouseListener);
         addKeyListener(keyboardListener);
         addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-
             @Override
             public void mouseMoved(java.awt.event.MouseEvent e) {
                 metropolis.getZoneSelectionController().updateMousePosition(e.getX(), e.getY());
-                myMouseListener.setMouseX(e.getX());
-                myMouseListener.setMouseY(e.getY());
-
+                // repaint();
             }
         });
     }

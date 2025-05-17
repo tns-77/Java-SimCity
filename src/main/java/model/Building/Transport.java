@@ -8,10 +8,6 @@ public abstract class Transport extends CompanyBuilding {
         super(xpos, ypos);
     }
 
-    protected Transport(String[] parts) {
-        super(parts);
-    }
-
     public abstract ArrayList<?> getDestinations();
     
 }

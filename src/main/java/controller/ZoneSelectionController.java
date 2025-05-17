@@ -68,7 +68,6 @@ public void mousePressed(MouseEvent e) {
         int tailleAvant = metropolis.getGrilleManager().getZones().size();
         metropolis.getGrilleManager().ajouterZone(nouvelleZone);
         int tailleApres = metropolis.getGrilleManager().getZones().size();
-        metropolis.getGrilleManager().setGrapheElectricNeedsUpdate(true);
 
         if (tailleAvant != tailleApres) {
             deactivate();

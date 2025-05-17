@@ -5,7 +5,6 @@ import java.util.Map;
 import main.java.model.Building.Bank;
 import main.java.model.Building.ChimicalFactory;
 import main.java.model.Building.Cinema;
-import main.java.model.Building.ElectricPole;
 import main.java.model.Building.ElectricalFactory;
 import main.java.model.Building.FireStation;
 import main.java.model.Building.Garden;
@@ -86,8 +85,6 @@ public class GameConfig {
         structureSizes.put(BuildingType.BUSSTATION, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
-        structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
-
         structureSizes.put(BuildingType.WATER_TREATMENT, 2);
         structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 3);
         structureSizes.put(BuildingType.SOCIALHOUSING, 2);
@@ -115,8 +112,6 @@ public class GameConfig {
         // --- Initialisation des coûts de construction ---
         tileCost.put(BuildingType.HOUSE,              new House(0, 0).getCostBuilding());
         tileCost.put(BuildingType.FACTORY_CHEMICAL,   new ChimicalFactory(0, 0).getCostBuilding());
-        tileCost.put(BuildingType.ELECTRIC_POLE,             new ElectricPole(0,0).getCostBuilding());
-
         tileCost.put(BuildingType.POLICE,             new Police(0, 0).getCostBuilding());
         tileCost.put(BuildingType.HOSPITAL,           new Hospital(0, 0).getCostBuilding());
         tileCost.put(BuildingType.SCHOOL,             new School(0, 0).getCostBuilding());

@@ -35,16 +35,6 @@ public class CompanyBuilding extends Building {
         setBuildingType(BuildingType.FACTORY_CHEMICAL);
 
     }
-
-    public CompanyBuilding(String[] parts) {
-        super(parts);
-        double revenue = Double.parseDouble(parts[21]);
-        double operationalCost = Double.parseDouble(parts[22]);
-        double pollutionLevel = Double.parseDouble(parts[23]);
-        this.revenue = revenue;
-        this.operationalCost = operationalCost;
-        this.pollutionLevel = pollutionLevel;
-    }
     
     /**
      * Simule le fonctionnement de l'entreprise.
@@ -143,10 +133,8 @@ public class CompanyBuilding extends Building {
 
     @Override
     public String toString() {
-        return super.toString() +
-                "," + revenue +
-                "," + operationalCost +
-                "," + pollutionLevel;
+        return "CompanyBuilding," + getXpos() + "," + getYpos() + "," + getHealth() + "," + isDestroyed() + "," +
+            getHumanCapacity() + "," + getRevenue() + "," + getOperationalCost() + "," + isAccesElectricity() + "," + isAccesWater() + "," + getPollutionLevel();
     }
 
     

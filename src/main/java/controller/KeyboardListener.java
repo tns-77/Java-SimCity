@@ -4,11 +4,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import main.java.GameState;
 import main.java.SaveManager;
-import main.java.model.BuildingType;
-import main.java.model.Case;
-import main.java.model.CaseType;
-import main.java.model.GrilleManager;
-import main.java.model.Building.Road;
 import main.java.view.Metropolis;
 
 public class KeyboardListener implements KeyListener {
@@ -24,6 +19,9 @@ public class KeyboardListener implements KeyListener {
         switch(e.getKeyChar()) {
             case ' ':
                 metropolis.getGrilleManager().changeType();
+                break;
+            case 's':
+                metropolis.getGrilleManager().setCableView();
                 break;
             case 'u':  
             metropolis.togglestatView();
@@ -42,23 +40,18 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().getUtilityManager(),
                     metropolis.getGrilleManager(),
                     metropolis.getGrilleManager().getBuildings(),
-                    metropolis.getGrilleManager().getZones(),
-                    metropolis.getGrilleManager().getPopulation(),
-                    metropolis.getGrilleManager().getNewPopulation(),
                     metropolis.getGrilleManager().getBuildingManager(),
                     metropolis
                 );
                 
-
-                SaveManager.saveGame(gameState, "2025-vr1-b-metropolis/saves/game_save.txt"); // Utiliser l'extension .json
-                System.out.println("Game saved");
+                SaveManager.saveGame(gameState, "saves/game_save.txt"); // Utiliser l'extension .json
                 break;
     
             case 'l': // Charger l'état du jeu
-                GameState loadedGameState = SaveManager.loadGame("2025-vr1-b-metropolis/saves/game_save.txt");
+                GameState loadedGameState = SaveManager.loadGame("saves/game_save.txt");
                 if (loadedGameState != null) {
                     // Restaurer tous les composants du jeu
-                    // metropolis = loadedGameState.getMetropolis();
+                    metropolis = loadedGameState.getMetropolis();
                     metropolis.getGrilleManager().setGrille(loadedGameState.getGrille());
                     metropolis.getGrilleManager().setEconomy(loadedGameState.getEconomy());
                     metropolis.getGrilleManager().getPopulationManager().setPopulation(loadedGameState.getPopulation());
@@ -69,25 +62,9 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().setUtilityManager(loadedGameState.getUtilityManager());
                     metropolis.getGrilleManager().setBuildings(loadedGameState.getBuildings());
                     metropolis.getGrilleManager().setBuildingManager(loadedGameState.getBuildingManager());
-                    metropolis.getGrilleManager().setZones(loadedGameState.getZones());
-                    metropolis.getGrilleManager().setPopulation(loadedGameState.getPopulationList());
-                    metropolis.getGrilleManager().setNewPopulation(loadedGameState.getNewPopulation());
-                    System.out.println(loadedGameState.getZones().size());
-                    System.out.println(loadedGameState.getZones().get(0).getX() + " " + loadedGameState.getZones().get(0).getY());
-                    System.out.println(loadedGameState.getZones().get(0).getWidth() + " " + loadedGameState.getZones().get(0).getHeight());
-
-                    for (int i = 0; i < metropolis.getGrilleManager().getGrille().getHeight(); i++) {
-                        for (int j = 0; j < metropolis.getGrilleManager().getGrille().getWidth(); j++) {
-                            if (metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType() == CaseType.OCCUPIED &&
-                            metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType() == BuildingType.ROAD) {
-                                metropolis.getGridController().placerRoute(i, j);
-                            }
-                        }
-                    }
 
                     // Rafraîchir l'affichage
                     metropolis.refreshView();
-                    System.out.println("save loaded");
                 } else {
                     System.err.println("Aucune sauvegarde trouvée.");
                 }

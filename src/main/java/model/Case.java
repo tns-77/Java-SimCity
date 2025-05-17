@@ -31,6 +31,7 @@ public class Case {
      * @param caseType Le type de la case (par exemple, sauvage, nettoyée,
      * occupée).
      */
+    private boolean electricityCable;
 
     private NaturalDisasterEvent naturalDisaster;
     private double polution;
@@ -47,6 +48,7 @@ public class Case {
         this.x=x;
         this.y=y;
         this.polution=0;
+        this.criminalite=0;
 
     }
 
@@ -72,7 +74,14 @@ public class Case {
         return caseType;
     }
 
-   
+    public void setElectricityCable(boolean electricityCable) {
+        this.electricityCable = electricityCable;
+    }
+
+    public boolean isElectricityCable() {
+        return electricityCable;
+    }
+
     public boolean hasNaturalDisaster() {
         return naturalDisaster != null;
     }
@@ -144,7 +153,7 @@ public class Case {
     }
 
     public void setPolution(double polution) {
-        this.polution =  Math.max(0, Math.min(100, polution));
+        this.polution = polution;
     }
 
     public double getCriminalite() {
@@ -152,7 +161,7 @@ public class Case {
     }
 
     public void setCriminalite(double criminalite) {
-        this.criminalite = Math.max(0, Math.min(100, criminalite));
+        this.criminalite = criminalite;
     }
 
     public int getX() {
