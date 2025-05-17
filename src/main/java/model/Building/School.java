@@ -27,6 +27,10 @@ public class School extends ServiceBuilding {
     }
 
 
+    public School(String[] parts) {
+        super(parts);
+    }
+    
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
@@ -34,6 +38,7 @@ public List<InfluenceEffect> getInfluenceProfile() {
     );
 }
 
+    
 
     /**
      * Fournit le service de l'école.

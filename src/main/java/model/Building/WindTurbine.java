@@ -26,6 +26,10 @@ import main.java.model.BuildingType;
             setcoverage(30);
             setBuildingType(BuildingType.WINDTURBINE);
         }
+
+    public WindTurbine(String[] parts) {
+        super(parts);
+    }
     
         public void produce(){
             // le travail de l'usine, à implémenter avec le timer 

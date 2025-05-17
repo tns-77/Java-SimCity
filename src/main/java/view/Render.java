@@ -92,17 +92,6 @@ public class Render {
         
     }
 
-    private void drawBuildings(Graphics2D g) {
-        for (Building b : metropolis.getGrilleManager().getGrille().getBatiments()) {
-            Image buildingImage = b.getBuildingType().getImage();
-            int sizeMultiplier = GameConfig.structureSizes.getOrDefault(b.getBuildingType(), 1);
-            int buildingSize = sizeMultiplier * GrilleManager.TILE_SIZE;
-            if (buildingImage != null) {
-                g.drawImage(buildingImage, b.getXpos() * GrilleManager.TILE_SIZE, b.getYpos() * GrilleManager.TILE_SIZE, buildingSize, buildingSize, null);
-            }
-        }
-    }
-
     private void drawSelectedBuilding(Graphics2D g) {
         if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
             int tileSize = GrilleManager.TILE_SIZE;
@@ -130,11 +119,29 @@ public class Render {
                 break;
             }
         }
+
         g.setColor(borderColor);
         Stroke s = g.getStroke();
         g.setStroke(new BasicStroke(3));
         g.drawRect(drawX, drawY, GrilleManager.TILE_SIZE*GameConfig.structureSizes.getOrDefault(bat, 1), GrilleManager.TILE_SIZE*GameConfig.structureSizes.getOrDefault(bat, 1));
         g.setStroke(s);
+    }
+
+    private void drawBuildings(Graphics2D g) {
+        for (Building b : metropolis.getGrilleManager().getBuildings()) {
+            drawBuilding(g, b);
+        }
+    }
+
+    private void drawBuilding(Graphics2D g, Building bat) {
+        int tileSize = GrilleManager.TILE_SIZE;
+        Image buildingImage = bat.getBuildingType().getImage();
+        int sizeMultiplier = GameConfig.structureSizes.getOrDefault(bat.getBuildingType(), 1);
+        int buildingSize = sizeMultiplier * tileSize;
+
+        if (buildingImage != null) {
+            g.drawImage(buildingImage, bat.getXpos() * tileSize, bat.getYpos() * tileSize, buildingSize, buildingSize, null);
+        }
     }
 
     private void drawZone(Graphics2D g) {

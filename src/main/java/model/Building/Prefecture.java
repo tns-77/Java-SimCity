@@ -26,6 +26,10 @@ public class Prefecture extends ServiceBuilding {
         setBuildingType(BuildingType.PREFECTURE);
     }
 
+    public Prefecture(String[] parts) {
+        super(parts);
+    }
+
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
@@ -34,6 +38,9 @@ public class Prefecture extends ServiceBuilding {
         );
     }
 
+
+
+    
 
     /**
      * Fournit le service de la préfecture.

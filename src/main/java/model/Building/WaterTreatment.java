@@ -27,6 +27,10 @@ public class WaterTreatment extends FactoryBuilding {
 
     }
 
+    public WaterTreatment(String[] parts) {
+        super(parts);
+    }
+
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
@@ -35,6 +39,9 @@ public class WaterTreatment extends FactoryBuilding {
         );
     }
 
+
+
+    
 
     public void produce(){
         // le travail de l'usine, à implémenter avec le timer 

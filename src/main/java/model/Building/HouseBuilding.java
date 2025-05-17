@@ -29,13 +29,18 @@ public class HouseBuilding extends ResidentialBuilding {
 
     }
 
-        @Override
+public HouseBuilding(String[] parts) {
+        super(parts);
+    }
+    
+    @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
             new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),            
             new InfluenceEffect(InfluenceType.CRIMINALITE, 1, 1.0, null)           
         );
     }
+
 
 
     

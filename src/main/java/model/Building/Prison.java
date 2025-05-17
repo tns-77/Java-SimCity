@@ -28,6 +28,10 @@ public class Prison extends ServiceBuilding {
         
     }
 
+    public Prison(String[] parts) {
+        super(parts);
+    }
+
     /**
      * Fournit le service de la prison.
      * Actuellement, cette méthode ne contient aucune implémentation.

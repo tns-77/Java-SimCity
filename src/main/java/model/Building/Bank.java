@@ -26,6 +26,10 @@ public class Bank extends ServiceBuilding {
         setRevenue(453587.0);
     }
 
+    public Bank(String[] parts){
+        super(parts);
+    }
+
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
@@ -33,6 +37,10 @@ public class Bank extends ServiceBuilding {
         );
     }
 
+
+    public Bank(String[] parts){
+        super(parts);
+    }
     
     @Override
     public boolean isRevenueGenerating() {

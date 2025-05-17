@@ -24,6 +24,9 @@ public class Graveyard extends ServiceBuilding {
         setcoverage(50);
         setBuildingType(BuildingType.GRAVEYARD);
     }
+    public Graveyard(String[] parts) {
+        super(parts);
+    }
 
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
@@ -32,6 +35,9 @@ public class Graveyard extends ServiceBuilding {
         );
     }
 
+
+
+    
 
     /**
      * Fournit le service du cimetière.

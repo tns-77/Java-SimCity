@@ -30,7 +30,10 @@ public class SocialHousing extends ResidentialBuilding {
         setBuildingType(BuildingType.SOCIALHOUSING);
     }
 
-         @Override
+public SocialHousing(String[] parts) {
+        super(parts);
+    }
+     @Override
     public List<InfluenceEffect> getInfluenceProfile() {
              return List.of(
             new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),             
@@ -38,6 +41,7 @@ public class SocialHousing extends ResidentialBuilding {
             );
      }
              
+    
     
 
     @Override

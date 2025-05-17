@@ -28,6 +28,10 @@ public class Road extends Building {
 
     }
 
+    public Road(String[] parts) {
+        super(parts);
+    }
+
     private static Image[] initArrayImage() {
         Image[] road = new Image[16];
         for (int i = 0; i < road.length; i++) {

@@ -16,6 +16,10 @@ public class Hotel extends EntertainmentBuilding {
 
     }
 
+    public Hotel(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

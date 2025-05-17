@@ -15,8 +15,13 @@ public class Park extends EntertainmentBuilding {
         setBuildingType(BuildingType.PARK);
 
     }
+
+    public Park(String[] parts) {
+        super(parts);
+    }
     @Override
-    public void produce(){
+
+        public void produce(){
     }
 
         @Override

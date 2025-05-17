@@ -17,6 +17,10 @@ public class Restaurant extends EntertainmentBuilding {
 
     }
 
+    public Restaurant(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

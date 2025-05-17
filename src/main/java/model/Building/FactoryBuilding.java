@@ -25,6 +25,12 @@ public abstract class FactoryBuilding extends Building {
 
     }
 
+    protected FactoryBuilding(String[] parts) {
+        super(parts);
+        double efficiency = Double.parseDouble(parts[21]);
+        this.efficiency = efficiency;
+    }
+
     public double getProductionValue() {
         return 1000;
     }
@@ -55,5 +61,12 @@ public abstract class FactoryBuilding extends Building {
     public void setEfficiency(double efficiency) { 
         this.efficiency = efficiency; 
     }
+
+    @Override
+    public String toString() {
+        return super.toString() + "," + efficiency;
+    }
+
+
 }
 

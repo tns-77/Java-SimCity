@@ -15,6 +15,10 @@ public class Garden extends EntertainmentBuilding {
         setRevenue(1754.0);
     }
 
+    public Garden(String[] parts) {
+        super(parts);
+    }
+
     public void produce(){
     }
 

@@ -208,7 +208,6 @@ public class Grille {
                 return true;
             }
         }
-    
         return false;
     }
 
@@ -283,6 +282,39 @@ public class Grille {
     
     public void setBatiments(List<Building> batiments) {
         this.batiments = batiments;
+    }
+
+    public String toString() {
+        String a = "";
+        a += width + "," + height + "\n";
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                switch (grid[j][i].getCaseType()) {
+                    case CLEARED:
+                        a += 0;
+                        break;
+                    case OCCUPIED:
+                        if (grid[j][i].getBuildingType() == BuildingType.ROAD) {
+                            a += 4;
+                        }
+                        else {
+                            a += 1;
+                        }
+                        break;
+                    case TREE:
+                        a += 2;
+                        break;
+                    case WILD:
+                        a += 3;
+                        break;
+                }
+                if (j != width - 1) {
+                    a += ",";
+                }
+            }
+            a += "\n";
+        }
+        return a;
     }
 
 }

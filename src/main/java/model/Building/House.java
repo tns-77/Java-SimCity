@@ -28,6 +28,10 @@ public class House extends ResidentialBuilding {
         
     }
 
+    public House(String[] parts) {
+        super(parts);
+    }
+
     @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(

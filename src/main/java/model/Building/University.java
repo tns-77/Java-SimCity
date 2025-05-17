@@ -26,6 +26,11 @@ public class University extends ServiceBuilding {
         setBuildingType(BuildingType.UNIVERSITY);
     }
 
+    
+    public University(String[] parts) {
+        super(parts);
+    }
+
 
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
@@ -35,6 +40,7 @@ public List<InfluenceEffect> getInfluenceProfile() {
 
     );
 }
+
 
 
     /**

@@ -28,6 +28,10 @@ public class FireStation extends ServiceBuilding {
         
     }
 
+    public FireStation(String[] parts) {
+        super(parts);
+    }
+
 
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
@@ -36,6 +40,8 @@ public List<InfluenceEffect> getInfluenceProfile() {
     );
 }
 
+
+    
 
     /**
      * Fournit le service de la caserne de pompiers.

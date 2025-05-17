@@ -25,13 +25,18 @@ public class Mayor extends ServiceBuilding {
 
     }
 
+    public Mayor(String[] parts) {
+        super(parts);
+    }
+    
     @Override
-public List<InfluenceEffect> getInfluenceProfile() {
+    public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
-    );
-}
+        );
+    }
 
+    
 
     /**
      * Fournit le service de la mairie.

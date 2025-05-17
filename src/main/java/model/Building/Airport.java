@@ -15,6 +15,9 @@ public class Airport extends Transport {
         setBuildingType(BuildingType.AIRPORT);
     }
 
+     public Airport(String[] parts) {
+        super(parts);
+    }
 
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
@@ -24,7 +27,7 @@ public class Airport extends Transport {
             new InfluenceEffect(InfluenceType.REVENUE, 0.2, 1.0, CompanyBuilding.class)
         );
     }
-
+   
 
     public ArrayList<Airport> getDestinations() {
         return destinations;

@@ -13,6 +13,10 @@ public class BusStation extends Transport {
         setBuildingType(BuildingType.BUSSTATION);
     }
 
+    public BusStation(String[] parts) {
+        super(parts);
+    }
+
     public ArrayList<BusStation> getDestinations() {
         return destinations;
     }
