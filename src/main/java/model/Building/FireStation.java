@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -20,13 +21,27 @@ public class FireStation extends ServiceBuilding {
         setCostBuilding(120000);            
         setCostMaintainingBuilding(5000);   
         setPolution(30);
+        setcoverage(300);
+
         setBuildingType(BuildingType.FIRE_STATION);
 
+        
     }
 
     public FireStation(String[] parts) {
         super(parts);
     }
+
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.BUILDING_HEALTH, 2, 1.0, ResidentialBuilding.class)
+    );
+}
+
+
+    
 
     /**
      * Fournit le service de la caserne de pompiers.

@@ -101,7 +101,7 @@ public class Render {
             int gridY = (metropolis.getScreen().getMyMouseListener().getMouseY() + metropolis.getCamera().getY()) / tileSize;
             int drawX = gridX * tileSize;
             int drawY = gridY * tileSize;
-            g.drawImage(img, drawX, drawY, tileSize, tileSize, null);
+            g.drawImage(img, drawX, drawY, tileSize*GameConfig.structureSizes.getOrDefault(bat, 1), tileSize*GameConfig.structureSizes.getOrDefault(bat, 1), null);            
             drawSelectedBuildingBorder(g, gridX, gridY, drawX, drawY, bat);
         } else if (metropolis.getGrilleManager().isPlacingRoad()) {
             int tileSize = GrilleManager.TILE_SIZE;
@@ -123,7 +123,7 @@ public class Render {
         g.setColor(borderColor);
         Stroke s = g.getStroke();
         g.setStroke(new BasicStroke(3));
-        g.drawRect(drawX, drawY, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE);
+        g.drawRect(drawX, drawY, GrilleManager.TILE_SIZE*GameConfig.structureSizes.getOrDefault(bat, 1), GrilleManager.TILE_SIZE*GameConfig.structureSizes.getOrDefault(bat, 1));
         g.setStroke(s);
     }
 
@@ -229,8 +229,9 @@ public class Render {
         Building selected = metropolis.getGrilleManager().getBatimentSelectionne();
         if (selected != null) {
             int radius = selected.getCoverage();
-            int centerX = selected.getXpos() * tileSize + tileSize / 2;
-            int centerY = selected.getYpos() * tileSize + tileSize / 2;
+            int centerX = selected.getXpos() * tileSize + tileSize * (GameConfig.structureSizes.get(selected.getBuildingType()))/ 2;
+            int centerY = selected.getYpos() * tileSize + tileSize *((GameConfig.structureSizes.get(selected.getBuildingType())))/ 2;
+
             g.setColor(new Color(255, 0, 0, 60));
             g.fillOval(centerX - radius, centerY - radius, radius * 2, radius * 2);
         }

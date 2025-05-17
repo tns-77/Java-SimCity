@@ -19,6 +19,8 @@ public class Post extends ServiceBuilding {
         setCostBuilding(50000);            
         setCostMaintainingBuilding(2000);   
         setPolution(5);
+        setcoverage(0);
+
         setBuildingType(BuildingType.POST);
     }
 

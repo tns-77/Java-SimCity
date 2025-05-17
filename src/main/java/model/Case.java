@@ -47,7 +47,6 @@ public class Case {
         this.x=x;
         this.y=y;
         this.polution=0;
-        this.criminalite=0;
 
     }
 
@@ -145,7 +144,7 @@ public class Case {
     }
 
     public void setPolution(double polution) {
-        this.polution = polution;
+        this.polution =  Math.max(0, Math.min(100, polution));
     }
 
     public double getCriminalite() {
@@ -153,7 +152,7 @@ public class Case {
     }
 
     public void setCriminalite(double criminalite) {
-        this.criminalite = criminalite;
+        this.criminalite = Math.max(0, Math.min(100, criminalite));
     }
 
     public int getX() {

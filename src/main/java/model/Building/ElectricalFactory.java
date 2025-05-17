@@ -2,7 +2,6 @@ package main.java.model.Building;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import main.java.model.*;
 
 /**
@@ -32,8 +31,9 @@ public class ElectricalFactory extends FactoryBuilding {
         this.setEfficiency(0.5);
         setCostBuilding(100000);
         setCostMaintainingBuilding(5000);
-        setPolution(60);
+        setPolution(10);
         setBuildingType(BuildingType.FACTORY_ELECTRONICS);
+        setcoverage(130);
         setRevenue(30000.0);
     }
 
@@ -45,6 +45,15 @@ public class ElectricalFactory extends FactoryBuilding {
     public boolean isRevenueGenerating() {
         return true;
     }
+
+    @Override
+public List<InfluenceEffect> getInfluenceProfile() {
+    return List.of(
+        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
+        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -2, 1.0, ResidentialBuilding.class)
+    );
+}
+
 
 
     

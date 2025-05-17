@@ -22,14 +22,14 @@ import main.java.model.BuildingType;
          */
         public PowerPlant(int xpos, int ypos) {
             super(xpos, ypos);
-            this.setPolution(45);
+            this.setPolution(25);
             this.setEfficiency(0.5); 
             setCostBuilding(150000);            // Coût de construction
             setBuildingType(BuildingType.POWER_PLANT);
+            setcoverage(400);
 
             setCostMaintainingBuilding(7500);    // Coût de maintenance
             setPolution(50);
-            setBuildingType(BuildingType.POWER_PLANT);
 
         }
 
@@ -56,6 +56,15 @@ import main.java.model.BuildingType;
         public double getProductionValue() {
             return 300; //(watt)
         }
+
+            @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -3, 1.0, ResidentialBuilding.class)
+        );
+    }
+
 
 
         

@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -21,7 +22,7 @@ public class WaterTreatment extends FactoryBuilding {
         this.setEfficiency(0.5); 
         setCostBuilding(150000);            // Coût de construction
         setCostMaintainingBuilding(7500);    // Coût de maintenance
-        setPolution(50);
+        setPolution(5);
         setBuildingType(BuildingType.WATER_TREATMENT);
 
     }
@@ -29,6 +30,18 @@ public class WaterTreatment extends FactoryBuilding {
     public WaterTreatment(String[] parts) {
         super(parts);
     }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HEALTH, 2, 1.0, ResidentialBuilding.class)
+        );
+    }
+
+
+
+    
 
     public void produce(){
         // le travail de l'usine, à implémenter avec le timer 

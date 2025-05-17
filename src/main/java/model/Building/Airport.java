@@ -1,7 +1,7 @@
 package main.java.model.Building;
 
 import java.util.ArrayList;
-
+import java.util.List;
 import main.java.model.BuildingType;
 
 public class Airport extends Transport {
@@ -11,12 +11,23 @@ public class Airport extends Transport {
     public Airport(int xpos, int ypos) {
         super(xpos, ypos);
         setRevenue(824235.0);
+        setPolution(30);
         setBuildingType(BuildingType.AIRPORT);
     }
 
-    public Airport(String[] parts) {
+     public Airport(String[] parts) {
         super(parts);
     }
+
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -6, 1.0, ResidentialBuilding.class),
+            new InfluenceEffect(InfluenceType.REVENUE, 0.2, 1.0, CompanyBuilding.class)
+        );
+    }
+   
 
     public ArrayList<Airport> getDestinations() {
         return destinations;

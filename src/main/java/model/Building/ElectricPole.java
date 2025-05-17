@@ -86,6 +86,10 @@ public class ElectricPole extends Building {
         System.out.println("✅ Connexion créée entre (" + xStart + "," + yStart + ") et (" + xDest + "," + yDest + ")");
         return true;
     }
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(); // Pas d'effet direct
+    }
     
     
     
