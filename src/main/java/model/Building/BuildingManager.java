@@ -3,7 +3,6 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import main.java.model.Citizen;
 import main.java.model.JobType;
 
@@ -121,12 +120,16 @@ public class BuildingManager {
         b.getEmployees().remove(c);
     }
 
+
+    //Ancienne classe qui sera à enlever lors le d'épuration
     /**
+    
+
      * Calcul le niveau de hapiness d'un batiment résidentiel 
      * Le bonheur est maintenant la moyenne des niveaux de bonheur des résidents.
      *
      * @param building Le bâtiment résidentiel dont on met à jour le bonheur.
-     */
+     
     private void calculateHapiness(ResidentialBuilding building) {
         double totalHappiness = 0.0;
         int residentCount = building.getHumanCapacity();
@@ -154,7 +157,7 @@ public class BuildingManager {
     * Ensuite, elle met à jour le niveau de bonheur moyen du bâtiment.
     *
     * @param building Le bâtiment résidentiel dont on met à jour le bonheur.
-    */
+    
     private static void updateHappiness(ResidentialBuilding building) {
         double baseHappiness = 0.5; // Valeur de référence
 
@@ -162,18 +165,12 @@ public class BuildingManager {
         for (Citizen citizen : building.getResidents()) {
             double residentHappiness = baseHappiness;
 
-            // Vérification de l'accès à l'eau pour ajuster le bonheur
-            if (building.isAccesWater()) {
-                residentHappiness += 0.2; // Bonus si l'eau est disponible
-            } else {
-                residentHappiness -= 0.3; // Pénalité si pas d'eau
-            }
-
+            
             // Vérification de l'accès à l'électricité pour ajuster le bonheur
             if (building.isAccesElectricity()) {
-                residentHappiness += 0.2; // Bonus si l'électricité est disponible
+                residentHappiness += 0.05; // Bonus si l'électricité est disponible
             } else {
-                residentHappiness -= 0.3; // Pénalité si pas d'électricité
+                residentHappiness -= 0.05; // Pénalité si pas d'électricité
             }
 
             // Vérification de la surpopulation pour ajuster le bonheur
@@ -199,10 +196,12 @@ public class BuildingManager {
             building.setHappinessLevel(0.5); // Si aucun résident, bonheur par défaut
         }
 
-        // Assurer que le bonheur du bâtiment reste entre 0 et 1
+         // Assurer que le bonheur du bâtiment reste entre 0 et 1
         building.setHappinessLevel(Math.max(0.0, Math.min(1.0, building.getHappinessLevel())));
 
     }
+    
+    */
 
      /**
      * Ajoute un résident à une habitation et met à jour le bonheur.
@@ -217,7 +216,6 @@ public class BuildingManager {
             citizen.setAddress(building.getAddress());
             citizen.setHome(building);
             citizen.setHomeless(false);
-            updateHappiness(building); // Mise à jour du bonheur du bâtiment
             System.out.println(citizen.getId() + " a été ajouté en tant que résident. Population actuelle : " + building.getResidents().size());
         } else {
             System.out.println("Capacité maximale atteinte. Impossible d'ajouter " + citizen.getId());
@@ -227,7 +225,6 @@ public class BuildingManager {
     public static void removeResidents(ResidentialBuilding building, Citizen citizen) {
         if (building.getResidents().contains(citizen)) {
             building.getResidents().remove(citizen); // Retrait du citoyen de la liste des résidents
-            updateHappiness(building); // Mise à jour du bonheur du bâtiment
             citizen.setAddress(0);
             citizen.setHome(null);
             citizen.setHomeless(true);
@@ -247,7 +244,6 @@ public class BuildingManager {
     public void removeResidents(ResidentialBuilding building, List<Citizen> citizens, Citizen citizen) {
         if (building.getResidents().contains(citizen)) {
             building.getResidents().remove(citizen); // Retrait du citoyen de la liste des résidents
-            updateHappiness(building); // Mise à jour du bonheur du bâtiment
             citizen.setAddress(0);
             citizen.setHomeless(true);
             System.out.println(citizen.getId() + " a quitté le bâtiment. Population actuelle : " + building.getResidents().size());
@@ -255,6 +251,29 @@ public class BuildingManager {
             System.out.println("Le citoyen " + citizen.getId() + " n'est pas un résident de ce bâtiment.");
         }
     }
+
+    public static void applyStructuralHappinessEffects(ResidentialBuilding building) {
+        for (Citizen c : building.getResidents()) {
+            double h = c.getHappiness();
+    
+            if (!building.isAccesElectricity()) h -= 0.1;
+            else h += 0.1;
+    
+            if (building.getResidents().size() > building.getHumanCapacity() * 0.95) h -= 5;
+    
+            c.setHappiness((int) Math.max(0, Math.min(100, h)));
+        }
+    
+        double total = 0.0;
+        for (Citizen c : building.getResidents()) total += c.getHappiness();
+    
+        if (!building.getResidents().isEmpty()) {
+            building.setHappinessLevel(total / (100.0 * building.getResidents().size()));
+        } else {
+            building.setHappinessLevel(0.5);
+        }
+    }
+    
 
 
 }

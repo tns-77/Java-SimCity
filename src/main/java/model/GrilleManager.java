@@ -96,6 +96,9 @@ public class GrilleManager {
                 if (building instanceof Bank || building instanceof Mall || building instanceof Airport || building instanceof Cinema || building instanceof Garden || building instanceof Museum || building instanceof Stadium || building instanceof Store) {
                     building.updateDailyRevenue();
             }
+            if (building instanceof ResidentialBuilding r) {
+                BuildingManager.applyStructuralHappinessEffects(r);
+            }
             }
             mettreAJourZones();
             appliquerInfluences();

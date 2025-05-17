@@ -124,7 +124,7 @@ public class Metropolis extends JFrame {
     
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         setUndecorated(true);
-        setSize(gd.getDisplayMode().getWidth()-400, gd.getDisplayMode().getHeight() -400);
+        setSize(gd.getDisplayMode().getWidth()-400, gd.getDisplayMode().getHeight() -200);
         
         leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
         leftPanel.setBackground(new Color(82, 106, 80));

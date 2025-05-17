@@ -1,7 +1,6 @@
 package main.java.model;
 
 import java.util.UUID;
-
 import main.java.model.Building.ResidentialBuilding;
 
 /**
@@ -185,13 +184,14 @@ public class Citizen {
         this.address = address;
     }
 
-    /**
+        /**
      * Modifie le niveau de bonheur du citoyen.
      * @param happiness Nouveau niveau de bonheur (0-100).
      */
     public void setHappiness(int happiness) {
-        this.happiness = happiness;
+        this.happiness = Math.max(0, Math.min(100, happiness));
     }
+
 
     /**
      * Modifie l'état de santé du citoyen.
