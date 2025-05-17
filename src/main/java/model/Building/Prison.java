@@ -37,7 +37,7 @@ public class Prison extends ServiceBuilding {
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
-        new InfluenceEffect(InfluenceType.CRIMINALITE, -10, 1.0, null),
+        new InfluenceEffect(InfluenceType.CRIMINALITE, 10, 1.0, null),
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, -5, 1.0, ResidentialBuilding.class)
     );
 }

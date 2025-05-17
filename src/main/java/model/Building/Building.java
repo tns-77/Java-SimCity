@@ -144,7 +144,9 @@ public abstract class Building {
 
     public void applyEffects(Grille grille) {
         List<Case> casesInSquare = grille.getCasesInSquare(xpos, ypos, coverage);
-        double radiusSquared = coverage * coverage;
+        double radius = ((double) coverage) / GrilleManager.TILE_SIZE;
+
+        double radiusSquared = radius * radius;
     
         Set<Building> buildingsDéjàTouchés = new HashSet<>();
 

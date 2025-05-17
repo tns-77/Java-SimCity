@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.List;
 import main.java.model.BuildingType;
 
 /**
@@ -25,6 +26,13 @@ public class House extends ResidentialBuilding {
         
         setBuildingType(BuildingType.HOUSE);
         
+    }
+
+            @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CRIMINALITE, 1, 1.0, null)       
+             );
     }
 
     
