@@ -130,30 +130,8 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         else if (metropolis.isDestructionMode())
                         {
-                            int gridX = worldX / tileSize;
-                            int gridY = worldY / tileSize;
-                            Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding() ;
-                            if (metropolis.getGridController().isSuppressionValid(gridX, gridY))
-                            {
-                                metropolis.getGridController().supprimerBatiment(b);
-                                metropolis.setDestructionMode(false);
-                                AlertMessage.hidePersistentAlert();
-                                metropolis.getGrilleManager().getBuildings().remove(b) ;
-                                if (b instanceof Road) {
-                                    metropolis.getGridController().removeRoute(gridX, gridY);
-                                }
-                                else if (b instanceof Prefecture) {
-                                    metropolis.getGrilleManager().updatePrefecturePresent();
-                                }
-                            }
+                            handleBuildingDestruction(worldX, worldY, tileSize, metropolis);
                         }
-
-
-
-
-
-
-        
 
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             handleBuildingPlacement(worldX, worldY, tileSize, metropolis);
@@ -283,27 +261,7 @@ for (Building bat : buildings) {
                     // }
                 }
                 else {
-                    List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-
-                    for (Building b : buildings) {
-                        if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
-                            if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
-                                PublicTransport.linkAirport((Airport)PublicTransport.getTransport(), (Airport)b);
-                            }
-                            else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
-                                PublicTransport.linkBus((BusStation)PublicTransport.getTransport(), (BusStation)b);
-                            }
-                            else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
-                                PublicTransport.linkSubway((Subway)PublicTransport.getTransport(), (Subway)b);
-                            }
-                            PublicTransport.setTransport(null);
-                            return;
-                        }
-                    }
-
-
-                    PublicTransport.setTransport(null);
+                    handlePublicTransportLink(worldX, worldY, metropolis);
                 }
             
         }
@@ -396,6 +354,47 @@ for (Building bat : buildings) {
             }
         }
     }
+
+    private void handleBuildingDestruction(int worldX, int worldY, int tileSize, Metropolis metropolis) {
+        int gridX = worldX / tileSize;
+        int gridY = worldY / tileSize;
+
+        Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding();
+
+        if (metropolis.getGridController().isSuppressionValid(gridX, gridY)) {
+            metropolis.getGridController().supprimerBatiment(b);
+            metropolis.setDestructionMode(false);
+            AlertMessage.hidePersistentAlert();
+            metropolis.getGrilleManager().getBuildings().remove(b);
+
+            if (b instanceof Road) {
+                metropolis.getGridController().removeRoute(gridX, gridY);
+            } else if (b instanceof Prefecture) {
+                metropolis.getGrilleManager().updatePrefecturePresent();
+            }
+        }
+    }
+
+    private void handlePublicTransportLink(int worldX, int worldY, Metropolis metropolis) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+        for (Building b : buildings) {
+            if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
+                if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
+                    PublicTransport.linkAirport((Airport) PublicTransport.getTransport(), (Airport) b);
+                } else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                    PublicTransport.linkBus((BusStation) PublicTransport.getTransport(), (BusStation) b);
+                } else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
+                    PublicTransport.linkSubway((Subway) PublicTransport.getTransport(), (Subway) b);
+                }
+                PublicTransport.setTransport(null);
+                return;
+            }
+        }
+        PublicTransport.setTransport(null);
+    }
+
+
 
 
 
