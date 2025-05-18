@@ -10,9 +10,12 @@ public class Airport extends Transport {
 
     public Airport(int xpos, int ypos) {
         super(xpos, ypos);
-        setRevenue(824235.0);
+        setRevenue(0.0);
         setPolution(30);
         setBuildingType(BuildingType.AIRPORT);
+        setcoverage(1000);
+        setCostBuilding(100000);
+        setFunds(100000000);
     }
 
      public Airport(String[] parts) {

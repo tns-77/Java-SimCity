@@ -23,6 +23,7 @@ public class Bank extends ServiceBuilding {
         setPolution(40);
         setcoverage(500);
         setBuildingType(BuildingType.BANK);
+        setFunds(100000);
         setRevenue(0);
     }
 
