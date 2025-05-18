@@ -64,9 +64,8 @@ public class Render {
         int tileSize = GrilleManager.TILE_SIZE;
         CaseType caseType = metropolis.getGrilleManager().getGrille().getCase(i, j).getCaseType();
         Image caseImage = caseType.getImage();
-        if (caseImage != null && caseType != CaseType.OCCUPIED) {
-            g.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize, null);
-        }
+
+        g.drawImage(caseImage, i * tileSize, j * tileSize, tileSize, tileSize, null);
 
         if (metropolis.getGrilleManager().getGrille().getCase(i, j).getBuildingType() == BuildingType.ROAD) {
             Image roadImage = ((Road) metropolis.getGrilleManager().getGrille().getCase(i, j).getBuilding()).getImage();

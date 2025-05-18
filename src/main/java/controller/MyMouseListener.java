@@ -108,7 +108,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
                             if (metropolis.getGrilleManager().isJob()) {
                                 for (Building b : metropolis.getGrilleManager().getBuildings()) {
-                                    if (b instanceof CompanyBuilding && isInBuilding2(worldX, worldY, b)) {
+                                    if (isInBuilding2(worldX, worldY, b)) {
                                         BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
                                         break;
                                     }

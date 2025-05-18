@@ -26,7 +26,7 @@ public class Grille {
         // Initialisation des cases de la grille
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                grid[i][j] = new Case(CaseType.CLEARED,i,j);
+                grid[i][j] = new Case(CaseType.WILD,i,j);
             }
         }
         this.zone=zone;

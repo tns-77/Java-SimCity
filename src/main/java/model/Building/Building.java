@@ -44,7 +44,7 @@ public abstract class Building {
     /**
      * Capacité humaine maximale que peut accueillir le bâtiment.
      */
-    private int humanCapacity;
+    private int humanCapacity = 10;
     /**
      * Niveau actuel du bâtiment (commence à 1).
      */

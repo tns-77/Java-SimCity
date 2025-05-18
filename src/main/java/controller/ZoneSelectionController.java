@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import main.java.model.CaseType;
 import main.java.model.ZoneStatistique;
 import main.java.view.Metropolis;
 
@@ -72,7 +74,12 @@ public void mousePressed(MouseEvent e) {
 
         if (tailleAvant != tailleApres) {
             deactivate();
-            metropolis.getScreen().repaint();
+            // metropolis.getScreen().repaint();
+            for (int i = minX; i < minX + width; i++) {
+                for (int j = minY; j < minY + height; j++) {
+                    metropolis.getGrilleManager().getGrille().setTypeCase(i, j, CaseType.CLEARED);
+                }
+            }
         }
     }
 }

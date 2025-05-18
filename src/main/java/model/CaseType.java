@@ -18,14 +18,14 @@ public enum CaseType {
     /**
      * La case est nettoyée et prête pour être construite.
      */
-    CLEARED("asset/images/empty.jpeg"),
+    CLEARED("asset/images/asd.jpeg"),
 
     TREE("asset/V1/forest.png") ,
 
     /**
      * La case est occupée par une construction (bâtiment).
      */
-    OCCUPIED("asset/images/empty.jpeg");
+    OCCUPIED("asset/images/asd.jpeg");
 
 
     // Chemin de l'image associée à chaque type de case
