@@ -90,13 +90,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
 @Override
     public void mouseClicked(MouseEvent e) {
-        if (GameStates.gameState != GameStates.GAME) {
-            if (e.getButton() == MouseEvent.BUTTON1) {
-                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
-            }
-            return;
-        }
-        
+ 
         if (GameStates.gameState == GameStates.GAME) {
             int worldX = e.getX() + metropolis.getCamera().getX();
             int worldY = e.getY() + metropolis.getCamera().getY();
