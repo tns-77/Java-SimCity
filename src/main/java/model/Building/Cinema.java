@@ -14,7 +14,7 @@ public class Cinema extends EntertainmentBuilding {
         setBuildingType(BuildingType.CINEMA);
         setcoverage(150);
 
-        setRevenue(31478.0);
+        setRevenue(0);
     }
 
     public Cinema(String[] parts) {
@@ -30,7 +30,16 @@ public class Cinema extends EntertainmentBuilding {
             new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 4, 1.0, ResidentialBuilding.class)
         );
     }
+        @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.035);
+        setRevenue(revenu);
+        return revenu;
+    }
+    
 
+
+    
 
     @Override
     public void levelUp() {

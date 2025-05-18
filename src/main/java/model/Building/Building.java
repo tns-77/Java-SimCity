@@ -268,15 +268,16 @@ for (Case targetCase : casesInSquare) {
         return Math.max(0, Math.min(1, value));
     }
 
-    public void performMonthlyFinancialUpdate(Economy economy, double taxRate, double subsidyAmount) {
-        if (isDestroyed) return;
+    public void performMonthlyFinancialUpdate(Economy economy, List<Building> allBuildings, double taxRate, double subsidyAmount) {
+        if (isDestroyed()) return;
     
         if (isRevenueGenerating()) {
-            double revenueGenerated = this.getRevenue();
-            this.addFunds(revenueGenerated);
-            this.removeFunds(this.getCostMaintainingBuilding());
+            double revenueGenerated = getRevenueBasedOnNearbyCitizens(allBuildings); // 🔁 revenu dynamique
     
-            double profit = revenueGenerated - this.getCostMaintainingBuilding();
+            this.addFunds(revenueGenerated);
+            this.removeFunds(getCostMaintainingBuilding());
+    
+            double profit = revenueGenerated - getCostMaintainingBuilding();
             if (profit > 0) {
                 double tax = profit * taxRate;
                 this.removeFunds(tax);
@@ -285,15 +286,62 @@ for (Case targetCase : casesInSquare) {
     
         } else {
             this.addFunds(subsidyAmount);
-            this.removeFunds(this.getCostMaintainingBuilding());
+            this.removeFunds(getCostMaintainingBuilding());
             economy.spend((int) Math.round(subsidyAmount));
         }
     
-        if (this.funds < 0 || !this.isAccesElectricity() || !this.isAccesWater()) {
-            this.setHealth(0); // bâtiment à l'arrêt
+        if (funds < 0 || !isAccesElectricity() || !isAccesWater()) {
+            setHealth(0); // bâtiment à l'arrêt
             System.out.println("Bâtiment à l'arrêt : " + this);
         }
     }
+    
+
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double radiusSquared = (getCoverage() / (double) GrilleManager.TILE_SIZE);
+        radiusSquared *= radiusSquared;
+    
+        int nearbyCitizens = 0;
+    
+        for (Building b : allBuildings) {
+            if (b instanceof ResidentialBuilding res) {
+                double dx = b.getXpos() - this.getXpos();
+                double dy = b.getYpos() - this.getYpos();
+                double dist2 = dx * dx + dy * dy;
+    
+                if (dist2 <= radiusSquared) {
+                    nearbyCitizens += res.getResidents().size();
+                }
+            }
+        }
+    
+        // Exemple : chaque citoyen = 2 crédits
+        return nearbyCitizens * 2.0;
+    }
+
+    public double getRevenueFromNearbyCitizenIncomes(List<Building> allBuildings, double incomeTaxRate) {
+        double radiusSquared = Math.pow(getCoverage() / (double) GrilleManager.TILE_SIZE, 2);
+        double totalCitizenIncome = 0;
+    
+        for (Building b : allBuildings) {
+            if (b instanceof ResidentialBuilding res) {
+                double dx = b.getXpos() - this.getXpos();
+                double dy = b.getYpos() - this.getYpos();
+                double dist2 = dx * dx + dy * dy;
+    
+                if (dist2 <= radiusSquared) {
+                    for (Citizen c : res.getResidents()) {
+                        totalCitizenIncome += c.getRevenu();
+                    }
+                }
+            }
+        }
+    
+        return totalCitizenIncome * incomeTaxRate; // ex : 0.05 = 5%
+    }
+    
+    
+    
     
     
     public boolean isRevenueGenerating() {

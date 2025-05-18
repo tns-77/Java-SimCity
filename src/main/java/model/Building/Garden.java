@@ -23,12 +23,23 @@ public class Garden extends EntertainmentBuilding {
     }
 
     @Override
-public List<InfluenceEffect> getInfluenceProfile() {
-    return List.of(
-        new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
-        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 4, 1.0, ResidentialBuilding.class)
-    );
-}
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null),
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 4, 1.0, ResidentialBuilding.class)
+        );
+    }
+    @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.01);
+        setRevenue(revenu);
+        return revenu;
+    }
+
+
+
+    
+
 
 
     @Override

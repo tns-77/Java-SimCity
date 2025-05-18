@@ -12,7 +12,7 @@ public class Store extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.STORE);
-        setRevenue(19573.0);
+        setRevenue(0.0);
         setcoverage(250);
 
     }
@@ -26,12 +26,20 @@ public class Store extends EntertainmentBuilding {
     }
 
 
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 2, 1.0, ResidentialBuilding.class)
+        );
+    }
     @Override
-public List<InfluenceEffect> getInfluenceProfile() {
-    return List.of(
-        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 2, 1.0, ResidentialBuilding.class)
-    );
-}
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.03); // 3 % des revenus
+    setRevenue(revenu);
+    return revenu;
+    }
+
+
 
 
     @Override

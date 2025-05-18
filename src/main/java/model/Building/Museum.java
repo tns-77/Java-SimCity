@@ -12,7 +12,7 @@ public class Museum extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.MUSEUM);
-        setRevenue(17452.0);
+        setRevenue(0);
         setcoverage(300);
 
     }
@@ -30,6 +30,17 @@ public class Museum extends EntertainmentBuilding {
             new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
         );
     }
+    
+
+    @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.04);
+        setRevenue(revenu);
+        return revenu;
+    }
+
+
+
 
 
     @Override

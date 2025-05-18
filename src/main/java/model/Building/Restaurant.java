@@ -9,7 +9,8 @@ public class Restaurant extends EntertainmentBuilding {
         super(xpos, ypos); 
         setCostBuilding(10000);            
         setCostMaintainingBuilding(500);
-        setProductionRate(30);   
+        setProductionRate(30);
+        setRevenue(0);   
         setPolution(4);
         setcoverage(200);
 
@@ -33,6 +34,14 @@ public class Restaurant extends EntertainmentBuilding {
 
         );
     }
+
+        @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.025);
+        setRevenue(revenu);
+        return revenu;
+    }
+
 
 
     @Override

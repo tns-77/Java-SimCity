@@ -27,6 +27,14 @@ public class Airport extends Transport {
             new InfluenceEffect(InfluenceType.REVENUE, 0.2, 1.0, CompanyBuilding.class)
         );
     }
+    @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.05); // 5% du revenu local
+        setRevenue(revenu);
+        return revenu;
+    }
+    
+
    
 
     public ArrayList<Airport> getDestinations() {

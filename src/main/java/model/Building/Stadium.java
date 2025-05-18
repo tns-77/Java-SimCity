@@ -12,7 +12,7 @@ public class Stadium extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(1);
         setBuildingType(BuildingType.STADIUM);
-        setRevenue(175420.0);
+        setRevenue(0);
         setcoverage(200);
 
     }
@@ -31,6 +31,14 @@ public class Stadium extends EntertainmentBuilding {
             new InfluenceEffect(InfluenceType.POLLUTION, getPolution(), 1.0, null)
         );
     }
+    @Override
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.06);
+        setRevenue(revenu);
+        return revenu;
+    }
+
+
 
 
     @Override

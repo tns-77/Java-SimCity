@@ -12,8 +12,8 @@ public class Mall extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.MALL);
-        setRevenue(384520.0);
         setcoverage(300);
+        setRevenue(0);
 
     }
 
@@ -25,13 +25,22 @@ public class Mall extends EntertainmentBuilding {
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }
 
+        @Override
+    public List<InfluenceEffect> getInfluenceProfile() {
+        return List.of(
+            new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class),
+            new InfluenceEffect(InfluenceType.REVENUE, 0.1, 1.0, CompanyBuilding.class)
+        );
+    }
+
     @Override
-public List<InfluenceEffect> getInfluenceProfile() {
-    return List.of(
-        new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class),
-        new InfluenceEffect(InfluenceType.REVENUE, 0.1, 1.0, CompanyBuilding.class)
-    );
-}
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.05);
+        setRevenue(revenu);
+        return revenu;
+    }
+
+
 
 
     @Override

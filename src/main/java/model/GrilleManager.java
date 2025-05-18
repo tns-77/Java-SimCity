@@ -112,7 +112,7 @@ public class GrilleManager {
                 double subsidyAmount = 2000;
 
                 for (Building building : buildings) {
-                    building.performMonthlyFinancialUpdate(economy, taxRate, subsidyAmount);
+                    building.performMonthlyFinancialUpdate(economy, getBuildings(),taxRate, subsidyAmount);
                 }
 
                 dayCounter = 0;

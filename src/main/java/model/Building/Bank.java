@@ -23,13 +23,20 @@ public class Bank extends ServiceBuilding {
         setPolution(40);
         setcoverage(180);
         setBuildingType(BuildingType.BANK);
-        setRevenue(453587.0);
+        setRevenue(0);
     }
 
     public Bank(String[] parts){
         super(parts);
     }
-
+    @Override
+    
+    public double getRevenueBasedOnNearbyCitizens(List<Building> allBuildings) {
+        double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.07); // prélève 7% des revenus locaux
+        setRevenue(revenu);
+        return revenu;
+    }
+    
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
