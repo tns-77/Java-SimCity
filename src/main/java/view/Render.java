@@ -52,10 +52,12 @@ public class Render {
         } else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
             hideButtons();
-
-        } else if (GameStates.gameState == GameStates.OPTION) {
-            // TODO: render options screen if needed
         }
+        else if (GameStates.gameState == GameStates.BEGIN) {
+            metropolis.getBegin().render(g);
+            hideButtons();
+        }
+
     }
 
     private void drawMap(Graphics2D g) {

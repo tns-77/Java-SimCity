@@ -5,7 +5,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Rectangle;
-
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
@@ -29,12 +28,7 @@ public class Menu extends JPanel{
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
-            metropolis.initWindow2();
-            GameStates.gameState = GameStates.GAME; // Changer l'état du jeu
-            metropolis.showTimerButtons(); // Afficher le bouton du timer
-            // Forcer l'état "en cours" au démarrage
-            metropolis.setTimerRunning(true);
-            metropolis.getScreen().requestFocus();
+            GameStates.gameState = GameStates.BEGIN;
         }
         else if (bOption.contains(x, y)) {
             GameStates.gameState = GameStates.OPTION;

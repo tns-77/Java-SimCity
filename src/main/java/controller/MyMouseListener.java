@@ -230,10 +230,14 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     handlePublicTransportLink(worldX, worldY, metropolis);
                 }
             
-        }
-        else {
+        }else if (GameStates.gameState == GameStates.MENU) {
             if (e.getButton() == MouseEvent.BUTTON1) {
                 metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
+        }
+        else if (GameStates.gameState == GameStates.BEGIN) {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getBegin().mouseClicked(e.getX(), e.getY());
             }
         }
     }
