@@ -225,23 +225,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         ActionButton.hidePanel();
                         metropolis.getScreen().hideBuildingInfo();
                     }
-                    // else if (e.getButton() == MouseEvent.BUTTON3) {
-                    //     List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                    //     // Clic droit -> Afficher les stats si on clique sur un bâtiment
-                        
-
-                    //     for (Building b : buildings) {
-                    //         if (isInBuilding(worldX, worldY, b)) {
-                    //             // Affiche uniquement si on clique sur un bâtiment
-                    //             metropolis.getScreen().showBuildingInfo(b);
-                    //             return;
-                    //         }
-                    //     }
-
-                    //     // Si on clique ailleurs, on cache le panneau
-                    //     metropolis.getScreen().hideBuildingInfo();
-                    // }
                 }
                 else {
                     handlePublicTransportLink(worldX, worldY, metropolis);
