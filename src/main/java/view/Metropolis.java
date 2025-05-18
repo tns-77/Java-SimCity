@@ -235,6 +235,7 @@ public class Metropolis extends JFrame {
         button.setContentAreaFilled(false);
         button.setFocusPainted(false);
         button.setOpaque(false);
+        button.setFocusable(false);
         
         // Taille fixe
         button.setPreferredSize(new Dimension(BUTTON_SIZE, BUTTON_SIZE));
