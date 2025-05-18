@@ -1,17 +1,12 @@
 package main.java.view;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
-
 import javax.swing.*;
-
-import main.java.model.BuildingType;
-import main.java.model.Citizen;
-import main.java.model.JobType;
 import main.java.model.Building.Building;
 import main.java.model.Building.BuildingManager;
+import main.java.model.Citizen;
+import main.java.model.JobType;
 
 public class CitizenManagerDialog extends JDialog {
     private Metropolis metropolis;
@@ -39,12 +34,16 @@ public class CitizenManagerDialog extends JDialog {
             JLabel healthAndHapiness = new JLabel("Happiness : " + c.getHappiness());
             JLabel job = new JLabel(c.getJob() + "");
             JLabel homeless = new JLabel("Homeless : " + c.isHomeless());
+            JLabel revenu = new JLabel("Revenu : " + c.getRevenu());
+
 
             citizenInfo.add(name);
             citizenInfo.add(age);
             citizenInfo.add(healthAndHapiness);
             citizenInfo.add(job);
+            citizenInfo.add(revenu);
             citizenInfo.add(homeless);
+
 
             citizenInfo.setPreferredSize(new Dimension(200,citizenInfo.getPreferredSize().height));
 

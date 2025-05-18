@@ -36,7 +36,7 @@ public class FireStation extends ServiceBuilding {
     @Override
 public List<InfluenceEffect> getInfluenceProfile() {
     return List.of(
-        new InfluenceEffect(InfluenceType.BUILDING_HEALTH, 2, 1.0, ResidentialBuilding.class)
+        new InfluenceEffect(InfluenceType.BUILDING_HEALTH, 2, 1.0, Building.class)
     );
 }
 

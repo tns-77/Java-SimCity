@@ -78,6 +78,8 @@ public class Citizen {
         this.health = 100;   // Valeur par défaut
         this.isHomeless = true; // Par défaut, le citoyen est sans abri
         this.address = 0;  // Aucun bâtiment assigné
+        this.revenu = job.generateSalaire();
+
     }
 
     public Citizen(String[] parts) {

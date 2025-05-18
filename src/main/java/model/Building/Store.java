@@ -12,7 +12,7 @@ public class Store extends EntertainmentBuilding {
         setProductionRate(30);   
         setPolution(30);
         setBuildingType(BuildingType.STORE);
-        setRevenue(0.0);
+        setRevenue(0.0);        
         setcoverage(250);
 
     }

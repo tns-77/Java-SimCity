@@ -71,7 +71,7 @@ public class GrilleManager {
 
         this.grille = new Grille(WORLD_WIDTH / TILE_SIZE, WORLD_HEIGHT / TILE_SIZE,zones);
 
-        economy = new Economy(100001);
+        economy = new Economy(10000100);
         populationManager = new PopulationManager();
         satisfactionManager = new SatisfactionManager();
         serviceManager = new ServiceManager();
@@ -105,11 +105,10 @@ public class GrilleManager {
             mettreAJourAlimentationElectrique();            
 
             dayCounter++;
-
-            // Fin du mois : tous les 30 jours
-            if (dayCounter == 30) {
+            // Fin du mois : tous les 15 jours
+            if (dayCounter == 15) {
                 double taxRate = 0.2;         // modifiable plus tard
-                double subsidyAmount = 2000;
+                double subsidyAmount = 2000; //subventions
 
                 for (Building building : buildings) {
                     building.performMonthlyFinancialUpdate(economy, getBuildings(),taxRate, subsidyAmount);

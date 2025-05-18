@@ -272,7 +272,7 @@ for (Case targetCase : casesInSquare) {
         if (isDestroyed()) return;
     
         if (isRevenueGenerating()) {
-            double revenueGenerated = getRevenueBasedOnNearbyCitizens(allBuildings); // 🔁 revenu dynamique
+            double revenueGenerated = getRevenueBasedOnNearbyCitizens(allBuildings);
     
             this.addFunds(revenueGenerated);
             this.removeFunds(getCostMaintainingBuilding());
@@ -287,10 +287,10 @@ for (Case targetCase : casesInSquare) {
         } else {
             this.addFunds(subsidyAmount);
             this.removeFunds(getCostMaintainingBuilding());
-            economy.spend((int) Math.round(subsidyAmount));
+            economy.spend((int) Math.round(subsidyAmount)); //cout de maintenance des batiments
         }
     
-        if (funds < 0 || !isAccesElectricity() || !isAccesWater()) {
+        if (funds < 0 ) {
             setHealth(0); // bâtiment à l'arrêt
             System.out.println("Bâtiment à l'arrêt : " + this);
         }
@@ -331,7 +331,9 @@ for (Case targetCase : casesInSquare) {
     
                 if (dist2 <= radiusSquared) {
                     for (Citizen c : res.getResidents()) {
+                        
                         totalCitizenIncome += c.getRevenu();
+                        System.out.println(c.getLastName()+"la somme des valeurs salariales"+totalCitizenIncome);
                     }
                 }
             }

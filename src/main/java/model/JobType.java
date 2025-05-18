@@ -29,7 +29,7 @@ public enum JobType {
             case ENGINEER -> Math.random() * 15000 + 45000;       // 45k à 60k €
             case EMPLOYEE -> Math.random() * 10000 + 30000;       // 30k à 40k €
             case GENERAL_WORKER -> Math.random() * 8000 + 22000;  // 22k à 30k €
-            case UNEMPLOYED -> 0;
+            case UNEMPLOYED -> 5000 ;// RSA
         };
     }
     
