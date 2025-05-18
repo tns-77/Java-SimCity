@@ -52,19 +52,6 @@ public class SaveManager {
             writer.write(gameState.getUtilityManager().hasWater() + "," +
                          gameState.getUtilityManager().hasElectricity() + "\n");
 
-            writer.write("Buildings:\n");
-            for (Building building : gameState.getBuildings()) {
-                // if(building instanceof CompanyBuilding)
-                // writer.write(((CompanyBuilding)building).toString() + "\n");
-                // else if (building instanceof SocialHousing) {
-                //     writer.write(((SocialHousing)building).toString() + "\n");
-                // }else{
-                //     writer.write(building.toString());
-                // }
-                writer.write(building.toString() + "\n");
-            }
-            writer.write("\n");
-
             writer.write("Zones:\n");
             for(ZoneStatistique zone : gameState.getZones()){
                 writer.write(zone.toString()+"\n");
@@ -80,6 +67,20 @@ public class SaveManager {
             writer.write("New Population List :\n");
             for(Citizen citizen : gameState.getNewPopulation()){
                 writer.write(citizen.toString()+"\n");
+            }
+            writer.write("\n");
+
+            writer.write("Buildings:\n");
+            for (Building building : gameState.getBuildings()) {
+                // if(building instanceof CompanyBuilding)
+                // writer.write(((CompanyBuilding)building).toString() + "\n");
+                // else if (building instanceof SocialHousing) {
+                //     writer.write(((SocialHousing)building).toString() + "\n");
+                // }else{
+                //     writer.write(building.toString());
+                // }
+                writer.write(building.toString() + "\n");
+                writer.write(building.employeesToString() + "\n");
             }
             writer.write("\n");
 
@@ -148,7 +149,8 @@ public class SaveManager {
                 } 
                 else if (line.startsWith("Buildings:")) {
                     while ((line = reader.readLine()) != null && !line.isEmpty()) {
-                        buildings.add(parseBuilding(line));
+                        String line2 = reader.readLine();
+                        buildings.add(parseBuilding(line, line2, populationList));
                     }
                 }
 
@@ -232,9 +234,20 @@ public class SaveManager {
         return grille;
     }
 
-    private static Building parseBuilding(String line) {
+    private static Building parseBuilding(String line, String line2, List<Citizen> populationList) {
         // Diviser la ligne en parties séparées par des virgules
         String[] parts = line.split(",");
+        String[] employeeList = line2.split(";");
+
+        ArrayList<Citizen> employee = new ArrayList<>();
+
+        for (String s : employeeList) {
+            for (Citizen c : populationList) {
+                if (c.getId().equals(s)) {
+                    employee.add(c);
+                }
+            }
+        }
     
         // // Extraire le type de bâtiment
         // String buildingType = parts[0];
@@ -249,79 +262,79 @@ public class SaveManager {
         //         throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
         // }
 
-        return loadBuilding(parts);
+        return loadBuilding(parts, employee);
     }
 
-    private static Building loadBuilding(String[] parts) {
+    private static Building loadBuilding(String[] parts, ArrayList<Citizen> employee) {
         switch (Enum.valueOf(BuildingType.class, parts[14])) {
             case AIRPORT:
-                return new Airport(parts);
+                return new Airport(parts, employee);
             case BANK:
-                return new Bank(parts);
+                return new Bank(parts, employee);
             case BUSSTATION:
-                return new BusStation(parts);
+                return new BusStation(parts, employee);
             case CINEMA:
-                return new Cinema(parts);
+                return new Cinema(parts, employee);
             case FACTORY_CHEMICAL:
-                return new ChimicalFactory(parts);
+                return new ChimicalFactory(parts, employee);
             case FACTORY_ELECTRONICS:
-                return new ElectricalFactory(parts);
+                return new ElectricalFactory(parts, employee);
             case FIRE_STATION:
-                return new FireStation(parts);
+                return new FireStation(parts, employee);
             case GARDEN:
-                return new Garden(parts);
+                return new Garden(parts, employee);
             case GRAVEYARD:
-                return new Graveyard(parts);
+                return new Graveyard(parts, employee);
             case HOSPITAL:
-                return new Hospital(parts);
+                return new Hospital(parts, employee);
             case HOTEL:
-                return new Hotel(parts);
+                return new Hotel(parts, employee);
             case HOUSE:
-                return new House(parts);
+                return new House(parts, employee);
             case HOUSEBUILDING:
-                return new HouseBuilding(parts);
+                return new HouseBuilding(parts, employee);
             case LIBRARY:
-                return new Library(parts);
+                return new Library(parts, employee);
             case MALL:
-                return new Mall(parts);
+                return new Mall(parts, employee);
             case MAYOR:
-                return new Mayor(parts);
+                return new Mayor(parts, employee);
             case MUSEUM:
-                return new Museum(parts);
+                return new Museum(parts, employee);
             case PARK:
-                return new Park(parts);
+                return new Park(parts, employee);
             case POLICE:
-                return new Police(parts);
+                return new Police(parts, employee);
             case POST:
-                return new Post(parts);
+                return new Post(parts, employee);
             case POWER_PLANT:
-                return new PowerPlant(parts);
+                return new PowerPlant(parts, employee);
             case PREFECTURE:
-                return new Prefecture(parts);
+                return new Prefecture(parts, employee);
             case PRISON:
-                return new Prison(parts);
+                return new Prison(parts, employee);
             case RESTAURANT:
-                return new Restaurant(parts);
+                return new Restaurant(parts, employee);
             case ROAD:
-                return new Road(parts);
+                return new Road(parts, employee);
             case SCHOOL:
-                return new School(parts);
+                return new School(parts, employee);
             case SOCIALHOUSING:
-                return new SocialHousing(parts);
+                return new SocialHousing(parts, employee);
             case STADIUM:
-                return new Stadium(parts);
+                return new Stadium(parts, employee);
             case STORE:
-                return new Store(parts);
+                return new Store(parts, employee);
             case SUBWAY:
-                return new Subway(parts);
+                return new Subway(parts, employee);
             case UNIVERSITY:
-                return new University(parts);
+                return new University(parts, employee);
             case WATER_TOWER:
-                return new WaterTower(parts);
+                return new WaterTower(parts, employee);
             case WATER_TREATMENT:
-                return new WaterTreatment(parts);
+                return new WaterTreatment(parts, employee);
             case WINDTURBINE:
-                return new WindTurbine(parts);
+                return new WindTurbine(parts, employee);
             default:
                 throw new IllegalArgumentException("Type de bâtiment non supporté : " + parts[14]);
         }

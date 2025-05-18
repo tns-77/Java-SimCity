@@ -57,8 +57,8 @@ public abstract class ResidentialBuilding extends Building {
         setMaxLevel(3);
     }
 
-    protected ResidentialBuilding(String[] parts) {
-        super(parts);
+    protected ResidentialBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
         double happinessLevel = Double.parseDouble(parts[21]);
         int address = Integer.parseInt(parts[22]);
         int maxResidents = Integer.parseInt(parts[23]);

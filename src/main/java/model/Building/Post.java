@@ -1,6 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente la poste.
@@ -24,8 +27,8 @@ public class Post extends ServiceBuilding {
         setBuildingType(BuildingType.POST);
     }
 
-    public Post(String[] parts) {
-        super(parts);
+    public Post(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     /**

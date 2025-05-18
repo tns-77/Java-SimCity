@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 public class Airport extends Transport {
 
@@ -18,8 +19,8 @@ public class Airport extends Transport {
         setFunds(100000000);
     }
 
-     public Airport(String[] parts) {
-        super(parts);
+     public Airport(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
         @Override

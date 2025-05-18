@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Classe représentant un batiment d'habitation.
@@ -29,8 +31,8 @@ public class HouseBuilding extends ResidentialBuilding {
 
     }
 
-public HouseBuilding(String[] parts) {
-        super(parts);
+public HouseBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
     
     @Override

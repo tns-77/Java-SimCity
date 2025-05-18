@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 public class Park extends EntertainmentBuilding {
     
@@ -16,8 +18,8 @@ public class Park extends EntertainmentBuilding {
 
     }
 
-    public Park(String[] parts) {
-        super(parts);
+    public Park(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
     @Override
 

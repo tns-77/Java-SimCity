@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente une prison dans le jeu.
@@ -28,8 +30,8 @@ public class Prison extends ServiceBuilding {
         
     }
 
-    public Prison(String[] parts) {
-        super(parts);
+    public Prison(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     /**

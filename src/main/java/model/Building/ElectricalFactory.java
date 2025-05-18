@@ -37,8 +37,8 @@ public class ElectricalFactory extends FactoryBuilding {
         setRevenue(30000.0);
     }
 
-    public ElectricalFactory(String[] parts) {
-        super(parts);
+    public ElectricalFactory(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     @Override

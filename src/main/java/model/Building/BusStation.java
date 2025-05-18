@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 public class BusStation extends Transport {
 
@@ -13,8 +14,8 @@ public class BusStation extends Transport {
         setBuildingType(BuildingType.BUSSTATION);
     }
 
-    public BusStation(String[] parts) {
-        super(parts);
+    public BusStation(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     public ArrayList<BusStation> getDestinations() {

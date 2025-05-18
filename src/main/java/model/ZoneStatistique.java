@@ -256,4 +256,15 @@ public class ZoneStatistique {
         }
         return null;
     }
+
+    @Override
+    public String toString() {
+        return x + "," + y + "," + width + "," + height + "," + type + "," +
+            tauxPollution + "," + tauxCriminalite + "," + tauxSatisfaction + "," +
+            populationTotale + "," + densite + "," + pib + "," +
+            indiceDynamismeEconomique + "," + indiceBienEtre + "," +
+            indiceImpactEcologique + "," + indiceConnectivite + "," +
+            indiceSecurite + "," + indiceDivertissement + "," + indiceCouvertureService;
+    }
+
 }

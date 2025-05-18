@@ -1,6 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Classe représentant un bâtiment générant des revenus pour la ville.
@@ -36,8 +39,8 @@ public class CompanyBuilding extends Building {
 
     }
 
-    public CompanyBuilding(String[] parts) {
-        super(parts);
+    public CompanyBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
         double revenue = Double.parseDouble(parts[21]);
         double operationalCost = Double.parseDouble(parts[22]);
         double pollutionLevel = Double.parseDouble(parts[23]);

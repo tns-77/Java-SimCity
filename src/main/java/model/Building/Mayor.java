@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente un bâtiment de type mairie dans le jeu.
@@ -25,8 +27,8 @@ public class Mayor extends ServiceBuilding {
 
     }
 
-    public Mayor(String[] parts) {
-        super(parts);
+    public Mayor(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
     
     @Override

@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
      * Sous-classe représentant une station une éolienne dans le jeu.
@@ -27,8 +29,8 @@ import main.java.model.BuildingType;
             setBuildingType(BuildingType.WINDTURBINE);
         }
 
-    public WindTurbine(String[] parts) {
-        super(parts);
+    public WindTurbine(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
     
         public void produce(){
