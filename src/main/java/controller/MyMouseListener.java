@@ -108,24 +108,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
                         if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
-                            if (metropolis.getGrilleManager().isJob()) {
-                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
-                                    if (isInBuilding2(worldX, worldY, b)) {
-                                        BuildingManager.hireStaff(b, metropolis.getGrilleManager().getSelectedCitizen());
-                                        break;
-                                    }
-                                }
-                            }
-                            else {
-                                for (Building b : metropolis.getGrilleManager().getBuildings()) {
-                                    if (b instanceof ResidentialBuilding && isInBuilding2(worldX, worldY, b)) {
-                                        BuildingManager.addResidents((ResidentialBuilding) b, metropolis.getGrilleManager().getSelectedCitizen());
-                                        break;
-                                    }
-                                }
-                            }
-                            metropolis.getGrilleManager().setSelectedCitizen(null);
-                            metropolis.getGrilleManager().setJob(false);
+                            handleCitizen(metropolis, worldX, worldY);
                         }
 
                         else if (metropolis.isDestructionMode())
@@ -146,52 +129,52 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             
                             List<Building> buildings = metropolis.getGrilleManager().getBuildings();
                                 // Nouveau : on ne traite les ElectricPole QUE si on a cliqué dessus
-for (Building bat : buildings) {
-    if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
-        // soit on initialise le départ du câble
-        if (cableStartPole == null) {
-            cableStartPole = pole;
-            isDrawingCable = true;
-            System.out.println("📌 Début du câble depuis le poteau (" + pole.getXpos() + "," + pole.getYpos() + ")");
-        }
-        // soit on tente la connexion vers un second poteau
-        else {
-            // si c'est le même, connectTo renverra false et affichera le bon message
-            boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
-            if (success) {
-                System.out.println("🔗 Câble connecté !");
-            } else {
-                System.out.println("❌ Connexion refusée.");
-            }
-            isDrawingCable = false;
-            cableStartPole = null;
-        }
-        return; // on sort, pas de gestion de selection de bâtiment après
-    }
-    // 🔌 Connexion usines / centrales ↔ poteaux (identique à toi)
-    else if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
-        if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
-            factory.connectToPole(cableStartPole);
-            System.out.println("✅ Factory reliée au poteau !");
-        } else {
-            System.out.println("⚠️ Déjà connectée !");
-        }
-        isDrawingCable = false;
-        cableStartPole = null;
-        return;
-    }
-    else if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
-        if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
-            plant.connectToPole(cableStartPole);
-            System.out.println("✅ Centrale reliée au poteau !");
-        } else {
-            System.out.println("⚠️ Déjà connectée !");
-        }
-        isDrawingCable = false;
-        cableStartPole = null;
-        return;
-    }
-}
+                            for (Building bat : buildings) {
+                                if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
+                                    // soit on initialise le départ du câble
+                                    if (cableStartPole == null) {
+                                        cableStartPole = pole;
+                                        isDrawingCable = true;
+                                        System.out.println("📌 Début du câble depuis le poteau (" + pole.getXpos() + "," + pole.getYpos() + ")");
+                                    }
+                                    // soit on tente la connexion vers un second poteau
+                                    else {
+                                        // si c'est le même, connectTo renverra false et affichera le bon message
+                                        boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
+                                        if (success) {
+                                            System.out.println("🔗 Câble connecté !");
+                                        } else {
+                                            System.out.println("❌ Connexion refusée.");
+                                        }
+                                        isDrawingCable = false;
+                                        cableStartPole = null;
+                                    }
+                                    return; // on sort, pas de gestion de selection de bâtiment après
+                                }
+                                // 🔌 Connexion usines / centrales ↔ poteaux (identique à toi)
+                                else if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
+                                    if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
+                                        factory.connectToPole(cableStartPole);
+                                        System.out.println("✅ Factory reliée au poteau !");
+                                    } else {
+                                        System.out.println("⚠️ Déjà connectée !");
+                                    }
+                                    isDrawingCable = false;
+                                    cableStartPole = null;
+                                    return;
+                                }
+                                else if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
+                                    if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
+                                        plant.connectToPole(cableStartPole);
+                                        System.out.println("✅ Centrale reliée au poteau !");
+                                    } else {
+                                        System.out.println("⚠️ Déjà connectée !");
+                                    }
+                                    isDrawingCable = false;
+                                    cableStartPole = null;
+                                    return;
+                                }
+                            }
 
 
                             boolean buildingSelected = false;
@@ -392,6 +375,30 @@ for (Building bat : buildings) {
             }
         }
         PublicTransport.setTransport(null);
+    }
+
+    private void handleCitizen(Metropolis metropolis, int worldX, int worldY) {
+        GrilleManager grilleManager = metropolis.getGrilleManager();
+        if (grilleManager.getSelectedCitizen() != null) {
+            if (grilleManager.isJob()) {
+                for (Building b : grilleManager.getBuildings()) {
+                    if (isInBuilding2(worldX, worldY, b)) {
+                        BuildingManager.hireStaff(b, grilleManager.getSelectedCitizen());
+                        break;
+                    }
+                }
+            }
+            else {
+                for (Building b : grilleManager.getBuildings()) {
+                    if (b instanceof ResidentialBuilding && isInBuilding2(worldX, worldY, b)) {
+                        BuildingManager.addResidents((ResidentialBuilding) b, grilleManager.getSelectedCitizen());
+                        break;
+                    }
+                }
+            }
+            grilleManager.setSelectedCitizen(null);
+            grilleManager.setJob(false);
+        }
     }
 
 
