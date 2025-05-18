@@ -5,6 +5,8 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.util.List;
 import main.java.model.Building.*;
+import main.java.model.BuildingFactory;
+import main.java.model.BuildingType;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
@@ -145,137 +147,20 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 }
                             }
                         }
+
+
+
+
+
+
         
 
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
-
-                            int gridX = worldX / tileSize;
-                            int gridY = worldY / tileSize;
-                            Building b = null ;
-                            switch (metropolis.getGrilleManager().getSelectedBuilding()) {
-                                case FACTORY_CHEMICAL:
-                                    b = new ChimicalFactory(gridX, gridY);
-                                    break;
-                                case FACTORY_ELECTRONICS:
-                                    b = new ElectricalFactory(gridX, gridY);
-                                    break;
-                                case SOCIALHOUSING:
-                                    b = new SocialHousing(gridX, gridY);
-                                    break;
-                                case HOUSEBUILDING:
-                                    b = new HouseBuilding(gridX, gridY);
-                                    break;
-                                case HOUSE:
-                                    b = new House(gridX, gridY);
-                                    break;
-                                case MAYOR:
-                                    b = new Mayor(gridX, gridY);
-                                    break;
-                                case POLICE:
-                                    b = new Police(gridX, gridY);
-                                    break;
-                                case PRISON:
-                                    b = new Prison(gridX, gridY);
-                                    break;
-                                case POST:
-                                    b = new Post(gridX, gridY);
-                                    break;
-                                case HOTEL:
-                                    b = new Hotel(gridX, gridY);
-                                    break;
-                                case LIBRARY:
-                                    b = new Library(gridX, gridY);
-                                    break;
-                                case FIRE_STATION:
-                                    b = new FireStation(gridX, gridY);
-                                    break;
-                                case HOSPITAL:
-                                    b = new Hospital(gridX, gridY);
-                                    break;
-                                case SCHOOL:
-                                    b = new School(gridX, gridY);
-                                    break;
-                                case MALL:
-                                    b = new Mall(gridX, gridY);
-                                    break;
-                                case POWER_PLANT:
-                                    b = new PowerPlant(gridX, gridY);
-                                    break;
-                                case WATER_TOWER:
-                                    b = new WaterTower(gridX, gridY);
-                                    break;
-                                case WINDTURBINE:
-                                    b = new WindTurbine(gridX, gridY);
-                                    break;
-                                case BANK:
-                                    b = new Bank(gridX, gridY);
-                                    break;
-                                case GRAVEYARD:
-                                    b = new Graveyard(gridX, gridY);
-                                    break;
-                                case UNIVERSITY:
-                                    b = new University(gridX, gridY);
-                                    break;
-                                case PREFECTURE:
-                                    b = new Prefecture(gridX, gridY);
-                                    break;
-                                case MUSEUM:
-                                    b = new Museum(gridX, gridY);
-                                    break;
-                                case CINEMA:
-                                    b = new Cinema(gridX, gridY);
-                                    break;
-                                case STADIUM:
-                                    b = new Stadium(gridX, gridY);
-                                    break;
-                                case GARDEN:
-                                    b = new Garden(gridX, gridY);
-                                    break;
-                                case STORE:
-                                    b = new Store(gridX, gridY);
-                                    break;
-                                case RESTAURANT:
-                                    b = new Restaurant(gridX, gridY);
-                                    break;
-                                case PARK:
-                                    b = new Park(gridX, gridY);
-                                    break;
-                                case WATER_TREATMENT:
-                                    b = new WaterTreatment(gridX, gridY);
-                                    break;
-                                case AIRPORT:
-                                    b = new Airport(gridX, gridY);
-                                    break;
-                                case BUSSTATION:
-                                    b = new BusStation(gridX, gridY);
-                                    break;
-                                case ELECTRIC_POLE:
-                                     b = new ElectricPole(gridX, gridY);
-                                     break;
-                                
-                                case SUBWAY:
-                                    break;
-                            }
-                            
-                            if (metropolis.getGridController().isPlacementValid(b, gridX, gridY) && metropolis.getGrilleManager().getEconomy().canAfford(b.getCostBuilding()))
-                            {
-                                metropolis.getGridController().placerBatiment(b, gridX, gridY);
-                                metropolis.getGrilleManager().addBuilding(b);
-                                metropolis.getGrilleManager().getGrille().addBuilding(b);
-                                if (b instanceof Prefecture) {
-                                    metropolis.getGrilleManager().setPrefecturePresent(true);
-                                }
-                            }
+                            handleBuildingPlacement(worldX, worldY, tileSize, metropolis);
+                        }
 
 
-                        else if (metropolis.getGrilleManager().isPlacingRoad()) {
-                            Road r = new Road(gridX, gridY);
-                            System.out.println(r.getBuildingType());
-                            if (metropolis.getGridController().isPlacementValid(r, gridX, gridY))
-                            {
-                                metropolis.getGridController().placerRoute(gridX, gridY);
-                            }
-                        }}
+
 
                         else {
                             // Gestion sélection de bâtiment existant
@@ -482,4 +367,36 @@ for (Building bat : buildings) {
         mouseY = e.getY();
     }
     
-    }}
+    }
+
+    private void handleBuildingPlacement(int worldX, int worldY, int tileSize, Metropolis metropolis) {
+        int gridX = worldX / tileSize;
+        int gridY = worldY / tileSize;
+
+        BuildingType selectedType = metropolis.getGrilleManager().getSelectedBuilding();
+        Building b = BuildingFactory.createBuilding(selectedType, gridX, gridY);
+
+        if (b != null &&
+            metropolis.getGridController().isPlacementValid(b, gridX, gridY) &&
+            metropolis.getGrilleManager().getEconomy().canAfford(b.getCostBuilding())) {
+
+            metropolis.getGridController().placerBatiment(b, gridX, gridY);
+            metropolis.getGrilleManager().addBuilding(b);
+            metropolis.getGrilleManager().getGrille().addBuilding(b);
+
+            if (b instanceof Prefecture) {
+                metropolis.getGrilleManager().setPrefecturePresent(true);
+            }
+        }
+        else if (metropolis.getGrilleManager().isPlacingRoad()) {
+            Road r = new Road(gridX, gridY);
+            System.out.println(r.getBuildingType());
+            if (metropolis.getGridController().isPlacementValid(r, gridX, gridY)) {
+                metropolis.getGridController().placerRoute(gridX, gridY);
+            }
+        }
+    }
+
+
+
+}
