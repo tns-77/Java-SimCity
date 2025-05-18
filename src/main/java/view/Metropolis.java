@@ -50,6 +50,8 @@ import main.java.model.PublicTransport;
  * </p>
  */    
 public class Metropolis extends JFrame {
+    public static final int WIDTH = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getWidth() - 400;
+    public static final int HEIGHT = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice().getDisplayMode().getHeight() - 200;
     private JPanel layeredPane;
     private Screen screen;
     private GameEngine gameEngine;
@@ -124,7 +126,7 @@ public class Metropolis extends JFrame {
     
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         setUndecorated(true);
-        setSize(gd.getDisplayMode().getWidth()-400, gd.getDisplayMode().getHeight() -200);
+        setSize(WIDTH, HEIGHT);
         
         leftPanel.setPreferredSize(new Dimension(200,gd.getDisplayMode().getHeight()));
         leftPanel.setBackground(new Color(82, 106, 80));

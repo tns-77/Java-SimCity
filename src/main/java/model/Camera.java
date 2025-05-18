@@ -1,6 +1,11 @@
 package main.java.model;
 
+import main.java.view.Metropolis;
+
 public class Camera {
+
+    public static final int RANGE = 600;
+
     private int x;
     private int y;
     private double zoomFactor;
@@ -49,7 +54,7 @@ public class Camera {
     }
 
     public void move(int dx, int dy) {
-        this.x += dx;
-        this.y += dy;
+        x = Math.min((GrilleManager.WORLD_WIDTH / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE - Metropolis.WIDTH + 200 + RANGE, Math.max(x + dx, -RANGE));
+        y = Math.min((GrilleManager.WORLD_HEIGHT / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE - Metropolis.HEIGHT + RANGE, Math.max(y + dy, -RANGE));
     }
 }

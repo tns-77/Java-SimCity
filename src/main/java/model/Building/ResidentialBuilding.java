@@ -65,6 +65,7 @@ public abstract class ResidentialBuilding extends Building {
         this.happinessLevel = happinessLevel;
         this.address = address;
         this.maxResidents = maxResidents;
+        this.residents = new ArrayList<>();
     }
 
     

@@ -18,9 +18,15 @@ public class Render {
         Graphics2D g2 = (Graphics2D) g;
 
         if (GameStates.gameState == GameStates.GAME) {
-            g2.setColor(Color.BLACK);
-            g2.fillRect(0, 0, GrilleManager.WORLD_WIDTH, GrilleManager.WORLD_HEIGHT);
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
+
+            int mapWidth = (GrilleManager.WORLD_WIDTH / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
+            int mapHeight = (GrilleManager.WORLD_HEIGHT / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
+            g2.setColor(Color.lightGray);
+            g2.fillRect(-Camera.RANGE - 1, -Camera.RANGE - 1, mapWidth + 2 * Camera.RANGE + 1, mapHeight + 2 * Camera.RANGE + 1);
+
+            g2.setColor(Color.BLACK);
+            g2.fillRect(0, 0, mapWidth, mapHeight);
 
             drawMap(g2);
             drawBuildings(g2);

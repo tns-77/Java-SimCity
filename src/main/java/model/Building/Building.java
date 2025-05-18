@@ -183,6 +183,7 @@ public abstract class Building {
         this.revenueThisMonth = revenueThisMonth;
         this.totalrevenue = totalrevenue;
         this.funds = funds;
+        this.employees = new ArrayList<>();
     }
 
 
