@@ -18,6 +18,7 @@ public class ZoneSelectionPanel extends JPanel {
         add(createZoneButton("🏬 Commercial", "COMMERCIAL"));
         add(createZoneButton("🏭 Industriel", "INDUSTRIEL"));
         add(createZoneButton("📈 Affaires", "AFFAIRES"));
+        add(createStatButton("Objectifs")); 
     }
 
     private JButton createZoneButton(String label, String type) {
@@ -30,6 +31,25 @@ public class ZoneSelectionPanel extends JPanel {
         });
         return button;
     }
+
+    private JButton createStatButton( String type) {
+        JButton statButton = new JButton(type);
+        statButton.addActionListener(e -> {
+    JFrame statsFrame = new JFrame("Statistiques");
+    statsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // ferme juste la fenêtre stats
+
+    GameInfoPanel gameInfoPanel = new GameInfoPanel(metropolis, metropolis.getBegin()); // tu peux passer Metropolis si besoin
+    statsFrame.add(gameInfoPanel);
+
+    statsFrame.pack(); // adapte la taille à ton panel
+    statsFrame.setLocationRelativeTo(null); // centre la fenêtre
+    statsFrame.setVisible(true);
+    statsFrame.setResizable(false);
+
+    });
+    return statButton; 
+    }
+
     
     
 

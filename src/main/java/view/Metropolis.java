@@ -72,8 +72,8 @@ public class Metropolis extends JFrame {
     private ImageIcon roadIcon;
     private ImageIcon citizenIcon;
     private boolean isTimerRunning = false; // État du timer
-    private static final int BUTTON_SIZE = 100; // Taille carrée des boutons
-    private static final int ICON_SIZE = 100;  // Taille des icônes
+    private static final int BUTTON_SIZE = 75; // Taille carrée des boutons
+    private static final int ICON_SIZE = 75;  // Taille des icônes
     private ZoneSelectionPanel zoneSelectionPanel;
     private ZoneSelectionController zoneSelectionController;
     private JButton placeBuildingButton;
@@ -137,7 +137,7 @@ public class Metropolis extends JFrame {
         render = new Render(this);
         menu = new Menu(this);
         begin = new Begin(this);
-        gameInfoPanel = new GameInfoPanel(this, begin) ; 
+        
 
 
 

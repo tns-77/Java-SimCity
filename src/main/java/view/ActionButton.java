@@ -1,23 +1,17 @@
 package main.java.view;
 
+import java.awt.*;
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import java.awt.*;
-import java.awt.event.ActionListener;
-
-import main.java.model.BuildingType;
+import main.java.model.Building.Building;
+import main.java.model.Building.FactoryBuilding;
+import main.java.model.Building.ResidentialBuilding;
+import main.java.model.Building.Transport;
 import main.java.model.Citizen;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
 import main.java.model.PublicTransport;
-import main.java.model.Building.Building;
-import main.java.model.Building.CompanyBuilding;
-import main.java.model.Building.FactoryBuilding;
-import main.java.model.Building.ResidentialBuilding;
-import main.java.model.Building.Transport;
 
 public class ActionButton {
     

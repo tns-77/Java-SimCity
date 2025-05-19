@@ -1,57 +1,60 @@
 package main.java.view;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 /**
  * Classe GameInfoPanel : affiche les objectifs de la partie selon la difficulté sélectionnée.
  *
+ * <p>Ce panneau Swing est construit dans le constructeur et utilise des composants
+ * JLabel pour afficher le titre, le sous-titre et les objectifs.</p>
  */
 public class GameInfoPanel extends JPanel {
-    /** Référence à la classe Metropolis pour récupérer dimensions et état. */
     private final Metropolis metropolis;
-    /** Référence au panel Begin pour obtenir la difficulté choisie. */
     private final Begin begin;
 
     /**
      * Constructeur.
      *
-     * @param metropolis instance de l'application principale
+     * @param metropolis instance principale contenant les dimensions et l'état du jeu
      * @param begin      panel Begin contenant la valeur de difficulté
      */
     public GameInfoPanel(Metropolis metropolis, Begin begin) {
         this.metropolis = metropolis;
         this.begin = begin;
-        setOpaque(false); // transparent pour laisser voir le fond
+        configurePanel();
+        initUIComponents();
     }
 
     /**
-     * Surcharge de paintComponent pour dessiner le panneau d'objectifs.
-     *
-     * @param g contexte graphique fourni par Swing
+     * Configure l'apparence générale du panneau.
      */
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D) g;
-        int w = getWidth();
-        int h = getHeight();
+    private void configurePanel() {
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setBackground(new Color(0, 0, 0, 150));
+        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        setPreferredSize(new Dimension(600, 300));
+    }
 
-        // 1) Fond semi-transparent
-        g2.setColor(new Color(0, 0, 0, 150));
-        g2.fillRect(50, 50, 400, 700);
+    /**
+     * Initialise et ajoute les composants graphiques du panneau.
+     */
+    private void initUIComponents() {
+        // Titre
+        JLabel title = new JLabel("OBJECTIFS");
+        title.setFont(new Font("Arial", Font.BOLD, 32));
+        title.setForeground(Color.WHITE);
+        title.setAlignmentX(CENTER_ALIGNMENT);
+        add(title);
+        add(Box.createVerticalStrut(15));
 
-        // 2) Titre "OBJECTIFS" centré dans le rectangle
-        g2.setFont(new Font("Arial", Font.BOLD, 32));
-        g2.setColor(Color.WHITE);
-        String title = "OBJECTIFS";
-        int tw = g2.getFontMetrics().stringWidth(title);
-        g2.drawString(title, 50 + (400 - tw) / 2, 120);
-
-        // 3) Sous-titre selon la difficulté
+        // Sous-titre selon difficulté
         int diff = begin.getDifficulte();
         String modeLabel;
         switch (diff) {
@@ -60,38 +63,42 @@ public class GameInfoPanel extends JPanel {
             case 3 -> modeLabel = "Mode DIFFICILE";
             default -> modeLabel = "Mode inconnu";
         }
-        g2.setFont(new Font("Arial", Font.ITALIC, 20));
-        int sw = g2.getFontMetrics().stringWidth(modeLabel);
-        g2.drawString(modeLabel, 50 + (400 - sw) / 2, 160);
+        JLabel subtitle = new JLabel(modeLabel);
+        subtitle.setFont(new Font("Arial", Font.ITALIC, 20));
+        subtitle.setForeground(Color.LIGHT_GRAY);
+        subtitle.setAlignmentX(CENTER_ALIGNMENT);
+        add(subtitle);
+        add(Box.createVerticalStrut(20));
 
-        // 4) Objectifs selon la difficulté
-        g2.setFont(new Font("Arial", Font.PLAIN, 18));
-        int x0 = 70;
-        int y0 = 200;
-        int lineHeight = 30;
+        // Objectifs
         String[] objs;
         if (diff == 1) {
-            objs = new String[] {
-                "- Atteindre les 20 Habitants.",
-                "- Ne pas descendre en dessous de 50% de popularité."
+            objs = new String[]{
+                "Atteindre les 20 Habitants.",
+                "Ne pas descendre en dessous de 50% de popularité."
             };
         } else if (diff == 2) {
-            objs = new String[] {
-                "- Atteindre les 30 Habitants.",
-                "- Ne pas descendre en dessous de 50% de popularité.",
-                "- Créer 4 zones différentes."
+            objs = new String[]{
+                "Atteindre les 30 Habitants" + "(en cours : )" + metropolis.getGrilleManager().getNewPopulation().size(),
+                "Ne pas descendre en dessous de 50% de popularité.",
+                "Créer 4 zones différentes."
             };
         } else if (diff == 3) {
-            objs = new String[] {
-                "- Chaque zone est autosuffisante.",
-                "- Pollution globale inférieure à 50%.",
-                "- Satisfaction globale au-dessus de 50%."
+            objs = new String[]{
+                "Chaque zone est autosuffisante.",
+                "Pollution globale inférieure à 50%.",
+                "Satisfaction globale au-dessus de 50%."
             };
         } else {
-            objs = new String[] { "- Aucune difficulté sélectionnée." };
+            objs = new String[]{"Aucune difficulté sélectionnée."};
         }
-        for (int i = 0; i < objs.length; i++) {
-            g2.drawString(objs[i], x0, y0 + i * lineHeight);
+        for (String obj : objs) {
+            JLabel objLabel = new JLabel("- " + obj);
+            objLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+            objLabel.setForeground(Color.WHITE);
+            objLabel.setAlignmentX(LEFT_ALIGNMENT);
+            add(objLabel);
+            add(Box.createVerticalStrut(10));
         }
     }
 }

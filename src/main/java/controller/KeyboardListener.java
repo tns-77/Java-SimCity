@@ -25,12 +25,7 @@ public class KeyboardListener implements KeyListener {
             case 'u':  
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
-                break;
-            case 'p':  
-            metropolis.togglestatView2();
-            e.consume(); // Empêche la propagation de l'événementu 
-                break;
-            
+                break;    
             case 'd': // Sauvegarder l'état du jeu
                 GameState gameState = new GameState(
                     metropolis.getGrilleManager().getGrille(),
