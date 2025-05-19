@@ -101,6 +101,8 @@ public class Metropolis extends JFrame {
     private PopularityTracker popularityTracker;
     private EconomyTracker economyTracker;  
 
+    private MapExterior mapExterior;
+
     /**
      * Constructeur de la fenêtre Metropolis.
      * Initialise la caméra, le gestionnaire de grille, le moteur, puis construit
@@ -120,6 +122,7 @@ public class Metropolis extends JFrame {
         economyTracker = new EconomyTracker() ; 
         economyTracker.startTracking(this, time); 
         time.startTimeCycles();    
+        mapExterior = new MapExterior();
     }
 
     /**
@@ -130,6 +133,7 @@ public class Metropolis extends JFrame {
     
         setUndecorated(false);
         setSize(1200,750);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
         
         leftPanel.setPreferredSize(new Dimension(150,900));
         leftPanel.setBackground(new Color(82, 106, 80));
@@ -761,4 +765,7 @@ public class Metropolis extends JFrame {
        return economyTracker;
     }
 
+    public MapExterior getMapExterior() {
+        return mapExterior;
+    }
 }

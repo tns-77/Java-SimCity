@@ -339,7 +339,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     }
 
     private void handleBuildingConnectionsAndSelection(int worldX, int worldY, Metropolis metropolis, MouseEvent e, int tileSize) {
-        metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+        // metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
         List<Building> buildings = metropolis.getGrilleManager().getBuildings();
         for (Building bat : buildings) {
             handleElectricPoleConnection(bat, worldX, worldY, metropolis);
