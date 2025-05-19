@@ -32,8 +32,8 @@ public class SocialHousing extends ResidentialBuilding {
         setBuildingType(BuildingType.SOCIALHOUSING);
     }
 
-public SocialHousing(String[] parts, ArrayList<Citizen> employee) {
-        super(parts, employee);
+public SocialHousing(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> residents) {
+        super(parts, employee, residents);
     }
      @Override
     public List<InfluenceEffect> getInfluenceProfile() {

@@ -31,8 +31,8 @@ public class HouseBuilding extends ResidentialBuilding {
 
     }
 
-public HouseBuilding(String[] parts, ArrayList<Citizen> employee) {
-        super(parts, employee);
+public HouseBuilding(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> residents) {
+        super(parts, employee, residents);
     }
     
     @Override

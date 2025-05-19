@@ -81,6 +81,10 @@ public class SaveManager {
                 // }
                 writer.write(building.toString() + "\n");
                 writer.write(building.employeesToString() + "\n");
+                BuildingType type = building.getBuildingType();
+                if (type == BuildingType.HOUSE || type == BuildingType.HOUSEBUILDING || type == BuildingType.SOCIALHOUSING) {
+                    writer.write(((ResidentialBuilding)building).residentToString() + "\n");
+                }
             }
             writer.write("\n");
 
@@ -150,7 +154,13 @@ public class SaveManager {
                 else if (line.startsWith("Buildings:")) {
                     while ((line = reader.readLine()) != null && !line.isEmpty()) {
                         String line2 = reader.readLine();
-                        buildings.add(parseBuilding(line, line2, populationList));
+                        String line3 = "";
+                        String[] parts = line.split(",");
+                        BuildingType type = Enum.valueOf(BuildingType.class, parts[14]);
+                        if (type == BuildingType.HOUSE || type == BuildingType.HOUSEBUILDING || type == BuildingType.SOCIALHOUSING) {
+                            line3 = reader.readLine();
+                        }
+                        buildings.add(parseBuilding(parts, line2, line3, populationList));
                     }
                 }
 
@@ -234,13 +244,24 @@ public class SaveManager {
         return grille;
     }
 
-    private static Building parseBuilding(String line, String line2, List<Citizen> populationList) {
+    private static Building parseBuilding(String[] parts, String line2, String line3, List<Citizen> populationList) {
         // Diviser la ligne en parties séparées par des virgules
-        String[] parts = line.split(",");
         String[] employeeList = line2.split(";");
-
         ArrayList<Citizen> employee = new ArrayList<>();
+        ArrayList<Citizen> resident = new ArrayList<>();
 
+        if (!line3.equals("")) {
+            String[] residentList = line3.split(";");
+
+            for (String s : residentList) {
+                for (Citizen c : populationList) {
+                    if (c.getId().equals(s)) {
+                        resident.add(c);
+                    }
+                }
+            }
+        }
+        
         for (String s : employeeList) {
             for (Citizen c : populationList) {
                 if (c.getId().equals(s)) {
@@ -248,6 +269,8 @@ public class SaveManager {
                 }
             }
         }
+
+        
     
         // // Extraire le type de bâtiment
         // String buildingType = parts[0];
@@ -262,10 +285,10 @@ public class SaveManager {
         //         throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
         // }
 
-        return loadBuilding(parts, employee);
+        return loadBuilding(parts, employee, resident);
     }
 
-    private static Building loadBuilding(String[] parts, ArrayList<Citizen> employee) {
+    private static Building loadBuilding(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> resident) {
         switch (Enum.valueOf(BuildingType.class, parts[14])) {
             case AIRPORT:
                 return new Airport(parts, employee);
@@ -290,9 +313,9 @@ public class SaveManager {
             case HOTEL:
                 return new Hotel(parts, employee);
             case HOUSE:
-                return new House(parts, employee);
+                return new House(parts, employee, resident);
             case HOUSEBUILDING:
-                return new HouseBuilding(parts, employee);
+                return new HouseBuilding(parts, employee, resident);
             case LIBRARY:
                 return new Library(parts, employee);
             case MALL:
@@ -320,7 +343,7 @@ public class SaveManager {
             case SCHOOL:
                 return new School(parts, employee);
             case SOCIALHOUSING:
-                return new SocialHousing(parts, employee);
+                return new SocialHousing(parts, employee, resident);
             case STADIUM:
                 return new Stadium(parts, employee);
             case STORE:
