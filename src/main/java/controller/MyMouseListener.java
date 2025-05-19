@@ -7,8 +7,10 @@ import java.util.List;
 import main.java.model.Building.*;
 import main.java.model.BuildingFactory;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
+import main.java.model.JobType;
 import main.java.model.PublicTransport;
 import main.java.model.ZoneStatistique;
 import main.java.view.ActionButton;
@@ -110,6 +112,15 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             handleBuildingPlacement(worldX, worldY, tileSize, metropolis);
+                        }
+                        else if (metropolis.getGrilleManager().isPlacingRoad()) {
+                            int gridX = worldX / tileSize;
+                            int gridY = worldY / tileSize;
+                            Road r = new Road(gridX, gridY);
+                            System.out.println(r.getBuildingType());
+                            if (metropolis.getGridController().isPlacementValid(r, gridX, gridY)) {
+                                metropolis.getGridController().placerRoute(gridX, gridY);
+                            }
                         }
                         else {
                             handleBuildingConnectionsAndSelection(worldX, worldY, metropolis, e, tileSize);
@@ -213,13 +224,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                 metropolis.getGrilleManager().setPrefecturePresent(true);
             }
         }
-        else if (metropolis.getGrilleManager().isPlacingRoad()) {
-            Road r = new Road(gridX, gridY);
-            System.out.println(r.getBuildingType());
-            if (metropolis.getGridController().isPlacementValid(r, gridX, gridY)) {
-                metropolis.getGridController().placerRoute(gridX, gridY);
-            }
-        }
     }
 
     private void handleBuildingDestruction(int worldX, int worldY, int tileSize, Metropolis metropolis) {
@@ -233,6 +237,14 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             metropolis.setDestructionMode(false);
             AlertMessage.hidePersistentAlert();
             metropolis.getGrilleManager().getBuildings().remove(b);
+            for (Citizen c : b.getEmployees()) {
+                c.setJob(JobType.UNEMPLOYED);
+            }
+            if (b instanceof ResidentialBuilding) {
+                for (Citizen c : ((ResidentialBuilding)b).getResidents()) {
+                    c.setHomeless(true);
+                }
+            }
 
             if (b instanceof Road) {
                 metropolis.getGridController().removeRoute(gridX, gridY);
