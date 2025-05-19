@@ -54,7 +54,7 @@ public class ActionButton {
         button2.setFocusable(false);
         transportPanel.add(button2);
         button2.addActionListener(e -> {
-            System.out.println("transport : 2");
+            levelUp();
         });
 
         JButton button3 = new JButton();
@@ -68,7 +68,6 @@ public class ActionButton {
         button4.setFocusable(false);
         transportPanel.add(button4);
         button4.addActionListener(e -> {
-            // System.out.println("transport : 4");
             metropolis.getScreen().showBuildingInfo(selectedBuilding);
             hidePanel();
         });
@@ -85,14 +84,16 @@ public class ActionButton {
         button1.setFocusable(false);
         residentialPanel.add(button1);
         button1.addActionListener(e -> {
-            System.out.println("residential : 1");
+            for (Citizen c : selectedBuilding.getEmployees()) {
+                System.out.println(c.getFirstName() + " " + c.getLastName());
+            }
         });
 
         JButton button2 = new JButton();
         button2.setFocusable(false);
         residentialPanel.add(button2);
         button2.addActionListener(e -> {
-            System.out.println("residential : 2");
+            levelUp();
         });
 
         JButton button3 = new JButton();
@@ -106,7 +107,6 @@ public class ActionButton {
         button4.setFocusable(false);
         residentialPanel.add(button4);
         button4.addActionListener(e -> {
-            // System.out.println("residential : 4");
             metropolis.getScreen().showBuildingInfo(selectedBuilding);
             hidePanel();
         });
@@ -123,9 +123,8 @@ public class ActionButton {
         button1.setFocusable(false);
         factoryPanel.add(button1);
         button1.addActionListener(e -> {
-            // System.out.println("factory : 1");
             for (Citizen c : ((FactoryBuilding)selectedBuilding).getEmployees()) {
-                System.out.println(c.getId());
+                System.out.println(c.getFirstName() + " " + c.getLastName());
             }
         });
 
@@ -133,7 +132,7 @@ public class ActionButton {
         button2.setFocusable(false);
         factoryPanel.add(button2);
         button2.addActionListener(e -> {
-            System.out.println("factory : 2");
+            levelUp();
         });
 
         JButton button3 = new JButton();
@@ -147,11 +146,19 @@ public class ActionButton {
         button4.setFocusable(false);
         factoryPanel.add(button4);
         button4.addActionListener(e -> {
-            // System.out.println("company : 4");
             metropolis.getScreen().showBuildingInfo(selectedBuilding);
             hidePanel();
         });
         
+    }
+
+    private static void levelUp() {
+        int price = (int)(selectedBuilding.getCostBuilding() + (0.5 * selectedBuilding.getCostBuilding()) * (selectedBuilding.getLevel() + 1));
+        if (selectedBuilding.getMaxLevel() > selectedBuilding.getLevel() &&
+        metropolis.getGrilleManager().getEconomy().canAfford(price)) {
+            metropolis.getGrilleManager().getEconomy().spend(price);
+            selectedBuilding.levelUp();
+        }
     }
 
     private static void showPanel() {

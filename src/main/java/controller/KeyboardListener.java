@@ -5,8 +5,11 @@ import java.awt.event.KeyListener;
 import main.java.GameState;
 import main.java.SaveManager;
 import main.java.model.BuildingType;
+import main.java.model.Case;
 import main.java.model.CaseType;
+import main.java.model.GameConfig;
 import main.java.model.GrilleManager;
+import main.java.model.Building.Building;
 import main.java.model.Building.Road;
 import main.java.view.Metropolis;
 

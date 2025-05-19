@@ -52,7 +52,7 @@ public abstract class Building {
     /**
      * Niveau amaximal
      */
-    private int MaxLevel;
+    private int MaxLevel = 5;
 
 
     /**
