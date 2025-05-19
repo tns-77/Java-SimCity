@@ -45,7 +45,7 @@ public class Render {
             drawVehicule(g2);
             showButtons();
             updateActionPanel();
-
+            metropolis.updateEconomy();
         } else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
             hideButtons();
@@ -59,7 +59,8 @@ public class Render {
 
     private void drawMapExterior(Graphics2D g) {
         int[][] grille = metropolis.getMapExterior().getGrille();
-        Image water = new ImageIcon(Metropolis.findValidPath("asset/Water/Water.png")).getImage();
+        String pre = Metropolis.findValidPath2("asset/Water/Water.png");
+        Image water = new ImageIcon(pre + "asset/Water/Water.png").getImage();
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[0].length; j++) {
                 if (grille[i][j] != 0) {
@@ -68,67 +69,67 @@ public class Render {
                     Image img = null;
                     switch (grille[i][j]) {
                         case 1:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water2.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water2.png");
                             img = imageIcon.getImage();
                             break;
                         case 2:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration1.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration1.png");
                             img = imageIcon.getImage();
                             break;
                         case 3:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration2.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration2.png");
                             img = imageIcon.getImage();
                             break;
                         case 4:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration3.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration3.png");
                             img = imageIcon.getImage();
                             break;
                         case 5:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration4.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration4.png");
                             img = imageIcon.getImage();
                             break;
                         case 6:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration5.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration5.png");
                             img = imageIcon.getImage();
                             break;
                         case 7:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration6.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration6.png");
                             img = imageIcon.getImage();
                             break;
                         case 8:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration7.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration7.png");
                             img = imageIcon.getImage();
                             break;
                         case 9:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration8.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration8.png");
                             img = imageIcon.getImage();
                             break;
                         case 10:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration9.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration9.png");
                             img = imageIcon.getImage();
                             break;
                         case 11:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration10.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration10.png");
                             img = imageIcon.getImage();
                             break;
                         case 12:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration11.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration11.png");
                             img = imageIcon.getImage();
                             break;
                         case 13:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration12.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration12.png");
                             img = imageIcon.getImage();
                             break;
                         case 14:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration13.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration13.png");
                             img = imageIcon.getImage();
                             break;
                         case 15:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration14.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration14.png");
                             img = imageIcon.getImage();
                             break;
                         case 16:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration15.png");
+                            imageIcon = new ImageIcon(pre + "asset/Water/Water_Decoration15.png");
                             img = imageIcon.getImage();
                             break;
                     }

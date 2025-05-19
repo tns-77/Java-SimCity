@@ -129,6 +129,7 @@ public class Metropolis extends JFrame {
     private EconomyTracker economyTracker;  
 
     private MapExterior mapExterior;
+    private JLabel economy;
 
     /**
      * Constructeur de la fenêtre Metropolis.
@@ -186,6 +187,8 @@ public class Metropolis extends JFrame {
 
         leftPanel.add(dateTimePanel);
         leftPanel.add(Box.createVerticalStrut(10));
+
+        economy = new JLabel(grilleManager.getEconomy().getBudget() + " $");
 
         add(layeredPane);
     
@@ -326,6 +329,7 @@ public class Metropolis extends JFrame {
         roadButton.setSize(40, 40);
         addCitizenButton.setSize(40, 40);
         citizenManagerButton.setSize(40, 40);
+        economy.setSize(40, 40);
 
 
         toggleTimerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -335,6 +339,7 @@ public class Metropolis extends JFrame {
         roadButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         addCitizenButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         citizenManagerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        economy.setAlignmentX(Component.CENTER_ALIGNMENT);
         
         // Réorganisation des couches
         leftPanel.remove(toggleTimerButton);
@@ -359,7 +364,7 @@ public class Metropolis extends JFrame {
         leftPanel.add(Box.createVerticalStrut(10));
         leftPanel.add(addCitizenButton);
         leftPanel.add(Box.createVerticalGlue());
-        
+        leftPanel.add(economy);
         
         // Force la mise à jour
         leftPanel.revalidate();
@@ -784,6 +789,20 @@ public class Metropolis extends JFrame {
         return null ;
     }
 
+    public static String findValidPath2(String path)
+    {
+        for (String pre : Constants.PATH_PREFIXES)
+        {
+            String fullPath = pre+path ;
+            File file = new File(fullPath);
+            if (file.exists())
+            {
+                return pre ;
+            }
+        }
+        return null ;
+    }
+
     // Getters
     public JButton getDestroyBuildingButton() { return destroyBuildingButton; }
     public ZoneSelectionPanel getZoneSelectionPanel() { return zoneSelectionPanel; }
@@ -870,5 +889,9 @@ public class Metropolis extends JFrame {
 
     public MapExterior getMapExterior() {
         return mapExterior;
+    }
+
+    public void updateEconomy() {
+        economy.setText(grilleManager.getEconomy().getBudget() + " $");
     }
 }
