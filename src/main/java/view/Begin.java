@@ -1,6 +1,7 @@
 package main.java.view;
 import java.awt.*;
 import javax.swing.*;
+import main.java.model.Citizen;
 
 /**
  * La classe Begin représente le panneau de sélection du mode de jeu  du jeu SimCity.
@@ -16,11 +17,12 @@ public class Begin extends JPanel {
 
     private Rectangle buttonP, buttonN, buttonH; // Les boutons "Choisir" de chaque panneau
 
+
     /** Descriptions (3 lignes) pour chaque mode. */
     private String[][] modeDescriptions = {
-        { "-Budget initiale : 100 000 000 $ ", "-Popularité initiale : 99 % ","-Peu d'évenements aléatoires", "OBJECTIFS : ", "    - Atteindre les 20 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité." },
-        { "-Budget initiale : 20 000 000 $ ", "-Popularité initiale : 60 % ","-Evenements aléatoires randomisé ", "OBJECTIFS : ", "    - Atteindre les 30 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité.", "   -Créer 04 zones différentes","        aménagés" },
-        { "-Budget initiale : 10 000 000 $ ", "-Popularité initiale : 30 % ","-Evenements aléatoires plus fréquents", "OBJECTIFS : ", "    - Chaque zone est autosuffisante" ,"       energiquement . ","     -Polution globale inférieur à 50% ","    - Redresser la satisfaction globale :", "      (au dessus de 50% en popularité.)" },
+        { "-Budget initiale : 100 000 000 $ ", "-Popularité initiale élevée ","-Peu d'évenements aléatoires", "OBJECTIFS : ", "    - Atteindre les 20 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité." },
+        { "-Budget initiale : 20 000 000 $ ", "-Popularité initiale : moyenne  ","-Evenements aléatoires randomisé ", "OBJECTIFS : ", "    - Atteindre les 30 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité.", "   -Créer 04 zones différentes","        aménagés" },
+        { "-Budget initiale : 10 000 000 $ ", "-Popularité initiale : basse ","-Evenements aléatoires plus fréquents", "OBJECTIFS : ", "    - Chaque zone est autosuffisante" ,"       energiquement . ","     -Polution globale inférieur à 50% ","    - Redresser la satisfaction globale :", "      (au dessus de 50% en popularité.)" },
     };
 
     /** Titres des modes affichés en haut des panels. */
@@ -60,6 +62,10 @@ public class Begin extends JPanel {
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
             difficulte = 1 ;
+            metropolis.getGrilleManager().getEconomy().setBudget(100000000);  
+            for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
+                c.setHappiness(99);
+            }
         }
         else if (buttonN.contains(x, y)) {
             GameStates.gameState = GameStates.GAME;
@@ -67,6 +73,10 @@ public class Begin extends JPanel {
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
             difficulte = 2 ;
+            metropolis.getGrilleManager().getEconomy().setBudget(20000000);  
+            for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
+                c.setHappiness(70);
+            }
 
         }
         if (buttonH.contains(x, y)) {
@@ -75,6 +85,10 @@ public class Begin extends JPanel {
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
             difficulte = 3 ;
+            metropolis.getGrilleManager().getEconomy().setBudget(1000000);  
+            for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
+                c.setHappiness(40);
+            }
         }
     }
 

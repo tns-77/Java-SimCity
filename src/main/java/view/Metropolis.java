@@ -28,10 +28,7 @@ import javax.swing.SwingConstants;
 import main.java.GameEngine;
 import main.java.controller.GridController;
 import main.java.controller.ZoneSelectionController;
-import main.java.model.Camera;
-import main.java.model.Constants;
-import main.java.model.GrilleManager;
-import main.java.model.PublicTransport;
+import main.java.model.*;
 
 /**
  * Metropolis est la fenêtre principale du jeu, responsable de l'initialisation et de la gestion
@@ -99,6 +96,10 @@ public class Metropolis extends JFrame {
 
     private boolean destructionMode ;
     private boolean newCitizenManagerDialogOpen;
+    private Time time;
+    private PollutionTracker pollutionTracker;
+    private PopularityTracker popularityTracker;
+    private EconomyTracker economyTracker;  
 
     /**
      * Constructeur de la fenêtre Metropolis.
@@ -110,7 +111,15 @@ public class Metropolis extends JFrame {
         initWindow();
         initStatView();
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
-        destructionMode = false ;        
+        destructionMode = false ;    
+        time = new Time(30); // cycle de 30 secondes
+        pollutionTracker = new PollutionTracker();
+        pollutionTracker.startTracking(this, time);
+        popularityTracker = new PopularityTracker(); 
+        popularityTracker.startTracking(this, time);
+        economyTracker = new EconomyTracker() ; 
+        economyTracker.startTracking(this, time); 
+        time.startTimeCycles();    
     }
 
     /**
@@ -391,17 +400,7 @@ public class Metropolis extends JFrame {
         
     }
 
-        /**
-     * Bascule la visibilité du panneau des objectifs.
-     * Replace le focus sur le jeu après l'action.
-     */
-    public void togglestatView2() {
-        gameInfoPanel.setVisible(!statView.isVisible());
-        screen.requestFocusInWindow(); // Force le focus sur le Screen
-        rightPanel.revalidate();
-        rightPanel.repaint();
-        
-    }
+
 
     private void initGame() {
         camera = new Camera(0, 0);
@@ -748,6 +747,18 @@ public class Metropolis extends JFrame {
         // ➆ : Force la mise à jour du layout
         layeredPane.revalidate();
         layeredPane.repaint();
+    }
+
+    public PollutionTracker getPollutionTracker() {
+       return pollutionTracker;
+    }
+
+    public PopularityTracker getPopularityTracker() {
+        return popularityTracker;
+    }
+
+    public EconomyTracker getEconomyTracker() {
+       return economyTracker;
     }
 
 }
