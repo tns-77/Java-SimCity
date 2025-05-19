@@ -20,11 +20,13 @@ public class Begin extends JPanel {
     private String[][] modeDescriptions = {
         { "-Budget initiale : 100 000 000 $ ", "-Popularité initiale : 99 % ","-Peu d'évenements aléatoires", "OBJECTIFS : ", "    - Atteindre les 20 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité." },
         { "-Budget initiale : 20 000 000 $ ", "-Popularité initiale : 60 % ","-Evenements aléatoires randomisé ", "OBJECTIFS : ", "    - Atteindre les 30 Habitants. ","    - Ne pas déscendre au", "      dessous de 50% en popularité.", "   -Créer 04 zones différentes","        aménagés" },
-        { "-Budget initiale : 10 000 000 $ ", "-Popularité initiale : 30 % ","-Evenements aléatoires plus fréquents", "OBJECTIFS : ", "    - Chaque zone est autosuffisante" ,"       energiquement et financièrement. ","     -Polution globale inférieur à 50% ","    - Redresser la satisfaction globale :", "      (au dessus de 50% en popularité.)" },
+        { "-Budget initiale : 10 000 000 $ ", "-Popularité initiale : 30 % ","-Evenements aléatoires plus fréquents", "OBJECTIFS : ", "    - Chaque zone est autosuffisante" ,"       energiquement . ","     -Polution globale inférieur à 50% ","    - Redresser la satisfaction globale :", "      (au dessus de 50% en popularité.)" },
     };
 
     /** Titres des modes affichés en haut des panels. */
     private String[] modeNames = { "     PAISIBLE", "     NORMALE", "     DIFFICILE" };
+
+    private  int difficulte = 0 ; 
 
 
     /**
@@ -57,6 +59,22 @@ public class Begin extends JPanel {
             metropolis.initWindow2();
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
+            difficulte = 1 ;
+        }
+        else if (buttonN.contains(x, y)) {
+            GameStates.gameState = GameStates.GAME;
+            metropolis.initWindow2();
+            metropolis.showTimerButtons();
+            metropolis.setTimerRunning(true);
+            difficulte = 2 ;
+
+        }
+        if (buttonH.contains(x, y)) {
+            GameStates.gameState = GameStates.GAME;
+            metropolis.initWindow2();
+            metropolis.showTimerButtons();
+            metropolis.setTimerRunning(true);
+            difficulte = 3 ;
         }
     }
 
@@ -123,6 +141,10 @@ public class Begin extends JPanel {
             yPosition += 35; // Décalage vertical pour la prochaine ligne
         }
         
+    }
+     
+    public int getDifficulte(){
+        return difficulte ; 
     }
 }
 

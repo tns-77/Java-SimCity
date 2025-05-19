@@ -82,6 +82,7 @@ public class Metropolis extends JFrame {
 
     private Menu menu;
     private Begin begin; 
+    private GameInfoPanel gameInfoPanel ; 
 
 
     private BuildingInfoPanel buildingInfoPanel;
@@ -136,6 +137,7 @@ public class Metropolis extends JFrame {
         render = new Render(this);
         menu = new Menu(this);
         begin = new Begin(this);
+        gameInfoPanel = new GameInfoPanel(this, begin) ; 
 
 
 
@@ -143,7 +145,6 @@ public class Metropolis extends JFrame {
         buildingInfoPanel = new BuildingInfoPanel();
         buildingInfoPanel.setVisible(false);
         layeredPane.add(buildingInfoPanel, BorderLayout.CENTER); // Ajout dans une couche au-dessus du jeu
-
         // === Panneau sélection de zone ===
         zoneSelectionPanel = new ZoneSelectionPanel(this);
         zoneSelectionPanel.setBounds(0, 670, 1050, 40);
@@ -384,6 +385,18 @@ public class Metropolis extends JFrame {
      */
     public void togglestatView() {
         statView.setVisible(!statView.isVisible());
+        screen.requestFocusInWindow(); // Force le focus sur le Screen
+        rightPanel.revalidate();
+        rightPanel.repaint();
+        
+    }
+
+        /**
+     * Bascule la visibilité du panneau des objectifs.
+     * Replace le focus sur le jeu après l'action.
+     */
+    public void togglestatView2() {
+        gameInfoPanel.setVisible(!statView.isVisible());
         screen.requestFocusInWindow(); // Force le focus sur le Screen
         rightPanel.revalidate();
         rightPanel.repaint();
