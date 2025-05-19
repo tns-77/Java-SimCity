@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 import main.java.model.GrilleManager;
 
 public class ElectricPole extends Building {
@@ -20,6 +21,10 @@ public class ElectricPole extends Building {
         setcoverage(0);                     // Pas d’effet de rayon
         setBuildingType(BuildingType.ELECTRIC_POLE);
 
+    }
+
+    public ElectricPole(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     @Override
@@ -47,7 +52,7 @@ public class ElectricPole extends Building {
         // 1. Vérifie la distance max
         int distance = Math.abs(xStart - xDest) + Math.abs(yStart - yDest);
         if (distance > MAX_CABLE_LENGTH) {
-            System.out.println("❌ Connexion refusée : distance trop grande.");
+
             return false;
         }
     
@@ -69,7 +74,7 @@ public class ElectricPole extends Building {
     
         // 3. Interdit l'auto-connexion
         if (this == targetPole) {
-            System.out.println("❌ Connexion refusée : un poteau ne peut pas se connecter à lui-même.");
+            
             return false;
         }
     
@@ -111,7 +116,16 @@ public class ElectricPole extends Building {
         return connectedPoles.contains(other);
     }
     
-
+    public String connectedPolesToString() {
+        String a = "";
+        for (int i = 0; i < connectedPoles.size(); i++) {
+            a += connectedPoles.get(i).getXpos() + "," + connectedPoles.get(i).getYpos();
+            if (i != connectedPoles.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
 
 
 

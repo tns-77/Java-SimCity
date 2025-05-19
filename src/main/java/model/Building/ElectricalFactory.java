@@ -18,8 +18,8 @@ public class ElectricalFactory extends FactoryBuilding {
      * @param xpos La position en X du bâtiment sur la carte.
      * @param ypos La position en Y du bâtiment sur la carte.
      */
-    private final List<ElectricPole> connectedPoles = new ArrayList<>();
-    private final List<Building> alimentesManuellement = new ArrayList<>();
+    private List<ElectricPole> connectedPoles = new ArrayList<>();
+    private List<Building> alimentesManuellement = new ArrayList<>();
 
     private int fluxDisponible = 0;
     private int fluxUtilise = 0;
@@ -39,6 +39,8 @@ public class ElectricalFactory extends FactoryBuilding {
 
     public ElectricalFactory(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);
+        fluxDisponible = Integer.parseInt(parts[22]);
+        fluxUtilise = Integer.parseInt(parts[23]);
     }
 
     @Override
@@ -147,5 +149,31 @@ public List<InfluenceEffect> getInfluenceProfile() {
             setCostMaintainingBuilding(getCostMaintainingBuilding() - 500);
             setcoverage(getCoverage() - 10);
         }
+    }
+
+    public String connectedPolesToString() {
+        String a = "";
+        for (int i = 0; i < connectedPoles.size(); i++) {
+            a += connectedPoles.get(i).getXpos() + "," + connectedPoles.get(i).getYpos();
+            if (i != connectedPoles.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
+
+    public String alimentesManuellementToString() {
+        String a = "";
+        for (int i = 0; i < alimentesManuellement.size(); i++) {
+            a += alimentesManuellement.get(i).getXpos() + "," + alimentesManuellement.get(i).getYpos();
+            if (i != alimentesManuellement.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
+
+    public String toString() {
+        return super.toString() + "," + fluxDisponible + "," + fluxUtilise;
     }
 }

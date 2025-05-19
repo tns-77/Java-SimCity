@@ -129,16 +129,17 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                     if (cableStartPole == null) {
                                         cableStartPole = pole;
                                         isDrawingCable = true;
-                                        System.out.println("📌 Début du câble depuis le poteau (" + pole.getXpos() + "," + pole.getYpos() + ")");
-                                    }
+                                        AlertMessage.hidePersistentAlert();
+
+                                        AlertMessage.showAlert(" Début du câble depuis un poteau ",metropolis,true);                                    }
                                     // soit on tente la connexion vers un second poteau
                                     else {
                                         // si c'est le même, connectTo renverra false et affichera le bon message
                                         boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
                                         if (success) {
-                                            System.out.println("🔗 Câble connecté !");
+                                            AlertMessage.show(" Cable connecté ",metropolis);
                                         } else {
-                                            System.out.println("❌ Connexion refusée.");
+                                            AlertMessage.show(" Cable Refusé ",metropolis);;
                                         }
                                         isDrawingCable = false;
                                         cableStartPole = null;
@@ -149,9 +150,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 else if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
                                     if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
                                         factory.connectToPole(cableStartPole);
-                                        System.out.println("✅ Factory reliée au poteau !");
+                                        AlertMessage.show(" Factory relié au potau  ",metropolis);;
                                     } else {
-                                        System.out.println("⚠️ Déjà connectée !");
+                                        AlertMessage.show(" Deja connecté",metropolis);;
                                     }
                                     isDrawingCable = false;
                                     cableStartPole = null;
@@ -160,9 +161,9 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                                 else if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
                                     if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
                                         plant.connectToPole(cableStartPole);
-                                        System.out.println("✅ Centrale reliée au poteau !");
+                                        AlertMessage.show(" Centrale relié au potau  ",metropolis);;
                                     } else {
-                                        System.out.println("⚠️ Déjà connectée !");
+                                        AlertMessage.show(" Deja connecté  ",metropolis);;
                                     }
                                     isDrawingCable = false;
                                     cableStartPole = null;

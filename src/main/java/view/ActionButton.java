@@ -156,6 +156,9 @@ public class ActionButton {
 
     private static void showPanel() {
         if (selectedBuilding != null) {
+            factoryPanel.setVisible(false);
+            residentialPanel.setVisible(false);
+            transportPanel.setVisible(false);
             if (selectedBuilding instanceof FactoryBuilding) {
                 factoryPanel.setVisible(true);
             }
@@ -172,7 +175,7 @@ public class ActionButton {
     }
 
     public static void update() {
-        x = selectedBuilding.getXpos() * GrilleManager.TILE_SIZE - 12 - 30 - 5 + 200 - metropolis.getCamera().getX() + 15 * (GameConfig.structureSizes.get(selectedBuilding.getBuildingType()) - 1);
+        x = selectedBuilding.getXpos() * GrilleManager.TILE_SIZE - 12 - 30 - 5 + 150 - metropolis.getCamera().getX() + 15 * (GameConfig.structureSizes.get(selectedBuilding.getBuildingType()) - 1);
         y = selectedBuilding.getYpos() * GrilleManager.TILE_SIZE - 65 - metropolis.getCamera().getY();
         if (selectedBuilding instanceof FactoryBuilding) {
             factoryPanel.setLocation(x, y);
