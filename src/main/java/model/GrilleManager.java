@@ -9,6 +9,7 @@ import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.model.ElectricGraph.ElectricGraphBuilder;
 import main.java.model.ElectricGraph.ElectricNetworkGraph;
+import main.java.view.AlertMessage;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -383,7 +384,7 @@ public void rebuildElectricGraphIfNeeded() {
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {
             if (zoneExistante.chevauche(nouvelleZone)) {
-                System.out.println("Chevauchement détecté : zone non ajoutée.");
+                AlertMessage.show(" Deux zones ne peuvent pas se chevaucher  ",metropolis);;
                 return;
             }
         }
