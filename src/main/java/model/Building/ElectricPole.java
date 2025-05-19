@@ -52,7 +52,7 @@ public class ElectricPole extends Building {
         // 1. Vérifie la distance max
         int distance = Math.abs(xStart - xDest) + Math.abs(yStart - yDest);
         if (distance > MAX_CABLE_LENGTH) {
-            System.out.println("❌ Connexion refusée : distance trop grande.");
+
             return false;
         }
     
@@ -74,7 +74,7 @@ public class ElectricPole extends Building {
     
         // 3. Interdit l'auto-connexion
         if (this == targetPole) {
-            System.out.println("❌ Connexion refusée : un poteau ne peut pas se connecter à lui-même.");
+            
             return false;
         }
     
