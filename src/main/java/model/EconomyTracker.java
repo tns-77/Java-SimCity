@@ -19,7 +19,7 @@ public class EconomyTracker {
         time.addCycleAction(() -> {
             int seconds = elapsedSeconds.addAndGet(30); // incrémenter 30 secondes
             int day = seconds / 10; // conversion selon 10s = 1 jour
-            double pollution = metropolis.getGrilleManager().getEconomy();
+            double pollution =  metropolis.getGrilleManager().getEconomy().getBudget();
             synchronized (economyOverTime) {
                 economyOverTime.put(day, pollution);
             }
