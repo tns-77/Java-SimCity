@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente un cimetière dans le jeu.
@@ -24,8 +26,8 @@ public class Graveyard extends ServiceBuilding {
         setcoverage(50);
         setBuildingType(BuildingType.GRAVEYARD);
     }
-    public Graveyard(String[] parts) {
-        super(parts);
+    public Graveyard(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
         @Override

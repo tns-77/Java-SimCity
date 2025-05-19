@@ -256,4 +256,26 @@ public class ZoneStatistique {
         }
         return null;
     }
+
+    @Override
+    public String toString() {
+        return x + "," + y + "," + width + "," + height + "," + type + "," +
+            tauxPollution + "," + tauxCriminalite + "," + tauxSatisfaction + "," +
+            populationTotale + "," + densite + "," + pib + "," +
+            indiceDynamismeEconomique + "," + indiceBienEtre + "," +
+            indiceImpactEcologique + "," + indiceConnectivite + "," +
+            indiceSecurite + "," + indiceDivertissement + "," + indiceCouvertureService;
+    }
+
+    public String buildingDansZoneToString() {
+        String a = "";
+        for (int i = 0; i < buildingsDansZone.size(); i++) {
+            a += buildingsDansZone.get(i).getXpos() + "," + buildingsDansZone.get(i).getYpos();
+            if (i != buildingsDansZone.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
+
 }

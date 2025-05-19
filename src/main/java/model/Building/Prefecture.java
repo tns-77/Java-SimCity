@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente une préfecture dans le jeu.
@@ -26,8 +28,8 @@ public class Prefecture extends ServiceBuilding {
         setBuildingType(BuildingType.PREFECTURE);
     }
 
-    public Prefecture(String[] parts) {
-        super(parts);
+    public Prefecture(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
         @Override

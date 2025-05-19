@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.*;
 public class Garden extends EntertainmentBuilding {
@@ -15,8 +16,8 @@ public class Garden extends EntertainmentBuilding {
         setRevenue(1754.0);
     }
 
-    public Garden(String[] parts) {
-        super(parts);
+    public Garden(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     public void produce(){

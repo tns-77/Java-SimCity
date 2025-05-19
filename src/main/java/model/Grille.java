@@ -317,4 +317,7 @@ public class Grille {
         return a;
     }
 
+    public Case[][] getGrid() {
+        return grid;
+    }
 }

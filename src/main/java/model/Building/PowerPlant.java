@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
      * Sous-classe représentant une station une centrale electrique  dans le jeu.
@@ -44,8 +45,8 @@ import main.java.model.BuildingType;
         }
 
     
-    public PowerPlant(String[] parts) {
-        super(parts);
+    public PowerPlant(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
     
         public void produce(){
@@ -79,5 +80,16 @@ import main.java.model.BuildingType;
             setcoverage(getCoverage()-10);
 
         }    
+    }
+
+    public String connectedPolesToString() {
+        String a = "";
+        for (int i = 0; i < connectedPoles.size(); i++) {
+            a += connectedPoles.get(i).getXpos() + "," + connectedPoles.get(i).getYpos();
+            if (i != connectedPoles.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
     }
     }

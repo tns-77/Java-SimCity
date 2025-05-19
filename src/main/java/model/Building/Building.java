@@ -52,7 +52,7 @@ public abstract class Building {
     /**
      * Niveau amaximal
      */
-    private int MaxLevel;
+    private int MaxLevel = 5;
 
 
     /**
@@ -139,7 +139,7 @@ public abstract class Building {
         this.coverage = 50 ; 
     }
 
-    protected Building(String[] parts) {
+    protected Building(String[] parts, ArrayList<Citizen> employee) {
         int xpos = Integer.parseInt(parts[0]);
         int ypos = Integer.parseInt(parts[1]);
         int coverage = Integer.parseInt(parts[2]);
@@ -183,7 +183,7 @@ public abstract class Building {
         this.revenueThisMonth = revenueThisMonth;
         this.totalrevenue = totalrevenue;
         this.funds = funds;
-        this.employees = new ArrayList<>();
+        this.employees = employee;
     }
 
 
@@ -752,6 +752,17 @@ for (Case targetCase : casesInSquare) {
                 "," + revenueThisMonth +
                 "," + totalrevenue +
                 "," + funds;
+    }
+
+    public String employeesToString() {
+        String a = "";
+        for (int i = 0; i < employees.size(); i++) {
+            a += employees.get(i).getId();
+            if (i != employees.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
     }
 
 }

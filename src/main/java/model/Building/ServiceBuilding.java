@@ -1,8 +1,10 @@
 package main.java.model.Building;
 
 import java.security.Provider.Service;
+import java.util.ArrayList;
 
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Classe abstraite représentant un bâtiment de service public.
@@ -30,8 +32,8 @@ public abstract class ServiceBuilding extends Building {
         setMaxLevel(2);
     }
 
-    protected ServiceBuilding(String[] parts) {
-        super(parts);
+    protected ServiceBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
         double serviceQuality = Double.parseDouble(parts[21]);
         ServiceType serviceType = Enum.valueOf(ServiceType.class, parts[22]);
         this.serviceQuality = serviceQuality;

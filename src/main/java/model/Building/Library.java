@@ -1,6 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente une bibliothèque dans le jeu.
@@ -24,8 +27,8 @@ public class Library extends ServiceBuilding {
         setBuildingType(BuildingType.LIBRARY);
     }
 
-    public Library(String[] parts) {
-        super(parts);
+    public Library(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     /**

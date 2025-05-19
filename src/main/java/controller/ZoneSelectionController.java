@@ -4,9 +4,9 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import main.java.model.CaseType;
 import main.java.model.ZoneStatistique;
+import main.java.view.AlertMessage;
 import main.java.view.Metropolis;
 
 public class ZoneSelectionController extends MouseAdapter {
@@ -61,11 +61,18 @@ public void mousePressed(MouseEvent e) {
         startTileX = tileX;
         startTileY = tileY;
     } else {
-        int minX = Math.min(startTileX, tileX);
-        int minY = Math.min(startTileY, tileY);
-        int width = Math.abs(tileX - startTileX) + 1;
-        int height = Math.abs(tileY - startTileY) + 1;
+        int minX    = Math.min(startTileX, tileX);
+        int minY    = Math.min(startTileY, tileY);
+        int width   = Math.abs(tileX - startTileX) + 1;
+        int height  = Math.abs(tileY - startTileY) + 1;
 
+        int maxCols = metropolis.getGrilleManager().getGrille().getWidth();   // ou getCols()
+        int maxRows = metropolis.getGrilleManager().getGrille().getHeight();  // ou getRows()
+        if (minX < 0 || minY < 0 || minX + width > maxCols || minY + height > maxRows) {
+            AlertMessage.show("La zone doit rester entièrement à l'intérieur de la carte.", metropolis);
+            startTileX = startTileY = currentTileX = currentTileY = -1;
+            return;
+        }
         ZoneStatistique nouvelleZone = new ZoneStatistique(minX, minY, width, height, zoneType);
         int tailleAvant = metropolis.getGrilleManager().getZones().size();
         metropolis.getGrilleManager().ajouterZone(nouvelleZone);

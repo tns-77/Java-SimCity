@@ -9,6 +9,7 @@ import main.java.controller.EventController;
 import main.java.model.Building.*;
 import main.java.model.ElectricGraph.ElectricGraphBuilder;
 import main.java.model.ElectricGraph.ElectricNetworkGraph;
+import main.java.view.AlertMessage;
 import main.java.view.Metropolis;
 
 public class GrilleManager {
@@ -363,7 +364,10 @@ public void rebuildElectricGraphIfNeeded() {
     public BuildingType getSelectedBuilding(){return this.selectedBuilding;}    
     public void setSelectedBuilding(BuildingType b){this.selectedBuilding = b;}    
     public List<Building> getBuildings() { return buildings; }
-    public void setBuildings(List<Building> buildings) { this.buildings = buildings; }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+        grille.setBatiments(buildings);
+    }
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
@@ -383,12 +387,11 @@ public void rebuildElectricGraphIfNeeded() {
     public void ajouterZone(ZoneStatistique nouvelleZone) {
         for (ZoneStatistique zoneExistante : zones) {
             if (zoneExistante.chevauche(nouvelleZone)) {
-                System.out.println("Chevauchement détecté : zone non ajoutée.");
+                AlertMessage.show(" Deux zones ne peuvent pas se chevaucher  ",metropolis);;
                 return;
             }
         }
         zones.add(nouvelleZone);
-        System.out.println("Nouvelle zone ajoutée.");
     }
 
     public void setEconomy(Economy economy) {

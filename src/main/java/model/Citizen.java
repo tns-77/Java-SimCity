@@ -253,6 +253,7 @@ public class Citizen {
     public void setRevenu(double revenu) {
         this.revenu = revenu;
     }
+    
 }
 
 

@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente un poste de police dans le jeu.
@@ -26,8 +28,8 @@ public class Police extends ServiceBuilding {
 
     }
 
-    public Police(String[] parts) {
-        super(parts);
+    public Police(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     /**

@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente un hôpital dans le jeu.
@@ -25,8 +27,8 @@ public class Hospital extends ServiceBuilding {
         setBuildingType(BuildingType.HOSPITAL);
     }
 
-    public Hospital(String[] parts) {
-        super(parts);
+    public Hospital(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     /**
