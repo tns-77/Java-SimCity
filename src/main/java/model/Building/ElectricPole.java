@@ -3,6 +3,7 @@ package main.java.model.Building;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 import main.java.model.GrilleManager;
 
 public class ElectricPole extends Building {
@@ -20,6 +21,10 @@ public class ElectricPole extends Building {
         setcoverage(0);                     // Pas d’effet de rayon
         setBuildingType(BuildingType.ELECTRIC_POLE);
 
+    }
+
+    public ElectricPole(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     @Override
@@ -111,7 +116,16 @@ public class ElectricPole extends Building {
         return connectedPoles.contains(other);
     }
     
-
+    public String connectedPolesToString() {
+        String a = "";
+        for (int i = 0; i < connectedPoles.size(); i++) {
+            a += connectedPoles.get(i).getXpos() + "," + connectedPoles.get(i).getYpos();
+            if (i != connectedPoles.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
 
 
 

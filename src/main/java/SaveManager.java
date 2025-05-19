@@ -6,6 +6,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.print.attribute.IntegerSyntax;
+
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -84,6 +87,44 @@ public class SaveManager {
                 BuildingType type = building.getBuildingType();
                 if (type == BuildingType.HOUSE || type == BuildingType.HOUSEBUILDING || type == BuildingType.SOCIALHOUSING) {
                     writer.write(((ResidentialBuilding)building).residentToString() + "\n");
+                }
+            }
+            writer.write("\n");
+
+            writer.write("ZoneBatiments:\n");
+            for (ZoneStatistique z : gameState.getZones()) {
+                writer.write(z.getX() + "," + z.getY() + "\n");
+                writer.write(z.buildingDansZoneToString() + "\n");
+            }
+            writer.write("\n");
+
+            writer.write("PowerPlant:\n");
+            for (Building b : gameState.getBuildings()) {
+                if (b.getBuildingType() == BuildingType.POWER_PLANT) {
+                    PowerPlant p = (PowerPlant)b;
+                    writer.write(p.getXpos() + "," + p.getYpos() + "\n");
+                    writer.write(p.connectedPolesToString() + "\n");
+                }
+            }
+            writer.write("\n");
+
+            writer.write("ElectricPole:\n");
+            for (Building b : gameState.getBuildings()) {
+                if (b.getBuildingType() == BuildingType.ELECTRIC_POLE) {
+                    ElectricPole e = (ElectricPole)b;
+                    writer.write(e.getXpos() + "," + e.getYpos() + "\n");
+                    writer.write(e.connectedPolesToString() + "\n");
+                }
+            }
+            writer.write("\n");
+
+            writer.write("ElectricalFactory:\n");
+            for (Building b : gameState.getBuildings()) {
+                if (b.getBuildingType() == BuildingType.FACTORY_ELECTRONICS) {
+                    ElectricalFactory e = (ElectricalFactory)b;
+                    writer.write(e.getXpos() + "," + e.getYpos() + ";" + e.getZone().getX() + "," + e.getZone().getY() + "\n");
+                    writer.write(e.connectedPolesToString() + "\n");
+                    writer.write(e.alimentesManuellementToString() + "\n");
                 }
             }
             writer.write("\n");
@@ -179,6 +220,75 @@ public class SaveManager {
                         newPopulation.add(parseCitizen(line));
                     }
                 }
+                else if (line.startsWith("PowerPlant:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        String[] coord = line.split(",");
+                        PowerPlant p = null;
+                        for (Building b : buildings) {
+                            if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                                p = (PowerPlant)b;
+                                break;
+                            }
+                        }
+                        String line2 = reader.readLine();
+                        powerPlantConnection(p, line2, buildings);
+                    }
+                }
+
+                else if (line.startsWith("ElectricPole:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        String[] coord = line.split(",");
+                        ElectricPole e = null;
+                        for (Building b : buildings) {
+                            if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                                e = (ElectricPole)b;
+                                break;
+                            }
+                        }
+                        String line2 = reader.readLine();
+                        electricPoleConnection(e, line2, buildings);
+                    }
+                }
+
+                else if (line.startsWith("ElectricalFactory:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        String[] parts = line.split(";");
+                        String[] coord = parts[0].split(",");
+                        String[] zoneCoord = parts[1].split(",");
+                        ElectricalFactory e = null;
+                        for (Building b : buildings) {
+                            if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                                e = (ElectricalFactory)b;
+                                break;
+                            }
+                        }
+                        for (ZoneStatistique z : zones) {
+                            if (z.getX() == Integer.parseInt(zoneCoord[0]) && z.getY() == Integer.parseInt(zoneCoord[1])) {
+                                e.setZone(z);
+                                break;
+                            }
+                        }
+
+                        String line2 = reader.readLine();
+                        String line3 = reader.readLine();
+                        electricalFactoryConnection(e, line2, line3, buildings);
+                    }
+                }
+
+                else if (line.startsWith("ZoneBatiments:")) {
+                    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                        String[] coord = line.split(",");
+                        ZoneStatistique z = null;
+                        for (ZoneStatistique z2 : zones) {
+                            if (z2.getX() == Integer.parseInt(coord[0]) && z2.getY() == Integer.parseInt(coord[1])) {
+                                z = z2;
+                                break;
+                            }
+                        }
+                        String line2 = reader.readLine();
+                        addBuildingDansZone(z, line2, buildings);
+                    }
+                }
             }
 
             return new GameState(grille, economy, population, serviceManager, populationManager,
@@ -186,6 +296,78 @@ public class SaveManager {
         } catch (IOException e) {
             System.err.println("Erreur lors du chargement : " + e.getMessage());
             return null;
+        }
+    }
+
+    private static void addBuildingDansZone(ZoneStatistique z, String line2,  List<Building> buildings) {
+        String[] coordList = line2.split(";");
+        if (!line2.equals("")) {
+            for (String s : coordList) {
+                String[] coord = s.split(",");
+                for (Building b : buildings) {
+                    if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                        z.ajouterBuilding(b);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private static void electricalFactoryConnection(ElectricalFactory e, String line2, String line3, List<Building> buildings) {
+        String[] coordList = line2.split(";");
+        String[] coords = line3.split(";");
+        if (!line2.equals("")) {
+            for (String s : coordList) {
+                String[] coord = s.split(",");
+                for (Building b : buildings) {
+                    if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                        e.connectToPole((ElectricPole)b);
+                        break;
+                    }
+                }
+            }
+        }
+        if (!line3.equals("")) {
+            for (String s : coords) {
+                String[] coord = s.split(",");
+                for (Building b : buildings) {
+                    if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                        e.toggleAlimentation(b);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private static void electricPoleConnection(ElectricPole e, String line2, List<Building> buildings) {
+        String[] coordList = line2.split(";");
+        if (!line2.equals("")) {
+            for (String s : coordList) {
+                String[] coord = s.split(",");
+                for (Building b : buildings) {
+                    if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                        e.addConnection((ElectricPole)b);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private static void powerPlantConnection(PowerPlant p, String line2, List<Building> buildings) {
+        String[] coordList = line2.split(";");
+        if (!line2.equals("")) {
+            for (String s : coordList) {
+                String[] coord = s.split(",");
+                for (Building b : buildings) {
+                    if (b.getXpos() == Integer.parseInt(coord[0]) && b.getYpos() == Integer.parseInt(coord[1])) {
+                        p.connectToPole((ElectricPole)b);
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -358,6 +540,8 @@ public class SaveManager {
                 return new WaterTreatment(parts, employee);
             case WINDTURBINE:
                 return new WindTurbine(parts, employee);
+            case ELECTRIC_POLE:
+                return new ElectricPole(parts, employee);
             default:
                 throw new IllegalArgumentException("Type de bâtiment non supporté : " + parts[14]);
         }

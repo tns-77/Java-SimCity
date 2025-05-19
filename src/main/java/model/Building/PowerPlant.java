@@ -81,4 +81,15 @@ import main.java.model.Citizen;
 
         }    
     }
+
+    public String connectedPolesToString() {
+        String a = "";
+        for (int i = 0; i < connectedPoles.size(); i++) {
+            a += connectedPoles.get(i).getXpos() + "," + connectedPoles.get(i).getYpos();
+            if (i != connectedPoles.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
     }

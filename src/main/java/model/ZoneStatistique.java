@@ -267,4 +267,15 @@ public class ZoneStatistique {
             indiceSecurite + "," + indiceDivertissement + "," + indiceCouvertureService;
     }
 
+    public String buildingDansZoneToString() {
+        String a = "";
+        for (int i = 0; i < buildingsDansZone.size(); i++) {
+            a += buildingsDansZone.get(i).getXpos() + "," + buildingsDansZone.get(i).getYpos();
+            if (i != buildingsDansZone.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
+    }
+
 }

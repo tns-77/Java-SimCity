@@ -50,12 +50,12 @@ public class KeyboardListener implements KeyListener {
                 );
                 
 
-                SaveManager.saveGame(gameState, "2025-vr1-b-metropolis/saves/game_save.txt"); // Utiliser l'extension .json
+                SaveManager.saveGame(gameState, Metropolis.findValidPath("saves/game_save.txt")); // Utiliser l'extension .json
                 System.out.println("Game saved");
                 break;
     
             case 'l': // Charger l'état du jeu
-                GameState loadedGameState = SaveManager.loadGame("2025-vr1-b-metropolis/saves/game_save.txt");
+                GameState loadedGameState = SaveManager.loadGame(Metropolis.findValidPath("saves/game_save.txt"));
                 if (loadedGameState != null) {
                     // Restaurer tous les composants du jeu
                     // metropolis = loadedGameState.getMetropolis();
