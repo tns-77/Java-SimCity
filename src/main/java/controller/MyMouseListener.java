@@ -96,8 +96,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             int worldY = e.getY() + metropolis.getCamera().getY();
             int tileSize = GrilleManager.TILE_SIZE;
 
-            
-
             if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
@@ -113,112 +111,15 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                         else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
                             handleBuildingPlacement(worldX, worldY, tileSize, metropolis);
                         }
-
-
-
-
                         else {
-                            // Gestion sélection de bâtiment existant
-                                metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
-                            
-                            List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-                                // Nouveau : on ne traite les ElectricPole QUE si on a cliqué dessus
-                            for (Building bat : buildings) {
-                                if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
-                                    // soit on initialise le départ du câble
-                                    if (cableStartPole == null) {
-                                        cableStartPole = pole;
-                                        isDrawingCable = true;
-                                        AlertMessage.hidePersistentAlert();
-
-                                        AlertMessage.showAlert(" Début du câble depuis un poteau ",metropolis,true);                                    }
-                                    // soit on tente la connexion vers un second poteau
-                                    else {
-                                        // si c'est le même, connectTo renverra false et affichera le bon message
-                                        boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
-                                        if (success) {
-                                            AlertMessage.show(" Cable connecté ",metropolis);
-                                        } else {
-                                            AlertMessage.show(" Cable Refusé ",metropolis);;
-                                        }
-                                        isDrawingCable = false;
-                                        cableStartPole = null;
-                                    }
-                                    return; // on sort, pas de gestion de selection de bâtiment après
-                                }
-                                // 🔌 Connexion usines / centrales ↔ poteaux (identique à toi)
-                                else if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
-                                    if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
-                                        factory.connectToPole(cableStartPole);
-                                        AlertMessage.show(" Factory relié au potau  ",metropolis);;
-                                    } else {
-                                        AlertMessage.show(" Deja connecté",metropolis);;
-                                    }
-                                    isDrawingCable = false;
-                                    cableStartPole = null;
-                                    return;
-                                }
-                                else if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
-                                    if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
-                                        plant.connectToPole(cableStartPole);
-                                        AlertMessage.show(" Centrale relié au potau  ",metropolis);;
-                                    } else {
-                                        AlertMessage.show(" Deja connecté  ",metropolis);;
-                                    }
-                                    isDrawingCable = false;
-                                    cableStartPole = null;
-                                    return;
-                                }
-                            }
-
-
-                            boolean buildingSelected = false;
-                            for (Building bat : buildings) {
-                                int bx = bat.getXpos() * tileSize;
-                                int by = bat.getYpos() * tileSize;
-                                if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
-                                    metropolis.getGrilleManager().setBatimentSelectionne(bat);
-                                    buildingSelected = true;
-                                    break;
-                                }
-                            }
-        
-                            if (!buildingSelected) {
-                                metropolis.getGrilleManager().setSelectedBuilding(null);
-                            }
+                            handleBuildingConnectionsAndSelection(worldX, worldY, metropolis, e, tileSize);
                         }
-
-                           // Gestion du bouton "i" des zones
-                    boolean zoneInfoClicked = false;
-                 for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
-                    int infoX = zone.getX() * tileSize + zone.getWidth() * tileSize - 20;
-                    int infoY = zone.getY() * tileSize + 5;
-                    if (worldX >= infoX && worldX <= infoX + 15 &&
-                        worldY >= infoY && worldY <= infoY + 15) {
-                        metropolis.getScreen().setHoveredZone(zone);
-                        metropolis.getScreen().setShowZoneInfo(true);
-                        zoneInfoClicked = true;
-                        break;
-                     }
-                    }
-                        if (!zoneInfoClicked) {
-                            metropolis.getScreen().setShowZoneInfo(false);
-                        }
-
-                        
+                        // Gestion du bouton "i" des zones
+                        handleZoneInfoClick(worldX, worldY, metropolis, tileSize);
+    
                     }
                     else if (e.getButton() == MouseEvent.BUTTON3) {
-                        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        for (Building b : buildings) {
-                            if (isInBuilding2(worldX, worldY, b)) {
-                                ActionButton.setSelectedBuilding(b);
-                                return;
-                            }
-                        }
-
-                        ActionButton.hidePanel();
-                        metropolis.getScreen().hideBuildingInfo();
+                        selectOrClearBuildingOnRightClick(worldX, worldY, metropolis);
                     }
                 }
                 else {
@@ -236,6 +137,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             }
         }
     }
+    
     public boolean isDrawingCable() {
         return isDrawingCable;
     }
@@ -382,6 +284,126 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             grilleManager.setJob(false);
         }
     }
+
+    private void handleElectricPoleConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
+            // soit on initialise le départ du câble
+            if (cableStartPole == null) {
+                cableStartPole = pole;
+                isDrawingCable = true;
+                AlertMessage.hidePersistentAlert();
+                AlertMessage.showAlert(" Début du câble depuis un poteau ", metropolis, true);
+            }
+            // soit on tente la connexion vers un second poteau
+            else {
+                // si c'est le même, connectTo renverra false et affichera le bon message
+                boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
+                if (success) {
+                    AlertMessage.show(" Cable connecté ", metropolis);
+                } else {
+                    AlertMessage.show(" Cable Refusé ", metropolis);
+                }
+                isDrawingCable = false;
+                cableStartPole = null;
+            }
+            return; // on sort, pas de gestion de sélection de bâtiment après
+        }
+    }
+
+    private void handleFactoryConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
+            if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
+                factory.connectToPole(cableStartPole);
+                AlertMessage.show(" Factory relié au poteau ", metropolis);
+            } else {
+                AlertMessage.show(" Deja connecté", metropolis);
+            }
+            isDrawingCable = false;
+            cableStartPole = null;
+            return;
+        }
+    }
+
+    private void handlePowerPlantConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
+            if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
+                plant.connectToPole(cableStartPole);
+                AlertMessage.show(" Centrale reliée au poteau ", metropolis);
+            } else {
+                AlertMessage.show(" Déjà connecté ", metropolis);
+            }
+            isDrawingCable = false;
+            cableStartPole = null;
+            return;
+        }
+    }
+
+    private void handleBuildingConnectionsAndSelection(int worldX, int worldY, Metropolis metropolis, MouseEvent e, int tileSize) {
+        metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+        for (Building bat : buildings) {
+            handleElectricPoleConnection(bat, worldX, worldY, metropolis);
+            handleFactoryConnection(bat, worldX, worldY, metropolis);
+            handlePowerPlantConnection(bat, worldX, worldY, metropolis);
+        }
+        boolean buildingSelected = false;
+        for (Building bat : buildings) {
+            int bx = bat.getXpos() * tileSize;
+            int by = bat.getYpos() * tileSize;
+            if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
+                metropolis.getGrilleManager().setBatimentSelectionne(bat);
+                buildingSelected = true;
+                break;
+            }
+        }
+        if (!buildingSelected) {
+            metropolis.getGrilleManager().setSelectedBuilding(null);
+        }
+    }
+
+    private void handleZoneInfoClick(int worldX, int worldY, Metropolis metropolis, int tileSize) {
+        boolean zoneInfoClicked = false;
+        for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+            int infoX = zone.getX() * tileSize + zone.getWidth() * tileSize - 20;
+            int infoY = zone.getY() * tileSize + 5;
+            if (worldX >= infoX && worldX <= infoX + 15 &&
+                worldY >= infoY && worldY <= infoY + 15) {
+                metropolis.getScreen().setHoveredZone(zone);
+                metropolis.getScreen().setShowZoneInfo(true);
+                zoneInfoClicked = true;
+                break;
+            }
+        }
+        if (!zoneInfoClicked) {
+            metropolis.getScreen().setShowZoneInfo(false);
+        }
+    }
+
+    private void selectOrClearBuildingOnRightClick(int worldX, int worldY, Metropolis metropolis) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+        for (Building b : buildings) {
+            if (isInBuilding2(worldX, worldY, b)) {
+                ActionButton.setSelectedBuilding(b);
+                return;
+            }
+        }
+
+        ActionButton.hidePanel();
+        metropolis.getScreen().hideBuildingInfo();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
