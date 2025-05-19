@@ -64,7 +64,7 @@ public class StatGeneralView extends JPanel {
 
         // Section Satisfaction
         add(createSectionPanel("SATISFACTION",
-            createStatLine("Générale", grilleManager.getSatisfactionManager().getSatisfaction() + "%"),
+            createStatLine("Générale", PopularityCalculator.calculerPopularite(grilleManager) + "%"),
             createStatLine("Services", getServicesInfo())
         ));
 
@@ -168,7 +168,7 @@ public class StatGeneralView extends JPanel {
         refreshSection(1, 4, HealthStatCalculator.calculerSante(grilleManager) + "%");
         refreshSection(1, 5, EducationStatCalculator.calculerEducation(grilleManager) + "%");
         // Satisfaction
-        refreshSection(2, 0, grilleManager.getSatisfactionManager().getSatisfaction() + "%");
+        refreshSection(2, 0, PopularityCalculator.calculerPopularite(grilleManager) + "%");
         refreshSection(2, 1, getServicesInfo());
         // Infrastructure
         refreshSection(3, 0, grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘");

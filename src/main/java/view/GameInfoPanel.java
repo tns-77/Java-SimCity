@@ -79,7 +79,7 @@ public class GameInfoPanel extends JPanel {
             };
         } else if (diff == 2) {
             objs = new String[]{
-                "Atteindre les 30 Habitants" + "(en cours : )" + metropolis.getGrilleManager().getNewPopulation().size(),
+                "Atteindre les 30 Habitants.",
                 "Ne pas descendre en dessous de 50% de popularité.",
                 "Créer 4 zones différentes."
             };

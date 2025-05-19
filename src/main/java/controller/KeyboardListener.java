@@ -4,10 +4,11 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import main.java.GameState;
 import main.java.SaveManager;
+import main.java.model.Building.Building;
 import main.java.model.BuildingType;
+import main.java.model.Case;
 import main.java.model.CaseType;
-import main.java.model.GrilleManager;
-import main.java.model.Building.Road;
+import main.java.model.GameConfig;
 import main.java.view.Metropolis;
 
 public class KeyboardListener implements KeyListener {
@@ -27,7 +28,8 @@ public class KeyboardListener implements KeyListener {
             case 'u':  
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
-                break;    
+                break;
+            
             case 'd': // Sauvegarder l'état du jeu
                 GameState gameState = new GameState(
                     metropolis.getGrilleManager().getGrille(),

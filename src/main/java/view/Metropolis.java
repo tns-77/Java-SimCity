@@ -391,17 +391,7 @@ public class Metropolis extends JFrame {
         
     }
 
-        /**
-     * Bascule la visibilité du panneau des objectifs.
-     * Replace le focus sur le jeu après l'action.
-     */
-    public void togglestatView2() {
-        gameInfoPanel.setVisible(!statView.isVisible());
-        screen.requestFocusInWindow(); // Force le focus sur le Screen
-        rightPanel.revalidate();
-        rightPanel.repaint();
-        
-    }
+
 
     private void initGame() {
         camera = new Camera(0, 0);

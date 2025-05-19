@@ -9,7 +9,7 @@ public class Economy {
     /**
      * Budget actuel de la ville.
      */
-    private int budget;
+    private  long  budget;
 
     /**
      * Constructeur initialisant le budget de la ville.
@@ -25,7 +25,7 @@ public class Economy {
      *
      * @return Le budget disponible.
      */
-    public int getBudget() {
+    public long  getBudget() {
         return this.budget;
     }
 
@@ -73,4 +73,8 @@ public class Economy {
         return (int) (GameConfig.tileCost.get(tmp) * PERCENTAGE); // Remboursement de la moitié
     }
 
+
+    public void setBudget(long money){
+        this.budget = money ; 
+    }
 }
