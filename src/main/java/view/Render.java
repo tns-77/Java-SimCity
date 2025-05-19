@@ -22,10 +22,11 @@ public class Render {
 
             int mapWidth = (GrilleManager.WORLD_WIDTH / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
             int mapHeight = (GrilleManager.WORLD_HEIGHT / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
-            g2.setColor(Color.lightGray);
+            Color customBlue = new Color(89, 125, 206, 255);
+            g2.setColor(customBlue);
             g2.fillRect(-Camera.RANGE - 1, -Camera.RANGE - 1, mapWidth + 2 * Camera.RANGE + 1, mapHeight + 2 * Camera.RANGE + 1);
-
-            g2.setColor(Color.BLACK);
+            Color customBlue2 = new Color(169, 204, 124);
+            g2.setColor(customBlue2);
             g2.fillRect(0, 0, mapWidth, mapHeight);
 
             drawMap(g2);
