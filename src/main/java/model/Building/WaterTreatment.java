@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Sous-classe représentant une station de traitement des eaux  dans le jeu.
@@ -27,8 +29,8 @@ public class WaterTreatment extends FactoryBuilding {
 
     }
 
-    public WaterTreatment(String[] parts) {
-        super(parts);
+    public WaterTreatment(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
         @Override

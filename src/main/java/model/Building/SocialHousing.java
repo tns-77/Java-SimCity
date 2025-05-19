@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Classe représentant un logement social (HLM).
@@ -30,8 +32,8 @@ public class SocialHousing extends ResidentialBuilding {
         setBuildingType(BuildingType.SOCIALHOUSING);
     }
 
-public SocialHousing(String[] parts) {
-        super(parts);
+public SocialHousing(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> residents) {
+        super(parts, employee, residents);
     }
      @Override
     public List<InfluenceEffect> getInfluenceProfile() {

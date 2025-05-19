@@ -1,5 +1,6 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.*;
 
@@ -28,8 +29,8 @@ public class ChimicalFactory extends FactoryBuilding {
         setRevenue(15000.0);
     }
 
-    public ChimicalFactory(String[] parts) {
-        super(parts);
+    public ChimicalFactory(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     @Override

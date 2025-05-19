@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Sous-classe représentant un chateau d'eau   dans le jeu.
@@ -27,8 +29,8 @@ public class WaterTower extends FactoryBuilding {
 
     }
 
-    public WaterTower(String[] parts) {
-        super(parts);
+    public WaterTower(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     public void produce(){

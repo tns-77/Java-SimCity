@@ -57,15 +57,15 @@ public abstract class ResidentialBuilding extends Building {
         setMaxLevel(3);
     }
 
-    protected ResidentialBuilding(String[] parts) {
-        super(parts);
+    protected ResidentialBuilding(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> residents) {
+        super(parts, employee);
         double happinessLevel = Double.parseDouble(parts[21]);
         int address = Integer.parseInt(parts[22]);
         int maxResidents = Integer.parseInt(parts[23]);
         this.happinessLevel = happinessLevel;
         this.address = address;
         this.maxResidents = maxResidents;
-        this.residents = new ArrayList<>();
+        this.residents = residents;
     }
 
     
@@ -156,6 +156,17 @@ public abstract class ResidentialBuilding extends Building {
         return super.toString() + "," + happinessLevel +
                             "," + address +
                             "," + maxResidents;
+    }
+
+    public String residentToString() {
+        String a = "";
+        for (int i = 0; i < residents.size(); i++) {
+            a += residents.get(i).getId();
+            if (i != residents.size() - 1) {
+                a += ";";
+            }
+        }
+        return a;
     }
 }
 

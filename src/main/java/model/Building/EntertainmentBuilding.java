@@ -1,5 +1,7 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+
 import main.java.model.*;
 /**
  * Classe abstraite représentant un bâtiment d'entertainment ou de loisir
@@ -25,8 +27,8 @@ public abstract class EntertainmentBuilding extends Building {
         setMaxLevel(2);
     }
 
-    protected EntertainmentBuilding(String[] parts) {
-        super(parts);
+    protected EntertainmentBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
         double productionRate = Double.parseDouble(parts[21]);
         this.productionRate = productionRate;
     }

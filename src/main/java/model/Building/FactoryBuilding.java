@@ -1,5 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
+
+import main.java.model.Citizen;
+
 /**
  * Classe abstraite représentant un bâtiment d'usine dans le jeu.
  * Elle engloble les usines , les batiments qui gère les ressources : Eau , electrécité ainsi que les chatêaux d'aux et les éoliennes
@@ -25,8 +29,8 @@ public abstract class FactoryBuilding extends Building {
 
     }
 
-    protected FactoryBuilding(String[] parts) {
-        super(parts);
+    protected FactoryBuilding(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
         double efficiency = Double.parseDouble(parts[21]);
         this.efficiency = efficiency;
     }

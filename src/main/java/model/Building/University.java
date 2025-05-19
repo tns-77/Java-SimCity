@@ -1,7 +1,9 @@
 package main.java.model.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 
 /**
  * Représente une université dans le jeu.
@@ -27,8 +29,8 @@ public class University extends ServiceBuilding {
     }
 
     
-    public University(String[] parts) {
-        super(parts);
+    public University(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
 

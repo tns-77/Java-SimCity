@@ -1,9 +1,11 @@
 package main.java.model.Building;
 
 import java.awt.Image;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.ImageIcon;
 import main.java.model.BuildingType;
+import main.java.model.Citizen;
 import main.java.view.Metropolis;
 
 
@@ -28,8 +30,8 @@ public class Road extends Building {
 
     }
 
-    public Road(String[] parts) {
-        super(parts);
+    public Road(String[] parts, ArrayList<Citizen> employee) {
+        super(parts, employee);
     }
 
     private static Image[] initArrayImage() {
