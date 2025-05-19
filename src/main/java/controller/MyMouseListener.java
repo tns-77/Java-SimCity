@@ -96,8 +96,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             int worldY = e.getY() + metropolis.getCamera().getY();
             int tileSize = GrilleManager.TILE_SIZE;
 
-            
-
             if (PublicTransport.getTransport() == null) {
                     if (e.getButton() == MouseEvent.BUTTON1) {
 
@@ -121,17 +119,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
     
                     }
                     else if (e.getButton() == MouseEvent.BUTTON3) {
-                        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
-
-                        for (Building b : buildings) {
-                            if (isInBuilding2(worldX, worldY, b)) {
-                                ActionButton.setSelectedBuilding(b);
-                                return;
-                            }
-                        }
-
-                        ActionButton.hidePanel();
-                        metropolis.getScreen().hideBuildingInfo();
+                        selectOrClearBuildingOnRightClick(worldX, worldY, metropolis);
                     }
                 }
                 else {
@@ -149,6 +137,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             }
         }
     }
+    
     public boolean isDrawingCable() {
         return isDrawingCable;
     }
@@ -389,6 +378,21 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             metropolis.getScreen().setShowZoneInfo(false);
         }
     }
+
+    private void selectOrClearBuildingOnRightClick(int worldX, int worldY, Metropolis metropolis) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+        for (Building b : buildings) {
+            if (isInBuilding2(worldX, worldY, b)) {
+                ActionButton.setSelectedBuilding(b);
+                return;
+            }
+        }
+
+        ActionButton.hidePanel();
+        metropolis.getScreen().hideBuildingInfo();
+    }
+
 
 
 
