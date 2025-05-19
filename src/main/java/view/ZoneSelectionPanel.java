@@ -19,6 +19,7 @@ public class ZoneSelectionPanel extends JPanel {
         add(createZoneButton("🏭 Industriel", "INDUSTRIEL"));
         add(createZoneButton("📈 Affaires", "AFFAIRES"));
         add(createStatButton("Objectifs")); 
+        add(createGraphButton("Graphes"));
     }
 
     private JButton createZoneButton(String label, String type) {
@@ -49,6 +50,57 @@ public class ZoneSelectionPanel extends JPanel {
     });
     return statButton; 
     }
+
+private JButton createGraphButton(String type) {
+    JButton graphButton = new JButton(type);
+    graphButton.addActionListener(e -> {
+        JFrame statsFrame = new JFrame("Graphes");
+        statsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+        // CardLayout pour gérer le switch entre panels
+        CardLayout cardLayout = new CardLayout();
+        JPanel cardPanel = new JPanel(cardLayout);
+
+        // Panels factices à remplacer par tes vrais panels
+        JPanel panel1 = new JPanel();
+        panel1.add(new JLabel("Panel 1"));
+
+        JPanel panel2 = new JPanel();
+        panel2.add(new JLabel("Panel 2"));
+
+        JPanel panel3 = new JPanel();
+        panel3.add(new JLabel("Panel 3"));
+
+        cardPanel.add(panel1, "panel1");
+        cardPanel.add(panel2, "panel2");
+        cardPanel.add(panel3, "panel3");
+
+        // Bouton pour changer de panel
+        JButton switchButton = new JButton("Changer de panel");
+        final int totalPanels = 3;
+        final int[] currentIndex = {1};
+
+        switchButton.addActionListener(ev -> {
+            currentIndex[0]++;
+            if (currentIndex[0] > totalPanels) {
+                currentIndex[0] = 1;
+            }
+            cardLayout.show(cardPanel, "panel" + currentIndex[0]);
+        });
+
+        statsFrame.setLayout(new BorderLayout());
+        statsFrame.add(cardPanel, BorderLayout.CENTER);
+        statsFrame.add(switchButton, BorderLayout.SOUTH);
+
+        statsFrame.pack();
+        statsFrame.setLocationRelativeTo(null);
+        statsFrame.setVisible(true);
+        statsFrame.setResizable(false);
+    });
+    return graphButton;
+}
+
+
 
     
     

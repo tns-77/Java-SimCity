@@ -28,10 +28,7 @@ import javax.swing.SwingConstants;
 import main.java.GameEngine;
 import main.java.controller.GridController;
 import main.java.controller.ZoneSelectionController;
-import main.java.model.Camera;
-import main.java.model.Constants;
-import main.java.model.GrilleManager;
-import main.java.model.PublicTransport;
+import main.java.model.*;
 
 /**
  * Metropolis est la fenêtre principale du jeu, responsable de l'initialisation et de la gestion
@@ -99,6 +96,8 @@ public class Metropolis extends JFrame {
 
     private boolean destructionMode ;
     private boolean newCitizenManagerDialogOpen;
+    private Time time;
+    private PollutionTracker pollutionTracker;
 
     /**
      * Constructeur de la fenêtre Metropolis.
@@ -110,7 +109,11 @@ public class Metropolis extends JFrame {
         initWindow();
         initStatView();
         this.gridController = new GridController(grilleManager.getGrille(), grilleManager.getEconomy());
-        destructionMode = false ;        
+        destructionMode = false ;    
+        time = new Time(30); // cycle de 30 secondes
+        pollutionTracker = new PollutionTracker();
+        pollutionTracker.startTracking(this, time);
+        time.startTimeCycles();    
     }
 
     /**
