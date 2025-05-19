@@ -9,7 +9,7 @@ public class PopularityTracker {
     private final AtomicInteger elapsedSeconds = new AtomicInteger(0);
 
     /**
-     * Lance le suivi périodique de la pollution toutes les 30 secondes.
+     * Lance le suivi périodique de la popularité toutes les 30 secondes.
      * 
      * @param metropolis l'objet Metropolis pour récupérer GrilleManager
      * @param time l'objet Time qui gère les cycles
@@ -23,7 +23,6 @@ public class PopularityTracker {
             synchronized (popularityOverTime) {
                 popularityOverTime.put(day, pollution);
             }
-            System.out.println("Jour " + day + " : pollution = " + pollution);
         });
     }
 

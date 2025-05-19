@@ -23,7 +23,6 @@ public class PollutionTracker {
             synchronized (pollutionOverTime) {
                 pollutionOverTime.put(day, pollution);
             }
-            System.out.println("Jour " + day + " : pollution = " + pollution);
         });
     }
 

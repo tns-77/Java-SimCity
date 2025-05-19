@@ -98,7 +98,8 @@ public class Metropolis extends JFrame {
     private boolean newCitizenManagerDialogOpen;
     private Time time;
     private PollutionTracker pollutionTracker;
-    private PopularityTracker popularityTracker; 
+    private PopularityTracker popularityTracker;
+    private EconomyTracker economyTracker;  
 
     /**
      * Constructeur de la fenêtre Metropolis.
@@ -116,6 +117,8 @@ public class Metropolis extends JFrame {
         pollutionTracker.startTracking(this, time);
         popularityTracker = new PopularityTracker(); 
         popularityTracker.startTracking(this, time);
+        economyTracker = new EconomyTracker() ; 
+        economyTracker.startTracking(this, time); 
         time.startTimeCycles();    
     }
 
@@ -746,12 +749,16 @@ public class Metropolis extends JFrame {
         layeredPane.repaint();
     }
 
-        public PollutionTracker getPollutionTracker() {
-            return pollutionTracker;
+    public PollutionTracker getPollutionTracker() {
+       return pollutionTracker;
     }
 
-            public PopularityTracker getPopularityTracker() {
-            return popularityTracker;
+    public PopularityTracker getPopularityTracker() {
+        return popularityTracker;
+    }
+
+    public EconomyTracker getEconomyTracker() {
+       return economyTracker;
     }
 
 }
