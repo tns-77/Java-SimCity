@@ -1,9 +1,10 @@
 package main.java.view;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.Timer;
 import java.util.TimerTask;
+import javax.swing.*;
+
 
 public class AlertMessage {
 
@@ -13,7 +14,8 @@ public class AlertMessage {
 
         if (persistent) {
             if (persistentDialog != null && persistentDialog.isVisible()) {
-                return;
+                hidePersistentAlert(); // ⬅️ Ferme toujours l'ancien d'abord
+                
             }
             persistentDialog = createDialog(message, parent);
             SwingUtilities.invokeLater(() -> persistentDialog.setVisible(true));
@@ -30,13 +32,15 @@ public class AlertMessage {
     }
 
     public static void hidePersistentAlert() {
-        if (persistentDialog != null && persistentDialog.isVisible()) {
-            SwingUtilities.invokeLater(() -> {
-                persistentDialog.dispose();
-                persistentDialog = null;
-            });
+        if (persistentDialog != null) {
+            persistentDialog.dispose();
+            persistentDialog = null;
         }
+        
     }
+
+
+    
 
     private static JDialog createDialog(String message, JFrame parent) {
         JDialog dialog = new JDialog(parent);
@@ -68,5 +72,23 @@ public class AlertMessage {
         dialog.setContentPane(panel);
 
         return dialog;
+    }
+
+
+    public static void show(String message, JFrame parent) {
+        if (persistentDialog != null && persistentDialog.isVisible()) {
+            hidePersistentAlert(); // ⬅️ Ferme toujours l'ancien d'abord
+            
+        }
+        JDialog dialog = createDialog(message, parent);
+
+        SwingUtilities.invokeLater(() -> dialog.setVisible(true));
+
+        new Timer().schedule(new TimerTask() {
+            @Override
+            public void run() {
+                SwingUtilities.invokeLater(dialog::dispose);
+            }
+        }, 3000);
     }
 }
