@@ -1,11 +1,25 @@
 package main.java.view;
 
+import java.awt.Image;
 import java.util.Random;
 
+import javax.swing.ImageIcon;
+
 public class MapExterior {
+
+    public static final Image[] IMGS = new Image[17];
+    
     private int[][] grille;
 
     public MapExterior() {
+
+        String pre = Metropolis.findValidPath2("asset/Water/Water.png");
+        IMGS[0] = new ImageIcon(pre + "asset/Water/Water.png").getImage();
+        IMGS[1] = new ImageIcon(pre + "asset/Water/Water2.png").getImage();
+        for (int i = 1; i < IMGS.length - 1; i++) {
+            IMGS[i + 1] = new ImageIcon(pre + "asset/Water/Water_Decoration" + i + ".png").getImage();
+        }
+
         grille = new int[66 + 20 * 2][66 + 20 * 2];
         Random seed = new Random();
         for (int i = 0; i < grille.length; i++) {
