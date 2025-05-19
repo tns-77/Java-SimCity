@@ -364,7 +364,10 @@ public void rebuildElectricGraphIfNeeded() {
     public BuildingType getSelectedBuilding(){return this.selectedBuilding;}    
     public void setSelectedBuilding(BuildingType b){this.selectedBuilding = b;}    
     public List<Building> getBuildings() { return buildings; }
-    public void setBuildings(List<Building> buildings) { this.buildings = buildings; }
+    public void setBuildings(List<Building> buildings) {
+        this.buildings = buildings;
+        grille.setBatiments(buildings);
+    }
     public List<ZoneStatistique> getZones() { return zones; }
     public List<Citizen> getPopulation() { return population; }
     public void setPopulation(List<Citizen> population) { this.population = population; }
