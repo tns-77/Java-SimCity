@@ -239,7 +239,6 @@ public class NaturalDisasterEvent extends Event {
         }
     }
 
-    // Méthode RENOMMÉE et OPTIMISÉE (votre code adapté)
     private List<BufferedImage> loadAnimationFrames() {
         List<BufferedImage> frames = new ArrayList<>();
         try {

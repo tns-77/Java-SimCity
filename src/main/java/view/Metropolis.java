@@ -295,6 +295,7 @@ public class Metropolis extends JFrame {
         leftPanel.add(addCitizenButton);
         leftPanel.add(Box.createVerticalGlue());
         
+        
         // Force la mise à jour
         leftPanel.revalidate();
         leftPanel.repaint();
@@ -733,5 +734,4 @@ public class Metropolis extends JFrame {
         layeredPane.revalidate();
         layeredPane.repaint();
     }
-
 }

@@ -105,7 +105,7 @@ public class BuildingInfoPanel extends JPanel {
                 info.append("😊 Bonheur: ").append(String.format("%.2f", rb.getHappinessLevel() * 100)).append("%\n");
                 info.append("👨‍👩‍👧‍👦 Résidents: ").append(rb.getResidents().size()).append("/").append(rb.getMaxResidents()).append("\n");
             }
-            if (currentBuilding instanceof Bank || currentBuilding instanceof Mall || currentBuilding instanceof Airport || currentBuilding instanceof Cinema || currentBuilding instanceof Garden || currentBuilding instanceof Museum || currentBuilding instanceof Stadium || currentBuilding instanceof Store) {
+            if (currentBuilding instanceof Bank || currentBuilding instanceof Mall || currentBuilding instanceof Airport || currentBuilding instanceof Cinema || currentBuilding instanceof Garden || currentBuilding instanceof Museum || currentBuilding instanceof Stadium || currentBuilding instanceof Store || currentBuilding instanceof ElectricalFactory || currentBuilding instanceof ChimicalFactory || currentBuilding instanceof CompanyBuilding || currentBuilding instanceof FactoryBuilding) {
                 info.append("💵 Revenus: ").append(currentBuilding.getRevenue()).append(" $/mois\n");
                 info.append("💵 Revenus Cumulés: ").append(currentBuilding.getTotalrevenue()).append(" $\n"); 
             }

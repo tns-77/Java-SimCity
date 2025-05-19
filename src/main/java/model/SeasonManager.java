@@ -4,10 +4,10 @@ import java.util.Random;
 
 public class SeasonManager {
     public enum Season {
-        SPRING("Printemps", 10, 0.15),
-        SUMMER("Été", 10, 0.18),
-        AUTUMN("Automne", 10, 0.20),
-        WINTER("Hiver", 10, 0.22);
+        SPRING("Printemps", 900, 0.15),
+        SUMMER("Été", 900, 0.18),
+        AUTUMN("Automne", 900, 0.20),
+        WINTER("Hiver", 900, 0.22);
 
         public final String name;
         public final int duration; // en secondes (simulation)
@@ -24,12 +24,15 @@ public class SeasonManager {
     private int dayCounter;
     private final GrilleManager grilleManager;
     private final Random random;
+    private int daysSinceLastEvent = 0;
+    private int nextEventDay;
 
     public SeasonManager(GrilleManager grilleManager) {
         this.grilleManager = grilleManager;
         this.currentSeason = Season.SPRING;
         this.dayCounter = 0;
         this.random = new Random();
+        this.nextEventDay = getRandomDays();
     }
 
     public void startSeasonCycle() {
@@ -38,10 +41,21 @@ public class SeasonManager {
 
     private void updateSeason() {
         advanceDay();
-        
-        if (shouldTriggerEventToday()) {
-            triggerSeasonalEvent();
+
+        daysSinceLastEvent++;
+
+        if (daysSinceLastEvent >= nextEventDay) {
+            daysSinceLastEvent = 0;
+            nextEventDay = getRandomDays();
+
+            if (shouldTriggerEventToday()) {
+                triggerSeasonalEvent();
+            }
         }
+    }
+
+    private int getRandomDays() {
+        return 3 + random.nextInt(3); // Donne 3, 4 ou 5
     }
 
     private void advanceDay() {

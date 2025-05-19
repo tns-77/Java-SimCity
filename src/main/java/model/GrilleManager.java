@@ -494,4 +494,8 @@ public void rebuildElectricGraphIfNeeded() {
     public void addVehiculeToList(Vehicle vehicule) {
         vehiculeList.add(vehicule);
     }
+
+    public Metropolis getMetropolis() {
+        return metropolis;
+    }
 }

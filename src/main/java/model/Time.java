@@ -6,6 +6,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import main.java.view.Metropolis;
+
 public class Time {
     private ScheduledExecutorService scheduler;
     private final List<Runnable> cycleActions = new ArrayList<>();
@@ -28,7 +30,7 @@ public class Time {
         }
         scheduler.scheduleAtFixedRate(
             this::executeCycleActions,
-            cycleDuration,
+            0,
             cycleDuration,
             TimeUnit.SECONDS
         );
