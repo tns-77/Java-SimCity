@@ -93,6 +93,7 @@ public abstract class Building {
     private double totalrevenue = 0.0;
 
     private double funds = 0.0;
+    private boolean actif=false;
 
     /**
      * Le taux de pollution du batiment.
@@ -271,28 +272,31 @@ for (Case targetCase : casesInSquare) {
     public void performMonthlyFinancialUpdate(Economy economy, List<Building> allBuildings, double taxRate, double subsidyAmount) {
         if (isDestroyed()) return;
     
+        double cost = getCostMaintainingBuilding();
+        double revenue = isAccesElectricity() ? getRevenueBasedOnNearbyCitizens(allBuildings) : 0;
+    
+        // Mise à jour de l'état actif
+        this.actif = funds > 0 && isAccesElectricity();
+    
         if (isRevenueGenerating()) {
-            double revenueGenerated = getRevenueBasedOnNearbyCitizens(allBuildings);
+            if (funds <= 0 && revenue < cost) {
+                double missing = cost - revenue;
+                economy.spend((int) Math.round(missing));
+            } else {
+                double profit = revenue - cost;
+                this.addFunds(profit);
     
-            this.addFunds(revenueGenerated);
-            this.removeFunds(getCostMaintainingBuilding());
-    
-            double profit = revenueGenerated - getCostMaintainingBuilding();
-            if (profit > 0) {
-                double tax = profit * taxRate;
-                this.removeFunds(tax);
-                economy.earn((int) Math.round(tax));
+                if (profit > 0) {
+                    double tax = profit * taxRate;
+                    this.removeFunds(tax);
+                    economy.earn((int) Math.round(tax));
+                }
             }
     
         } else {
             this.addFunds(subsidyAmount);
-            this.removeFunds(getCostMaintainingBuilding());
-            economy.spend((int) Math.round(subsidyAmount)); //cout de maintenance des batiments
-        }
-    
-        if (funds < 0 ) {
-            setHealth(0); // bâtiment à l'arrêt
-            System.out.println("Bâtiment à l'arrêt : " + this);
+            this.removeFunds(cost);
+            economy.spend((int) Math.round(subsidyAmount));
         }
     }
     
@@ -763,6 +767,14 @@ for (Case targetCase : casesInSquare) {
             }
         }
         return a;
+    }
+
+    public boolean isActif() {
+        return actif;
+    }
+
+    public void setActif(boolean actif) {
+        this.actif = actif;
     }
 
 }
