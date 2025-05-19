@@ -2,6 +2,9 @@ package main.java.view;
 
 import java.awt.*;
 import java.util.List;
+
+import javax.swing.ImageIcon;
+
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -19,15 +22,8 @@ public class Render {
 
         if (GameStates.gameState == GameStates.GAME) {
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
-
-            int mapWidth = (GrilleManager.WORLD_WIDTH / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
-            int mapHeight = (GrilleManager.WORLD_HEIGHT / GrilleManager.TILE_SIZE) * GrilleManager.TILE_SIZE;
-            Color customBlue = new Color(89, 125, 206, 255);
-            g2.setColor(customBlue);
-            g2.fillRect(-Camera.RANGE - 1, -Camera.RANGE - 1, mapWidth + 2 * Camera.RANGE + 1, mapHeight + 2 * Camera.RANGE + 1);
-            Color customBlue2 = new Color(169, 204, 124);
-            g2.setColor(customBlue2);
-            g2.fillRect(0, 0, mapWidth, mapHeight);
+            
+            drawMapExterior(g2);
 
             drawMap(g2);
             drawBuildings(g2);
@@ -59,6 +55,88 @@ public class Render {
             hideButtons();
         }
 
+    }
+
+    private void drawMapExterior(Graphics2D g) {
+        int[][] grille = metropolis.getMapExterior().getGrille();
+        Image water = new ImageIcon(Metropolis.findValidPath("asset/Water/Water.png")).getImage();
+        for (int i = 0; i < grille.length; i++) {
+            for (int j = 0; j < grille[0].length; j++) {
+                if (grille[i][j] != 0) {
+                    g.drawImage(water, i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
+                    ImageIcon imageIcon = null;
+                    Image img = null;
+                    switch (grille[i][j]) {
+                        case 1:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water2.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 2:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration1.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 3:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration2.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 4:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration3.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 5:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration4.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 6:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration5.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 7:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration6.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 8:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration7.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 9:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration8.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 10:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration9.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 11:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration10.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 12:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration11.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 13:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration12.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 14:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration13.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 15:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration14.png");
+                            img = imageIcon.getImage();
+                            break;
+                        case 16:
+                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration15.png");
+                            img = imageIcon.getImage();
+                            break;
+                    }
+                    g.drawImage(img, i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
+                }
+            }
+        }
+        metropolis.getMapExterior().updateDecoration();
     }
 
     private void drawMap(Graphics2D g) {
