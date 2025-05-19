@@ -389,7 +389,6 @@ public void rebuildElectricGraphIfNeeded() {
             }
         }
         zones.add(nouvelleZone);
-        System.out.println("Nouvelle zone ajoutée.");
     }
 
     public void setEconomy(Economy economy) {
