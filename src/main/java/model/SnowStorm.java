@@ -5,7 +5,7 @@ import main.java.model.Building.*;
 public class SnowStorm extends NaturalDisasterEvent {
     public SnowStorm(Grille grille, SatisfactionManager satisfactionManager,
                     BuildingManager buildingManager, GrilleManager grilleManager) {
-        super("Tempête de Neige", 35, grille, 50, satisfactionManager,
+        super("Tempête de Neige", 24, grille, 50, satisfactionManager,
               buildingManager, grilleManager, true, true);
     }
 

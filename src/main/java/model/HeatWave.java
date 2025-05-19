@@ -5,7 +5,7 @@ import main.java.model.Building.*;;
 public class HeatWave extends NaturalDisasterEvent {
     public HeatWave(Grille grille, SatisfactionManager satisfactionManager, 
                    BuildingManager buildingManager, GrilleManager grilleManager) {
-        super("Canicule", 45, grille, 25, satisfactionManager, 
+        super("Canicule", 36, grille, 25, satisfactionManager, 
               buildingManager, grilleManager, false, true);
     }
 

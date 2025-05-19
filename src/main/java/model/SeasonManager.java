@@ -55,7 +55,7 @@ public class SeasonManager {
     }
 
     private int getRandomDays() {
-        return 3 + random.nextInt(3); // Donne 3, 4 ou 5
+        return 5 + random.nextInt(3); // Donne 3, 4 ou 5
     }
 
     private void advanceDay() {

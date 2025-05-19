@@ -1,5 +1,6 @@
 package main.java.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -81,13 +82,13 @@ public class GrilleManager {
         demolishManager = new DemolishManager();
         buildingManager = new BuildingManager();
         resourceManager = new ResourceManager(1000000);
-        eventController = new EventController(metropolis);
+        eventController = new EventController(metropolis,this);
         eventManager = new EventManager(grille, satisfactionManager, buildingManager, resourceManager, this, eventController);
         seasonManager = new SeasonManager(this);
         buildings = new ArrayList<>();
         newPopulation = generateNewPopulation(10);
 
-        gameTime = new Time(10);
+        gameTime = new Time(24);
         gameTime2 = new Time(1);
         newPopulationRefresh = new Time(10);
 
@@ -500,5 +501,9 @@ public void rebuildElectricGraphIfNeeded() {
 
     public Metropolis getMetropolis() {
         return metropolis;
+    }
+
+    public EventController getEventController() {
+        return eventController;
     }
 }

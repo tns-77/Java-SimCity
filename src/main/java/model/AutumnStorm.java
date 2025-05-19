@@ -5,7 +5,7 @@ import main.java.model.Building.*;
 public class AutumnStorm extends NaturalDisasterEvent {
     public AutumnStorm(Grille grille, SatisfactionManager satisfactionManager,
                       BuildingManager buildingManager, GrilleManager grilleManager) {
-        super("Tempête Automnale", 25, grille, 55, satisfactionManager,
+        super("Tempête Automnale", 18, grille, 55, satisfactionManager,
               buildingManager, grilleManager, true, true);
     }
 

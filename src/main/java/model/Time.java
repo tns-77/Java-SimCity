@@ -69,4 +69,8 @@ public class Time {
     public int getCycleCount() {
         return cycleCount;
     }
+
+    public int getCycleDuration() {
+        return cycleDuration;
+    }
 }

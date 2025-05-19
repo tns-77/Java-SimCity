@@ -12,6 +12,12 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Random;
+
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -76,6 +82,27 @@ public class Metropolis extends JFrame {
     private JButton placeBuildingButton;
     private JButton destroyBuildingButton ;
     private GridController gridController ;
+    // date/heure
+    private JPanel dateTimePanel;
+    private JLabel dateLabel;
+    private JLabel timeLabel;
+
+    // point de départ
+    private static final LocalDate SIM_START_DATE = LocalDate.of(2025,1,1);
+    // ratio : 1 jour de jeu (86400 s) ⇔ 24000 ms réels (24 s)
+    private static final double SIM_MS_PER_REAL_MS = 86400_000.0 / 24_000.0;
+    // accumulateur de temps simulé (en ms)
+    private double totalSimMillis = 0;
+    // pour mesurer le vrac réel écoulé entre deux ticks
+    private long lastRealMs;
+    // timer Swing pour l’horloge
+    private javax.swing.Timer clockTimer;
+
+    // formatage
+    private static final DateTimeFormatter DATE_FMT =
+        DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter TIME_FMT =
+        DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private Menu menu;
     private Begin begin; 
@@ -136,6 +163,26 @@ public class Metropolis extends JFrame {
         leftPanel.setOpaque(true);
         leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
 
+        dateTimePanel = new JPanel();
+        dateTimePanel.setLayout(new BoxLayout(dateTimePanel, BoxLayout.Y_AXIS));
+        dateTimePanel.setOpaque(false);
+
+        dateLabel = new JLabel();
+        dateLabel.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 20));
+        dateLabel.setForeground(new Color(160, 182, 153));
+        dateLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        timeLabel = new JLabel();
+        timeLabel.setFont(new Font("Monospaced", Font.PLAIN, 18));
+        timeLabel.setForeground(new Color(177,200,170));
+        timeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        dateTimePanel.add(dateLabel);
+        dateTimePanel.add(timeLabel);
+
+        leftPanel.add(dateTimePanel);
+        leftPanel.add(Box.createVerticalStrut(10));
+
         add(layeredPane);
     
         screen = new Screen(this);
@@ -181,15 +228,23 @@ public class Metropolis extends JFrame {
         
         setVisible(true);
 
+        // initialisation du chrono simulé
+        lastRealMs = System.currentTimeMillis();
+        updateDateTimeLabel();  // affichage à T=0
+
+        // Swing Timer toutes les 100 ms
+        clockTimer = new javax.swing.Timer(100, e -> updateDateTimeLabel());
+        clockTimer.start();
+
     }
 
     public void initWindow2() {
         layeredPane.remove(screen);
         layeredPane.remove(buildingInfoPanel);
         layeredPane.remove(zoneSelectionPanel);
-        rightPanel.add(screen, JLayeredPane.DEFAULT_LAYER);
-        rightPanel.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER);
-        rightPanel.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER);
+        rightPanel.add(screen, JLayeredPane.DEFAULT_LAYER, 0);
+        rightPanel.add(buildingInfoPanel, JLayeredPane.PALETTE_LAYER, 0);
+        rightPanel.add(zoneSelectionPanel, JLayeredPane.PALETTE_LAYER, 0);
         layeredPane.add(leftPanel, BorderLayout.WEST);
         layeredPane.add(rightPanel, BorderLayout.CENTER);
         screen.setFocusable(true);
@@ -319,7 +374,10 @@ public class Metropolis extends JFrame {
 
     private void initButtonsListener() {
         toggleTimerButton.addActionListener(e -> toggleTimer());
-        advanceTimeButton.addActionListener(e -> advanceTime(5));
+        advanceTimeButton.addActionListener(e -> { 
+            advanceTime(24);
+            advanceOneDay();
+        });
         placeBuildingButton.addActionListener(e -> {
             if(grilleManager.getSelectedBuilding() != null){
                 grilleManager.setSelectedBuilding(null);
@@ -457,6 +515,7 @@ public class Metropolis extends JFrame {
     private void toggleTimer() {
         if (isTimerRunning) {
             grilleManager.stopTimeCycles();
+            clockTimer.stop();
             // Changement vers Relancer
             if (playIcon != null) {
                 toggleTimerButton.setIcon(playIcon);
@@ -466,6 +525,8 @@ public class Metropolis extends JFrame {
             advanceTimeButton.setVisible(false);
         } else {
             grilleManager.startTimeCycles2();
+            lastRealMs = System.currentTimeMillis();
+            clockTimer.start();
             // Changement vers Arrêter
             if (pauseIcon != null) {
                 toggleTimerButton.setIcon(pauseIcon);
@@ -482,7 +543,25 @@ public class Metropolis extends JFrame {
         System.out.println("Avance le temps de " + seconds + " secondes");
         // Exemple : déclencher manuellement les actions du timer
         grilleManager.getGameTime().executeCycleActions2();
-        grilleManager.reduceActiveEventsDuration(seconds);
+        // Raccourcir seulement 50 % du saut sur les désastres naturels
+        int effectiveReduction = (int)(seconds * 0.5);
+        grilleManager.reduceActiveEventsDuration(effectiveReduction);
+        // Raccourcir l'affichage du panneau d'event de la même façon
+        grilleManager.getEventController().reduceDisplayTime(effectiveReduction);
+        updateDateTimeLabel();
+    }
+
+    public void advanceOneDay() {
+        // 1) Ajoute 1 jour de simulation = 86 400 s → 86 400 000 ms simulés
+        totalSimMillis += 86_400_000.0;
+
+        // 2) Recharge tout de suite l'affichage
+        updateDateTimeLabel();
+
+        // 3) Recalage : on dit à lastRealMs qu'on a déjà "mangé" ce jour
+        if (isTimerRunning) {
+            lastRealMs = System.currentTimeMillis();
+        }
     }
 
 
@@ -607,7 +686,30 @@ public class Metropolis extends JFrame {
         rightPanel.remove(problem);
         rightPanel.revalidate();
         rightPanel.repaint();
-    } 
+    }
+
+    public void updateDateTimeLabel() {
+        // 1) Calculer combien de ms de simulation sont passés
+        long realNow = System.currentTimeMillis();
+        long deltaReal = realNow - lastRealMs;
+        lastRealMs = realNow;
+
+        totalSimMillis += deltaReal * SIM_MS_PER_REAL_MS;
+
+        // 2) Convertir en jours + secondes dans la journée
+        long totalSimSec = (long)(totalSimMillis / 1000);
+        long days       = totalSimSec / 86_400;
+        int  secOfDay   = (int)(totalSimSec % 86_400);
+
+        // 3) Construire date + time
+        LocalDate currentDate = SIM_START_DATE.plusDays(days);
+        LocalTime currentTime = LocalTime.ofSecondOfDay(secOfDay);
+
+        // 4) Afficher
+        dateLabel.setText(currentDate.format(DATE_FMT));
+        timeLabel.setText(currentTime.format(TIME_FMT));
+    }
+
 
     public Render getRender() {
         return render;
