@@ -743,4 +743,8 @@ public class Metropolis extends JFrame {
         layeredPane.repaint();
     }
 
+        public PollutionTracker getPollutionTracker() {
+            return pollutionTracker;
+    }
+
 }

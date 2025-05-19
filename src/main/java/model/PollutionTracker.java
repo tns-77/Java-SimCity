@@ -1,7 +1,7 @@
 package main.java.model;
-import main.java.Metropolis;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+import main.java.view.Metropolis;
 
 public class PollutionTracker {
 
