@@ -66,14 +66,15 @@ private JButton createGraphButton(String type) {
         panel1.add(new GraphPanelTemps(metropolis.getPollutionTracker().getPollutionData()), BorderLayout.CENTER);
 
 
-        JPanel panel2 = new JPanel();
-        panel2.add(new JLabel("Panel 2"));
+        JPanel panel2 = new JPanel(new BorderLayout());
+        panel1.setBorder(BorderFactory.createTitledBorder("Graphe représentant l'évolution de la statistique Popularité en fonction du temps  "));
+        panel1.add(new GraphPanelTemps(metropolis.getPopularityTracker().getPopularityData()), BorderLayout.CENTER);
 
         JPanel panel3 = new JPanel();
         panel3.add(new JLabel("Panel 3"));
 
         cardPanel.add(panel1, "Graphe représentant l'évolution de la statistique Polution en fonction du temps");
-        cardPanel.add(panel2, "panel2");
+        cardPanel.add(panel2, "Graphe représentant l'évolution de la statistique Popularité en fonction du temps  ");
         cardPanel.add(panel3, "panel3");
 
         // Bouton pour changer de panel
