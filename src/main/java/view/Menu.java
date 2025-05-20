@@ -15,14 +15,12 @@ public class Menu extends JPanel{
     private Image backGroundImage ;
     
     private Rectangle bPlay;
-    private Rectangle bOption;
     private Rectangle bQuit;
     
     public Menu(Metropolis metropolis) {
         backGroundImage = new ImageIcon(Metropolis.findValidPath("asset/V1/SimCity.png")).getImage();
-        bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, metropolis.getHeight() / 4 - 50 / 2, 150, 50);
-        bOption = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 2 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
-        bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, 3 * metropolis.getHeight() / 4 - 50 / 2, 150, 50);
+        bPlay = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, (int)(1.5 * metropolis.getHeight() / 4 - 50 / 2), 150, 50);
+        bQuit = new Rectangle(metropolis.getWidth() / 2 - 150 / 2, (int)(2.5 * metropolis.getHeight() / 4 - 50 / 2), 150, 50);
         this.metropolis = metropolis;
     }
 
@@ -35,9 +33,6 @@ public class Menu extends JPanel{
             metropolis.setTimerRunning(true);
             metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             metropolis.getScreen().requestFocus();
-        }
-        else if (bOption.contains(x, y)) {
-            GameStates.gameState = GameStates.OPTION;
         }
         else if (bQuit.contains(x, y)) {
             System.exit(0);
@@ -54,7 +49,6 @@ public class Menu extends JPanel{
         g.drawString(title, (metropolis.getWidth() - titleWidth) / 2, 100); 
 
         drawButton(g, bPlay, "Play");
-        drawButton(g, bOption, "Option");
         drawButton(g, bQuit, "Quit");
     }
 

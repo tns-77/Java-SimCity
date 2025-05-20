@@ -2,6 +2,7 @@ package main.java.view;
 
 import java.awt.*;
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import main.java.model.Building.Building;
@@ -17,6 +18,10 @@ public class ActionButton {
     
     private static Metropolis metropolis;
 
+    private static ImageIcon iconInfo;
+    private static ImageIcon iconRien;
+    private static ImageIcon iconLevelUp;
+
     private static Building selectedBuilding;
     private static JPanel factoryPanel = new JPanel();
     private static JPanel residentialPanel = new JPanel();
@@ -29,6 +34,14 @@ public class ActionButton {
 
     public ActionButton (Metropolis metropolis) {
         ActionButton.metropolis = metropolis;
+
+        Image imageInfo = new ImageIcon(Metropolis.findValidPath("asset/V1/ButtonInfo.png")).getImage();
+        iconInfo = new ImageIcon(imageInfo.getScaledInstance(20, 20, Image.SCALE_SMOOTH));
+        Image imageRien = new ImageIcon(Metropolis.findValidPath("asset/V1/ButtonRien.png")).getImage();
+        iconRien = new ImageIcon(imageRien.getScaledInstance(20, 20, Image.SCALE_SMOOTH));
+        Image imageLevelUp = new ImageIcon(Metropolis.findValidPath("asset/V1/ButtonLevelUp.png")).getImage();
+        iconLevelUp = new ImageIcon(imageLevelUp.getScaledInstance(20, 20, Image.SCALE_SMOOTH));
+
         initFactoryPanel();
         initResidentialPanel();
         initTransportPanel();
@@ -51,6 +64,7 @@ public class ActionButton {
         });
 
         JButton button2 = new JButton();
+        button2.setIcon(iconLevelUp);
         button2.setFocusable(false);
         transportPanel.add(button2);
         button2.addActionListener(e -> {
@@ -58,6 +72,7 @@ public class ActionButton {
         });
 
         JButton button3 = new JButton();
+        button3.setIcon(iconRien);
         button3.setFocusable(false);
         transportPanel.add(button3);
         button3.addActionListener(e -> {
@@ -65,6 +80,7 @@ public class ActionButton {
         });
 
         JButton button4 = new JButton();
+        button4.setIcon(iconInfo);
         button4.setFocusable(false);
         transportPanel.add(button4);
         button4.addActionListener(e -> {
@@ -90,6 +106,7 @@ public class ActionButton {
         });
 
         JButton button2 = new JButton();
+        button2.setIcon(iconLevelUp);
         button2.setFocusable(false);
         residentialPanel.add(button2);
         button2.addActionListener(e -> {
@@ -97,6 +114,7 @@ public class ActionButton {
         });
 
         JButton button3 = new JButton();
+        button3.setIcon(iconRien);
         button3.setFocusable(false);
         residentialPanel.add(button3);
         button3.addActionListener(e -> {
@@ -104,6 +122,7 @@ public class ActionButton {
         });
 
         JButton button4 = new JButton();
+        button4.setIcon(iconInfo);
         button4.setFocusable(false);
         residentialPanel.add(button4);
         button4.addActionListener(e -> {
@@ -129,6 +148,7 @@ public class ActionButton {
         });
 
         JButton button2 = new JButton();
+        button2.setIcon(iconLevelUp);
         button2.setFocusable(false);
         factoryPanel.add(button2);
         button2.addActionListener(e -> {
@@ -136,6 +156,7 @@ public class ActionButton {
         });
 
         JButton button3 = new JButton();
+        button3.setIcon(iconRien);
         button3.setFocusable(false);
         factoryPanel.add(button3);
         button3.addActionListener(e -> {
@@ -143,6 +164,7 @@ public class ActionButton {
         });
 
         JButton button4 = new JButton();
+        button4.setIcon(iconInfo);
         button4.setFocusable(false);
         factoryPanel.add(button4);
         button4.addActionListener(e -> {
