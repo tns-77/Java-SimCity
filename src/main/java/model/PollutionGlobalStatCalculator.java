@@ -33,7 +33,7 @@ public class PollutionGlobalStatCalculator {
             double superficie = zone.getWidth() * zone.getHeight();
             
             // Calcul de la pollution pour chaque zone (taux de pollution * superficie)
-            double pollutionZone = zone.getTauxPollution() * superficie;
+            double pollutionZone = (zone.getTauxPollution() ) * superficie;
             
             // Ajout de la pollution de cette zone au total
             sommePollution += pollutionZone;

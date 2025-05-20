@@ -62,6 +62,8 @@ public class Begin extends JPanel {
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
             difficulte = 1 ;
+            metropolis.getScreen().requestFocus();
+            metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             metropolis.getGrilleManager().getEconomy().setBudget(100000000);  
             for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
                 c.setHappiness(99);
@@ -72,6 +74,8 @@ public class Begin extends JPanel {
             metropolis.initWindow2();
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
+            metropolis.getScreen().requestFocus();
+            metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             difficulte = 2 ;
             metropolis.getGrilleManager().getEconomy().setBudget(20000000);  
             for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
@@ -84,6 +88,8 @@ public class Begin extends JPanel {
             metropolis.initWindow2();
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
+            metropolis.getScreen().requestFocus();
+            metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             difficulte = 3 ;
             metropolis.getGrilleManager().getEconomy().setBudget(1000000);  
             for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
