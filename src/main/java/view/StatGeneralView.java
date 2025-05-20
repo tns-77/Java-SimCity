@@ -17,7 +17,6 @@ public class StatGeneralView extends JPanel {
     private final javax.swing.Timer refreshTimer;
     private long oldBuget;
     private long totalDepenses;
-    private int homeless = 0;
     private int population = 0;
     private int zones = 0;
     private int zonesR = 0;
@@ -70,18 +69,14 @@ public class StatGeneralView extends JPanel {
         add(Box.createVerticalStrut(15));
 
         // Section Population
-        homeless = 0;
         population = 0;
         zones = 0;
         for (Citizen citoyen : grilleManager.getPopulation()) {
-            if(citoyen.isHomeless()) {
-                homeless++;
-            }
             population++;
         }
         add(createSectionPanel("POPULATION",
             createStatLine("Habitants", population),
-            createStatLine("Demande logements", homeless),
+            createStatLine("Demande logements", HomelessStatCalculator.calculerHomeless(grilleManager)),
             createStatLine("Zones", getZonesInfo()),
             createStatLine("Criminalité", CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%"),
             createStatLine("Santé", HealthStatCalculator.calculerSante(grilleManager) + "%"),
@@ -198,16 +193,12 @@ public class StatGeneralView extends JPanel {
         }
         refreshSection(0, 0, grilleManager.getEconomy().getBudget() + " $");
         refreshSection(0, 1, totalDepenses + " $/mois");
-        // Populationhomeless = 0;
         population = 0;
         for (Citizen citoyen : grilleManager.getPopulation()) {
-            if(citoyen.isHomeless()) {
-                homeless++;
-            }
             population++;
         }
         refreshSection(1, 0, population);
-        refreshSection(1, 1, homeless);
+        refreshSection(1, 1, HomelessStatCalculator.calculerHomeless(grilleManager));
         refreshSection(1, 2, getZonesInfo());
         refreshSection(1, 3, CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%");
         refreshSection(1, 4, HealthStatCalculator.calculerSante(grilleManager) + "%");
