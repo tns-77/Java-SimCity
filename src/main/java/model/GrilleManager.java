@@ -28,7 +28,7 @@ public class GrilleManager {
     private Grille grille;
     private boolean buildingOption;
 
-
+    private double skillPointPool = 0;
     private List<Citizen> population;
     private List<Building> buildings;
     private List<ZoneStatistique> zones = new ArrayList<>();
@@ -129,7 +129,8 @@ public class GrilleManager {
             }
             mettreAJourZones();
             appliquerInfluences();
-            mettreAJourAlimentationElectrique();            
+            mettreAJourAlimentationElectrique();   
+            updateSkillPoints();         
         });
         
         initPopulation();
@@ -156,6 +157,36 @@ public class GrilleManager {
         newPopulationRefresh.addCycleAction(() -> { if (newPopulation.isEmpty() || !metropolis.isNewCitizenManagerDialogOpen()) newPopulation = generateNewPopulation(10);});
         newPopulationRefresh.startTimeCycles();
     }
+
+
+        // Méthodes à ajouter
+        public void addSkillPoints(double amount) {
+            skillPointPool += amount;
+        }
+
+        public boolean consumeSkillPoints(double amount) {
+            if (skillPointPool >= amount) {
+                skillPointPool -= amount;
+                return true;
+            }
+            return false;
+        }
+
+        public double getSkillPointPool() {
+            return skillPointPool;
+        }
+
+
+        private void updateSkillPoints() {
+            double generated = 0;
+            for (Building b : buildings) {
+                generated += b.generateSkillPoints(this);
+            }
+            addSkillPoints(generated);
+        }
+        
+        
+
 
     public void startTimeCycles() {
         gameTime.addCycleAction(() -> {

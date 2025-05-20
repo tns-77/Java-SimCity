@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
 import main.java.model.Citizen;
+import main.java.model.GrilleManager;
 
 public class Museum extends EntertainmentBuilding {
     
@@ -32,6 +33,17 @@ public class Museum extends EntertainmentBuilding {
             new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
         );
     }
+
+    public double generateSkillPoints(GrilleManager grille) {
+    double attendanceRate  = 0.10;
+    double pointsPerStudent = 0.2;
+    List<Building> all = grille.getBuildings();
+    int coveredCitizens = countCitizensInRadius(all);
+    int attending = (int)(coveredCitizens * attendanceRate);
+
+    return attending * pointsPerStudent;
+    }
+
     
 
     @Override
