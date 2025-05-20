@@ -55,6 +55,10 @@ public List<InfluenceEffect> getInfluenceProfile() {
         return attending * pointsPerStudent;
     }
 
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
+    }
+
 
 
 

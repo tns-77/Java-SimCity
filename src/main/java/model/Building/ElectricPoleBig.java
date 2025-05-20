@@ -41,14 +41,12 @@ public class ElectricPoleBig extends Building {
 
     // 1. Vérifie si ligne droite
     if (!(xStart == xDest || yStart == yDest)) {
-        System.out.println("❌ Connexion refusée : câble non aligné.");
         return false;
     }
 
     // 2. Vérifie distance
     int distance = Math.abs(xStart - xDest) + Math.abs(yStart - yDest);
     if (distance > MAX_CABLE_LENGTH) {
-        System.out.println("❌ Connexion refusée : distance trop grande (" + distance + " > " + MAX_CABLE_LENGTH + ").");
         return false;
     }
 
@@ -73,12 +71,10 @@ public class ElectricPoleBig extends Building {
         if (c.getCaseType() != CaseType.OCCUPIED) {
             c.setCaseType(CaseType.CLEARED); // visuel propre
         } else {
-            System.out.println("❌ Connexion bloquée : une case est occupée.");
             return false;
         }
     }
 
-    System.out.println("✅ Connexion réussie entre (" + xStart + "," + yStart + ") et (" + xDest + "," + yDest + ")");
     return true;
 }
 

@@ -56,7 +56,6 @@ public abstract class ResourceBuilding extends Building {
         // Réduction des coûts d'exploitation de 5% (efficacité améliorée)
         setCostMaintainingBuilding((int) (getCostMaintainingBuilding() * 0.95));
 
-        System.out.println("Le bâtiment a été amélioré au niveau " + getLevel() + " !");
     }
 
     // Getters et setters

@@ -53,9 +53,7 @@ import main.java.model.Citizen;
             // le travail de l'usine, à implémenter avec le timer 
         }
         
-        public double getProductionValue() {
-            return 300; //(watt)
-        }
+        
 
             @Override
     public List<InfluenceEffect> getInfluenceProfile() {

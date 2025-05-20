@@ -58,7 +58,6 @@ public class ActionButton {
         button1.setFocusable(false);
         transportPanel.add(button1);
         button1.addActionListener(e -> {
-            // System.out.println("transport : 1");
             PublicTransport.setTransport((Transport)selectedBuilding);
             hidePanel();
         });
@@ -76,7 +75,6 @@ public class ActionButton {
         button3.setFocusable(false);
         transportPanel.add(button3);
         button3.addActionListener(e -> {
-            System.out.println("transport : 3");
         });
 
         JButton button4 = new JButton();
@@ -101,7 +99,6 @@ public class ActionButton {
         residentialPanel.add(button1);
         button1.addActionListener(e -> {
             for (Citizen c : selectedBuilding.getEmployees()) {
-                System.out.println(c.getFirstName() + " " + c.getLastName());
             }
         });
 
@@ -118,7 +115,6 @@ public class ActionButton {
         button3.setFocusable(false);
         residentialPanel.add(button3);
         button3.addActionListener(e -> {
-            System.out.println("residential : 3");
         });
 
         JButton button4 = new JButton();
@@ -143,7 +139,6 @@ public class ActionButton {
         factoryPanel.add(button1);
         button1.addActionListener(e -> {
             for (Citizen c : ((FactoryBuilding)selectedBuilding).getEmployees()) {
-                System.out.println(c.getFirstName() + " " + c.getLastName());
             }
         });
 
@@ -160,7 +155,6 @@ public class ActionButton {
         button3.setFocusable(false);
         factoryPanel.add(button3);
         button3.addActionListener(e -> {
-            System.out.println("factory : 3");
         });
 
         JButton button4 = new JButton();

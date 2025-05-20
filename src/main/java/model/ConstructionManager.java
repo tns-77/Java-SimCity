@@ -73,7 +73,6 @@ public class ConstructionManager {
             // Vérification du coût de construction
             this.cost = GameConfig.tileCost.get(newTileType);
             if (!economy.canAfford(cost)) {
-                //System.out.println("Construction impossible : fonds insuffisants.");
                 this.isInitialized = false;
                 return false;
             }
@@ -98,7 +97,6 @@ public class ConstructionManager {
     public void executeConstruction(Grille grille, Economy economy, ServiceManager serviceManager,
                                     PopulationManager populationManager) {
         if (!isInitialized) {
-            //System.out.println("Construction non initialisée. Impossible d'exécuter la construction.");
             return;
         }
 
@@ -144,7 +142,6 @@ public class ConstructionManager {
                 serviceManager.calculateEducationCoverage(grille, populationManager.getPopulation());
                 break;
             default:
-                //System.out.println("Type de structure non géré dans les effets de construction.");
                 break;
         }
     }

@@ -15,7 +15,7 @@ public class Cinema extends EntertainmentBuilding {
         setPolution(30);
         setBuildingType(BuildingType.CINEMA);
         setcoverage(150);
-
+        
         setRevenue(0);
     }
 
@@ -37,6 +37,10 @@ public class Cinema extends EntertainmentBuilding {
         double revenu = getRevenueFromNearbyCitizenIncomes(allBuildings, 0.035);
         setRevenue(revenu);
         return revenu;
+    }
+
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
     }
     
 

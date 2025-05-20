@@ -27,6 +27,11 @@ public class Mayor extends ServiceBuilding {
         setServiceType(ServiceType.MAYOR);
     }
 
+
+    public int getElectricityDemand() {
+        return 2000; // Par défaut,  consommateur
+    }
+
     public Mayor(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);
     }

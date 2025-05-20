@@ -24,6 +24,10 @@ public class Museum extends EntertainmentBuilding {
         super(parts, employee);
     }
 
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
+    }
+
     public void produce(){
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }

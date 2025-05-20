@@ -42,6 +42,10 @@ public List<InfluenceEffect> getInfluenceProfile() {
     );
 }
 
+public int getElectricityDemand() {
+    return 1000; // Par défaut,  consommateur
+}
+
 
     
 

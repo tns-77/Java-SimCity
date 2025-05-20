@@ -138,12 +138,10 @@ public class GrilleManager {
         gameTime2.addCycleAction(() -> {
             String problem = statisticsnotwell();
             if(problem!="") {
-                // System.out.println("A");
                 metropolis.afficherProblem(problem);
 
                 Timer timer = new Timer(5000, e -> {
                     metropolis.effacerProblem();
-                    // System.out.println("B");
                     ((Timer)e.getSource()).stop(); // Arrêter le timer
                 });
 
@@ -344,7 +342,6 @@ public void rebuildElectricGraphIfNeeded() {
         for (int i = 0; i < values.length; i++) {
             if (currentType == values[i]) {
                 currentType = values[(i + 1) % values.length];
-                System.out.println("Current type is : " + currentType);
                 return;
             }
         }

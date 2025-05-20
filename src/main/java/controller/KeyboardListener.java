@@ -22,9 +22,7 @@ public class KeyboardListener implements KeyListener {
     @Override
     public void keyTyped(KeyEvent e) {
         switch(e.getKeyChar()) {
-            // case ' ':
-            //     metropolis.getGrilleManager().changeType();
-            //     break;
+
             case 'u':  
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 

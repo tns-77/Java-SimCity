@@ -34,12 +34,10 @@ public class PoliticalEvent extends Event {
 
     @Override
     public void trigger() {
-        // System.out.println("Déclenchement de l'événement politique : " + name);
         isActive = true;
         ScheduledExecutorService eventScheduler = Executors.newScheduledThreadPool(1);
 
         if (areLocalConsequences) {
-            // System.out.println("Conséquences locales activées pour " + duration + " secondes.");
 
             // Calculer les impacts par intervalle
             int happinessImpactPerInterval = 0;
@@ -93,12 +91,10 @@ public class PoliticalEvent extends Event {
             eventScheduler.schedule(() -> {
                 eventScheduler.shutdown();
                 isActive = false;
-                // System.out.println("Fin de l'événement politique : " + name);
             }, duration, TimeUnit.SECONDS);
 
         } else if (areGlobalConsequences) {
             // Logique pour les conséquences globales (à implémenter si nécessaire)
-            // System.out.println("Conséquences globales activées pour " + duration + " secondes.");
         }
     }
 

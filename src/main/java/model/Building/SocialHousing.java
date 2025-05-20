@@ -32,6 +32,10 @@ public class SocialHousing extends ResidentialBuilding {
         setBuildingType(BuildingType.SOCIALHOUSING);
     }
 
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
+    }
+
 public SocialHousing(String[] parts, ArrayList<Citizen> employee, ArrayList<Citizen> residents) {
         super(parts, employee, residents);
     }
