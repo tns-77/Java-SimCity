@@ -297,14 +297,20 @@ public class NaturalDisasterEvent extends Event {
 
     @Override
     public String getDescription() {
+        StringBuilder desc = new StringBuilder();
+        // Durée en secondes de simulation
+        desc.append(name)
+            .append(" : durée ")
+            .append(duration)
+            .append(" s, intensité ")
+            .append(damageIntensity)
+            .append(" / 100.\n");
         if (isPonctualDamage) {
-            return "Une catastrophe naturelle locale a frappé la ville !\n" +
-                   "Dommages : " + damageIntensity + " / 100\n";
+            desc.append("Effets localisés : bâtiments endommagés, satisfaction impactée.");
         } else if (isGlobalDamage) {
-            return "Une catastrophe naturelle globale a frappé la ville !\n" +
-                   "Dommages : " + damageIntensity + " / 100\n";
+            desc.append("Impact global : infrastructures et routes fortement touchées.");
         }
-        return "Un événement naturel imprévu s'est produit.";
+        return desc.toString();
     }
 
     public SatisfactionManager getSatisfactionManager() {

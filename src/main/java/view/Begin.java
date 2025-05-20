@@ -59,6 +59,7 @@ public class Begin extends JPanel {
         if (buttonP.contains(x, y)) {
             GameStates.gameState = GameStates.GAME;
             metropolis.initWindow2();
+            metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             metropolis.showTimerButtons();
             metropolis.setTimerRunning(true);
             difficulte = 1 ;

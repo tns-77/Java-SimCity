@@ -27,7 +27,7 @@ public class Menu extends JPanel{
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
             GameStates.gameState = GameStates.BEGIN; // Changer l'état du jeu
-        }
+            metropolis.getScreen().requestFocus();        }
         else if (bQuit.contains(x, y)) {
             System.exit(0);
         }
