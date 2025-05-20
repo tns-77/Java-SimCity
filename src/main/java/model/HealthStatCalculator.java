@@ -1,6 +1,6 @@
 package main.java.model;
-import main.java.model.Building.*;
 import java.util.*;
+import main.java.model.Building.*;
 
 /**
  * Cette classe est responsable du calcul du niveau de santé global de la ville,
@@ -58,9 +58,9 @@ public class HealthStatCalculator {
         if (besoin == 0) return 0;
 
         // Calcul du score de santé, avec un plafonnement à 100
-        double sante = (scoreTotal / besoin) * 100;
+        double sante = (scoreTotal / besoin) ;
 
         // Retourne le score de santé plafonné à 100 si nécessaire
-        return Math.min(sante, 100);
+        return sante;
     }
 }

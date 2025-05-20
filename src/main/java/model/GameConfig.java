@@ -88,7 +88,7 @@ public class GameConfig {
         structureSizes.put(BuildingType.ROAD, 1);
         structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
 
-        structureSizes.put(BuildingType.WATER_TREATMENT, 2);
+        structureSizes.put(BuildingType.WATER_TREATMENT, 3);
         structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 3);
         structureSizes.put(BuildingType.SOCIALHOUSING, 2);
         structureSizes.put(BuildingType.HOUSEBUILDING, 2);
@@ -110,6 +110,8 @@ public class GameConfig {
         structureSizes.put(BuildingType.HOTEL, 2);
         structureSizes.put(BuildingType.PARK, 2);
         structureSizes.put(BuildingType.MALL, 2);
+        structureSizes.put(BuildingType.MUSEUM, 2);
+
 
 
         // --- Initialisation des coûts de construction ---

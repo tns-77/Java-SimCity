@@ -33,7 +33,7 @@ public class PollutionGlobalStatCalculator {
             double superficie = zone.getWidth() * zone.getHeight();
             
             // Calcul de la pollution pour chaque zone (taux de pollution * superficie)
-            double pollutionZone = zone.getTauxPollution() * superficie;
+            double pollutionZone = (zone.getTauxPollution() ) * superficie;
             
             // Ajout de la pollution de cette zone au total
             sommePollution += pollutionZone;
@@ -48,9 +48,9 @@ public class PollutionGlobalStatCalculator {
         }
 
         // Calcul de la pollution globale en pourcentage
-        double pollutionGlobale = (sommePollution / superficieTotale) * 100;
+        double pollutionGlobale = (sommePollution / superficieTotale) ;
 
         // La pollution ne peut pas dépasser 100%
-        return Math.min(pollutionGlobale, 100);
+        return pollutionGlobale ;
     }
 }

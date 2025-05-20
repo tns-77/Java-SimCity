@@ -10,11 +10,13 @@ git clone git@moule.informatique.univ-paris-diderot.fr:vr1-b/2025-vr1-b-metropol
 
 Pour compiler le projet :
 
-
+cd src\
+javac -d bin main/java/**/*.java
 
 Pour exécuter le projet :
 
-
+cd bin\
+java main.java.view.Metropolis
 
 # Auteurs
  - Bounzou Kenz
@@ -40,10 +42,10 @@ Pour désélectionner un bâtiment, il suffit de recliquer sur le bouton "Bâtim
 Pour supprimer un bâtiment, il suffit de cliquer sur le marteau, puis sur le bâtiment.
 
 En faisant un clic droit sur un bâtiment, on peut interagir avec 4 boutons :
- - affiche la liste des identifiants des employés dans la sortie standard;
- - améliore le bâtiment;
- - rien;
- - montre les informations liées au bâtiment;
+ - affiche la liste des identifiants des employés dans la sortie standard
+ - améliore le bâtiment
+ - rien
+ - montre les informations liées au bâtiment
 
 Pour loger ou employer un citoyen, il suffit de cliquer sur le 4eme bouton dans la barre à gauche, ce qui ouvrira un panel
 permettant de loger ou d'employer un citoyen en cliquant sur le bouton, puis sur le bâtiment.

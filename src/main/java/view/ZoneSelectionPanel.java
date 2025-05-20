@@ -46,6 +46,8 @@ public class ZoneSelectionPanel extends JPanel {
     statsFrame.setLocationRelativeTo(null); // centre la fenêtre
     statsFrame.setVisible(true);
     statsFrame.setResizable(false);
+    metropolis.getScreen().requestFocusInWindow();
+
 
     });
     return statButton; 
@@ -56,6 +58,7 @@ private JButton createGraphButton(String type) {
     graphButton.addActionListener(e -> {
         JFrame statsFrame = new JFrame("Graphes");
         statsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        metropolis.getScreen().requestFocusInWindow();
 
         // CardLayout pour gérer le switch entre panels
         CardLayout cardLayout = new CardLayout();

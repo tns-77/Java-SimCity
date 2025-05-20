@@ -48,9 +48,9 @@ public class CriminaliteGlobalStatCalculator {
         }
 
         // Calcul de la criminalité globale en pourcentage
-        double criminaliteGlobale = (sommeCriminalite / superficieTotale) * 100;
+        double criminaliteGlobale = (sommeCriminalite / superficieTotale) ;
 
         // La criminalité ne peut pas dépasser 100%
-        return Math.min(criminaliteGlobale, 100);
+        return criminaliteGlobale;
     }
 }

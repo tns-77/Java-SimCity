@@ -2,7 +2,6 @@ package main.java.view;
 
 import java.awt.*;
 import java.util.List;
-
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -211,8 +210,8 @@ public class Render {
 
             int infoX = z.getX() * tileSize;
             int infoY = z.getY() * tileSize - 90;
-            int panelWidth = 220;
-            int panelHeight = 180;
+            int panelWidth = 230;
+            int panelHeight = 230;
 
             g.setColor(new Color(255, 255, 255, 230));
             g.fillRoundRect(infoX, infoY, panelWidth, panelHeight, 10, 10);
