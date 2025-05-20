@@ -14,7 +14,7 @@ public class AlertMessage {
 
         if (persistent) {
             if (persistentDialog != null && persistentDialog.isVisible()) {
-                hidePersistentAlert(); // ⬅️ Ferme toujours l'ancien d'abord
+                hidePersistentAlert(); 
                 
             }
             persistentDialog = createDialog(message, parent);
@@ -77,7 +77,7 @@ public class AlertMessage {
 
     public static void show(String message, JFrame parent) {
         if (persistentDialog != null && persistentDialog.isVisible()) {
-            hidePersistentAlert(); // ⬅️ Ferme toujours l'ancien d'abord
+            hidePersistentAlert(); 
             
         }
         JDialog dialog = createDialog(message, parent);
