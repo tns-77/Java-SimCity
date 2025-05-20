@@ -117,7 +117,6 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
                             int gridX = worldX / tileSize;
                             int gridY = worldY / tileSize;
                             Road r = new Road(gridX, gridY);
-                            System.out.println(r.getBuildingType());
                             if (metropolis.getGridController().isPlacementValid(r, gridX, gridY)) {
                                 metropolis.getGridController().placerRoute(gridX, gridY);
                             }

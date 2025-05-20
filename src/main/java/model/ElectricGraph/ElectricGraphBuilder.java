@@ -79,7 +79,7 @@ for (Building b : grille.getBuildings()) {
         }
 
         if (zone == null) {
-            System.out.println("⚠️ Factory non incluse dans une zone : (" + factory.getXpos() + "," + factory.getYpos() + ")");
+            // System.out.println("⚠️ Factory non incluse dans une zone : (" + factory.getXpos() + "," + factory.getYpos() + ")");
             continue;
         }
 
@@ -106,12 +106,12 @@ graph.setSuperSink(superSink);
 graph.setZoneNodeMap(zoneNodeMap);
 
     
-        System.out.println("\uD83D\uDD0C Graphe électrique construit :");
-        System.out.println("➡️  " + graph.getNodes().size() + " noeuds");
-        System.out.println("➡️  " + graph.getEdges().size() + " arêtes");
-        for (ElectricEdge edge : graph.getEdges()) {
-            System.out.println("  - " + edge.getFrom().getId() + " → " + edge.getTo().getId() + " | cap: " + edge.getCapacity());
-        }
+        // System.out.println("\uD83D\uDD0C Graphe électrique construit :");
+        // System.out.println("➡️  " + graph.getNodes().size() + " noeuds");
+        // System.out.println("➡️  " + graph.getEdges().size() + " arêtes");
+        // for (ElectricEdge edge : graph.getEdges()) {
+        //     System.out.println("  - " + edge.getFrom().getId() + " → " + edge.getTo().getId() + " | cap: " + edge.getCapacity());
+        // }
     
         return graph;
     }

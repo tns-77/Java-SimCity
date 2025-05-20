@@ -8,7 +8,6 @@ import main.java.model.Building.BusStation;
 import main.java.model.Building.Subway;
 import main.java.model.Building.Transport;
 import main.java.view.Metropolis;
-import main.java.model.Vehicle;
 import java.awt.Point;
 
 public class PublicTransport {
@@ -19,7 +18,7 @@ public class PublicTransport {
     private static ArrayList<Point> path = new ArrayList<>();
 
     public PublicTransport(Metropolis metropolis) {
-        this.metropolis = metropolis;
+        PublicTransport.metropolis = metropolis;
     }
 
     private static boolean isAccessible(int x, int y, int x2, int y2, BuildingType buildingType) {

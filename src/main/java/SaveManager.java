@@ -7,8 +7,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.print.attribute.IntegerSyntax;
-
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -452,21 +450,6 @@ public class SaveManager {
             }
         }
 
-        
-    
-        // // Extraire le type de bâtiment
-        // String buildingType = parts[0];
-    
-        // // Créer le bâtiment en fonction du type
-        // switch (buildingType) {
-        //     case "CompanyBuilding":
-        //         return parseCompanyBuilding(parts);
-        //     case "SocialHousing":
-        //         return parseSocialHousing(parts);
-        //     default:
-        //         throw new IllegalArgumentException("Type de bâtiment non supporté : " + buildingType);
-        // }
-
         return loadBuilding(parts, employee, resident);
     }
 
@@ -546,47 +529,4 @@ public class SaveManager {
                 throw new IllegalArgumentException("Type de bâtiment non supporté : " + parts[14]);
         }
     }
-    
-    // private static CompanyBuilding parseCompanyBuilding(String[] parts) {
-    //     int x = Integer.parseInt(parts[1]);
-    //     int y = Integer.parseInt(parts[2]);
-    //     int health = Integer.parseInt(parts[3]);
-    //     boolean destroyed = Boolean.parseBoolean(parts[4]);
-    //     int humanCapacity = Integer.parseInt(parts[5]);
-    //     double revenue = Double.parseDouble(parts[6]);
-    //     double operationalCost = Double.parseDouble(parts[7]);
-    //     boolean accessElectricity = Boolean.parseBoolean(parts[8]);
-    //     boolean accessWater = Boolean.parseBoolean(parts[9]);
-    //     double pollutionLevel = Double.parseDouble(parts[10]);
-    
-    //     CompanyBuilding building = new CompanyBuilding(x, y);
-    //     building.setHealth(health);
-    //     building.setDestroyed(destroyed);
-    //     building.setHumanCapacity(humanCapacity);
-    //     building.setRevenue(revenue);
-    //     building.setOperationalCost(operationalCost);
-    //     building.setAccesElectricity(accessElectricity);
-    //     building.setAccesWater(accessWater);
-    //     building.setPollutionLevel(pollutionLevel);
-    
-    //     return building;
-    // }
-    
-    // private static SocialHousing parseSocialHousing(String[] parts) {
-    //     int x = Integer.parseInt(parts[1]);
-    //     int y = Integer.parseInt(parts[2]);
-    //     int health = Integer.parseInt(parts[3]);
-    //     boolean destroyed = Boolean.parseBoolean(parts[4]);
-    //     int address = Integer.parseInt(parts[5]);
-    //     int maxResidents = Integer.parseInt(parts[6]);
-    //     double happinessLevel = Double.parseDouble(parts[7]);
-    
-    //     SocialHousing building = new SocialHousing(x, y);
-    //     building.setHealth(health);
-    //     building.setDestroyed(destroyed);
-    //     building.setMaxResidents(maxResidents);
-    //     building.setHappinessLevel(happinessLevel);
-    
-    //     return building;
-    // }
 }

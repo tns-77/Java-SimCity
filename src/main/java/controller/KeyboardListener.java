@@ -9,9 +9,6 @@ import main.java.model.BuildingType;
 import main.java.model.Case;
 import main.java.model.CaseType;
 import main.java.model.GameConfig;
-import main.java.model.GrilleManager;
-import main.java.model.Building.Building;
-import main.java.model.Building.Road;
 import main.java.view.Metropolis;
 
 public class KeyboardListener implements KeyListener {
@@ -25,9 +22,9 @@ public class KeyboardListener implements KeyListener {
     @Override
     public void keyTyped(KeyEvent e) {
         switch(e.getKeyChar()) {
-            case ' ':
-                metropolis.getGrilleManager().changeType();
-                break;
+            // case ' ':
+            //     metropolis.getGrilleManager().changeType();
+            //     break;
             case 'u':  
             metropolis.togglestatView();
             e.consume(); // Empêche la propagation de l'événementu 
@@ -61,7 +58,6 @@ public class KeyboardListener implements KeyListener {
                 GameState loadedGameState = SaveManager.loadGame(Metropolis.findValidPath("saves/game_save.txt"));
                 if (loadedGameState != null) {
                     // Restaurer tous les composants du jeu
-                    // metropolis = loadedGameState.getMetropolis();
                     metropolis.getGrilleManager().setGrille(loadedGameState.getGrille());
                     metropolis.getGrilleManager().setEconomy(loadedGameState.getEconomy());
                     metropolis.getGrilleManager().getPopulationManager().setPopulation(loadedGameState.getPopulation());
@@ -75,9 +71,6 @@ public class KeyboardListener implements KeyListener {
                     metropolis.getGrilleManager().setZones(loadedGameState.getZones());
                     metropolis.getGrilleManager().setPopulation(loadedGameState.getPopulationList());
                     metropolis.getGrilleManager().setNewPopulation(loadedGameState.getNewPopulation());
-                    System.out.println(loadedGameState.getZones().size());
-                    System.out.println(loadedGameState.getZones().get(0).getX() + " " + loadedGameState.getZones().get(0).getY());
-                    System.out.println(loadedGameState.getZones().get(0).getWidth() + " " + loadedGameState.getZones().get(0).getHeight());
 
                     for (int i = 0; i < metropolis.getGrilleManager().getGrille().getHeight(); i++) {
                         for (int j = 0; j < metropolis.getGrilleManager().getGrille().getWidth(); j++) {

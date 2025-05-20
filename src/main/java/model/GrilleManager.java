@@ -137,12 +137,12 @@ public class GrilleManager {
         gameTime2.addCycleAction(() -> {
             String problem = statisticsnotwell();
             if(problem!="") {
-                System.out.println("A");
+                // System.out.println("A");
                 metropolis.afficherProblem(problem);
 
                 Timer timer = new Timer(5000, e -> {
                     metropolis.effacerProblem();
-                    System.out.println("B");
+                    // System.out.println("B");
                     ((Timer)e.getSource()).stop(); // Arrêter le timer
                 });
 

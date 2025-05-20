@@ -3,8 +3,6 @@ package main.java.view;
 import java.awt.*;
 import java.util.List;
 
-import javax.swing.ImageIcon;
-
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -179,9 +177,10 @@ public class Render {
             };
 
             boolean isHovered = false;
-            if (metropolis.getScreen().getMousePosition() != null) {
-                int mouseX = metropolis.getScreen().getMousePosition().x + metropolis.getCamera().getX();
-                int mouseY = metropolis.getScreen().getMousePosition().y + metropolis.getCamera().getY();
+            Point mousePosition = metropolis.getScreen().getMousePosition();
+            if (mousePosition != null) {
+                int mouseX = mousePosition.x + metropolis.getCamera().getX();
+                int mouseY = mousePosition.y + metropolis.getCamera().getY();
                 int tileX = mouseX / tileSize;
                 int tileY = mouseY / tileSize;
                 isHovered = zone.containsTile(tileX, tileY);

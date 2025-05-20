@@ -5,6 +5,7 @@ import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import main.java.model.CaseType;
+import main.java.model.GrilleManager;
 import main.java.model.ZoneStatistique;
 import main.java.view.AlertMessage;
 import main.java.view.Metropolis;
@@ -51,7 +52,7 @@ public class ZoneSelectionController extends MouseAdapter {
 public void mousePressed(MouseEvent e) {
     if (!isActive) return;
 
-    int tileSize = metropolis.getGrilleManager().TILE_SIZE;
+    int tileSize = GrilleManager.TILE_SIZE;
     int worldX = e.getX() + metropolis.getCamera().getX();
     int worldY = e.getY() + metropolis.getCamera().getY();
     int tileX = worldX / tileSize;
@@ -97,7 +98,7 @@ public void mousePressed(MouseEvent e) {
 
         int worldX = screenX + metropolis.getCamera().getX();
         int worldY = screenY + metropolis.getCamera().getY();
-        int tileSize = metropolis.getGrilleManager().TILE_SIZE;
+        int tileSize = GrilleManager.TILE_SIZE;
 
         currentTileX = worldX / tileSize;
         currentTileY = worldY / tileSize;
@@ -106,7 +107,7 @@ public void mousePressed(MouseEvent e) {
     public void render(Graphics g) {
         if (!isActive || startTileX == -1 || currentTileX == -1) return;
     
-        int tileSize = metropolis.getGrilleManager().TILE_SIZE;
+        int tileSize = GrilleManager.TILE_SIZE;
     
         int minX = Math.min(startTileX, currentTileX);
         int minY = Math.min(startTileY, currentTileY);

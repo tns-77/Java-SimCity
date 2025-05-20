@@ -1,7 +1,5 @@
 package main.java.model;
 
-import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.Point;
 import java.util.List;
 

@@ -161,8 +161,3 @@ public class Begin extends JPanel {
         return difficulte ; 
     }
 }
-
-
-
-    
-

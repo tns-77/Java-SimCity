@@ -1,9 +1,7 @@
 package main.java.model.Building;
 
-import java.security.Provider.Service;
 import java.util.ArrayList;
 
-import main.java.model.BuildingType;
 import main.java.model.Citizen;
 
 /**

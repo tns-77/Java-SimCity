@@ -28,7 +28,7 @@ public class ActionButton {
     private static boolean shown;
 
     public ActionButton (Metropolis metropolis) {
-        this.metropolis = metropolis;
+        ActionButton.metropolis = metropolis;
         initFactoryPanel();
         initResidentialPanel();
         initTransportPanel();

@@ -11,10 +11,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import javax.imageio.ImageIO;
-import main.java.model.Building.*;
 
 public class NaturalDisasterEvent extends Event {
     private int damageIntensity;
@@ -48,7 +46,7 @@ public class NaturalDisasterEvent extends Event {
 
     @Override
     public void trigger() {
-        System.out.println("Déclenchement de l'événement : " + name);
+        // System.out.println("Déclenchement de l'événement : " + name);
         if (isPonctualDamage) {
             triggerPonctualEvent(); // Ancienne méthode
         } else if (isGlobalDamage) {
@@ -62,13 +60,13 @@ public class NaturalDisasterEvent extends Event {
         ScheduledExecutorService eventScheduler = Executors.newScheduledThreadPool(1);
         Random random = new Random();
 
-        System.out.println("Dommages ponctuels activés pour " + duration + " secondes.");
+        // System.out.println("Dommages ponctuels activés pour " + duration + " secondes.");
         eventScheduler.scheduleAtFixedRate(() -> {
             // Générer des coordonnées aléatoires sur toute la grille
             int x = random.nextInt(grille.getWidth());
             int y = random.nextInt(grille.getHeight());
             
-            System.out.println("Effet appliqué à la case (" + x + ", " + y + ")");
+            // System.out.println("Effet appliqué à la case (" + x + ", " + y + ")");
             
             // Appliquer les effets même sans bâtiment
             if (grille.getCase(x, y).getBuilding() != null) {
@@ -89,7 +87,7 @@ public class NaturalDisasterEvent extends Event {
         eventScheduler.schedule(() -> {
             eventScheduler.shutdown();
             isActive = false;
-            System.out.println("Fin de l'événement : " + name);
+            // System.out.println("Fin de l'événement : " + name);
         }, duration, TimeUnit.SECONDS);
     }
 
@@ -144,7 +142,7 @@ public class NaturalDisasterEvent extends Event {
             if (pathIndex < path.size() - 1) {
                 pathIndex++;
                 currentPos = path.get(pathIndex);
-                System.out.println("Déplacement vers: " + Arrays.toString(currentPos));
+                // System.out.println("Déplacement vers: " + Arrays.toString(currentPos));
             } else {
                 // Fin du parcours
                 this.resolve();
@@ -248,13 +246,13 @@ public class NaturalDisasterEvent extends Event {
                 BufferedImage frame = ImageIO.read(new File(basePath + i + ".png"));
                 if (frame != null) {
                     frames.add(frame);
-                    System.out.println("Frame " + i + " chargée");
+                    // System.out.println("Frame " + i + " chargée");
                 } else {
-                    System.err.println("Erreur: Frame " + i + " non chargée");
+                    // System.err.println("Erreur: Frame " + i + " non chargée");
                 }
             }
         } catch (IOException e) {
-            System.err.println("ERREUR chargement animations: " + e.getMessage());
+            // System.err.println("ERREUR chargement animations: " + e.getMessage());
             // Fallback: créer une image vide si chargement échoue
             frames.add(new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB));
         }
@@ -269,7 +267,7 @@ public class NaturalDisasterEvent extends Event {
         if (duration <= 0) {
             resolve(); // Arrêter immédiatement
         } else {
-            System.out.println("⏩ Durée restante de l'événement " + name + " : " + duration + "s");
+            // System.out.println("⏩ Durée restante de l'événement " + name + " : " + duration + "s");
         }
     }
 

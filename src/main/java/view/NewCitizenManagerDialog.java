@@ -1,16 +1,11 @@
 package main.java.view;
 
-import java.util.ArrayList;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import main.java.model.Citizen;
-import main.java.model.JobType;
-import main.java.model.Building.Building;
-import main.java.model.Building.BuildingManager;
 
 public class NewCitizenManagerDialog extends JDialog {
 
