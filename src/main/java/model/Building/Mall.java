@@ -27,6 +27,10 @@ public class Mall extends EntertainmentBuilding {
         // produit moyennement de l'argent selon le ProductionRate et le niveau de pollution
     }
 
+    public int getElectricityDemand() {
+        return 1000; // Par défaut,  consommateur
+    }
+
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(

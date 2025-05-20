@@ -170,9 +170,10 @@ public class ActionButton {
 
     private static void levelUp() {
         int price = (int)(selectedBuilding.getCostBuilding() + (0.5 * selectedBuilding.getCostBuilding()) * (selectedBuilding.getLevel() + 1));
+
         if (selectedBuilding.getMaxLevel() > selectedBuilding.getLevel() &&
-        metropolis.getGrilleManager().getEconomy().canAfford(price)) {
-            metropolis.getGrilleManager().getEconomy().spend(price);
+        selectedBuilding.getFunds() >= price) {
+            selectedBuilding.removeFunds(price);;
             selectedBuilding.levelUp();
         }
     }

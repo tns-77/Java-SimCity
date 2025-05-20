@@ -68,6 +68,7 @@ public class ElectricPole extends Building {
         }
     
         if (targetPole == null) {
+
             return false;
         }
     
@@ -79,6 +80,8 @@ public class ElectricPole extends Building {
     
         // 4. Vérifie que la connexion n'existe pas déjà
         if (connectedPoles.contains(targetPole)) {
+
+
             return false;
         }
     
@@ -86,6 +89,7 @@ public class ElectricPole extends Building {
         connectedPoles.add(targetPole);
         targetPole.getConnectedPoles().add(this);
     
+
         return true;
     }
         @Override

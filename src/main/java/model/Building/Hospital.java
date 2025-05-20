@@ -45,6 +45,10 @@ public List<InfluenceEffect> getInfluenceProfile() {
     );
 }
 
+public int getElectricityDemand() {
+    return 1000; // Par défaut,  consommateur
+}
+
 
     /**
      * Améliore le niveau de l'hôpital si le niveau maximum n'est pas atteint.

@@ -1,7 +1,6 @@
 package main.java.model.Building;
 
 import java.util.ArrayList;
-
 import main.java.model.BuildingType;
 import main.java.model.Citizen;
 
@@ -30,6 +29,10 @@ public class Library extends ServiceBuilding {
 
     public Library(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);
+    }
+
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
     }
 
     /**

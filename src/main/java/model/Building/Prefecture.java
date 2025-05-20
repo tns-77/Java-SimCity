@@ -29,6 +29,10 @@ public class Prefecture extends ServiceBuilding {
         setServiceType(ServiceType.PREFECTURE);
     }
 
+    public int getElectricityDemand() {
+        return 500; 
+    }
+
     public Prefecture(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);
     }

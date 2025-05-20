@@ -25,7 +25,6 @@ public class House extends ResidentialBuilding {
         setCostMaintainingBuilding(500);    // Coût de maintenance
         setPolution(2);
         setcoverage(100);
-        
         setBuildingType(BuildingType.HOUSE);
         
     }
