@@ -219,6 +219,7 @@ for (Case targetCase : casesInSquare) {
     
         for (InfluenceEffect effect : getInfluenceProfile()) {
             if (effect.appliesTo(targetBuilding)) {
+                System.out.printf("Effet %s appliqué à distance %.2f sur %s%n",
                 effect.getType(), distanceFactor, targetBuilding);
                 effect.apply(targetCase, targetBuilding, distanceFactor);
             }
