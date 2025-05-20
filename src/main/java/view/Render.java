@@ -272,14 +272,6 @@ public class Render {
         if (graph.hasCycle()) {
             List<Point> cycle = graph.getCyclePath();
             if (car == null) car = new Car(cycle);
-            for (int i = 0; i < cycle.size() - 1; i++) {
-                Point p1 = cycle.get(i);
-                Point p2 = cycle.get(i + 1);
-                g.drawLine(p1.x * 30 + 15, p1.y * 30 + 15, p2.x * 30 + 15, p2.y * 30 + 15);
-            }
-            Point p1 = cycle.get(cycle.size() - 1);
-            Point p2 = cycle.get(0);
-            g.drawLine(p1.x * 30 + 15, p1.y * 30 + 15, p2.x * 30 + 15, p2.y * 30 + 15);
             car.update();
             car.draw(g);
         }
