@@ -28,6 +28,11 @@ public class Police extends ServiceBuilding {
         setServiceType(ServiceType.POLICE);
     }
 
+
+    public int getElectricityDemand() {
+        return 500; // Par défaut,  consommateur
+    }
+
     public Police(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);
     }

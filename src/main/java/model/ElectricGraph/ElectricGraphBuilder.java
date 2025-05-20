@@ -59,8 +59,8 @@ public class ElectricGraphBuilder {
                     ElectricNode node2 = nodeMap.get(pole2);
                     if (node1 != null && node2 != null && node1.getId() < node2.getId()) {
                         double weight = Math.abs(pole1.getXpos() - pole2.getXpos()) + Math.abs(pole1.getYpos() - pole2.getYpos());
-                        graph.addEdge(node1, node2, weight, 300);
-                        graph.addEdge(node2, node1, weight, 300);
+                        graph.addEdge(node1, node2, weight, 12000);
+                        graph.addEdge(node2, node1, weight, 12000);
                     }
                 }
             }
@@ -79,11 +79,10 @@ for (Building b : grille.getBuildings()) {
         }
 
         if (zone == null) {
-            // System.out.println("⚠️ Factory non incluse dans une zone : (" + factory.getXpos() + "," + factory.getYpos() + ")");
             continue;
         }
 
-        int demand = zone.getTotalDemand(); // ✅ Demande réelle
+        int demand = zone.getTotalDemand(); 
 
         ElectricNode node = new ElectricNode(nodeId++, factory.getXpos(), factory.getYpos(), false, true, demand);
         nodeMap.put(factory, node);

@@ -25,9 +25,14 @@ public class Prison extends ServiceBuilding {
         setPolution(30);
         setBuildingType(BuildingType.PRISON);
         setcoverage(150);
+
         setServiceType(ServiceType.PRISON);
 
         
+    }
+
+    public int getElectricityDemand() {
+        return 1000; // Par défaut,  consommateur
     }
 
     public Prison(String[] parts, ArrayList<Citizen> employee) {

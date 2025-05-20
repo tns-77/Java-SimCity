@@ -38,6 +38,10 @@ public class ChimicalFactory extends FactoryBuilding {
         return true;
     }
 
+    public int getElectricityDemand() {
+        return 300; // Par défaut,  consommateur
+    }
+
     public void produce(){
     }
 

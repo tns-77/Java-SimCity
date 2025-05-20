@@ -23,6 +23,10 @@ public class Airport extends Transport {
         super(parts, employee);
     }
 
+    public int getElectricityDemand() {
+        return 10000; // Par défaut,  consommateur
+    }
+
         @Override
     public List<InfluenceEffect> getInfluenceProfile() {
         return List.of(
