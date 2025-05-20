@@ -213,9 +213,6 @@ public abstract class Building {
         
     }
 
-    public double generateSkillPoints(GrilleManager grille) {
-        return 0;
-    }
 
  
         public int countCitizensInRadius(List<Building> allBuildings) {
