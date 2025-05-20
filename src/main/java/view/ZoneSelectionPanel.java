@@ -46,6 +46,8 @@ public class ZoneSelectionPanel extends JPanel {
     statsFrame.setLocationRelativeTo(null); // centre la fenêtre
     statsFrame.setVisible(true);
     statsFrame.setResizable(false);
+    metropolis.getScreen().requestFocusInWindow();
+
 
     });
     return statButton; 
