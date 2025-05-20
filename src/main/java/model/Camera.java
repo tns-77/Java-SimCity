@@ -4,7 +4,7 @@ import main.java.view.Metropolis;
 
 public class Camera {
 
-    public static final int RANGE = 120;
+    public static final int RANGE = 300;
 
     private int x;
     private int y;

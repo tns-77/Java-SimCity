@@ -73,7 +73,7 @@ public class Render {
                     metropolis.getMapExterior().updateDecoration(i, j);
                 }
                 else {
-                    drawTile(g, i - 4, j - 4);
+                    drawTile(g, i - (range / tileSize), j - (range / tileSize));
                 }
             }
         }

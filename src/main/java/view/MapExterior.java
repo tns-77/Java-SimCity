@@ -20,11 +20,11 @@ public class MapExterior {
             IMGS[i + 1] = new ImageIcon(pre + "asset/Water/Water_Decoration" + i + ".png").getImage();
         }
 
-        grille = new int[66 + 4 * 2][66 + 4 * 2];
+        grille = new int[66 + 10 * 2][66 + 10 * 2];
         Random seed = new Random();
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[0].length; j++) {
-                if (i < 4 || i >= 70 || j < 4 || j >= 70) {
+                if (i < 10 || i >= 76 || j < 10 || j >= 76) {
                     int rng = seed.nextInt(80);
                     if (rng > 14 && rng < 40) {
                         grille[i][j] = 1;
