@@ -1,0 +1,423 @@
+package main.java.controller;
+
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
+import java.util.List;
+import main.java.model.Building.*;
+import main.java.model.BuildingFactory;
+import main.java.model.BuildingType;
+import main.java.model.Citizen;
+import main.java.model.GameConfig;
+import main.java.model.GrilleManager;
+import main.java.model.JobType;
+import main.java.model.PublicTransport;
+import main.java.model.ZoneStatistique;
+import main.java.view.ActionButton;
+import main.java.view.AlertMessage;
+import main.java.view.GameStates;
+import main.java.view.Metropolis;
+
+public class MyMouseListener implements MouseListener, MouseMotionListener {
+
+    private Metropolis metropolis;
+    private int lastX, lastY;
+    private boolean press = false;
+    private int mouseX = -1;
+    private int mouseY = -1;
+    private ElectricPole selectedPole = null;
+    private boolean isDrawingCable = false;
+    private ElectricPole cableStartPole = null;
+
+
+
+    public MyMouseListener(Metropolis metropolis) {
+        this.metropolis = metropolis;
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        if (GameStates.gameState == GameStates.GAME) {  
+            if (!metropolis.getGrilleManager().isPlacingRoad()) {
+                // comportement normal : clic bâtiment, drag, etc.
+                lastX = e.getX();
+                lastY = e.getY();
+                press = true;
+            }
+            
+        }
+    }
+    
+
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        if (GameStates.gameState == GameStates.GAME) {
+            press = false;
+        }
+    }
+
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (GameStates.gameState == GameStates.GAME) {
+            if(metropolis.getGrilleManager().getSelectedBuilding() != null || metropolis.getGrilleManager().isPlacingRoad()){
+                mouseX = e.getX();
+                mouseY = e.getY();
+            }
+            if (press) {
+                int currentX = e.getX();
+                int currentY = e.getY();
+                int dx = currentX - lastX;
+                int dy = currentY - lastY;
+                // on déplace la camera dans le sens opposé
+                metropolis.getCamera().move(-dx, -dy);
+                lastX = currentX;
+                lastY = currentY;
+            }
+            if (metropolis.getGrilleManager().isPlacingRoad()) {
+                int worldX = e.getX() + metropolis.getCamera().getX();
+                int worldY = e.getY() + metropolis.getCamera().getY();
+                int tileSize = GrilleManager.TILE_SIZE;
+                int gridX = worldX / tileSize;
+                int gridY = worldY / tileSize;
+                Road r = new Road(gridX, gridY);
+                if (metropolis.getGridController().isPlacementValid(r, gridX, gridY))
+                {
+                    metropolis.getGridController().placerRoute(gridX, gridY);
+                }
+            }
+        }
+    }
+
+
+@Override
+    public void mouseClicked(MouseEvent e) {
+ 
+        if (GameStates.gameState == GameStates.GAME) {
+            int worldX = e.getX() + metropolis.getCamera().getX();
+            int worldY = e.getY() + metropolis.getCamera().getY();
+            int tileSize = GrilleManager.TILE_SIZE;
+
+            if (PublicTransport.getTransport() == null) {
+                    if (e.getButton() == MouseEvent.BUTTON1) {
+
+                        if (metropolis.getGrilleManager().getSelectedCitizen() != null) {
+                            handleCitizen(metropolis, worldX, worldY);
+                        }
+
+                        else if (metropolis.isDestructionMode())
+                        {
+                            handleBuildingDestruction(worldX, worldY, tileSize, metropolis);
+                        }
+
+                        else if (metropolis.getGrilleManager().getSelectedBuilding() != null) {
+                            handleBuildingPlacement(worldX, worldY, tileSize, metropolis);
+                        }
+                        else if (metropolis.getGrilleManager().isPlacingRoad()) {
+                            int gridX = worldX / tileSize;
+                            int gridY = worldY / tileSize;
+                            Road r = new Road(gridX, gridY);
+                            if (metropolis.getGridController().isPlacementValid(r, gridX, gridY)) {
+                                metropolis.getGridController().placerRoute(gridX, gridY);
+                            }
+                        }
+                        else {
+                            handleBuildingConnectionsAndSelection(worldX, worldY, metropolis, e, tileSize);
+                        }
+                        // Gestion du bouton "i" des zones
+                        handleZoneInfoClick(worldX, worldY, metropolis, tileSize);
+    
+                    }
+                    else if (e.getButton() == MouseEvent.BUTTON3) {
+                        selectOrClearBuildingOnRightClick(worldX, worldY, metropolis);
+                    }
+                }
+                else {
+                    handlePublicTransportLink(worldX, worldY, metropolis);
+                }
+            
+        }else if (GameStates.gameState == GameStates.MENU) {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getMenu().mouseClicked(e.getX(), e.getY());
+            }
+        }
+        else if (GameStates.gameState == GameStates.BEGIN) {
+            if (e.getButton() == MouseEvent.BUTTON1) {
+                metropolis.getBegin().mouseClicked(e.getX(), e.getY());
+            }
+        }
+    }
+    
+    public boolean isDrawingCable() {
+        return isDrawingCable;
+    }
+    
+    public ElectricPole getCableStartPole() {
+        return cableStartPole;
+    }
+    
+
+     private boolean isInBuilding2(int x, int y, Building b) {
+        int bX = b.getXpos() * GrilleManager.TILE_SIZE;
+        int bY = b.getYpos() * GrilleManager.TILE_SIZE;
+        int size = GameConfig.structureSizes.get(b.getBuildingType()) * GrilleManager.TILE_SIZE;
+        return x >= bX &&
+                x <= bX + size &&
+                y >= bY &&
+                y <= bY + size;
+    }
+
+    private boolean isInBuilding(int x, int y, Building building) {
+        int tileSize = GrilleManager.TILE_SIZE;
+        int sizeMultiplier = GameConfig.structureSizes.getOrDefault(building.getBuildingType(), 1);
+        int buildingSize = sizeMultiplier * tileSize;
+    
+        int buildingX = building.getXpos() * tileSize;
+        int buildingY = building.getYpos() * tileSize;
+    
+        return x >= buildingX &&
+               x <= buildingX + buildingSize &&
+               y >= buildingY &&
+               y <= buildingY + buildingSize;
+    }
+
+    public int getMouseX() {
+        return mouseX;
+    }
+    public int getMouseY() {
+        return mouseY;
+    }
+    public void setMouseX(int x) { this.mouseX = x; }
+    public void setMouseY(int y) { this.mouseY = y; }
+
+
+    @Override public void mouseEntered(MouseEvent e) {}
+    @Override public void mouseExited(MouseEvent e) {}
+    @Override 
+    public void mouseMoved(MouseEvent e) {
+        if (metropolis.getGrilleManager().getSelectedBuilding() != null ||
+        metropolis.getGrilleManager().isPlacingRoad() ||
+        isDrawingCable) {
+        mouseX = e.getX();
+        mouseY = e.getY();
+    }
+    
+    }
+
+    private void handleBuildingPlacement(int worldX, int worldY, int tileSize, Metropolis metropolis) {
+        int gridX = worldX / tileSize;
+        int gridY = worldY / tileSize;
+
+        BuildingType selectedType = metropolis.getGrilleManager().getSelectedBuilding();
+        Building b = BuildingFactory.createBuilding(selectedType, gridX, gridY);
+
+        if (b != null &&
+            metropolis.getGridController().isPlacementValid(b, gridX, gridY) &&
+            metropolis.getGrilleManager().getEconomy().canAfford(b.getCostBuilding())) {
+
+            metropolis.getGridController().placerBatiment(b, gridX, gridY);
+            metropolis.getGrilleManager().addBuilding(b);
+            metropolis.getGrilleManager().getGrille().addBuilding(b);
+
+            if (b instanceof Prefecture) {
+                metropolis.getGrilleManager().setPrefecturePresent(true);
+            }
+        }
+    }
+
+    private void handleBuildingDestruction(int worldX, int worldY, int tileSize, Metropolis metropolis) {
+        int gridX = worldX / tileSize;
+        int gridY = worldY / tileSize;
+
+        Building b = metropolis.getGrilleManager().getGrille().getCase(gridX, gridY).getBuilding();
+
+        if (metropolis.getGridController().isSuppressionValid(gridX, gridY)) {
+            metropolis.getGridController().supprimerBatiment(b);
+            metropolis.setDestructionMode(false);
+            AlertMessage.hidePersistentAlert();
+            metropolis.getGrilleManager().getBuildings().remove(b);
+            for (Citizen c : b.getEmployees()) {
+                c.setJob(JobType.UNEMPLOYED);
+            }
+            if (b instanceof ResidentialBuilding) {
+                for (Citizen c : ((ResidentialBuilding)b).getResidents()) {
+                    c.setHomeless(true);
+                }
+            }
+
+            if (b instanceof Road) {
+                metropolis.getGridController().removeRoute(gridX, gridY);
+            } else if (b instanceof Prefecture) {
+                metropolis.getGrilleManager().updatePrefecturePresent();
+            }
+        }
+    }
+
+    private void handlePublicTransportLink(int worldX, int worldY, Metropolis metropolis) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+        for (Building b : buildings) {
+            if (b.getClass().equals(PublicTransport.getTransport().getClass()) && isInBuilding2(worldX, worldY, b)) {
+                if (PublicTransport.getTransport().getClass().equals(Airport.class)) {
+                    PublicTransport.linkAirport((Airport) PublicTransport.getTransport(), (Airport) b);
+                } else if (PublicTransport.getTransport().getClass().equals(BusStation.class)) {
+                    PublicTransport.linkBus((BusStation) PublicTransport.getTransport(), (BusStation) b);
+                } else if (PublicTransport.getTransport().getClass().equals(Subway.class)) {
+                    PublicTransport.linkSubway((Subway) PublicTransport.getTransport(), (Subway) b);
+                }
+                PublicTransport.setTransport(null);
+                return;
+            }
+        }
+        PublicTransport.setTransport(null);
+    }
+
+    private void handleCitizen(Metropolis metropolis, int worldX, int worldY) {
+        GrilleManager grilleManager = metropolis.getGrilleManager();
+        if (grilleManager.getSelectedCitizen() != null) {
+            if (grilleManager.isJob()) {
+                for (Building b : grilleManager.getBuildings()) {
+                    if (isInBuilding2(worldX, worldY, b)) {
+                        BuildingManager.hireStaff(b, grilleManager.getSelectedCitizen());
+                        break;
+                    }
+                }
+            }
+            else {
+                for (Building b : grilleManager.getBuildings()) {
+                    if (b instanceof ResidentialBuilding && isInBuilding2(worldX, worldY, b)) {
+                        BuildingManager.addResidents((ResidentialBuilding) b, grilleManager.getSelectedCitizen());
+                        break;
+                    }
+                }
+            }
+            grilleManager.setSelectedCitizen(null);
+            grilleManager.setJob(false);
+        }
+    }
+
+    private void handleElectricPoleConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof ElectricPole pole && isInBuilding2(worldX, worldY, bat)) {
+            // soit on initialise le départ du câble
+            if (cableStartPole == null) {
+                cableStartPole = pole;
+                isDrawingCable = true;
+                AlertMessage.hidePersistentAlert();
+                AlertMessage.showAlert(" Début du câble depuis un poteau ", metropolis, true);
+            }
+            // soit on tente la connexion vers un second poteau
+            else {
+                // si c'est le même, connectTo renverra false et affichera le bon message
+                boolean success = cableStartPole.connecterVers(pole.getXpos(), pole.getYpos(), metropolis.getGrilleManager());
+                if (success) {
+                    AlertMessage.show(" Cable connecté ", metropolis);
+                } else {
+                    AlertMessage.show(" Cable Refusé ", metropolis);
+                }
+                isDrawingCable = false;
+                cableStartPole = null;
+            }
+            return; // on sort, pas de gestion de sélection de bâtiment après
+        }
+    }
+
+    private void handleFactoryConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof ElectricalFactory factory && isInBuilding2(worldX, worldY, bat)) {
+            if (cableStartPole != null && !factory.getConnectedPoles().contains(cableStartPole)) {
+                factory.connectToPole(cableStartPole);
+                AlertMessage.show(" Factory relié au poteau ", metropolis);
+            } else {
+                AlertMessage.show(" Deja connecté", metropolis);
+            }
+            isDrawingCable = false;
+            cableStartPole = null;
+            return;
+        }
+    }
+
+    private void handlePowerPlantConnection(Building bat, int worldX, int worldY, Metropolis metropolis) {
+        if (bat instanceof PowerPlant plant && isInBuilding2(worldX, worldY, bat)) {
+            if (cableStartPole != null && !plant.getConnectedPoles().contains(cableStartPole)) {
+                plant.connectToPole(cableStartPole);
+                AlertMessage.show(" Centrale reliée au poteau ", metropolis);
+            } else {
+                AlertMessage.show(" Déjà connecté ", metropolis);
+            }
+            isDrawingCable = false;
+            cableStartPole = null;
+            return;
+        }
+    }
+
+    private void handleBuildingConnectionsAndSelection(int worldX, int worldY, Metropolis metropolis, MouseEvent e, int tileSize) {
+        // metropolis.getGrilleManager().mouseClicked(e.getX(), e.getY());
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+        for (Building bat : buildings) {
+            handleElectricPoleConnection(bat, worldX, worldY, metropolis);
+            handleFactoryConnection(bat, worldX, worldY, metropolis);
+            handlePowerPlantConnection(bat, worldX, worldY, metropolis);
+        }
+        boolean buildingSelected = false;
+        for (Building bat : buildings) {
+            int bx = bat.getXpos() * tileSize;
+            int by = bat.getYpos() * tileSize;
+            if (worldX >= bx && worldX < bx + tileSize && worldY >= by && worldY < by + tileSize) {
+                metropolis.getGrilleManager().setBatimentSelectionne(bat);
+                buildingSelected = true;
+                break;
+            }
+        }
+        if (!buildingSelected) {
+            metropolis.getGrilleManager().setSelectedBuilding(null);
+        }
+    }
+
+    private void handleZoneInfoClick(int worldX, int worldY, Metropolis metropolis, int tileSize) {
+        boolean zoneInfoClicked = false;
+        for (ZoneStatistique zone : metropolis.getGrilleManager().getZones()) {
+            int infoX = zone.getX() * tileSize + zone.getWidth() * tileSize - 20;
+            int infoY = zone.getY() * tileSize + 5;
+            if (worldX >= infoX && worldX <= infoX + 15 &&
+                worldY >= infoY && worldY <= infoY + 15) {
+                metropolis.getScreen().setHoveredZone(zone);
+                metropolis.getScreen().setShowZoneInfo(true);
+                zoneInfoClicked = true;
+                break;
+            }
+        }
+        if (!zoneInfoClicked) {
+            metropolis.getScreen().setShowZoneInfo(false);
+        }
+    }
+
+    private void selectOrClearBuildingOnRightClick(int worldX, int worldY, Metropolis metropolis) {
+        List<Building> buildings = metropolis.getGrilleManager().getBuildings();
+
+        for (Building b : buildings) {
+            if (isInBuilding2(worldX, worldY, b)) {
+                ActionButton.setSelectedBuilding(b);
+                return;
+            }
+        }
+
+        ActionButton.hidePanel();
+        metropolis.getScreen().hideBuildingInfo();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
