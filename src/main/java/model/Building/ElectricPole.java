@@ -68,7 +68,6 @@ public class ElectricPole extends Building {
         }
     
         if (targetPole == null) {
-            // System.out.println("❌ Connexion refusée : aucun poteau trouvé à (" + xDest + "," + yDest + ")");
             return false;
         }
     
@@ -80,7 +79,6 @@ public class ElectricPole extends Building {
     
         // 4. Vérifie que la connexion n'existe pas déjà
         if (connectedPoles.contains(targetPole)) {
-            // System.out.println("❌ Connexion refusée : les poteaux sont déjà connectés.");
             return false;
         }
     
@@ -88,7 +86,6 @@ public class ElectricPole extends Building {
         connectedPoles.add(targetPole);
         targetPole.getConnectedPoles().add(this);
     
-        // System.out.println("✅ Connexion créée entre (" + xStart + "," + yStart + ") et (" + xDest + "," + yDest + ")");
         return true;
     }
         @Override

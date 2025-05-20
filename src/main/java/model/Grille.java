@@ -130,7 +130,6 @@ public class Grille {
             return true;
         }
         if (!estZoneCompatible(b, x, y, size)) {
-            // System.out.println("⚠ Le bâtiment n’est pas compatible avec la zone !");
             return false;
         }
         return !estAdjacentIncompatible(b, x, y);

@@ -69,9 +69,7 @@ public class SatisfactionManager {
         int count = 0;
         if (utilityManager.hasElectricity()) {
             count += 50;
-        } else if (utilityManager.hasWater()) {
-            count += 50;
-        }
+        } 
         return count;
     }
 

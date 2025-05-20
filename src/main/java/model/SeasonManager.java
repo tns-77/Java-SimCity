@@ -71,7 +71,6 @@ public class SeasonManager {
     private void changeSeason() {
         Season[] seasons = Season.values();
         currentSeason = seasons[(currentSeason.ordinal() + 1) % seasons.length];
-        // System.out.println("Nouvelle saison : " + currentSeason.name);
         grilleManager.getGrille().expandForestBFS();
     }
 

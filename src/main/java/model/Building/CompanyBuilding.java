@@ -1,7 +1,6 @@
 package main.java.model.Building;
 
 import java.util.ArrayList;
-
 import main.java.model.BuildingType;
 import main.java.model.Citizen;
 
@@ -57,7 +56,6 @@ public class CompanyBuilding extends Building {
      * </p>
      */
     public void operate() {
-        System.out.println("L'entreprise fonctionne.");
     }
 
     
@@ -133,7 +131,6 @@ public class CompanyBuilding extends Building {
         setHumanCapacity((int) (getHumanCapacity() * 1.1));
         setRevenue(getRevenue() * 1.15);
         setOperationalCost(getOperationalCost() * 0.95);
-        System.out.println("Le bâtiment a été amélioré au niveau " + getLevel() + " !");
     }
 
     public double getPollutionLevel() {

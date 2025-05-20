@@ -32,32 +32,26 @@ public class Time {
             cycleDuration,
             TimeUnit.SECONDS
         );
-        // System.out.println("Cycles démarrés avec une durée de " + cycleDuration + " secondes.");
     }
 
     public void stopTimeCycles() {
         scheduler.shutdown();
-        // System.out.println("Cycles arrêtés.");
     }
 
     private void executeCycleActions() {
         cycleCount++; // Incrémenter le compteur à chaque cycle
         long startTime = System.currentTimeMillis();
-        // System.out.println("Déclenchement du cycle à : " + startTime);
         for (Runnable action : cycleActions) {
             try {
                 new Thread(() -> {
                     long actionStartTime = System.currentTimeMillis();
                     action.run();
                     long actionEndTime = System.currentTimeMillis();
-                    // System.out.println("Action terminée en : " + (actionEndTime - actionStartTime) + " ms");
                 }).start();
             } catch (Exception e) {
-                // System.err.println("Erreur lors de l'exécution d'une action : " + e.getMessage());
             }
         }
         long endTime = System.currentTimeMillis();
-        // System.out.println("Cycle terminé en : " + (endTime - startTime) + " ms");
     }
 
     public void executeCycleActions2() {

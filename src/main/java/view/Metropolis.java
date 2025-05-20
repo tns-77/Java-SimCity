@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -547,7 +546,6 @@ public class Metropolis extends JFrame {
 
     private void advanceTime(int seconds) {
         // Implémentez la logique pour avancer le temps
-        System.out.println("Avance le temps de " + seconds + " secondes");
         // Exemple : déclencher manuellement les actions du timer
         grilleManager.getGameTime().executeCycleActions2();
         // Raccourcir seulement 50 % du saut sur les désastres naturels

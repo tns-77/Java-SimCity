@@ -365,7 +365,6 @@ public abstract class Building {
                     for (Citizen c : res.getResidents()) {
                         
                         totalCitizenIncome += c.getRevenu();
-                        System.out.println(c.getLastName()+"la somme des valeurs salariales"+totalCitizenIncome);
                     }
                 }
             }
