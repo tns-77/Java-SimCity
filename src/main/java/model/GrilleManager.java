@@ -177,11 +177,28 @@ public class GrilleManager {
 
         private void updateSkillPoints() {
             double generated = 0;
+        
             for (Building b : buildings) {
-                generated += b.generateSkillPoints(this);
+                if (b instanceof School) {
+                    int covered = b.countCitizensInRadius(buildings);
+                    int students = (int)(covered * 0.10);      
+                    generated += students * 0.5;               
+                }
+                else if (b instanceof University) {
+                    int covered = b.countCitizensInRadius(buildings);
+                    int students = (int)(covered * 0.15);      
+                    generated += students * 0.75;              
+                }
+                else if (b instanceof Library) {
+                    int covered = b.countCitizensInRadius(buildings);
+                    int visitors = (int)(covered * 0.05);      
+                    generated += visitors * 0.3;               
+                }
             }
+        
             addSkillPoints(generated);
         }
+        
         
         
 
