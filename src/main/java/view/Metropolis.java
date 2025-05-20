@@ -897,4 +897,9 @@ public class Metropolis extends JFrame {
     public void updateEconomy() {
         economy.setText(grilleManager.getEconomy().getBudget() + " $");
     }
+
+    public JPanel getLeftPanel() {
+        return leftPanel;
+    }
+    
 }

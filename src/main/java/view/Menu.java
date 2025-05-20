@@ -26,12 +26,7 @@ public class Menu extends JPanel{
 
     public void mouseClicked(int x, int y) {
         if (bPlay.contains(x, y)) {
-            metropolis.initWindow2();
             GameStates.gameState = GameStates.BEGIN; // Changer l'état du jeu
-            metropolis.showTimerButtons(); // Afficher le bouton du timer
-            // Forcer l'état "en cours" au démarrage
-            metropolis.setTimerRunning(true);
-            metropolis.startGame2(); // Démarrer le jeu et le cycle de temps
             metropolis.getScreen().requestFocus();
         }
         else if (bQuit.contains(x, y)) {
