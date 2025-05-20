@@ -60,10 +60,10 @@ public class EducationStatCalculator {
         if (besoin == 0) return 0;
 
         // Calcul du score d'éducation, avec un plafonnement à 100
-        double education = (scoreTotal / besoin) * 100;
+        double education = (scoreTotal / besoin) ;
         
         // Retourne le score d'éducation plafonné à 100 si nécessaire
-        return Math.min(education, 100);
+        return education;
     }
 }
 
