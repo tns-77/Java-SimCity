@@ -76,24 +76,24 @@ public class GameConfig {
         // --- Initialisation des tailles des bâtiments ---
         structureSizes.put(BuildingType.HOUSE, 2); // Maison = 2x2
         structureSizes.put(BuildingType.FACTORY_CHEMICAL, 3); // Usine chimique = 3x3
-        structureSizes.put(BuildingType.POLICE, 3); // Poste de police = 3x3
-        structureSizes.put(BuildingType.HOSPITAL, 5); // Hôpital = 5x5
+        structureSizes.put(BuildingType.POLICE, 2); // Poste de police = 3x3
+        structureSizes.put(BuildingType.HOSPITAL, 2); // Hôpital 
         structureSizes.put(BuildingType.SCHOOL, 2); // École = 2x2
         structureSizes.put(BuildingType.POST, 2); // Bureau de poste = 2x2
         structureSizes.put(BuildingType.FIRE_STATION, 3); // Caserne de pompiers = 3x3
-        structureSizes.put(BuildingType.AIRPORT,7);
+        structureSizes.put(BuildingType.AIRPORT,5);
         structureSizes.put(BuildingType.WATER_TREATMENT, 2);
         structureSizes.put(BuildingType.BUSSTATION, 1);
         structureSizes.put(BuildingType.SUBWAY, 1);
         structureSizes.put(BuildingType.ROAD, 1);
         structureSizes.put(BuildingType.ELECTRIC_POLE, 1);
 
-        structureSizes.put(BuildingType.WATER_TREATMENT, 3);
-        structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 3);
+        structureSizes.put(BuildingType.WATER_TREATMENT, 2);
+        structureSizes.put(BuildingType.FACTORY_ELECTRONICS, 2);
         structureSizes.put(BuildingType.SOCIALHOUSING, 2);
         structureSizes.put(BuildingType.HOUSEBUILDING, 2);
         structureSizes.put(BuildingType.MAYOR, 2);
-        structureSizes.put(BuildingType.PRISON, 3);
+        structureSizes.put(BuildingType.PRISON, 2);
         structureSizes.put(BuildingType.LIBRARY, 2);
         structureSizes.put(BuildingType.POWER_PLANT, 2);
         structureSizes.put(BuildingType.WATER_TOWER, 2);
@@ -151,27 +151,7 @@ public class GameConfig {
         tileCost.put(BuildingType.PARK,               new Park(0, 0).getCostBuilding());
         tileCost.put(BuildingType.MALL,               new Mall(0, 0).getCostBuilding());
 
-         // --- Initialisation des temps de construction en tours ---
-        buildingConstructionTime.put(BuildingType.POLICE, 20);
-        buildingConstructionTime.put(BuildingType.FIRE_STATION, 10);
-        buildingConstructionTime.put(BuildingType.HOSPITAL, 10);
-        buildingConstructionTime.put(BuildingType.SCHOOL, 10);
-        buildingConstructionTime.put(BuildingType.HOUSE, 5);
-        buildingConstructionTime.put(BuildingType.MAYOR, 10);
-        buildingConstructionTime.put(BuildingType.AIRPORT, 12);
-        buildingConstructionTime.put(BuildingType.BUSSTATION, 10);
-        buildingConstructionTime.put(BuildingType.SUBWAY, 10);
-        buildingConstructionTime.put(BuildingType.ROAD, 10);
-        buildingDestructionTime.put(BuildingType.POLICE, 20);
-        buildingDestructionTime.put(BuildingType.FIRE_STATION, 10);
-        buildingDestructionTime.put(BuildingType.HOSPITAL, 10);
-        buildingDestructionTime.put(BuildingType.SCHOOL, 10);
-        buildingDestructionTime.put(BuildingType.HOUSE, 5);
-        buildingDestructionTime.put(BuildingType.MAYOR, 10);
-        buildingDestructionTime.put(BuildingType.AIRPORT, 12);
-        buildingDestructionTime.put(BuildingType.BUSSTATION, 10);
-        buildingDestructionTime.put(BuildingType.SUBWAY, 10);
-        buildingDestructionTime.put(BuildingType.ROAD, 10);
+
 
 
     }

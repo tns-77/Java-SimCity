@@ -6,7 +6,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -73,13 +72,7 @@ public class SaveManager {
 
             writer.write("Buildings:\n");
             for (Building building : gameState.getBuildings()) {
-                // if(building instanceof CompanyBuilding)
-                // writer.write(((CompanyBuilding)building).toString() + "\n");
-                // else if (building instanceof SocialHousing) {
-                //     writer.write(((SocialHousing)building).toString() + "\n");
-                // }else{
-                //     writer.write(building.toString());
-                // }
+
                 writer.write(building.toString() + "\n");
                 writer.write(building.employeesToString() + "\n");
                 BuildingType type = building.getBuildingType();

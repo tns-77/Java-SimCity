@@ -20,7 +20,6 @@ public class GameEngine implements Runnable {
     }
 
     private void updateGame() {
-        // on mettra les differentes  logiques du jeu (déplacement, construction...)
     }
 
     @Override
