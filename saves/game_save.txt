@@ -334,9 +334,9 @@ Buildings:
 
 9,38,0,false,false,50000,2000,100,10,1,2,false,false,5.0,POST,0.0,0.0,6,0.0,0.0,0.0,0.5,POST
 
-18,38,300,false,false,300000,120000,100,10,1,2,false,false,4.0,UNIVERSITY,0.0,0.0,4,0.0,0.0,-236000.0,0.5,null
+18,38,300,false,false,300000,120000,100,10,1,2,false,false,4.0,UNIVERSITY,0.0,0.0,4,0.0,0.0,-236000.0,0.5,UNIVERSITY
 
-18,38,300,false,false,300000,120000,100,10,1,2,false,false,4.0,UNIVERSITY,0.0,0.0,4,0.0,0.0,-236000.0,0.5,null
+18,38,300,false,false,300000,120000,100,10,1,2,false,false,4.0,UNIVERSITY,0.0,0.0,4,0.0,0.0,-236000.0,0.5,UNIVERSITY
 
 43,10,50,false,false,10000,5000,100,10,1,5,false,false,50.0,BUSSTATION,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0
 

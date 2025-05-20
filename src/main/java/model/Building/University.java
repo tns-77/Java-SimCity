@@ -27,6 +27,7 @@ public class University extends ServiceBuilding {
         setcoverage(300);
 
         setBuildingType(BuildingType.UNIVERSITY);
+        setServiceType(ServiceType.UNIVERSITY);
     }
 
     
