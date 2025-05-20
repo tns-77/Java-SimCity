@@ -25,6 +25,7 @@ public class Library extends ServiceBuilding {
         setPolution(5);
         setcoverage(150);
         setBuildingType(BuildingType.LIBRARY);
+        setServiceType(ServiceType.LIBRARY);
     }
 
     public Library(String[] parts, ArrayList<Citizen> employee) {

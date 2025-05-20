@@ -26,6 +26,7 @@ public class Prefecture extends ServiceBuilding {
         setcoverage(0);
 
         setBuildingType(BuildingType.PREFECTURE);
+        setServiceType(ServiceType.PREFECTURE);
     }
 
     public Prefecture(String[] parts, ArrayList<Citizen> employee) {

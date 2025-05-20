@@ -25,7 +25,7 @@ public class Prison extends ServiceBuilding {
         setPolution(30);
         setBuildingType(BuildingType.PRISON);
         setcoverage(150);
-
+        setServiceType(ServiceType.PRISON);
 
         
     }

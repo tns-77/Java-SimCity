@@ -27,6 +27,7 @@ public class Bank extends ServiceBuilding {
         setBuildingType(BuildingType.BANK);
         setFunds(100000);
         setRevenue(0);
+        setServiceType(ServiceType.BANK);
     }
 
     public Bank(String[] parts, ArrayList<Citizen> employee){

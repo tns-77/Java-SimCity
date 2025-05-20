@@ -24,7 +24,7 @@ public class Mayor extends ServiceBuilding {
         setCostMaintainingBuilding(5000);   
         setPolution(30);
         setBuildingType(BuildingType.MAYOR);
-
+        setServiceType(ServiceType.MAYOR);
     }
 
     public Mayor(String[] parts, ArrayList<Citizen> employee) {

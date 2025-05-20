@@ -5,6 +5,10 @@ package main.java.model.Building;
  * Inclut des services essentiels pour la gestion de la ville comme la mairie, la police, la prison, le poste et la bibliothèque.
  */
 public enum ServiceType {
+    SCHOOL,
+    BANK,
+    GRAVEYARD,
+    PREFECTURE,
     MAYOR,       // Mairie
     POLICE,      // Police
     PRISON,      // Prison

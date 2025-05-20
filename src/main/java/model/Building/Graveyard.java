@@ -25,6 +25,7 @@ public class Graveyard extends ServiceBuilding {
         setPolution(5);
         setcoverage(50);
         setBuildingType(BuildingType.GRAVEYARD);
+        setServiceType(ServiceType.GRAVEYARD);
     }
     public Graveyard(String[] parts, ArrayList<Citizen> employee) {
         super(parts, employee);

@@ -25,7 +25,7 @@ public class Police extends ServiceBuilding {
         setPolution(30);
         setcoverage(300);
         setBuildingType(BuildingType.POLICE);
-
+        setServiceType(ServiceType.POLICE);
     }
 
     public Police(String[] parts, ArrayList<Citizen> employee) {

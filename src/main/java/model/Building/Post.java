@@ -25,6 +25,7 @@ public class Post extends ServiceBuilding {
         setcoverage(0);
 
         setBuildingType(BuildingType.POST);
+        setServiceType(ServiceType.POST);
     }
 
     public Post(String[] parts, ArrayList<Citizen> employee) {
