@@ -17,8 +17,17 @@ public class CitizenManagerDialog extends JDialog {
         
         setLayout(new BorderLayout());
 
+        
+
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JLabel pointsLabel = new JLabel("Points métier disponibles : " 
+            + metropolis.getGrilleManager().getSkillPointPool());
+        topPanel.add(pointsLabel);
+        add(topPanel, BorderLayout.NORTH);
+
         JPanel gridPanel = new JPanel();
         gridPanel.setLayout(new GridLayout(0, 1, 10, 10));
+        
         
         for (Citizen c : metropolis.getGrilleManager().getPopulation()) {
             JPanel citizenRow = new JPanel();
@@ -57,6 +66,12 @@ public class CitizenManagerDialog extends JDialog {
 
             JButton hireButton = new JButton("Hire");
             JButton fireButton = new JButton("Fire");
+            JButton assignJobButton = new JButton("Changer Métier");
+            assignJobButton.setFocusable(false);
+            buttonPanel.add(assignJobButton);
+
+
+
 
             hireButton.setMinimumSize(new Dimension(67, 30));
             fireButton.setMinimumSize(new Dimension(67, 30));
@@ -79,6 +94,50 @@ public class CitizenManagerDialog extends JDialog {
                 hireButton.setVisible(true);
                 fireButton.setVisible(false);
             });
+            assignJobButton.addActionListener(e -> {
+                // 1) Affiche la liste des métiers de JobType
+                JobType[] options = JobType.values();
+                JobType current = c.getJob();
+                JobType chosen = (JobType) JOptionPane.showInputDialog(
+                    this,
+                    "Sélectionnez un métier :",
+                    "Attribution de métier",
+                    JOptionPane.PLAIN_MESSAGE,
+                    null,
+                    options,
+                    current
+                );
+                if (chosen == null || chosen == current) return;
+            
+                int cost;
+                switch (chosen) {
+                    case GENERAL_WORKER   -> cost = 1;
+                    case MEDECIN    -> cost = 3;
+                    case ENGINEER  -> cost = 3;
+                    case EMPLOYEE    -> cost = 2;
+                    default        -> cost = 0;  // UNEMPLOYED ou autre
+                }
+            
+                if (!metropolis.getGrilleManager().consumeSkillPoints(cost)) {
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Pas assez de points métiers (restants : "
+                        + metropolis.getGrilleManager().getSkillPointPool() + ").",
+                        "Points insuffisants",
+                        JOptionPane.WARNING_MESSAGE
+                    );
+                    return;
+                }
+            
+                // 4) Applique le nouveau métier et mets à jour l'affichage
+                c.setJob(chosen);           // ou c.setJob(chosen)
+                job.setText(chosen.toString());   // ton JLabel 'job'
+                pointsLabel.setText("Points métier disponibles : "
+                    + metropolis.getGrilleManager().getSkillPointPool());
+            });
+
+            
+            
 
             buttonPanel.add(hireButton);
             buttonPanel.add(fireButton);

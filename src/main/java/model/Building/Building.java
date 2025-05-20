@@ -196,22 +196,47 @@ public abstract class Building {
     
         Set<Building> buildingsDéjàTouchés = new HashSet<>();
 
-for (Case targetCase : casesInSquare) {
-    int dx = targetCase.getX() - xpos;
-    int dy = targetCase.getY() - ypos;
-    if (dx * dx + dy * dy <= radiusSquared) {
-        Building targetBuilding = targetCase.getBuilding();
-        if (targetBuilding != null && buildingsDéjàTouchés.contains(targetBuilding)) continue;
+            for (Case targetCase : casesInSquare) {
+                int dx = targetCase.getX() - xpos;
+                int dy = targetCase.getY() - ypos;
+                if (dx * dx + dy * dy <= radiusSquared) {
+                    Building targetBuilding = targetCase.getBuilding();
+                    if (targetBuilding != null && buildingsDéjàTouchés.contains(targetBuilding)) continue;
 
-        applyEffect(targetCase, targetBuilding, dx, dy);
+                    applyEffect(targetCase, targetBuilding, dx, dy);
 
-        if (targetBuilding != null)
-            buildingsDéjàTouchés.add(targetBuilding);
-    }
-}
+                    if (targetBuilding != null)
+                        buildingsDéjàTouchés.add(targetBuilding);
+                }
+            }
 
         
     }
+
+    public double generateSkillPoints(GrilleManager grille) {
+        return 0;
+    }
+
+ 
+        public int countCitizensInRadius(List<Building> allBuildings) {
+            double radiusInTiles = getCoverage() / (double) GrilleManager.TILE_SIZE;
+            double radiusSquared = radiusInTiles * radiusInTiles;
+            int count = 0;
+
+            for (Building other : allBuildings) {
+                // On ne parcourt que les bâtiments résidentiels
+                if (other instanceof ResidentialBuilding res) {
+                    double dx = other.getXpos() - this.getXpos();
+                    double dy = other.getYpos() - this.getYpos();
+                    // distance au carré en tuiles
+                    if (dx*dx + dy*dy <= radiusSquared) {
+                        count += res.getResidents().size();
+                    }
+                }
+            }
+            return count;
+        }
+
     
     private void applyEffect(Case targetCase, Building targetBuilding, int dx, int dy) {
         double distance = Math.sqrt(dx * dx + dy * dy);
@@ -268,6 +293,9 @@ for (Case targetCase : casesInSquare) {
     private double boundDouble(double value) {
         return Math.max(0, Math.min(1, value));
     }
+
+    
+    
 
     public void performMonthlyFinancialUpdate(Economy economy, List<Building> allBuildings, double taxRate, double subsidyAmount) {
         if (isDestroyed()) return;

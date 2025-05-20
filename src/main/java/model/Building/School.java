@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.model.BuildingType;
 import main.java.model.Citizen;
+import main.java.model.GrilleManager;
 
 /**
  * Représente une école dans le jeu.
@@ -39,6 +40,19 @@ public List<InfluenceEffect> getInfluenceProfile() {
         new InfluenceEffect(InfluenceType.CITIZEN_HAPPINESS, 3, 1.0, ResidentialBuilding.class)
     );
 }
+
+
+        
+    public double generateSkillPoints(GrilleManager grille) {
+        double attendanceRate  = 0.10;
+        double pointsPerStudent = 0.5;
+        List<Building> all = grille.getBuildings();
+        int coveredCitizens = countCitizensInRadius(all);
+        int attending = (int)(coveredCitizens * attendanceRate);
+
+        return attending * pointsPerStudent;
+    }
+
 
     
 
