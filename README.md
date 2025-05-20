@@ -10,11 +10,13 @@ git clone git@moule.informatique.univ-paris-diderot.fr:vr1-b/2025-vr1-b-metropol
 
 Pour compiler le projet :
 
-
+cd src
+javac -d bin main/java/**/*.java
 
 Pour exécuter le projet :
 
-
+cd bin
+java main.java.view.Metropolis
 
 # Auteurs
  - Bounzou Kenz
