@@ -1,14 +1,8 @@
 package main.java.controller;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JLayeredPane;
-import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import main.java.model.GrilleManager;
-import main.java.view.EventDescriptionPanel;
 import main.java.view.Metropolis;
 
 public class EventController {

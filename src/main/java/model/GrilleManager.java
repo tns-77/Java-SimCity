@@ -1,6 +1,5 @@
 package main.java.model;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -48,6 +47,7 @@ public class GrilleManager {
     private SeasonManager seasonManager;
     private Time gameTime;
     private Time gameTime2;
+    private Time gameTime3;
     private boolean placingRoad;
     private Building batimentSelectionne;
     private ElectricNetworkGraph electricGraph;
@@ -90,6 +90,7 @@ public class GrilleManager {
 
         gameTime = new Time(24);
         gameTime2 = new Time(1);
+        gameTime3=new Time(10);
         newPopulationRefresh = new Time(10);
 
         // Enregistrer l'action de production pour tous les bâtiments
@@ -119,18 +120,29 @@ public class GrilleManager {
                 dayCounter = 0;
             }
         });
+
+        gameTime3.addCycleAction(() -> {
+            for (Building building : buildings) {
+                if (building instanceof ResidentialBuilding r) {
+                    BuildingManager.applyStructuralHappinessEffects(r);
+                }
+            }
+            mettreAJourZones();
+            appliquerInfluences();
+            mettreAJourAlimentationElectrique();            
+        });
         
         initPopulation();
 
         gameTime2.addCycleAction(() -> {
             String problem = statisticsnotwell();
             if(problem!="") {
-                System.out.println("A");
+                // System.out.println("A");
                 metropolis.afficherProblem(problem);
 
                 Timer timer = new Timer(5000, e -> {
                     metropolis.effacerProblem();
-                    System.out.println("B");
+                    // System.out.println("B");
                     ((Timer)e.getSource()).stop(); // Arrêter le timer
                 });
 
@@ -154,6 +166,7 @@ public class GrilleManager {
             }
         });
         gameTime.startTimeCycles(); // Démarrer le cycle de temps
+        gameTime3.startTimeCycles();
         gameTime2.startTimeCycles();
     }
 

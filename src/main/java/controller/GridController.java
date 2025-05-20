@@ -23,7 +23,6 @@ public class GridController {
         
         if (!(grille.isPlacementValid(b,x, y,size)))
         {
-            System.out.println(false);
             return false ;
         }
         //Règle 1 : on peut pas placer une maison à coté d'une usine
@@ -37,14 +36,12 @@ public class GridController {
                     if ((voisin.getBuilding().getBuildingType() == BuildingType.FACTORY_CHEMICAL && b.getBuildingType() == BuildingType.HOUSE) ||
                         (voisin.getBuilding().getBuildingType() == BuildingType.HOUSE && b.getBuildingType() == BuildingType.FACTORY_CHEMICAL))
                     {
-                        System.out.println(false);
 
                         return false ;
                     }
                 }
             }
         }
-        System.out.println(true);
 
         return true ;
     } 

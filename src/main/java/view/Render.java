@@ -3,8 +3,6 @@ package main.java.view;
 import java.awt.*;
 import java.util.List;
 
-import javax.swing.ImageIcon;
-
 import main.java.model.*;
 import main.java.model.Building.*;
 
@@ -22,8 +20,6 @@ public class Render {
 
         if (GameStates.gameState == GameStates.GAME) {
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
-            
-            drawMapExterior(g2);
 
             drawMap(g2);
             drawBuildings(g2);
@@ -45,7 +41,7 @@ public class Render {
             drawVehicule(g2);
             showButtons();
             updateActionPanel();
-
+            metropolis.updateEconomy();
         } else if (GameStates.gameState == GameStates.MENU) {
             metropolis.getMenu().render(g);
             hideButtons();
@@ -57,92 +53,26 @@ public class Render {
 
     }
 
-    private void drawMapExterior(Graphics2D g) {
+    private void drawMap(Graphics2D g) {
         int[][] grille = metropolis.getMapExterior().getGrille();
-        Image water = new ImageIcon(Metropolis.findValidPath("asset/Water/Water.png")).getImage();
+        int tileSize = GrilleManager.TILE_SIZE;
+        int range = Camera.RANGE;
+
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[0].length; j++) {
                 if (grille[i][j] != 0) {
-                    g.drawImage(water, i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
-                    ImageIcon imageIcon = null;
-                    Image img = null;
-                    switch (grille[i][j]) {
-                        case 1:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water2.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 2:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration1.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 3:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration2.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 4:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration3.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 5:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration4.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 6:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration5.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 7:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration6.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 8:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration7.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 9:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration8.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 10:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration9.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 11:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration10.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 12:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration11.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 13:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration12.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 14:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration13.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 15:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration14.png");
-                            img = imageIcon.getImage();
-                            break;
-                        case 16:
-                            imageIcon = new ImageIcon("2025-vr1-b-metropolis/asset/Water/Water_Decoration15.png");
-                            img = imageIcon.getImage();
-                            break;
+                    if (grille[i][j] == -1) {
+                        g.drawImage(MapExterior.IMGS[0], i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
                     }
-                    g.drawImage(img, i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
+                    else if (1 <= grille[i][j] && grille[i][j] <= 16) {
+                        Image img = MapExterior.IMGS[grille[i][j]];
+                        g.drawImage(img, i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
+                    }
+                    metropolis.getMapExterior().updateDecoration(i, j);
                 }
-            }
-        }
-        metropolis.getMapExterior().updateDecoration();
-    }
-
-    private void drawMap(Graphics2D g) {
-        for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
-            for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
-                drawTile(g, i, j);
+                else {
+                    drawTile(g, i - (range / tileSize), j - (range / tileSize));
+                }
             }
         }
     }
@@ -247,9 +177,10 @@ public class Render {
             };
 
             boolean isHovered = false;
-            if (metropolis.getScreen().getMousePosition() != null) {
-                int mouseX = metropolis.getScreen().getMousePosition().x + metropolis.getCamera().getX();
-                int mouseY = metropolis.getScreen().getMousePosition().y + metropolis.getCamera().getY();
+            Point mousePosition = metropolis.getScreen().getMousePosition();
+            if (mousePosition != null) {
+                int mouseX = mousePosition.x + metropolis.getCamera().getX();
+                int mouseY = mousePosition.y + metropolis.getCamera().getY();
                 int tileX = mouseX / tileSize;
                 int tileY = mouseY / tileSize;
                 isHovered = zone.containsTile(tileX, tileY);
@@ -341,14 +272,6 @@ public class Render {
         if (graph.hasCycle()) {
             List<Point> cycle = graph.getCyclePath();
             if (car == null) car = new Car(cycle);
-            for (int i = 0; i < cycle.size() - 1; i++) {
-                Point p1 = cycle.get(i);
-                Point p2 = cycle.get(i + 1);
-                g.drawLine(p1.x * 30 + 15, p1.y * 30 + 15, p2.x * 30 + 15, p2.y * 30 + 15);
-            }
-            Point p1 = cycle.get(cycle.size() - 1);
-            Point p2 = cycle.get(0);
-            g.drawLine(p1.x * 30 + 15, p1.y * 30 + 15, p2.x * 30 + 15, p2.y * 30 + 15);
             car.update();
             car.draw(g);
         }

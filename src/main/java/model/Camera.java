@@ -1,10 +1,8 @@
 package main.java.model;
 
-import main.java.view.Metropolis;
-
 public class Camera {
 
-    public static final int RANGE = 600;
+    public static final int RANGE = 300;
 
     private int x;
     private int y;

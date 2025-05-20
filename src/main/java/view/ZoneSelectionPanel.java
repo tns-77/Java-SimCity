@@ -25,7 +25,7 @@ public class ZoneSelectionPanel extends JPanel {
     private JButton createZoneButton(String label, String type) {
         JButton button = new JButton(label);
         button.addActionListener(e -> {
-            System.out.println("Zone sélectionnée : " + type);
+            // System.out.println("Zone sélectionnée : " + type);
             metropolis.getZoneSelectionController().activatezone(type);
             metropolis.getScreen().requestFocusInWindow();
 

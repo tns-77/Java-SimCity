@@ -1,7 +1,5 @@
 package main.java.model;
 
-import main.java.model.Building.*;
-
 public class EconomyCrisis extends PoliticalEvent {
     
     public EconomyCrisis(Grille grille, ResourceManager resourceManager, GrilleManager grilleManager) {
