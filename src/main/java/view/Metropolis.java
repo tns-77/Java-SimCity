@@ -714,6 +714,11 @@ public class Metropolis extends JFrame {
         timeLabel.setText(currentTime.format(TIME_FMT));
     }
 
+    public LocalDate getSimulationDate() {
+        long totalSec = (long)(totalSimMillis/1000);
+        long days     = totalSec / 86_400L;
+        return SIM_START_DATE.plusDays(days);
+    }
 
     public Render getRender() {
         return render;
