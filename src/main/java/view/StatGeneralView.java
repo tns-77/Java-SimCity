@@ -4,6 +4,7 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import main.java.model.*;
+import main.java.model.Building.Building;
 
 /**
  * {@code StatGeneralView} est un panneau Swing affichant les statistiques générales
@@ -14,6 +15,16 @@ public class StatGeneralView extends JPanel {
 
     private final GrilleManager grilleManager;
     private final javax.swing.Timer refreshTimer;
+    private long oldBuget;
+    private long totalDepenses;
+    private int homeless = 0;
+    private int population = 0;
+    private int zones = 0;
+    private int zonesR = 0;
+    private int zonesI = 0;
+    private int zonesC = 0;
+    private int zonesA = 0;
+    private int batiments = 0;
 
     /**
      * Construit un panneau de statistiques générales pour une ville.
@@ -24,6 +35,7 @@ public class StatGeneralView extends JPanel {
         this.grilleManager = grilleManager;
         configurePanel();
         initUIComponents();
+        oldBuget = grilleManager.getEconomy().getBudget();
         this.refreshTimer = new javax.swing.Timer(300, e -> refreshStats());
         refreshTimer.start();
     }
@@ -43,18 +55,34 @@ public class StatGeneralView extends JPanel {
      */
     private void initUIComponents() {
         // Section Économie
+        if(grilleManager.getMetropolis().getBegin().getDifficulte()==1) {
+            totalDepenses = 100000000 - grilleManager.getEconomy().getBudget();
+        } else if (grilleManager.getMetropolis().getBegin().getDifficulte()==2) {
+            totalDepenses = 20000000 - grilleManager.getEconomy().getBudget();
+        } else if (grilleManager.getMetropolis().getBegin().getDifficulte()==3) {
+            totalDepenses = 1000000 - grilleManager.getEconomy().getBudget();
+        }
         add(createSectionPanel("ÉCONOMIE",
             createStatLine("Budget", grilleManager.getEconomy().getBudget() + " $"),
-            createStatLine("Dépenses", grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois")
+            createStatLine("Dépenses", totalDepenses + " $/mois")
         ));
 
         add(Box.createVerticalStrut(15));
 
         // Section Population
+        homeless = 0;
+        population = 0;
+        zones = 0;
+        for (Citizen citoyen : grilleManager.getPopulation()) {
+            if(citoyen.isHomeless()) {
+                homeless++;
+            }
+            population++;
+        }
         add(createSectionPanel("POPULATION",
-            createStatLine("Habitants", grilleManager.getPopulationManager().getPopulation()),
-            createStatLine("Demande logements", grilleManager.getPopulationManager().getResidentialDemand()),
-            createStatLine("Zones construites", getZonesInfo()),
+            createStatLine("Habitants", population),
+            createStatLine("Demande logements", homeless),
+            createStatLine("Zones", getZonesInfo()),
             createStatLine("Criminalité", CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%"),
             createStatLine("Santé", HealthStatCalculator.calculerSante(grilleManager) + "%"),
             createStatLine("Education", EducationStatCalculator.calculerEducation(grilleManager) + "%")
@@ -64,16 +92,19 @@ public class StatGeneralView extends JPanel {
 
         // Section Satisfaction
         add(createSectionPanel("SATISFACTION",
-            createStatLine("Générale", PopularityCalculator.calculerPopularite(grilleManager) + "%"),
-            createStatLine("Services", getServicesInfo())
+            createStatLine("Générale", PopularityCalculator.calculerPopularite(grilleManager) + "%")
         ));
 
         add(Box.createVerticalStrut(15));
 
         // Section Infrastructure
+        batiments = 0;
+        for (Building batiment : grilleManager.getBuildings()) {
+            batiments++;
+        }
         add(createSectionPanel("INFRASTRUCTURE",
             createStatLine("Électricité", grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘"),
-            createStatLine("Bâtiments", getPublicBuildingsInfo()),
+            createStatLine("Bâtiments", batiments),
             createStatLine("Pollution", PollutionGlobalStatCalculator.calculerPollutionGlobale(grilleManager) + "%")
         ));
     }
@@ -158,21 +189,38 @@ public class StatGeneralView extends JPanel {
      */
     public void refreshStats() {
         // Économie
+        if(grilleManager.getMetropolis().getBegin().getDifficulte()==1) {
+            totalDepenses = 100000000 - grilleManager.getEconomy().getBudget();
+        } else if (grilleManager.getMetropolis().getBegin().getDifficulte()==2) {
+            totalDepenses = 20000000 - grilleManager.getEconomy().getBudget();
+        } else if (grilleManager.getMetropolis().getBegin().getDifficulte()==3) {
+            totalDepenses = 1000000 - grilleManager.getEconomy().getBudget();
+        }
         refreshSection(0, 0, grilleManager.getEconomy().getBudget() + " $");
-        refreshSection(0, 1, grilleManager.getServiceManager().getTotalMaintenanceCost() + " $/mois");
-        // Population
-        refreshSection(1, 0, grilleManager.getPopulationManager().getPopulation());
-        refreshSection(1, 1, grilleManager.getPopulationManager().getResidentialDemand());
+        refreshSection(0, 1, totalDepenses + " $/mois");
+        // Populationhomeless = 0;
+        population = 0;
+        for (Citizen citoyen : grilleManager.getPopulation()) {
+            if(citoyen.isHomeless()) {
+                homeless++;
+            }
+            population++;
+        }
+        refreshSection(1, 0, population);
+        refreshSection(1, 1, homeless);
         refreshSection(1, 2, getZonesInfo());
         refreshSection(1, 3, CriminaliteGlobalStatCalculator.calculerCriminaliteGlobale(grilleManager) + "%");
         refreshSection(1, 4, HealthStatCalculator.calculerSante(grilleManager) + "%");
         refreshSection(1, 5, EducationStatCalculator.calculerEducation(grilleManager) + "%");
         // Satisfaction
         refreshSection(2, 0, PopularityCalculator.calculerPopularite(grilleManager) + "%");
-        refreshSection(2, 1, getServicesInfo());
         // Infrastructure
+        batiments = 0;
+        for (Building batiment : grilleManager.getBuildings()) {
+            batiments++;
+        }
         refreshSection(3, 0, grilleManager.getUtilityManager().hasElectricity() ? "✔" : "✘");
-        refreshSection(3, 1, getPublicBuildingsInfo());
+        refreshSection(3, 1, batiments);
         refreshSection(3, 2, PollutionGlobalStatCalculator.calculerPollutionGlobale(grilleManager) + "%");
     }
 
@@ -202,10 +250,27 @@ public class StatGeneralView extends JPanel {
      * @return description des zones
      */
     private String getZonesInfo() {
-        return String.format("R: %d | C: %d | I: %d",
-            grilleManager.getPopulationManager().getResidentialZoneConstructed(),
-            grilleManager.getPopulationManager().getCommercialZoneConstructed(),
-            grilleManager.getPopulationManager().getIndustrialZoneConstructed());
+        zonesR = 0;
+        zonesI = 0;
+        zonesC = 0;
+        zonesA = 0;
+        for (ZoneStatistique zone : grilleManager.getZones()) {
+            if(zone.getType().equals("RESIDENTIEL")) {
+                zonesR++;
+            } else if(zone.getType().equals("INDUSTRIEL")) {
+                zonesI++;
+            } else if(zone.getType().equals("COMMERCIAL")) {
+                zonesC++;
+            } else if(zone.getType().equals("AFFAIRES")) {
+                zonesA++;
+            }
+        }
+        return String.format("R: %d | C: %d | I: %d | A : %d",
+            zonesR,
+            zonesC,
+            zonesI,
+            zonesA
+        );
     }
 
     /**

@@ -4,10 +4,10 @@ import java.util.Random;
 
 public class SeasonManager {
     public enum Season {
-        SPRING("Printemps", 900, 0.15),
-        SUMMER("Été", 900, 0.18),
-        AUTUMN("Automne", 900, 0.20),
-        WINTER("Hiver", 900, 0.22);
+        SPRING("Printemps", 30*24, 0.15),
+        SUMMER("Été", 30*24, 0.18),
+        AUTUMN("Automne", 30*24, 0.20),
+        WINTER("Hiver", 30*24, 0.22);
 
         public final String name;
         public final int duration; // en secondes (simulation)
@@ -62,7 +62,7 @@ public class SeasonManager {
         dayCounter++;
         
         // Changement de saison après la durée définie
-        if (dayCounter >= currentSeason.duration / 10) { // 10s = 1 jour
+        if (dayCounter >= currentSeason.duration / grilleManager.getGameTime().getCycleDuration()) { // 24s = 1 jour
             changeSeason();
             dayCounter = 0;
         }
