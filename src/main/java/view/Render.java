@@ -63,12 +63,13 @@ public class Render {
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[0].length; j++) {
                 if (grille[i][j] != 0) {
-                    g.drawImage(MapExterior.IMGS[0], i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
-                    Image img = null;
-                    if (1 <= grille[i][j] && grille[i][j] <= 16) {
-                        img = MapExterior.IMGS[grille[i][j]];
+                    if (grille[i][j] == -1) {
+                        g.drawImage(MapExterior.IMGS[0], i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
                     }
-                    g.drawImage(img, i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
+                    else if (1 <= grille[i][j] && grille[i][j] <= 16) {
+                        Image img = MapExterior.IMGS[grille[i][j]];
+                        g.drawImage(img, i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
+                    }
                     metropolis.getMapExterior().updateDecoration(i, j);
                 }
                 else {

@@ -54,7 +54,7 @@ public class MapExterior {
                 grille[i][j] = -1;
             }
             else if (rng < 100 + 15) {
-                rng = rng - 50 + 2;
+                rng = rng - 100 + 2;
                 grille[i][j] = rng;
             }
         }
