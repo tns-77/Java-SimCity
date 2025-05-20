@@ -25,7 +25,7 @@ public enum CaseType {
     /**
      * La case est occupée par une construction (bâtiment).
      */
-    OCCUPIED("asset/V1/EMPTY.png");
+    OCCUPIED("asset/V1/CLEARED2.png");
 
 
     // Chemin de l'image associée à chaque type de case
