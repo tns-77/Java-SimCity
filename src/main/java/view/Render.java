@@ -22,8 +22,6 @@ public class Render {
 
         if (GameStates.gameState == GameStates.GAME) {
             g2.translate(-metropolis.getCamera().getX(), -metropolis.getCamera().getY());
-            
-            drawMapExterior(g2);
 
             drawMap(g2);
             drawBuildings(g2);
@@ -57,28 +55,25 @@ public class Render {
 
     }
 
-    private void drawMapExterior(Graphics2D g) {
+    private void drawMap(Graphics2D g) {
         int[][] grille = metropolis.getMapExterior().getGrille();
+        int tileSize = GrilleManager.TILE_SIZE;
+        int range = Camera.RANGE;
 
         for (int i = 0; i < grille.length; i++) {
             for (int j = 0; j < grille[0].length; j++) {
                 if (grille[i][j] != 0) {
-                    g.drawImage(MapExterior.IMGS[0], i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
+                    g.drawImage(MapExterior.IMGS[0], i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
                     Image img = null;
                     if (1 <= grille[i][j] && grille[i][j] <= 16) {
                         img = MapExterior.IMGS[grille[i][j]];
                     }
-                    g.drawImage(img, i * GrilleManager.TILE_SIZE - Camera.RANGE, j * GrilleManager.TILE_SIZE - Camera.RANGE, GrilleManager.TILE_SIZE, GrilleManager.TILE_SIZE, null);
+                    g.drawImage(img, i * tileSize - range, j * tileSize - range, tileSize, tileSize, null);
+                    metropolis.getMapExterior().updateDecoration(i, j);
                 }
-            }
-        }
-        metropolis.getMapExterior().updateDecoration();
-    }
-
-    private void drawMap(Graphics2D g) {
-        for (int i = 0; i < metropolis.getGrilleManager().getGrille().getWidth(); i++) {
-            for (int j = 0; j < metropolis.getGrilleManager().getGrille().getHeight(); j++) {
-                drawTile(g, i, j);
+                else {
+                    drawTile(g, i - 4, j - 4);
+                }
             }
         }
     }
